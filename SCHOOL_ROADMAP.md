@@ -75,6 +75,12 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   and the advanced switch rule. App transitions originate at the tapped control. Keyboard focus enters Games and
   School activities and returns to their cards. Family listening and play remain under R-04.
 
+- [x] **R-41 — KidPhone polish (Codex, 2026-11-28):** Offline readiness checks the recorded voice list and the current
+  access settings. Music, School, Train Tracks and Cookie Shop support keyboard play and picker navigation. Train
+  Tracks offers a hint during repeated attempts. Family audio stops with its call, and clearing Photos cancels
+  unfinished captures. Implemented on `codex/kidphone-polish` with local regression checks and tracked for CI.
+  Family device checks remain under R-04.
+
 - [x] **R-42 — Firefly Festival first lights:** direct taps light dark lanterns. A firefly guides the first move,
   and six short rounds end without opening the switch puzzles. Switch puzzles are opt-in and show each switch's
   result. Added browser checks for the direct journey, switch previews, and returning to the simpler game.
@@ -155,6 +161,7 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   "Look outside!"); outside lasts about three seconds longer and every tap there splashes, puffs snow or swoops the kite;
   the window's weather is unmistakable (grass and a flower, a puddle, snow lying, a tree bending in the wind, bigger rain,
   snow and leaves); clearer grey shapes; a bigger window and card; a one-line welcome.
+
 
 ## App/game review ideas — pending, ordered for continuation
 
@@ -292,6 +299,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 | 2026-12-05 | R-45 Animal Doctor: treat sick animals with the right tool (germs, scrapes, fevers, thorns, runny noses, a swallowed toy found by X-ray and burped out); five stages; 92 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/animal-doctor.cjs |
 | 2026-12-01 | R-44 Animal Kitchen: twelve more dishes (24 in all), four new foods, four new dish pictures; 35 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
 | 2026-11-29 | R-43 Animal Kitchen: follow a picture recipe to cook twelve dishes for Snack Time's animals (shelf foods, chop, crack, stir, stove, oven, pan, blender, toppings, serve), counting steps and picture-only steps; 63 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
+| 2026-11-28 | R-41 Offline readiness, picker and keyboard usability, Train Tracks hints, and call/photo lifecycle fixes. | `codex/kidphone-polish`; local race and browser regressions, CI follows. |
 | 2026-11-27 | R-39 Firefly Festival: ten lantern puzzles, optional hints, and a firefly dance. | `codex/firefly-festival`; tests/firefly-festival.cjs, navigation, smoke, offline-ready |
 | 2026-11-26 | R-38 Cookie Shop: make the customer's cookie (shape, frosting, candies, sprinkles; five stages to a memory stage), with spoken orders and targeted hints; Train Tracks no longer loads blank when the map is used mid-trip. | `claude/admiring-mendel-ffweeh`; tests/cookie-shop.cjs, tests/train-tracks.cjs |
 | 2026-11-24 | R-37 Train Tracks: a track puzzle journey through seven places (28 generated puzzles, decoys, full grids, up to three passengers), gold progress glow, hints, map; 72 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/train-tracks.cjs |

@@ -39,6 +39,15 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   and the original linked puzzles are opt-in under Switches. Each switch previews the changed lanterns. Two
   recorded prompts cover direct taps and hints.
 
+- **R-41 KidPhone polish** (Codex, 2026-11-27, `codex/kidphone-polish`). The offline check waits for the recordings
+  list, retries stale or partial lists, and rechecks when available apps change. Music instruments respond to keyboard activation. School keeps focus
+  as pages and choices change. Train Tracks gives a hint while a child is still trying, and both Train Tracks and
+  Cookie Shop place their landscape pickers clear of the side controls. Phone and Photos guard asynchronous playback
+  and writes when a call ends or the album is cleared. Chromium portrait smoke, game and School checks, and the
+  delayed call/photo regressions passed locally. Offline readiness, Music audio recovery and Story Time passed
+  in Chromium and WebKit. Follow CI before release. Real-device play stays R-04.
+
+
 - **R-40 Phone and game refinements** (Codex, 2026-11-27, [PR #38](https://github.com/DeltaSNull/KidPhone/pull/38)).
   Cookie Shop's “Mmm, delicious!” uses one sustained hum. Firefly Festival resumes the current board when returning
   to the game and repeats the switch rule at higher difficulties. The phone opens apps from the visible launch
@@ -151,6 +160,13 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 - 2026-12-01 R-44 Animal Kitchen, twelve more dishes (Claude, owner: "add 12 more dishes"). `RECIPES` is in tier order (the new ones interleaved). New `FOOD`: cherries, raspberry, peanut, cabbage; `ALIKE` widened. New `AK_DISH` shapes honeymilk (mug), bananabread, noodles, omelette; the rest reuse a draw function with a new palette (`Object.assign(AK_DISH, ...)` after the first twelve). `kitchenJump` takes an index or a dish id. Picker: `.st-map.ak-map` 4 columns (6 sideways). 35 new lines.
 
 - 2026-11-29 R-43 Animal Kitchen (Claude, owner: "the cookie one was a hit but the firefly one was not ... following a recipe, preparing dishes for animals, cooking"). `Kitchen` module after `CookieShop`; `#kitchen` section; pictures before the Firefly art: `akArt()`, `AK_VESSEL[v]` = [back, front, palette] (food bits sit between them; `ZONE[v]` says where), `akFill(v, colour)`, `AK_DISH[kind]` = [draw(P, top), palette] (`top`: strawberries on the pancakes, honey on the porridge), `akTomato()`, `akEgg('whole'|'cracked'|'yolk')`, tools and icons. `RECIPES` = {who (a Snack Time animal), dish (as said), v (vessel), tier, steps [kind, food or appliance, count], mix (colour after stirring, or after the stove for a pot), out (finished dish)}. Step kinds: add, top, chop, crack (food from the shelf to the board, then taps), stir, heat (stove: the pot fills with `mix`; oven/pan/blender: the dish appears), serve. The pot's dish appears at the first `top` or `serve`. `SHELF[tier]` foods, decoys never in `ALIKE` with a needed food. Tier 5 add steps are said as "What goes in next?" until a miss. Lines come from `line(step, recipe, named)`; `lines()` lists both forms. Hooks `__toyPhone.kitchen()`, `kitchenJump(i)`. 63 new lines. Tests: animal-kitchen (new; CI part 2), navigation, smoke/webkit/motion-games (thirteen cards).
+
+- 2026-11-28 R-41. The offline check distinguishes an incomplete recording list from an incomplete download.
+  Train Tracks counts attempts against the furthest track lit and offers its hint on the twelfth attempt. The
+  Train Tracks and Cookie Shop pickers reserve the left rail in landscape. School and Music keep keyboard play
+  working within their screens. Family playback callbacks stay with the initiating call and state. Photo writes
+  preserve existing files on failure and honor the parent's Clear Photos while a capture is finishing.
+
 
 - 2026-11-27 R-40. The voice generator sends a written hum as contiguous /m/ phonemes and gives affected lines a new
   cache filename. Regular letter names keep their original clips. Firefly preserves its in-memory board on reentry
