@@ -12037,11 +12037,13 @@ const Kitchen = (() => {
     vesselEl.classList.remove('want'); palEl.classList.remove('want');
     const p = palEl.getBoundingClientRect(), c = vesselEl.getBoundingClientRect();
     fly(vesselEl, [{transform:'none'}, {transform:`translate(${p.left + p.width*.35 - c.left - c.width/2}px, ${p.top + p.height*.5 - c.top - c.height/2}px) scale(.35)`, opacity:.9}], {duration:600, easing:'ease-in', fill:'forwards'});
-    later(() => { (SIP.has(rec.out) ? sip : FX.crunch)(); retrigger(palEl, 'chomp'); }, 560);
+    const my = seq;
+    later(() => { if (my !== seq) return; (SIP.has(rec.out) ? sip : FX.crunch)(); retrigger(palEl, 'chomp'); }, 560);
     later(() => {
+      if (my !== seq) return;
       vesselEl.style.visibility = 'hidden'; const pal = who(rec), len = call(pal), s = screenEl.getBoundingClientRect(); confetti(p.left - s.left + p.width/2, p.top - s.top + p.height/3, 18);
       happy++; done.add(ri); const slot = rowEl.children[(happy - 1) % 5]; if (slot){ slot.innerHTML = animalPic(rec.who); slot.classList.add('got'); retrigger(slot, 'hop'); }
-      later(() => step(YUM[(happy - 1) % YUM.length], after), clamp(len*1000, 400, 1200));
+      later(() => { if (my === seq) step(YUM[(happy - 1) % YUM.length], after); }, clamp(len*1000, 400, 1200));
     }, 1200);
   }
   function after(){
@@ -12050,7 +12052,7 @@ const Kitchen = (() => {
     if (all) cheered = true;
     if (ri === RECIPES.length - 1) lap = true;
     const nextI = lap ? rnd(RECIPES.map((_, i) => i).filter(i => i !== ri)) : ri + 1;
-    const goOn = () => later(() => start(nextI), 600), lines = [...(all ? [ALL] : []), ...(five ? [FIVE] : [])];
+    const my = seq, goOn = () => later(() => { if (my === seq) start(nextI); }, 600), lines = [...(all ? [ALL] : []), ...(five ? [FIVE] : [])];   // (unless a dish was picked meanwhile)
     if (five){ FX.cheer(); [...rowEl.children].forEach((el, i) => later(() => retrigger(el, 'hop'), 90*i)); }
     if (lines.length) talk(lines, () => { if (five) row(); goOn(); }); else goOn();
   }

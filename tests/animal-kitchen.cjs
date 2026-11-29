@@ -194,11 +194,16 @@ const ORDER = ['fruitsalad', 'smoothie', 'salad', 'soup', 'crumble', 'porridge',
         for (let i = 0; i < 4; i++) await touch('#akBoard');
         await cook();
         check((await st()).happy === 1, `${tag}: the pumpkin pie made and served`);
-        await page.evaluate(() => window.__toyPhone.kitchenJump(11)); await stepWait(0, 20000);
-        for (let i = 0; i < 3; i++) await doStep();
+        // picked just as the pig walks off (its "Yum!" over; not its chewing, a CSS animation): the fish stew, which the pie
+        // leads to, mustn't take over half a second later
+        await page.waitForFunction(() => document.querySelector('#akPal').getAnimations().some(a => !(a instanceof CSSAnimation)) && window.__toyPhone.kitchen().mode === 'eat', null, {polling:10, timeout:15000});
+        await page.evaluate(() => window.__toyPhone.kitchenJump(3)); await stepWait(0, 20000);
+        await doStep(); await page.waitForTimeout(4000); s = await st();
+        check(s.recipe === 'soup' && s.si === 1 && s.bits === 3, `${tag}: picked straight after a meal, the carrot soup stays put (${s.recipe}, step ${s.si})`);
+        await doStep();
         await fits('the stove'); await shot('3-stove');
         await cook();
-        check((await st()).happy === 2, `${tag}: the fish stew made and served`);
+        check((await st()).happy === 2, `${tag}: the carrot soup made and served`);
       }
       check(errors.length === 0, `${tag}: no page errors ${JSON.stringify(errors)}`);
       await browser.close();
