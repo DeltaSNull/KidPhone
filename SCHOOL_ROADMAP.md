@@ -80,6 +80,25 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   result. Added browser checks for the direct journey, switch previews, and returning to the simpler game.
   Family playtest remains under R-04.
 
+- [x] **R-43 — Animal Kitchen (Claude, 2026-11-29):** owner: Cookie Shop "was a hit" and Firefly Festival "was not"; a new
+  app about following a recipe, preparing dishes for animals, cooking. Seventh in the Games menu, after Cookie Shop. A
+  hungry animal asks for a dish; a picture recipe card (food, food with a knife, cracked egg, spoon, stove/oven/pan/blender,
+  the animal) shows the steps, the current one glowing, each said aloud. Shelf foods fly into the pot; chop (four taps on
+  the board, the food in more pieces each time), crack (two taps), stir (rub round the bowl, or five taps), cook/bake/blend
+  (the big button, a 2.8-second wait with its sounds, the ding), toppings, serve (the animal eats, calls, joins the row of
+  five). Wrong food: "Oops! Look at the recipe!" and the card's step glows; two misses: the right food glows and is named;
+  fifteen quiet seconds: the step again and the food glows. Twelve dishes in order, each adding a little: two foods and a
+  stir; chopping; the stove and oven; counting ("Add four blueberries!", counted aloud with the existing "One!" to "Four!");
+  then three where food steps are asked as "What goes in next?" so the card is the instruction. After the twelfth: "You
+  cooked everything! What a chef!" and any dish after that. Dish picker (stars this visit only; nothing saved), berry
+  speaker. New art (pot, bowl, blender, tray, pan, board, knife, spoon, oven, flame, tomato, egg, twelve dishes) drawn with
+  `Pix`; customers and foods are Snack Time's. 63 new narrator lines (Kokoro from the npm shards); pocketsphinx scores them
+  like existing narrator clips (0.39 vs 0.38 word error on a sample). **New tests/animal-kitchen.cjs (portrait: all twelve
+  dishes with real taps, wrong foods and the hint, rubbing to stir, five happy customers, the quiet-time hint, the picker;
+  landscape with Reduce Motion and short Safari: the fullest dishes laid out and cooked, nothing overlapping); navigation,
+  smoke, webkit and motion-games know the thirteenth card. Whether the counting and "What goes in next?" dishes are the
+  right stretch for him is for the family (R-04).**
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -212,6 +231,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-11-29 | R-43 Animal Kitchen: follow a picture recipe to cook twelve dishes for Snack Time's animals (shelf foods, chop, crack, stir, stove, oven, pan, blender, toppings, serve), counting steps and picture-only steps; 63 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
 | 2026-11-27 | R-39 Firefly Festival: ten lantern puzzles, optional hints, and a firefly dance. | `codex/firefly-festival`; tests/firefly-festival.cjs, navigation, smoke, offline-ready |
 | 2026-11-26 | R-38 Cookie Shop: make the customer's cookie (shape, frosting, candies, sprinkles; five stages to a memory stage), with spoken orders and targeted hints; Train Tracks no longer loads blank when the map is used mid-trip. | `claude/admiring-mendel-ffweeh`; tests/cookie-shop.cjs, tests/train-tracks.cjs |
 | 2026-11-24 | R-37 Train Tracks: a track puzzle journey through seven places (28 generated puzzles, decoys, full grids, up to three passengers), gold progress glow, hints, map; 72 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/train-tracks.cjs |

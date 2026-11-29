@@ -581,7 +581,7 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   // --- GAMES: the picker, then every game
   await tap('[data-app="games"]'); await sleep(600);
   check((await said()).some(s => /Pick a game/.test(s)), 'games speaks its prompt');
-  check(await page.locator('#gameList .gamecard').count() === 12, 'games list shows all twelve games');
+  check(await page.locator('#gameList .gamecard').count() === 13, 'games list shows all thirteen games');
   const notes = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label') + ': ' + c.querySelector('.gplay').textContent.trim()));
   check(JSON.stringify(notes) === JSON.stringify(['Wild Tap: 1 player', 'Match Up: 1 player', 'Splish Splash: 1 player', 'Hide and Seek: 1 player', 'Train Tracks: 1 player', 'Cookie Shop: 1 player', 'Firefly Festival: 1 player', 'Snack Time: 1 player', 'Dino Buddies: 1 or 2 players', 'Paint Pals: 1 or 2 players', 'Ball Trail: 1 player', 'Star Flight: 1 player']), `each game card says how many players ${JSON.stringify(notes)}`);
   for (const card of await page.locator('#gameList .gamecard').all()) {
