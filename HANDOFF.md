@@ -10,6 +10,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 - **R-43 Animal Kitchen** (Claude, 2026-11-29, `claude/admiring-mendel-ffweeh`). Owner: Cookie Shop was a hit, Firefly
   Festival was not; a recipe/cooking game for the animals. Twelve dishes, picture recipe card, shelf, board, stove, oven,
   pan, blender. Open after it: Codex's PR #39 (R-41) touches index.html too; merge whichever lands second carefully.
+  Local runs (Chromium, this container): animal-kitchen, navigation, motion-games, offline-ready, accessibility,
+  text-legibility, cookie-shop and smoke pass. firefly-festival times out here on the "Getting ready" card covering the
+  Games icon, on unchanged main too (not this batch); CI is the check for it and for WebKit.
 
 - **R-42 Firefly Festival first lights** (Codex, 2026-11-28, `codex/firefly-first-lights`). The default game uses
   large lanterns as the controls. The first firefly guides the first tap. Lights stay on across six short rounds,
