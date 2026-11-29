@@ -84,6 +84,19 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     memory ("Now remember the cookie!"): the bubble closes once the order has been said, and a tap peeks. The cookie button
     picks any stage (stars on the ones done this visit); the berry speaker says the order again. Serving before the
     narrator has finished stops the talking, so the customer's answer is heard. No timer, nothing to lose, nothing saved.
+  - *Animal Kitchen* (1 player): a hungry animal comes to the kitchen ("The bunny wants carrot soup!") and a picture
+    recipe card shows each step: a food to put in, a food with a knife to chop, the egg to crack, the spoon, the stove,
+    oven, pan or blender, and the animal to serve. The step to do now glows on the card and the narrator says it ("Add the
+    peas!"). Foods come from the shelf and fly into the pot; chopping is tapping the food on the board until it's in
+    pieces, cracking is two taps on the egg, stirring is rubbing round the bowl (or tapping it), and cooking, baking or
+    blending is a tap on the big button and a short wait for the ding. Then the dish goes to the animal: it eats, makes its
+    call, and takes a place in the row of happy customers. A wrong food: "Oops! Look at the recipe!" and the step on the
+    card glows; after two tries the right food glows and is named. Twelve dishes that grow step by step: fruit salad and a
+    smoothie, then chopping (a garden salad), the stove and oven (carrot soup, apple crumble, honey porridge), counting
+    ("Add four blueberries!": strawberry pancakes, blueberry muffins, a mango smoothie), and three where the narrator only
+    asks "What goes in next?" so the card is what tells you (cheese pizza, pumpkin pie, fish stew). The dish button picks
+    any dish (stars on the ones made this visit); the berry speaker says the step again. No timer, nothing to lose,
+    nothing saved.
   - **Getting around, the same everywhere**: every game has a Games button (the four-colored grid, top left, or in the
     tool row of the two-player games, never on a play area) back to the Games menu, as every School game has its
     School button; an arrow steps back one level (Wild Tap's screens, Story Time's shelf); the berry speaker says the

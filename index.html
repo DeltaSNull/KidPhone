@@ -159,7 +159,7 @@ img[src^="data:image/png"]{image-rendering:-webkit-optimize-contrast; image-rend
 .art{line-height:1}
 .art > .px{width:1.15em; height:1.15em}
 /* frames: notched pixel corners, a light rim, a darker lip and a drop shadow, stretched to fit (border-image) */
-.tab,.contact,.dial,.key,.callbtn,.thumb,.pic,.song,.wt-tile,.wt-back,.wt-pad,.wt-choice,.wt-stickers,.wt-newegg,.st-food,.pp-easel,.who-btn,.sheet,.sbtn,.vopt,.confirm,.bar,.pad,.pkey,.vstage img,.pkey.blk::after,.lp-card,.lp-paper,.mg-hedge,.mg-goal,.sa-choice,.sa-think,.sa-book,.mu-face,.ck-tool{
+.tab,.contact,.dial,.key,.callbtn,.thumb,.pic,.song,.wt-tile,.wt-back,.wt-pad,.wt-choice,.wt-stickers,.wt-newegg,.st-food,.pp-easel,.who-btn,.sheet,.sbtn,.vopt,.confirm,.bar,.pad,.pkey,.vstage img,.pkey.blk::after,.lp-card,.lp-paper,.mg-hedge,.mg-goal,.sa-choice,.sa-think,.sa-book,.mu-face,.ck-tool,.ak-food{
   border-style:solid; border-color:transparent; border-width:9px 9px 15px; border-image:var(--fr, var(--f-paper)) 9 9 15 fill / 9px 9px 15px stretch;
   border-radius:0!important; box-shadow:none!important; background:none!important}
 .word,.wt-word,.nm,.gname,.gplay,.calltime,#zoomTxt,.lp-word{border-style:solid; border-color:transparent; border-width:6px 6px 9px; border-image:var(--tg, var(--t-paper)) 6 6 9 fill / 6px 6px 9px stretch; border-radius:0!important; box-shadow:none!important; background:none!important}
@@ -1034,6 +1034,77 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .g-cookie .gart{align-items:center; gap:2px}
 .g-cookie .gart .art .px{width:auto; height:1em}
 
+/* Animal Kitchen: the recipe card on top, the kitchen in the middle (the customer behind the counter, the pot, the cutting
+   board in front), the food shelf below; sideways the shelf goes on the right */
+.app.ak{display:grid; grid-template-rows:72px auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "card" "scene" "shelf"; overflow:hidden; background:#FFF4DE var(--ak-wall) repeat}
+@media (orientation:landscape){ .app.ak{grid-template-rows:auto minmax(0,1fr); grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"btn card row" "btn scene shelf"} }
+.ak-dishes{position:absolute; left:80px; top:8px; z-index:5; width:64px; height:64px} .ak-dishes .px{width:70%; height:70%}
+.ak .ss-row{grid-area:row; margin:0 80px 0 152px; gap:4px} .ak .ss-slot{width:28px; height:28px; border-width:2px 2px 4px}
+@media (orientation:landscape){ .ak-dishes{left:8px; top:80px} .ak .lesson-replay{left:8px; right:auto; top:152px} .ak .ss-row{margin:6px 0 0; gap:3px; flex-direction:row; align-self:start} .ak .ss-slot{width:26px; height:26px} }
+.ak-card{grid-area:card; justify-self:center; display:flex; gap:5px; padding:6px 8px 10px; margin:0 0 6px; background:#FFFDF6; border:3px solid #5A4A3E; border-bottom-width:5px; box-shadow:0 3px 0 #3B2B2038; max-width:100%}
+@media (orientation:landscape){ .ak-card{margin:6px 0 4px} }
+.ak-tile{position:relative; flex:none; width:clamp(36px, min(calc((100vw - 82px) / 6), 7vh), 54px); aspect-ratio:1; display:grid; place-items:center; background:#FFF6E2; border:2px dashed #E0C9A4}
+@media (orientation:landscape){ .ak-tile{width:clamp(36px, 12.5vh, 52px)} }
+.ak-tile > .px{width:84%; height:84%; pointer-events:none}
+.ak-tile.now{background:#FFF1A6; border:3px solid #E8981E; box-shadow:0 0 0 3px #FFD23F}
+.ak-tile.look{box-shadow:0 0 0 4px #FFE45C, 0 0 14px 5px #FFD23D; animation:ct-pulse .5s ease-in-out 4}
+.ak-tile.done > .px,.ak-tile.done .ak-badge{opacity:.45}
+.ak-ok{display:none; position:absolute; right:-7px; bottom:-7px; width:58%; height:58%; pointer-events:none} .ak-ok .px{width:100%; height:100%} .ak-tile.done .ak-ok{display:block}
+.ak-badge{position:absolute; right:-5px; bottom:-1px; width:64%; aspect-ratio:2; pointer-events:none} .ak-badge .px{width:100%; height:100%; display:block}
+.ak-dots{position:absolute; left:0; right:0; bottom:-6px; display:flex; justify-content:center; gap:2px; pointer-events:none} .ak-dots i{width:8px; height:8px; background:#FFFDF6; border:2px solid #A8406A} .ak-dots i.on{background:#E8689A}
+.ak-scene{grid-area:scene; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden}
+.ak-counter{position:absolute; left:0; right:0; bottom:0; height:43%; background:repeating-linear-gradient(90deg, transparent 0 62px, #B57A3E 62px 65px), linear-gradient(#F4C27A 0 9px, #8E5A2E 9px 12px, #C98A4A 12px); border-radius:0}
+.ak-pal{position:absolute; left:2%; bottom:38%; width:min(40cqw, 46cqh); aspect-ratio:1; padding:0; border:0; background:none; z-index:1; display:block}
+.ak-pal .px{display:block; width:100%; height:100%}
+.ak-pal.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)} .ak-pal.chomp{animation:st-chomp .25s 3}
+.ak-pal.want,.ak-vessel.want,.ak-board.want{filter:drop-shadow(0 0 5px #FFE45C) drop-shadow(0 0 3px #FFD23D)}
+.ak-vessel{position:absolute; right:3%; bottom:34%; width:min(54cqw, 50cqh); aspect-ratio:1; padding:0; border:0; background:none; z-index:2; display:block}
+.ak-vessel > span{position:absolute; inset:0; pointer-events:none; display:block}
+.ak-vessel > span > .px{display:block; width:100%; height:100%}
+.ak-bit{position:absolute; display:block} .ak-bit .px{display:block; width:100%; height:100%}
+.ak-bits.swirl{animation:ak-swirl .45s ease-in-out}
+.ak-vessel .ak-spoon{display:none; inset:auto; left:44%; top:-6%; width:30%; aspect-ratio:24/32; transform-origin:30% 95%; z-index:1}
+.ak-vessel.stirring .ak-spoon{display:block} .ak-spoon.go{animation:ak-stir .4s ease-in-out}
+.ak-vessel .ak-burner{inset:auto 6% -15% 6%; height:16%; display:none} .ak-vessel.stove .ak-burner{display:block}
+.ak-fire{position:absolute; left:2%; right:2%; bottom:55%; height:150%; display:none; justify-content:space-around; align-items:flex-end; z-index:-1}
+.ak-vessel.hot .ak-fire{display:flex} .ak-fire .px{width:24%; height:auto; aspect-ratio:20/24; animation:ak-flick .3s steps(2) infinite alternate}
+.ak-fire .px:nth-child(2){animation-delay:-.15s}
+.ak-bubbles i{position:absolute; bottom:56%; width:7%; aspect-ratio:1; background:#FFFFFFB0; border:2px solid #FFFFFF; opacity:0}
+.ak-vessel.hot .ak-bubbles i{animation:ak-bub 1s ease-out infinite} .ak-bubbles i:nth-child(1){left:30%} .ak-bubbles i:nth-child(2){left:48%; animation-delay:-.35s!important} .ak-bubbles i:nth-child(3){left:62%; animation-delay:-.7s!important} .ak-bubbles i:nth-child(4){left:40%; animation-delay:-.55s!important}
+.ak-vessel .ak-oven{inset:-16% -10% -8%; z-index:3} .ak-vessel .ak-oven[hidden]{display:none} .ak-oven.on{filter:drop-shadow(0 0 8px #FF9A3C)}
+.ak-vessel .ak-dish{display:none} .ak-vessel.done .ak-dish{display:block}
+.ak-vessel.done > span:not(.ak-dish){visibility:hidden}
+.ak-vessel.whirl{animation:ak-whirl .12s linear infinite} .ak-vessel.pop{animation:hop .35s cubic-bezier(.3,1.6,.5,1)} .ak-vessel.look,.ak-board.wig,.ak-act.wig{animation:wig .4s 2}
+.ak-board{position:absolute; left:8%; bottom:3%; width:min(52cqw, 46cqh); aspect-ratio:40/28; padding:0; border:0; background:var(--ak-board) center/100% 100% no-repeat; z-index:3; display:block}
+.ak-board[hidden]{display:none}
+@media (orientation:landscape){ .ak-pal{width:min(30cqw, 54cqh)} .ak-vessel{width:min(38cqw, 60cqh)} .ak-board{width:min(36cqw, 50cqh); left:30%} }
+.ak-slices{position:absolute; left:18%; top:4%; width:58%; aspect-ratio:1; pointer-events:none} .ak-slices.pop{animation:hop .3s}
+.ak-slice{position:absolute; inset:0} .ak-slice .px{display:block; width:100%; height:100%}
+.ak-knife{position:absolute; right:-6%; top:-14%; width:46%; aspect-ratio:2; transform-origin:100% 50%; pointer-events:none} .ak-knife .px{display:block; width:100%; height:100%}
+.ak-knife.chop{animation:ak-chop .22s ease-in}
+.ak-act{position:absolute; left:calc(50% - clamp(36px, 12cqh, 48px)); bottom:6%; z-index:4; width:clamp(72px, 24cqh, 96px); height:clamp(72px, 24cqh, 96px); --disc:var(--d-sun)}
+.ak-act[hidden]{display:none} .ak-act .px{width:58%; height:58%}
+.ak-shelf{grid-area:shelf; display:flex; justify-content:center; gap:5px; padding:6px 0 2px; container-type:inline-size}
+.ak-food{flex:none; width:clamp(44px, min(calc((100cqw - 34px) / 5), 8.6vh), 68px); height:clamp(44px, min(calc((100cqw - 34px) / 5), 8.6vh), 68px); padding:0; display:grid; place-items:center}
+@media (orientation:landscape){ .ak-shelf{display:grid; grid-template-columns:repeat(2, auto); align-content:center; justify-content:center; gap:6px; padding:4px 6px 4px 8px} .ak-food{width:clamp(44px, 15vh, 60px); height:clamp(44px, 15vh, 60px)} }
+.ak-food .px{width:100%; height:100%; pointer-events:none}
+.ak-shelf.off .ak-food{opacity:.55}
+.ak-food.hint{--fr:var(--f-sun); opacity:1!important; animation:ct-pulse 1s ease-in-out 3} .ak-food.wig{animation:wig .4s}
+.ak-fly{position:absolute; z-index:40; pointer-events:none} .ak-fly .px{display:block; width:100%; height:100%}
+@media (orientation:landscape){ .st-map.ak-map{padding:12px 12px 10px 84px} }   /* (sideways the corner buttons are a column on the left) */
+.st-place.ak-pick{flex-direction:column; align-items:center; justify-content:center; padding:0; background-color:#FFFDF6}
+.ak-sample{width:min(70%, 96px); aspect-ratio:1; display:block; pointer-events:none} .ak-sample .px{width:100%; height:100%; display:block}
+.ak-who{position:absolute; left:4px; bottom:4px; width:32%; aspect-ratio:1; pointer-events:none} .ak-who .px{width:100%; height:100%; display:block}
+.g-kitchen{background:#FFE6C2}
+.g-kitchen .gart{align-items:center; gap:2px}
+.g-kitchen .gart .art .px{width:auto; height:1em}
+@keyframes ak-chop{50%{transform:rotate(-22deg) translateY(18%)}}
+@keyframes ak-stir{0%,100%{transform:none}30%{transform:rotate(-24deg) translateX(-30%)}70%{transform:rotate(18deg) translateX(30%)}}
+@keyframes ak-swirl{30%{transform:translateX(-4%) rotate(-2deg)}70%{transform:translateX(4%) rotate(2deg)}}
+@keyframes ak-bub{0%{opacity:0; transform:none}20%{opacity:1}100%{opacity:0; transform:translateY(-140%)}}
+@keyframes ak-whirl{0%,100%{translate:0}25%{translate:-2% 1%}75%{translate:2% -1%}}
+@keyframes ak-flick{to{transform:scaleY(.82) translateY(8%)}}
+
 /* ---------- Game: Snack Time (one player): each hungry animal thinks of a food; give it that one ---------- */
 .app.st{display:grid; grid-template-rows:minmax(0,1fr) auto; overflow:hidden}
 @media (orientation:landscape){ .app.st{grid-template-rows:none; grid-template-columns:auto minmax(0,1fr)} .st-foods{order:-1} }
@@ -1867,6 +1938,22 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
           <div class="ck-tools" id="ckTools"><div class="ck-tray" data-kind="shape" aria-label="Shapes"></div><div class="ck-tray" data-kind="frost" aria-label="Frosting"></div><div class="ck-tray" data-kind="extra" aria-label="Candies and sprinkles"></div></div>
         </div>
         <div class="st-map" id="ckMap" hidden role="group" aria-label="Which cookies"></div>
+      </section>
+
+      <!-- GAME: Animal Kitchen (one player: follow the picture recipe and cook a hungry animal's dish) -->
+      <section class="app ak" id="kitchen" hidden aria-label="Animal Kitchen">
+        <button class="sc-back game-back" aria-label="Games"></button><button class="round ak-dishes" id="akDishes" aria-label="What to cook"></button><button class="round lesson-replay" id="akReplay" aria-label="Say it again"></button>
+        <div class="ss-row" id="akRow" aria-label="Happy customers"></div>
+        <div class="ak-card" id="akCard" role="list" aria-label="The recipe"></div>
+        <div class="ak-scene" id="akScene">
+          <div class="ak-counter"></div>
+          <button class="ak-pal" id="akPal" aria-label="Customer"></button>
+          <button class="ak-vessel" id="akVessel" aria-label="The pot"><span class="ak-burner"><span class="ak-fire"></span></span><span class="ak-back"></span><span class="ak-fill"></span><span class="ak-bits"></span><span class="ak-front"></span><span class="ak-bubbles"><i></i><i></i><i></i><i></i></span><span class="ak-spoon"></span><span class="ak-dish"></span><span class="ak-oven" hidden></span></button>
+          <button class="ak-board" id="akBoard" aria-label="Cutting board" hidden><span class="ak-slices" id="akSlices"></span><span class="ak-knife" id="akKnife"></span></button>
+          <button class="round ak-act" id="akAct" aria-label="Cook it" hidden></button>
+        </div>
+        <div class="ak-shelf" id="akShelf" aria-label="Foods"></div>
+        <div class="st-map ak-map" id="akMap" hidden role="group" aria-label="What to cook"></div>
       </section>
 
       <!-- GAME: Paint Pals (two kids, one picture each, painted by rubbing) -->
@@ -5503,7 +5590,7 @@ const saveSettings = () => store.set('settings', settings);
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
   letterpath:'school', abczoo:'school', abcsnack:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
 const savedAccess = store.get('access', {}) || {};
 let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? savedAccess.mode : 'full',
@@ -6285,7 +6372,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -6334,6 +6421,7 @@ function enterApp(name){
   if (name === 'hideseek') HideSeek.enter();
   if (name === 'tracks') Tracks.enter();
   if (name === 'cookies') CookieShop.enter();
+  if (name === 'kitchen') Kitchen.enter();
   if (name === 'fireflies') FireflyFestival.enter();
   if (name === 'dinobuddies') DinoBuddies.enter();
   if (name === 'snacktime') SnackTime.enter();
@@ -6360,6 +6448,7 @@ function leaveApp(name){
   if (name === 'hideseek') HideSeek.leave();
   if (name === 'tracks') Tracks.leave();
   if (name === 'cookies') CookieShop.leave();
+  if (name === 'kitchen') Kitchen.leave();
   if (name === 'fireflies') FireflyFestival.leave();
   if (name === 'dinobuddies') DinoBuddies.leave();
   if (name === 'snacktime') SnackTime.leave();
@@ -9732,6 +9821,99 @@ const ckShaker = () => once('ckShaker', () => { const P = new Pix(18, 22);
 const ckPlate = () => once('ckPlate', () => { const P = new Pix(40, 40);
   P.ell(20, 20, 19, 19, 'r').ell(20, 20, 15, 15, 'p').ell(20, 20, 13.5, 13.5, 'c'); P.ell(14, 12, 3, 1.4, 'w'); P.outline('o');
   return pxURL(P.canvas({r:'#F4F0EA', p:'#E2DAD0', c:'#FFFDF8', w:'#FFFFFF', o:'#B8AC9E'}), 6); });
+/* ---------- Animal Kitchen pictures: the pot, bowl, blender, pizza tray and pan (each a back and a front, with the food
+   between them), the tools, two new foods (a tomato and a hen's egg) and the twelve finished dishes, all 40x40 seen from a
+   little above ---------- */
+const akArt = (key, w, h, draw, pal, k = 5) => once('ak-' + key, () => { const P = new Pix(w, h); draw(P); return `<img class="px" src="${pxURL(P.canvas(pal), k).slice(5, -2)}" alt="" draggable="false">`; });
+const AK_INK = '#4A3426';
+const akTomato = () => akArt('tomato', 32, 32, P => { P.ell(16, 19, 12, 10.5, 'r'); P.shade('r', 'R', 'l', 2);
+  [[7, 11], [11, 7], [21, 7], [25, 11]].forEach(([x, y]) => P.tube(16, 9.5, (16 + x)/2, (9.5 + y)/2 - 1.5, x, y, 1.7, .8, 'g')); P.rect(15, 3, 2, 6, 'G');
+  P.set(9, 15, 'w').set(10, 14, 'w').set(9, 16, 'w'); P.outline('o'); }, {r:'#F04A3A', R:'#B02A20', l:'#FF8A70', g:'#5CC05A', G:'#3E8E3C', w:'#FFFFFF', o:'#3B1A14'}, 4);
+const akEgg = s => akArt('egg' + s, 32, 32, P => {
+  if (s === 'yolk'){ P.ell(16, 18, 11, 7, 'w').ell(9, 16, 4.5, 4.5, 'w').ell(23, 21, 4.5, 3.5, 'w'); P.ell(16, 17, 5.2, 4.6, 'y'); P.shade('y', 'Y', 0, 1); P.set(14, 15, 'L').set(15, 15, 'L'); P.outline('o'); return; }
+  P.ell(16, 17, 9.5, 12.5, 'e'); P.shade('e', 'E', 'L', 2);
+  if (s === 'cracked') [[6, 16], [9, 13], [12, 17], [15, 12], [18, 17], [21, 13], [24, 17], [26, 15]].reduce((a, b) => { P.line(a[0], a[1], b[0], b[1], 'k'); return b; });
+  P.outline('o'); }, {e:'#FFF0D2', E:'#DDBE90', L:'#FFFFFF', w:'#FFFFFF', y:'#FFC83D', Y:'#E8961E', k:'#7A5A34', o:'#5A4632'}, 4);
+const akFood = f => f === 'tomato' ? akTomato() : f === 'egg' ? akEgg('whole') : (ART[f] || schoolPic(f));
+const akSpoon = () => akArt('spoon', 24, 32, P => { P.tube(5, 30, 8, 22, 12.5, 14, 1.5, 1.5, 'w'); P.ell(16, 8, 5, 6.5, 'w'); P.shade('w', 'W', 'l', 1); P.ell(16.5, 8, 2.4, 3.6, 'W'); P.outline('o'); },
+  {w:'#E0A860', W:'#B07A3A', l:'#F4CB86', o:AK_INK}, 4);
+const akKnife = () => akArt('knife', 28, 14, P => { P.poly([[1, 7], [17, 2.5], [17, 11.5], [5, 11.5]], 's'); P.shade('s', 'S', 'l', 1); P.rect(17, 5, 10, 5, 'h'); P.set(20, 7, 'k').set(24, 7, 'k'); P.outline('o'); },
+  {s:'#DCE4EC', S:'#9AA6B4', l:'#FFFFFF', h:'#8A5A2E', k:'#E0B070', o:AK_INK}, 4);
+const akFlame = () => akArt('flame', 20, 24, P => { P.ell(10, 15, 7.5, 7.5, 'r').poly([[2.6, 14], [17.4, 14], [11, 1]], 'r'); P.ell(10, 17, 4.6, 4.6, 'y').poly([[5.5, 16.5], [14.5, 16.5], [10.5, 7]], 'y'); P.ell(10, 19, 2.2, 2.4, 'w'); P.outline('o'); },
+  {r:'#F2542D', y:'#FFC83D', w:'#FFF4C2', o:'#7A2A14'}, 4);
+const akOven = on => akArt('oven' + on, 32, 32, P => { P.rect(2, 2, 28, 28, 'b'); P.shade('b', 'B', 'l', 1); P.rect(2, 2, 28, 6, 'm'); [9, 16, 23].forEach(x => P.ell(x, 5, 1.8, 1.8, 'k'));
+  P.rect(5, 10, 22, 16, 'k'); P.rect(7, 12, 18, 12, on ? 'g' : 'd'); if (on) P.rect(8, 13, 7, 2, 'G'); P.rect(9, 27, 14, 1, 'h'); P.outline('o'); },
+  {b:'#F4F0EA', B:'#C8C0B4', l:'#FFFFFF', m:'#E86A5A', k:'#3A3A44', d:'#5A6070', g:'#FF9A3C', G:'#FFE08A', h:'#8A8A94', o:AK_INK}, 4);
+const akBlender = () => akArt('blender', 24, 32, P => { P.poly([[4, 4], [20, 4], [18, 22], [6, 22]], 'g'); P.poly([[5.4, 12], [18.6, 12], [18, 21], [6, 21]], 's'); P.rect(4, 1, 16, 3, 'k');
+  P.rect(4, 22, 16, 8, 'm'); P.shade('m', 'M', 0, 1); P.ell(12, 26, 2, 2, 'y'); P.outline('o'); }, {g:'#DFF3FA', s:'#FF8FA8', k:'#5A6070', m:'#E86A5A', M:'#B84A3A', y:'#FFE08A', o:AK_INK}, 4);
+const akPanIcon = () => akArt('panicon', 32, 24, P => { P.rect(0, 9, 10, 4, 'h'); P.ell(19, 12, 12, 7, 'k'); P.ell(19, 11, 9.5, 5, 'K'); P.ell(19, 11, 6, 3.4, 'y'); P.outline('o'); }, {h:'#8A5A2E', k:'#3A3A44', K:'#5A5A66', y:'#F6DE8E', o:'#1E1E24'}, 4);
+const akHeatIcon = k => k === 'oven' ? akOven(false) : k === 'blender' ? akBlender() : k === 'pan' ? akPanIcon() : akFlame();
+const akBurner = () => akArt('burner', 40, 8, P => { P.rect(3, 1, 34, 4, 'k'); P.rect(6, 5, 3, 3, 'k').rect(31, 5, 3, 3, 'k'); [10, 16, 22, 28].forEach(x => P.rect(x, 1, 2, 4, 'g')); P.outline('o'); }, {k:'#3A3A44', g:'#6A6A78', o:'#1E1E24'});
+const akBoard = () => once('ak-boardbg', () => { const P = new Pix(40, 28); P.rect(2, 4, 34, 22, 'w'); P.ell(36, 15, 4, 6, 'w'); P.ell(37, 15, 1.4, 1.8, '.'); P.shade('w', 'W', 'l', 2); P.line(6, 9, 28, 9, 'W').line(9, 20, 30, 20, 'W'); P.outline('o');
+  return pxURL(P.canvas({w:'#E8B46C', W:'#B9803E', l:'#F8D598', o:AK_INK}), 5); });
+const akWall = () => once('ak-wall', () => { const P = new Pix(12, 12); P.rect(0, 0, 12, 12, 't'); P.rect(0, 11, 12, 1, 'g').rect(11, 0, 1, 12, 'g'); P.set(2, 2, 'l').set(3, 2, 'l').set(2, 3, 'l');
+  return pxURL(P.canvas({t:'#FFF4DE', g:'#F2DDBA', l:'#FFFFFF'}), 3); });
+/* the lower half of a rim ring (in front of the food), cut level with the rim's middle */
+const akRimFront = (P, cx, cy, rx, ry, c) => { P.ell(cx, cy, rx, ry, c); P.ell(cx, cy, rx - 2, ry - 1.6, '.'); P.rect(0, 0, 40, cy, '.'); };
+const AK_VESSEL = {
+  pot:[P => { P.ell(20, 17, 17, 5, 'r'); P.ell(20, 17, 15, 3.4, 'i'); P.outline('o'); },
+    P => { P.rect(4, 17, 32, 16, 'b').ell(20, 33, 16, 4, 'b'); P.shade('b', 'B', 'l', 2); P.rect(0, 19, 5, 4, 'k').rect(35, 19, 5, 4, 'k'); akRimFront(P, 20, 17, 17, 5, 'r'); P.outline('o'); },
+    {b:'#E8584A', B:'#B03A30', l:'#FF8A7A', r:'#E4E8EC', i:'#4A3434', k:'#3A3A44', o:AK_INK}],
+  bowl:[P => { P.ell(20, 19, 18, 5, 'r'); P.ell(20, 19, 16, 3.4, 'i'); P.outline('o'); },
+    P => { P.ell(20, 19, 18, 15, 'b'); P.rect(0, 0, 40, 19, '.'); P.rect(13, 31, 14, 4, 'b'); P.shade('b', 'B', 'l', 2); P.rect(3, 25, 34, 2, 'u'); akRimFront(P, 20, 19, 18, 5, 'r'); P.outline('o'); },
+    {b:'#6EC3F2', B:'#3E9AD8', l:'#B6E2FA', u:'#FFFFFF', r:'#FFFDF6', i:'#D8EEF6', o:AK_INK}],
+  blender:[P => { P.poly([[9, 3], [31, 3], [28, 30], [12, 30]], 'g'); },
+    P => { P.rect(8, 1, 24, 3, 'k'); P.rect(8, 30, 24, 9, 'm'); P.shade('m', 'M', 0, 1); P.ell(20, 34.5, 2.6, 2.6, 'y'); P.line(9, 4, 12, 29, 'G'); P.line(31, 4, 28, 29, 'G'); P.rect(13, 6, 1, 10, 'G'); P.outline('o', 'G'); },
+    {g:'#DFF3FA88', G:'#FFFFFFD0', k:'#5A6070', m:'#E86A5A', M:'#B84A3A', y:'#FFE08A', o:AK_INK}],
+  tray:[P => { P.ell(20, 25, 19, 8.5, 't'); P.shade('t', 'T', 0, 1); P.ell(20, 24, 16, 6.6, 'd'); P.shade('d', 'D', 0, 1); P.outline('o'); }, () => {},
+    {t:'#C8D0D8', T:'#8A96A4', d:'#F4D08A', D:'#D8A85A', o:AK_INK}],
+  pan:[P => { P.rect(0, 20, 9, 4, 'h'); P.ell(23, 22, 16, 5, 'r'); P.ell(23, 22, 14, 3.4, 'i'); P.outline('o'); },
+    P => { P.rect(7, 22, 32, 4, 'k').ell(23, 26, 15, 2.5, 'k'); akRimFront(P, 23, 22, 16, 5, 'r'); P.outline('o'); },
+    {h:'#8A5A2E', r:'#5A5A66', i:'#2E2E36', k:'#3A3A44', o:'#1E1E24'}]
+};
+const akVessel = (v, front) => akArt('v' + v + front, 40, 40, AK_VESSEL[v][front ? 1 : 0], AK_VESSEL[v][2]);
+const akFill = (v, col) => akArt('fill' + v + col, 40, 40, P => {
+  if (v === 'blender'){ P.poly([[10.6, 12], [29.4, 12], [28.1, 29.6], [11.9, 29.6]], 'f'); P.rect(12, 13, 1, 9, 'h'); return; }
+  const [cx, cy, rx] = v === 'pot' ? [20, 17, 15] : v === 'pan' ? [23, 22, 14] : [20, 19, 16];
+  P.ell(cx, cy, rx, 3.4, 'f'); P.ell(cx - 4, cy - .8, rx*.35, 1, 'h'); }, {f:col, h:lit(col, .45)});
+const akBowlFull = P => { P.ell(20, 21, 18, 14, 'u'); P.rect(0, 0, 40, 21, '.'); P.rect(13, 32, 14, 4, 'u'); P.shade('u', 'U', 'v', 2); P.rect(3, 27, 34, 2, 'L'); P.ell(20, 21, 18, 5, 'w'); P.ell(20, 21, 16, 3.6, 's'); };
+const akBlobs = (P, pts) => pts.forEach(([x, y, c, r = 3.4]) => P.ell(x, y, r, r*.8, c));
+const akGlass = (P, slice) => { P.poly([[10, 6], [30, 6], [27.5, 37], [12.5, 37]], 'g'); P.poly([[10.8, 11], [29.2, 11], [27, 36], [13, 36]], 's'); P.shade('s', 'S', 'l', 2); P.rect(13, 13, 1, 18, 'L');
+  P.tube(26, 1, 26, 6, 22, 16, 1.2, 1.2, 'x'); slice(P); };
+const AK_DPAL = {o:AK_INK, w:'#FFFDF6', L:'#FFFFFF', u:'#6EC3F2', U:'#3E9AD8', v:'#B6E2FA', p:'#F4F0EA', P:'#D2C8BA', g:'#E8F6FC', x:'#F0524F', t:'#C8D0D8', T:'#8A96A4'};
+const AK_DISH = {   // (P, top): top = how much topping is on (strawberries on the pancakes, honey on the porridge)
+  fruitsalad:[P => { akBowlFull(P); akBlobs(P, [[11, 19, 'a'], [17, 16.5, 'b'], [24, 17, 'a'], [29, 20, 'b'], [20, 20.5, 'c'], [14, 21, 'b'], [26, 21.5, 'a']]); P.outline('o'); },
+    {s:'#FFF2C2', a:'#FFD84A', b:'#F0524F', c:'#FFFFFF'}],
+  salad:[P => { akBowlFull(P); akBlobs(P, [[11, 19, 'a', 4], [18, 16, 'b', 4], [25, 17, 'a', 4], [29, 20.5, 'b'], [20, 20, 'c', 3], [14, 21, 'c', 2.6], [26, 21.5, 'c', 2.6]]); P.outline('o'); },
+    {s:'#B6E89A', a:'#7CC96B', b:'#3E9E44', c:'#D8F5C0'}],
+  carrotsoup:[P => { akBowlFull(P); akBlobs(P, [[13, 20.5, 'a', 1.8], [19, 22, 'b', 2], [25, 20, 'a', 1.8], [28, 22, 'b', 2], [16, 22.6, 'a', 1.6], [22, 19.8, 'b', 1.8]]); P.ell(16, 20, 4, .8, 'l'); P.outline('o'); },
+    {s:'#F59A3C', l:'#FFC27A', a:'#5CC05A', b:'#D86818'}],
+  stew:[P => { akBowlFull(P); akBlobs(P, [[13, 20.5, 'a', 2.4], [20, 22, 'b', 2.2], [26, 20, 'a', 2.4], [28.5, 22.4, 'c', 1.6], [16.5, 22.6, 'c', 1.6], [22.5, 19.6, 'b', 2]]); P.outline('o'); },
+    {s:'#E9B872', a:'#F8B4AC', b:'#F07A30', c:'#5CC05A'}],
+  porridge:[(P, top) => { akBowlFull(P); P.speck('s', 'a', 80, 3); if (top){ P.tube(11, 20.4, 20, 24, 29, 20.4, 1.2, 1.2, 'h'); P.ell(20, 20.6, 3, 1.6, 'h'); P.set(19, 20, 'H'); } P.outline('o'); },
+    {s:'#EAD9B0', a:'#C9AE7A', h:'#FFB320', H:'#FFE08A'}],
+  pinkshake:[P => { akGlass(P, Q => { Q.ell(10, 9, 5, 5, 'b'); Q.ell(10, 9, 3.8, 3.8, 'a'); Q.rect(4, 9, 13, 6, '.'); Q.set(9, 7, 'k').set(11, 8, 'k'); }); P.outline('o'); },
+    {s:'#FF8FA8', S:'#E0607E', l:'#FFC2D0', a:'#F0524F', b:'#5CC05A', k:'#2A2A2A'}],
+  mangoshake:[P => { akGlass(P, Q => { Q.ell(10, 9, 5, 5, 'a'); Q.rect(4, 9, 13, 6, '.'); Q.ell(9, 7, 1.6, 1.2, 'l'); }); P.outline('o'); },
+    {s:'#FFB938', S:'#E08A18', l:'#FFDC88', a:'#FFD24A'}],
+  pancakes:[(P, top) => { P.ell(20, 32, 19, 6, 'p'); P.ell(20, 31.5, 14, 3.6, 'P'); for (let k = 0; k < 3; k++){ const y = 28 - k*5; P.ell(20, y + 1.6, 14, 4, 'C'); P.ell(20, y, 14, 3.6, 'c'); }
+    P.rect(17, 15, 6, 3, 'y').rect(17, 15, 6, 1, 'Y'); [[13, 17.4], [27, 17.4], [20, 20]].slice(0, top).forEach(([x, y]) => { P.ell(x, y, 2.8, 2.4, 'r'); P.set(x, y - 2.6, 'G').set(x - 1, y - 2.4, 'G'); P.set(x - 1, y - .6, 'L'); }); P.outline('o'); },
+    {c:'#F2C063', C:'#C98A3A', y:'#FFE680', Y:'#FFF6C0', r:'#F0524F', G:'#5CC05A'}],
+  muffins:[P => { P.ell(20, 33, 19, 5, 'p'); P.ell(20, 32.5, 14, 3, 'P');
+    [[11, 22], [29, 22], [20, 26]].forEach(([x, y]) => { P.ell(x, y, 7, 5.5, 'm'); P.shade('m', 'M', 'n', 1); [[x - 3, y - 2], [x + 2, y - 3], [x + 3, y], [x - 1, y + 1], [x - 4, y + 1]].forEach(([a, b]) => P.set(a, b, 'x').set(a + 1, b, 'x'));
+      P.poly([[x - 6, y + 1], [x + 6, y + 1], [x + 4.6, y + 8], [x - 4.6, y + 8]], 'k'); for (let i = -4; i <= 4; i += 2) P.line(x + i, y + 2, x + i*.8, y + 7, 'K'); }); P.outline('o'); },
+    {m:'#D89A50', M:'#A86A2E', n:'#F0C080', x:'#3E5ED8', k:'#FFB0C8', K:'#E07898'}],
+  crumble:[P => { P.rect(3, 22, 34, 12, 'd'); P.ell(3.5, 28, 2.5, 6, 'd').ell(36.5, 28, 2.5, 6, 'd'); P.shade('d', 'D', 0, 1); P.ell(20, 22, 17, 5.5, 'c'); P.speck('c', 'C', 160, 5); akBlobs(P, [[12, 22, 'a', 2], [22, 20.5, 'a', 2], [28, 23, 'a', 2]]); P.outline('o'); },
+    {d:'#E86A5A', D:'#B84A3A', c:'#E8C890', C:'#B88A4A', a:'#F4E070'}],
+  pizza:[P => { P.ell(20, 26, 19, 9, 't'); P.shade('t', 'T', 0, 1); P.ell(20, 25, 16.5, 7.4, 'c'); P.shade('c', 'C', 0, 1); P.ell(20, 24.6, 14, 5.8, 's');
+    [[12, 23], [17, 26.5], [24, 22], [28, 26], [20, 23.6], [15, 22.4], [25, 27]].forEach(([x, y]) => P.ell(x, y, 2.6, 1.6, 'y')); [[14, 26], [22, 27], [27, 23], [18, 22]].forEach(([x, y]) => { P.ell(x, y, 2.3, 1.7, 'r'); P.set(x, y, 'R'); }); P.outline('o'); },
+    {c:'#E8B060', C:'#B07A3A', s:'#E8483A', y:'#FFE070', r:'#F06A5A', R:'#B83A2A'}],
+  pie:[P => { P.ell(20, 27, 19, 8, 't'); P.shade('t', 'T', 0, 1); P.ell(20, 25, 16.5, 7, 'c'); P.ell(20, 24.6, 13.5, 5.2, 'f'); P.shade('f', 'F', 'l', 1);
+    for (let i = 0; i < 14; i++){ const a = i/14*Math.PI*2; P.ell(20 + 15*Math.cos(a), 24.8 + 6.2*Math.sin(a), 1.8, 1.5, 'C'); } P.ell(20, 23, 3.4, 2.2, 'w'); P.outline('o'); },
+    {c:'#E8B060', C:'#C98A3A', f:'#F0A040', F:'#C8782A', l:'#FFC870'}]
+};
+const akDish = (kind, top = 0) => akArt('dish' + kind + top, 40, 40, P => AK_DISH[kind][0](P, top), {...AK_DPAL, ...AK_DISH[kind][1]});
+
 /* Nighttime props for Firefly Festival, drawn in the phone's pixel palette. */
 const ffArt = (name, draw) => once(name, () =>
   `<img class="px" src="${pxURL(draw(),5).slice(5,-2)}" alt="" draggable="false">`);
@@ -9762,6 +9944,7 @@ const GAMES = [
   {id:'hideseek', n:'Hide and Seek', p:[1], cls:'g-hide', art:`<span class="hs-gc"><span class="hs-gpeek">${ART.lion}</span>${hsBushImg()}</span><span class="hs-gc">${hsBushImg()}</span>`},
   {id:'tracks', n:'Train Tracks', p:[1], cls:'g-tracks', art:`<span class="art big">${ctEngine()}</span><span class="art big">${ctStation()}</span>`},
   {id:'cookies', n:'Cookie Shop', p:[1], cls:'g-cookie', art:`<span class="art big">${ckImg({shape:'heart', frost:'pink', candies:3, sprinkles:true})}</span><span class="art">${ckJar()}</span>`},
+  {id:'kitchen', n:'Animal Kitchen', p:[1], cls:'g-kitchen', art:`<span class="art big">${akDish('pancakes', 3)}</span><span class="art">${akSpoon()}</span>`},
   {id:'fireflies', n:'Firefly Festival', p:[1], cls:'g-fireflies', art:`<span class="art">${ffFirefly()}</span><span class="art big">${ffLantern(true)}</span>`},
   {id:'snacktime', n:'Snack Time', p:[1], cls:'g-feed', art:`<span class="art">${ART.banana}</span><span class="art big">${ART.monkey}</span><span class="art">${ART.watermelon}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', p:[1,2], cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
@@ -11579,6 +11762,346 @@ const CookieShop = (() => {
   };
 })();
 
+/* ---------- Animal Kitchen (one player): a hungry animal comes to the kitchen; follow the picture recipe to cook its dish.
+   The recipe card shows every step as a picture (a food to put in, a food with a knife to chop, the egg to crack, the spoon
+   to stir, the stove, oven, pan or blender, and the animal to serve), the step to do now glows, and the narrator says it.
+   Foods come from the shelf: the right one flies into the pot; a wrong one gets "Oops! Look at the recipe!" and the step on
+   the card glows, and after two tries the right food glows too. Chop: put the food on the board, then tap it into pieces;
+   crack: tap the egg twice; stir: rub round in the bowl (or tap it); cook, bake or blend: tap the big button and wait for
+   the ding; then give it to the animal. Twelve dishes, from fruit salad (two foods and a stir) to fish stew (six steps):
+   chopping from the third, the stove and oven from the fourth, counting ("Add four blueberries!") from the seventh, and in
+   the last three the narrator only asks "What goes in next?" for the foods, so the card is what tells you. The dish picker
+   jumps to any dish (stars on the ones made this visit). No timer, nothing to lose, nothing saved. */
+const Kitchen = (() => {
+  const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five'];
+  const FOOD = {banana:['banana', 'bananas'], strawberry:['strawberry', 'strawberries'], blueberry:['blueberry', 'blueberries'], watermelon:['watermelon'], milk:['milk'],
+    lettuce:['lettuce'], cucumber:['cucumber'], apple:['apple'], oats:['oats'], carrot:['carrot'], peas:['peas'], honey:['honey'], egg:['egg'], mango:['mango'],
+    cheese:['cheese'], tomato:['tomato'], pumpkin:['pumpkin'], fish:['fish'], sweetpotato:['sweet potato'], corn:['corn'], orange:['orange'], grapes:['grapes'], pepper:['pepper']};
+  const LIQUID = {milk:'#FFFDF4'};
+  const ALIKE = [['strawberry', 'tomato', 'apple', 'pepper'], ['orange', 'mango', 'pumpkin', 'sweetpotato'], ['banana', 'corn'], ['lettuce', 'cucumber'], ['milk', 'egg']];   // (never a look-alike beside the food it's asking for)
+  const R = (id, who, dish, v, tier, steps, o = {}) => ({id, who, dish, v, tier, steps, ...o});
+  const RECIPES = [   // steps: [kind, food or appliance, how many]
+    R('fruitsalad', 'monkey', 'fruit salad', 'bowl', 1, [['add', 'banana'], ['add', 'strawberry'], ['stir'], ['serve']], {out:'fruitsalad'}),
+    R('smoothie', 'hippo', 'a watermelon smoothie', 'blender', 1, [['add', 'watermelon'], ['add', 'milk'], ['heat', 'blender'], ['serve']], {mix:'#FF8FA8', out:'pinkshake'}),
+    R('salad', 'sloth', 'a garden salad', 'bowl', 2, [['chop', 'lettuce'], ['chop', 'cucumber'], ['stir'], ['serve']], {out:'salad'}),
+    R('soup', 'bunny', 'carrot soup', 'pot', 3, [['chop', 'carrot'], ['add', 'peas'], ['heat', 'stove'], ['stir'], ['serve']], {mix:'#F59A3C', out:'carrotsoup'}),
+    R('crumble', 'horse', 'apple crumble', 'bowl', 3, [['chop', 'apple'], ['add', 'oats'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#E8C890', out:'crumble'}),
+    R('porridge', 'bear', 'honey porridge', 'pot', 3, [['add', 'oats'], ['add', 'milk'], ['heat', 'stove'], ['top', 'honey'], ['serve']], {mix:'#EAD9B0', out:'porridge'}),
+    R('pancakes', 'turtle', 'strawberry pancakes', 'bowl', 4, [['crack', 'egg'], ['add', 'milk'], ['stir'], ['heat', 'pan'], ['top', 'strawberry', 3], ['serve']], {mix:'#F6DE8E', out:'pancakes'}),
+    R('muffins', 'parrot', 'blueberry muffins', 'bowl', 4, [['crack', 'egg'], ['add', 'blueberry', 4], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#EFD9A6', out:'muffins'}),
+    R('mango', 'toucan', 'a mango smoothie', 'blender', 4, [['add', 'mango'], ['add', 'banana', 2], ['heat', 'blender'], ['serve']], {mix:'#FFB938', out:'mangoshake'}),
+    R('pizza', 'mouse', 'cheese pizza', 'tray', 5, [['chop', 'tomato'], ['add', 'cheese'], ['heat', 'oven'], ['serve']], {out:'pizza'}),
+    R('pie', 'pig', 'pumpkin pie', 'bowl', 5, [['chop', 'pumpkin'], ['crack', 'egg'], ['add', 'milk'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#F0A040', out:'pie'}),
+    R('stew', 'penguin', 'fish stew', 'pot', 5, [['add', 'fish'], ['chop', 'sweetpotato'], ['add', 'peas'], ['heat', 'stove'], ['stir'], ['serve']], {mix:'#E9B872', out:'stew'})
+  ];
+  const SHELF = [0, 3, 4, 4, 5, 5];   // foods on the shelf, by tier
+  const FULL_TOP = {pancakes:3, porridge:1}, SIP = new Set(['carrotsoup', 'stew', 'porridge', 'pinkshake', 'mangoshake']);
+  const CHOPS = 4, HEAT_MS = 2800;
+  const WELCOME = 'Welcome to the kitchen!', FOLLOW = "Let's follow the recipe!", PICK = 'What shall we cook?', OOPS = 'Oops! Look at the recipe!', NEXT_Q = 'What goes in next?',
+    STIR = 'Stir it round and round!', CRACK = 'Crack the egg!', READY = "Ding! It's ready!", ALL = 'You cooked everything! What a chef!',
+    HEAT = {stove:'Cook it on the stove!', oven:'Bake it in the oven!', blender:'Blend it up!', pan:'Cook it in the pan!'},
+    YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'], FIVE = 'Five happy customers! Hooray!', COUNT = ['One!', 'Two!', 'Three!', 'Four!'];
+  const nm = f => FOOD[f][0], nmp = f => FOOD[f][1] || FOOD[f][0];
+  const pals = () => SnackTime.places().flatMap(pl => pl.animals);
+  const who = r => pals().find(p => p.a === r.who) || {a:r.who, n:r.who, x:'pop'};
+  const WANTS = r => `The ${who(r).n} wants ${r.dish}!`, GIVE = r => `Give it to the ${who(r).n}!`;
+  /* what the narrator says for a step; in the last dishes it asks instead of naming the food, until a miss */
+  function line(st, r, named){
+    const [k, f, c] = st;
+    if (k === 'add') return c ? `Add ${NUMW[c]} ${nmp(f)}!` : r.tier >= 5 && !named ? NEXT_Q : `Add the ${nm(f)}!`;
+    if (k === 'top') return c ? `Put ${NUMW[c]} ${nmp(f)} on top!` : `Put the ${nm(f)} on top!`;
+    if (k === 'chop') return `Chop the ${nm(f)}!`;
+    if (k === 'crack') return CRACK;
+    if (k === 'stir') return STIR;
+    if (k === 'heat') return HEAT[f];
+    return GIVE(r);
+  }
+  const root = $('#kitchen'), cardEl = $('#akCard'), palEl = $('#akPal'), vesselEl = $('#akVessel'), boardEl = $('#akBoard'), slicesEl = $('#akSlices'), knifeEl = $('#akKnife'),
+    actEl = $('#akAct'), shelfEl = $('#akShelf'), rowEl = $('#akRow'), mapEl = $('#akMap'), ovenEl = $('.ak-oven', root),
+    sp = {back:$('.ak-back', root), fill:$('.ak-fill', root), bits:$('.ak-bits', root), front:$('.ak-front', root), spoon:$('.ak-spoon', root), dish:$('.ak-dish', root)};
+  root.style.setProperty('--ak-wall', akWall()); root.style.setProperty('--ak-board', akBoard());
+  sp.spoon.innerHTML = akSpoon(); knifeEl.innerHTML = akKnife(); $('.ak-burner', root).insertAdjacentHTML('afterbegin', akBurner()); $('.ak-fire', root).innerHTML = akFlame().repeat(3);
+  let ri = 0, rec = null, si = -1, cnt = 0, phase = 0, misses = 0, stirred = 0, mode = 'off', seq = 0, chain = 0, happy = 0, tops = 0, nudgeT = 0, lastSwish = 0,
+    started = false, welcomed = false, lap = false, cheered = false, vtype = 'bowl', fillCol = null, bits = [], stirAt = null, done = new Set();
+  const cur = () => rec && si >= 0 ? rec.steps[si] : null;
+  const call = p => (FX[p.x] ? FX[p.x]() : 0) || .5;
+  const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };
+  const plop = () => { tone(520, 170, .14, 'sine', .2); noise(.08, 'lowpass', 900, 400, .08, .03); };
+  const pour = () => noise(.5, 'lowpass', 2200, 700, .12);
+  const chopFx = () => { noise(.05, 'lowpass', 3200, 900, .28); tone(170, 90, .07, 'square', .08); };
+  const swish = () => noise(.14, 'highpass', 2600, 1500, .07);
+  const ding = () => { tone(1568, 1568, 1.1, 'sine', .17); tone(2349, 2349, .8, 'sine', .06, .01); };
+  const sip = () => [0, .3].forEach(d => tone(380, 720, .22, 'triangle', .14, d));
+  function step(text, fn){ const my = seq; let ok = false; const go = () => { if (!ok && my === seq){ ok = true; fn(); } }; say(text, 0, 'find', go); later(go, lineMs(text, 0) + 2500); }
+  function talk(lines, fn){ const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
+
+  /* ----- the shelf, the recipe card, the pot ----- */
+  function stock(){
+    const need = [...new Set(rec.steps.filter(s => ['add', 'top', 'chop', 'crack'].includes(s[0])).map(s => s[1]))];
+    const n = Math.max(SHELF[rec.tier], need.length + 1);
+    const alike = f => ALIKE.some(g => g.includes(f) && need.some(x => g.includes(x)));
+    const foods = shuffle([...need, ...shuffle(Object.keys(FOOD).filter(f => !need.includes(f) && !alike(f))).slice(0, n - need.length)]);
+    shelfEl.innerHTML = '';
+    foods.forEach(f => { const b = document.createElement('button'); b.className = 'ak-food'; b.dataset.food = f; b.setAttribute('aria-label', nm(f)); b.innerHTML = akFood(f);
+      tap(b, () => pick(f, b), {bump:false, throttle:150}); shelfEl.appendChild(b); });
+  }
+  function tileArt(st){
+    const [k, f] = st;
+    if (k === 'add' || k === 'top') return akFood(f);
+    if (k === 'chop') return akFood(f) + `<span class="ak-badge">${akKnife()}</span>`;
+    if (k === 'crack') return akEgg('cracked');
+    if (k === 'stir') return akSpoon();
+    if (k === 'heat') return akHeatIcon(f);
+    return animalPic(rec.who);
+  }
+  function card(){
+    cardEl.innerHTML = '';
+    rec.steps.forEach((st, i) => {
+      const t = document.createElement('span'); t.className = 'ak-tile'; t.setAttribute('role', 'listitem'); t.dataset.k = st[0]; t.setAttribute('aria-label', `${i + 1}: ${line(st, rec, true)}`);
+      t.innerHTML = tileArt(st) + (st[2] ? `<span class="ak-dots">${'<i></i>'.repeat(st[2])}</span>` : '') + `<span class="ak-ok">${ART.check}</span>`;
+      tap(t, () => { if (i === si && mode === 'step'){ retrigger(t, 'look'); talk([line(st, rec, misses > 0)]); } }, {bump:false, throttle:600});
+      cardEl.appendChild(t);
+    });
+  }
+  function marks(upTo = si){
+    [...cardEl.children].forEach((t, i) => { t.classList.toggle('done', i < upTo); t.classList.toggle('now', i === upTo || (upTo < 0 && i === 0));
+      t.querySelectorAll('.ak-dots i').forEach((d, j) => d.classList.toggle('on', i < upTo || (i === upTo && j < cnt))); });
+  }
+  const ZONE = {pot:[27, 73, 37, 42, 22], bowl:[25, 75, 41, 46, 22], pan:[34, 80, 50, 54, 20], blender:[38, 62, 46, 68, 16], tray:[28, 72, 55, 65, 17]};   // where the food sits: x from, to, y from, to, size (% of the picture)
+  function layBits(){
+    const [x0, x1, y0, y1, s] = ZONE[vtype]; sp.bits.innerHTML = '';
+    bits.forEach((b, i) => { const e = document.createElement('span'), z = s*(b.small ? .68 : 1), x = x0 + (x1 - x0)*sr(i*7.3 + b.seed), y = y0 + (y1 - y0)*sr(i*3.1 + b.seed*2);
+      e.className = 'ak-bit'; e.style.cssText = `left:${x - z/2}%; top:${y - z/2}%; width:${z}%; height:${z}%; rotate:${Math.round((sr(i*5.9 + b.seed) - .5)*50)}deg`; e.innerHTML = b.pic; sp.bits.appendChild(e); });
+  }
+  function addBits(f, n, small, pic){ for (let k = 0; k < n; k++) bits.push({f, small, pic:pic || akFood(f), seed:Math.round(Math.random()*997)}); bits = bits.slice(-12); layBits(); }
+  function setFill(c){ fillCol = c; sp.fill.innerHTML = c ? akFill(vtype, c) : ''; }
+  function vessel(v){
+    vtype = v; sp.back.innerHTML = akVessel(v, 0); sp.front.innerHTML = akVessel(v, 1); setFill(fillCol); layBits();
+    vesselEl.classList.toggle('stove', v === 'pot' || v === 'pan'); vesselEl.dataset.v = v;
+    vesselEl.setAttribute('aria-label', {pot:'The pot', bowl:'The bowl', blender:'The blender', tray:'The pizza', pan:'The pan'}[v]);
+  }
+  function reveal(){
+    if (vesselEl.classList.contains('done')) return;
+    sp.dish.innerHTML = akDish(rec.out, tops); vesselEl.classList.remove('stove', 'hot', 'whirl', 'stirring'); vesselEl.classList.add('done'); retrigger(vesselEl, 'pop'); FX.pop();
+    vesselEl.setAttribute('aria-label', rec.dish.replace(/^an? /, ''));
+  }
+  /* a food (or the egg, or the chopped pieces) flies from one place to another */
+  function toss(fromEl, pic, fn, to = vesselEl){
+    const s = screenEl.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), z = to.getBoundingClientRect(), w = Math.min(a.width, a.height)*.8;
+    const e = document.createElement('span'); e.className = 'ak-fly'; e.innerHTML = pic;
+    e.style.cssText = `left:${a.left - s.left + a.width/2 - w/2}px; top:${a.top - s.top + a.height/2 - w/2}px; width:${w}px; height:${w}px`; screenEl.appendChild(e);
+    const dx = z.left + z.width/2 - (a.left + a.width/2), dy = z.top + z.height*(to === vesselEl ? .36 : .4) - (a.top + a.height/2);
+    const an = fly(e, [{transform:'none'}, {transform:`translate(${dx*.5}px, ${dy*.5 - 50}px) scale(.9)`, offset:.5}, {transform:`translate(${dx}px, ${dy}px) scale(.6)`}], {duration:520, easing:'ease-in-out', fill:'forwards'});
+    const my = seq; let ok = false; const end = () => { if (ok) return; ok = true; e.remove(); if (my === seq) fn(); };
+    an.onfinish = end; an.oncancel = () => e.remove(); later(end, 900);
+  }
+
+  /* ----- a dish from start to finish ----- */
+  function start(i, intro){
+    seq++; chain++; ri = i; rec = RECIPES[i]; mode = 'intro'; si = -1; cnt = 0; phase = 0; misses = 0; stirred = 0; tops = 0; fillCol = null; bits = []; unLater(nudgeT);
+    [palEl, vesselEl, ovenEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); $$('.ak-fly').forEach(e => e.remove());
+    vesselEl.className = 'ak-vessel'; vesselEl.style.visibility = ''; ovenEl.hidden = true; ovenEl.classList.remove('on'); sp.dish.innerHTML = ''; boardEl.hidden = true; slicesEl.innerHTML = ''; actEl.hidden = true;
+    vessel(rec.v); stock(); card(); marks(); shelfEl.classList.remove('off');
+    const pal = who(rec); palEl.className = 'ak-pal'; palEl.innerHTML = animalPic(rec.who); palEl.setAttribute('aria-label', pal.n);
+    fly(palEl, [{transform:'translateX(-60%)', opacity:0}, {transform:'none', opacity:1}], {duration:500, easing:'ease-out'});
+    later(() => call(pal), 350);
+    const my = seq;
+    later(() => { if (my === seq && mode === 'intro') talk([...(intro || []), WANTS(rec)], () => { if (my === seq && mode === 'intro') begin(0); }); }, 650);
+  }
+  const needsShelf = () => { const st = cur(); return !!st && (st[0] === 'add' || st[0] === 'top' || ((st[0] === 'chop' || st[0] === 'crack') && phase === 0)); };
+  function begin(i, quiet){
+    seq++; si = i; cnt = 0; phase = 0; misses = 0; stirred = 0; mode = 'step'; clearHints(); unLater(nudgeT);
+    const st = cur(), k = st[0];
+    marks();
+    boardEl.hidden = !(k === 'chop' || k === 'crack'); slicesEl.innerHTML = ''; boardEl.classList.remove('want');
+    vesselEl.classList.toggle('stirring', k === 'stir');
+    actEl.hidden = k !== 'heat';
+    if (k === 'heat'){ put(actEl, akHeatIcon(st[1])); actEl.setAttribute('aria-label', line(st, rec, true).replace(/!$/, '')); }
+    if (k === 'top' || k === 'serve') reveal();
+    vesselEl.classList.toggle('want', k === 'stir' || k === 'serve'); palEl.classList.toggle('want', k === 'serve');
+    shelfEl.classList.toggle('off', !needsShelf());
+    if (!quiet) talk([line(st, rec)]);
+    nudge();
+  }
+  function advance(){
+    const i = si + 1, my = seq; mode = 'busy'; marks(i); clearHints(); unLater(nudgeT);
+    later(() => { if (my === seq && i < rec.steps.length) begin(i); }, 450);
+  }
+  function clearHints(){ $$('.ak-food.hint', shelfEl).forEach(b => b.classList.remove('hint')); $$('.ak-tile.look', cardEl).forEach(t => t.classList.remove('look')); }
+  /* the thing to touch now: the food (only once it's been a while, or after two misses), the board, the button, the pot */
+  function hintNow(food){
+    const st = cur(); if (!st) return; const k = st[0];
+    if (needsShelf()){ if (food) $(`.ak-food[data-food="${st[1]}"]`, shelfEl)?.classList.add('hint'); retrigger(cardEl.children[si], 'look'); }
+    else if (k === 'chop' || k === 'crack') retrigger(boardEl, 'wig');
+    else if (k === 'heat') retrigger(actEl, 'wig');
+    else if (k === 'serve') retrigger(palEl, 'hop');
+    else retrigger(vesselEl, 'look');
+  }
+  function nudge(){ unLater(nudgeT); const my = seq; nudgeT = later(() => { if (my === seq && mode === 'step'){ talk([line(cur(), rec, true)]); hintNow(true); } }, 15000); }
+
+  function pick(f, b){
+    if (mode === 'intro') begin(0, true);   // (hands can start while the animal is still asking)
+    if (mode !== 'step') return;
+    const st = cur(), [k, want, c] = st;
+    if (!needsShelf()){ FX.boop(); retrigger(b, 'wig'); hintNow(false); return; }
+    if (f !== want) return wrong(b);
+    nudge(); clearHints();
+    if (k === 'add' || k === 'top'){
+      cnt++; const last = cnt >= (c || 1);
+      if (c){ chain++; say(COUNT[cnt - 1], 0, 'find'); }   // ("One!", "Two!", ...)
+      if (last){ mode = 'busy'; unLater(nudgeT); }
+      marks();
+      toss(b, akFood(f), () => {
+        if (k === 'top'){ tops++; sp.dish.innerHTML = akDish(rec.out, tops); retrigger(vesselEl, 'pop'); plop(); }
+        else if (LIQUID[f]){ if (!fillCol) setFill(LIQUID[f]); pour(); }
+        else { addBits(f, 1); plop(); }
+        if (last) advance();
+      });
+      return;
+    }
+    mode = 'busy'; phase = 1; shelfEl.classList.add('off');   // chop or crack: onto the board first
+    toss(b, akFood(f), () => { mode = 'step'; slices(); boardEl.classList.add('want'); FX.pop(); nudge(); }, boardEl);
+  }
+  function wrong(b){
+    misses++; chain++; uhuh(); retrigger(b, 'wig'); retrigger(cardEl.children[si], 'look');
+    if (misses >= 2){ $(`.ak-food[data-food="${cur()[1]}"]`, shelfEl)?.classList.add('hint'); talk([OOPS, line(cur(), rec, true)]); }
+    else talk([OOPS]);
+    nudge();
+  }
+  /* the cutting board: the food in more pieces with every chop; the egg cracks, then opens over the bowl */
+  function slices(){
+    const st = cur();
+    if (st[0] === 'crack'){ slicesEl.innerHTML = `<span class="ak-slice">${akEgg(cnt ? 'cracked' : 'whole')}</span>`; return; }
+    const n = cnt + 1;
+    slicesEl.innerHTML = Array.from({length:n}, (_, j) => `<span class="ak-slice" style="clip-path:inset(0 ${100 - (j + 1)*100/n}% 0 ${j*100/n}%); translate:${(j - (n - 1)/2)*8}% 0">${akFood(st[1])}</span>`).join('');
+  }
+  function boardTap(){
+    const st = cur();
+    if (mode !== 'step' || !st || phase !== 1){ if (mode === 'step') hintNow(false); return; }
+    nudge(); boardEl.classList.remove('want'); cnt++;
+    if (st[0] === 'crack'){
+      FX.crack();
+      if (cnt === 1){ slices(); retrigger(slicesEl, 'pop'); return; }
+      mode = 'busy'; slicesEl.innerHTML = ''; tone(300, 150, .1, 'sine', .12);
+      toss(boardEl, akEgg('yolk'), () => { addBits('egg', 1, false, akEgg('yolk')); plop(); advance(); });
+      return;
+    }
+    chopFx(); retrigger(knifeEl, 'chop'); slices();
+    if (cnt >= CHOPS){ mode = 'busy'; unLater(nudgeT); const my = seq; later(() => { if (my !== seq) return; slicesEl.innerHTML = ''; toss(boardEl, akFood(st[1]), () => { addBits(st[1], 3, true); plop(); advance(); }); }, 320); }
+  }
+  /* stirring: rub round the bowl (about two and a half widths of rubbing), or tap it (five taps) */
+  function stirBy(d){
+    const st = cur(); if (mode !== 'step' || !st || st[0] !== 'stir') return;
+    stirred += d; nudge();
+    const now = performance.now(); if (now - lastSwish > 160){ lastSwish = now; swish(); retrigger(sp.spoon, 'go'); retrigger(sp.bits, 'swirl'); }
+    if (stirred < 1) return;
+    mode = 'busy'; unLater(nudgeT);
+    if (rec.mix && vtype !== 'pot' && fillCol !== rec.mix){ setFill(rec.mix); bits = bits.slice(0, 2).map(b => ({...b, small:true})); }
+    else bits = bits.map(b => ({...b, seed:Math.round(Math.random()*997)}));
+    layBits(); tone(660, 990, .16, 'triangle', .1);
+    const my = seq; later(() => { if (my === seq) advance(); }, 350);
+  }
+  function onVessel(){
+    if (mode === 'intro') return;
+    const st = cur(); if (mode !== 'step' || !st) return;
+    if (st[0] === 'stir') stirBy(.2);
+    else if (st[0] === 'heat') heat();
+    else if (st[0] === 'serve') serve();
+    else hintNow(false);
+  }
+  /* cook, bake or blend: a little wait with its sounds, then the ding */
+  function heat(){
+    const st = cur(); if (mode !== 'step' || !st || st[0] !== 'heat') return;
+    mode = 'busy'; chain++; hush(); unLater(nudgeT); actEl.hidden = true;
+    const kind = st[1], my = seq;
+    if (kind === 'pan') vessel('pan');
+    if (kind === 'oven'){ ovenEl.innerHTML = akOven(false); ovenEl.hidden = false; fly(ovenEl, [{transform:'translateY(30%)', opacity:0}, {transform:'none', opacity:1}], {duration:300, easing:'ease-out'});
+      later(() => { if (my === seq){ ovenEl.innerHTML = akOven(true); ovenEl.classList.add('on'); } }, 350); }
+    else if (kind === 'blender') vesselEl.classList.add('whirl');
+    else vesselEl.classList.add('hot');
+    if (kind === 'blender') tone(150, 190, HEAT_MS/1000*.9, 'sawtooth', .045, 0, 0, 1200);
+    if (kind === 'oven') tone(98, 98, HEAT_MS/1000*.9, 'triangle', .06);
+    for (let t = 200; t < HEAT_MS - 200; t += 200) later(() => { if (my !== seq) return; if (kind === 'stove') tone(240 + Math.random()*380, 180 + Math.random()*220, .06, 'sine', .07); else if (kind === 'pan') noise(.18, 'highpass', 5200, 4200, .05); }, t);
+    if (kind === 'blender' || kind === 'stove') later(() => { if (my === seq && rec.mix){ setFill(rec.mix); bits = kind === 'blender' ? [] : bits.slice(0, 3).map(b => ({...b, small:true})); layBits(); } }, HEAT_MS*.45);
+    later(() => {
+      if (my !== seq) return;
+      vesselEl.classList.remove('hot', 'whirl'); ding();
+      if (kind === 'oven'){ ovenEl.classList.remove('on'); ovenEl.innerHTML = akOven(false); later(() => { if (my === seq) ovenEl.hidden = true; }, 250); }
+      if (kind !== 'stove') reveal();
+      step(READY, advance);
+    }, HEAT_MS);
+  }
+  function serve(){
+    const st = cur(); if (mode !== 'step' || !st || st[0] !== 'serve') return;
+    mode = 'eat'; seq++; chain++; hush(); unLater(nudgeT); clearHints(); marks(si + 1);
+    vesselEl.classList.remove('want'); palEl.classList.remove('want');
+    const p = palEl.getBoundingClientRect(), c = vesselEl.getBoundingClientRect();
+    fly(vesselEl, [{transform:'none'}, {transform:`translate(${p.left + p.width*.35 - c.left - c.width/2}px, ${p.top + p.height*.5 - c.top - c.height/2}px) scale(.35)`, opacity:.9}], {duration:600, easing:'ease-in', fill:'forwards'});
+    const my = seq;
+    later(() => { if (my !== seq) return; (SIP.has(rec.out) ? sip : FX.crunch)(); retrigger(palEl, 'chomp'); }, 560);
+    later(() => {
+      if (my !== seq) return;
+      vesselEl.style.visibility = 'hidden'; const pal = who(rec), len = call(pal), s = screenEl.getBoundingClientRect(); confetti(p.left - s.left + p.width/2, p.top - s.top + p.height/3, 18);
+      happy++; done.add(ri); const slot = rowEl.children[(happy - 1) % 5]; if (slot){ slot.innerHTML = animalPic(rec.who); slot.classList.add('got'); retrigger(slot, 'hop'); }
+      later(() => { if (my === seq) step(YUM[(happy - 1) % YUM.length], after); }, clamp(len*1000, 400, 1200));
+    }, 1200);
+  }
+  function after(){
+    fly(palEl, [{transform:'none', opacity:1}, {transform:'translateX(-70%)', opacity:0}], {duration:500, easing:'ease-in', fill:'forwards'});
+    const five = happy % 5 === 0, all = !cheered && done.size === RECIPES.length;
+    if (all) cheered = true;
+    if (ri === RECIPES.length - 1) lap = true;
+    const nextI = lap ? rnd(RECIPES.map((_, i) => i).filter(i => i !== ri)) : ri + 1;
+    const my = seq, goOn = () => later(() => { if (my === seq) start(nextI); }, 600), lines = [...(all ? [ALL] : []), ...(five ? [FIVE] : [])];   // (unless a dish was picked meanwhile)
+    if (five){ FX.cheer(); [...rowEl.children].forEach((el, i) => later(() => retrigger(el, 'hop'), 90*i)); }
+    if (lines.length) talk(lines, () => { if (five) row(); goOn(); }); else goOn();
+  }
+  function row(){ rowEl.innerHTML = '<span class="ss-slot"></span>'.repeat(5); }
+
+  /* ----- the dish picker ----- */
+  function openMap(){
+    if (!mapEl.hidden || mode === 'eat') return;
+    seq++; chain++; clearLater(); hush(); mode = 'map'; unLater(nudgeT);
+    mapEl.innerHTML = ''; mapEl.hidden = false;
+    RECIPES.forEach((r, i) => {
+      const b = document.createElement('button'); b.className = 'st-place ak-pick' + (i === ri ? ' here' : ''); b.dataset.dish = r.id; b.setAttribute('aria-label', r.dish.replace(/^an? /, ''));
+      b.innerHTML = `<span class="ak-sample">${akDish(r.out, FULL_TOP[r.out] || 0)}</span><span class="ak-who">${animalPic(r.who)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
+      tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); start(i); }, {bump:false});
+      mapEl.appendChild(b);
+    });
+    say(PICK, 0, 'find');
+  }
+  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; }
+
+  vesselEl.addEventListener('pointerdown', e => { e.preventDefault(); keepAwake(); stirAt = [e.clientX, e.clientY]; try{ vesselEl.setPointerCapture(e.pointerId); }catch(err){} onVessel(); });
+  vesselEl.addEventListener('pointermove', e => { if (!stirAt) return; const d = Math.hypot(e.clientX - stirAt[0], e.clientY - stirAt[1]); if (d < 4) return; stirAt = [e.clientX, e.clientY]; stirBy(d/Math.max(60, vesselEl.offsetWidth)*.4); });
+  ['pointerup', 'pointercancel'].forEach(t => vesselEl.addEventListener(t, () => { stirAt = null; }));
+  keyboardTap(vesselEl, () => onVessel());
+  tap(boardEl, boardTap, {bump:false, throttle:120});
+  tap(actEl, heat, {throttle:400});
+  tap(palEl, () => { if (mode === 'step' && cur()[0] === 'serve') serve(); else if (rec && mode !== 'eat' && mode !== 'map'){ retrigger(palEl, 'hop'); call(who(rec)); } }, {bump:false, throttle:800});
+  put($('#akDishes'), akDish('carrotsoup')); tap($('#akDishes'), () => { FX.boop(); openMap(); }, {throttle:700});
+  put($('#akReplay'), ART.ear); tap($('#akReplay'), () => { if (mode === 'step') talk([line(cur(), rec, misses > 0)]); else if (mode === 'intro') begin(0); }, {throttle:700});
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current === 'kitchen' && mode === 'step') later(() => talk([line(cur(), rec, true)]), 600); });
+
+  return {
+    // (a visit starts the dish it was on again; the very first starts with fruit salad and a hello)
+    enter(){ closeMap(); if (!started){ row(); started = true; } const intro = welcomed ? [] : [WELCOME, FOLLOW]; welcomed = true; start(ri, intro); },
+    leave(){ seq++; chain++; mode = 'off'; unLater(nudgeT); stirAt = null; closeMap(); vesselEl.classList.remove('hot', 'whirl'); [palEl, vesselEl, ovenEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); $$('.ak-fly').forEach(e => e.remove()); },
+    lines: () => {
+      const out = new Set([WELCOME, FOLLOW, PICK, OOPS, NEXT_Q, STIR, CRACK, READY, ALL, FIVE, ...YUM, ...COUNT, ...Object.values(HEAT)]);
+      RECIPES.forEach(r => { out.add(WANTS(r)); r.steps.forEach(st => { out.add(line(st, r, true)); out.add(line(st, r, false)); }); });
+      return [...out];
+    },
+    jump(i){ closeMap(); start(i); },   // (tests)
+    state: () => { const st = cur(); return {mode, recipe:rec && rec.id, n:ri + 1, tier:rec && rec.tier, si, step:st && st[0], food:st && st[1], count:st ? st[2] || 0 : 0, cnt, phase, misses, stirred, tops,
+      steps:rec ? rec.steps.map(s => s.join(':')) : [], shelf:$$('.ak-food', shelfEl).map(b => b.dataset.food), hint:$$('.ak-food.hint', shelfEl).map(b => b.dataset.food),
+      look:$$('.ak-tile.look', cardEl).length > 0, now:$$('.ak-tile', cardEl).findIndex(t => t.classList.contains('now')), ticks:$$('.ak-tile.done', cardEl).length,
+      fill:fillCol, bits:bits.length, vessel:vtype, dish:vesselEl.classList.contains('done'), board:!boardEl.hidden, slices:slicesEl.children.length, act:!actEl.hidden, oven:!ovenEl.hidden,
+      happy, map:!mapEl.hidden, done:[...done].map(i => i + 1), pal:rec && rec.who, said:st ? line(st, rec) : rec ? WANTS(rec) : ''}; }
+  };
+})();
+
 /* ---------- Paint Pals (two players): each kid gets a coloring page; rubbing (or tapping) paints it in its real colors.
    When both pictures are done, the two animals meet, then go up on the gallery shelf and a new pair arrives. ---------- */
 /* a sprite as a coloring page: the outline and eyes show from the start, every other pixel is a pale gray waiting for paint */
@@ -12685,7 +13208,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines()]
   };
 }
@@ -12738,7 +13261,7 @@ window.__toyPhone = { motionGames: () => MotionGames.state(), pic: n => ART[n] |
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,
   voiceMissing: () => voiceLines().filter(l => !(VB.map && VB.map[l.who + '|' + l.s])).map(l => l.who + '|' + l.s),
-  panorama: (k, w=1600) => Promise.resolve().then(() => { const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.round(w * WH / WW); renderScene(cv.getContext('2d'), SCENES[k], 0, 0, w / WW, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); }), dino: () => ({fill:DinoBuddies.fill(), family:DinoBuddies.family()}), snack: () => SnackTime.state(), match: () => MatchUp.state(), matchCall: a => MatchUp.callOf(a), splish: () => SplishSplash.state(), splishCall: a => SplishSplash.callOf(a), hide: () => HideSeek.state(), hideCall: a => HideSeek.callOf(a), tracks: () => Tracks.state(), tracksJump: (i, l) => Tracks.jump(i, l), cookies: () => CookieShop.state(), cookiesJump: i => CookieShop.jump(i), paint: () => PaintPals.state(), fx: () => Object.keys(FX), ringIn: () => maybeRing(true), sound: () => ({state: ctx ? ctx.state : 'none', rebuilds, held: held.length}),
+  panorama: (k, w=1600) => Promise.resolve().then(() => { const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.round(w * WH / WW); renderScene(cv.getContext('2d'), SCENES[k], 0, 0, w / WW, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); }), dino: () => ({fill:DinoBuddies.fill(), family:DinoBuddies.family()}), snack: () => SnackTime.state(), match: () => MatchUp.state(), matchCall: a => MatchUp.callOf(a), splish: () => SplishSplash.state(), splishCall: a => SplishSplash.callOf(a), hide: () => HideSeek.state(), hideCall: a => HideSeek.callOf(a), tracks: () => Tracks.state(), tracksJump: (i, l) => Tracks.jump(i, l), cookies: () => CookieShop.state(), cookiesJump: i => CookieShop.jump(i), kitchen: () => Kitchen.state(), kitchenJump: i => Kitchen.jump(i), paint: () => PaintPals.state(), fx: () => Object.keys(FX), ringIn: () => maybeRing(true), sound: () => ({state: ctx ? ctx.state : 'none', rebuilds, held: held.length}),
   pauseSound: () => { if (ctx) Object.defineProperty(ctx, 'state', {configurable:true, get: () => 'interrupted'}); }, photos: () => Photos.list.length, call: () => call && call.state,
   sceneView: (k, x, y, w, h, pw = 800) => { const cv = document.createElement('canvas'); cv.width = pw; cv.height = Math.round(pw*h/w); renderScene(cv.getContext('2d'), SCENES[k], x, y, pw/w, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); },   // (any part of a world, for checking by eye)
   look: () => ({ar:arMode(), following:!!AR.raw && performance.now() - AR.live < 1200 && !AR.flat && arMode(), flat:AR.flat, perm:AR.perm, x:cam.x, y:cam.y, w:vfW/camScale(), h:vfH/camScale(), scene:cam.scene}),

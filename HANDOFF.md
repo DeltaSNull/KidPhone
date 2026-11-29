@@ -7,6 +7,13 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-43 Animal Kitchen** (Claude, 2026-11-29, `claude/admiring-mendel-ffweeh`). Owner: Cookie Shop was a hit, Firefly
+  Festival was not; a recipe/cooking game for the animals. Twelve dishes, picture recipe card, shelf, board, stove, oven,
+  pan, blender. Open after it: Codex's PR #39 (R-41) touches index.html too; merge whichever lands second carefully.
+  Local runs (Chromium, this container): animal-kitchen, navigation, motion-games, offline-ready, accessibility,
+  text-legibility, cookie-shop and smoke pass. firefly-festival times out here on the "Getting ready" card covering the
+  Games icon, on unchanged main too (not this batch); CI is the check for it and for WebKit.
+
 - **R-42 Firefly Festival first lights** (Codex, 2026-11-28, `codex/firefly-first-lights`). The default game uses
   large lanterns as the controls. The first firefly guides the first tap. Lights stay on across six short rounds,
   and the original linked puzzles are opt-in under Switches. Each switch previews the changed lanterns. Two
@@ -54,7 +61,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
@@ -113,6 +120,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   gradual extraction).
 
 ## History (newest first)
+
+- 2026-11-29 R-43 Animal Kitchen (Claude, owner: "the cookie one was a hit but the firefly one was not ... following a recipe, preparing dishes for animals, cooking"). `Kitchen` module after `CookieShop`; `#kitchen` section; pictures before the Firefly art: `akArt()`, `AK_VESSEL[v]` = [back, front, palette] (food bits sit between them; `ZONE[v]` says where), `akFill(v, colour)`, `AK_DISH[kind]` = [draw(P, top), palette] (`top`: strawberries on the pancakes, honey on the porridge), `akTomato()`, `akEgg('whole'|'cracked'|'yolk')`, tools and icons. `RECIPES` = {who (a Snack Time animal), dish (as said), v (vessel), tier, steps [kind, food or appliance, count], mix (colour after stirring, or after the stove for a pot), out (finished dish)}. Step kinds: add, top, chop, crack (food from the shelf to the board, then taps), stir, heat (stove: the pot fills with `mix`; oven/pan/blender: the dish appears), serve. The pot's dish appears at the first `top` or `serve`. `SHELF[tier]` foods, decoys never in `ALIKE` with a needed food. Tier 5 add steps are said as "What goes in next?" until a miss. Lines come from `line(step, recipe, named)`; `lines()` lists both forms. Hooks `__toyPhone.kitchen()`, `kitchenJump(i)`. 63 new lines. Tests: animal-kitchen (new; CI part 2), navigation, smoke/webkit/motion-games (thirteen cards).
 
 - 2026-11-27 R-40. The voice generator sends a written hum as contiguous /m/ phonemes and gives affected lines a new
   cache filename. Regular letter names keep their original clips. Firefly preserves its in-memory board on reentry
