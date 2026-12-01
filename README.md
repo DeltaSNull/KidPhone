@@ -91,10 +91,12 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     pieces, cracking is two taps on the egg, stirring is rubbing round the bowl (or tapping it), and cooking, baking or
     blending is a tap on the big button and a short wait for the ding. Then the dish goes to the animal: it eats, makes its
     call, and takes a place in the row of happy customers. A wrong food: "Oops! Look at the recipe!" and the step on the
-    card glows; after two tries the right food glows and is named. Twelve dishes that grow step by step: fruit salad and a
-    smoothie, then chopping (a garden salad), the stove and oven (carrot soup, apple crumble, honey porridge), counting
-    ("Add four blueberries!": strawberry pancakes, blueberry muffins, a mango smoothie), and three where the narrator only
-    asks "What goes in next?" so the card is what tells you (cheese pizza, pumpkin pie, fish stew). The dish button picks
+    card glows; after two tries the right food glows and is named. Twenty-four dishes that grow step by step: mixing and
+    blending (fruit salad, watermelon and grape smoothies), then chopping (garden salad, cabbage salad, orange juice), the
+    stove and oven (carrot soup, apple crumble, honey porridge, warm honey milk, pea soup), counting ("Add four
+    blueberries!": strawberry pancakes, blueberry muffins, a mango smoothie, banana bread, cherry pie, berry crumble, corn
+    muffins), and six where the narrator only asks "What goes in next?" so the card is what tells you (cheese pizza,
+    pumpkin pie, fish stew, veggie noodles, an omelette, pepper pizza). The dish button picks
     any dish (stars on the ones made this visit); the berry speaker says the step again. No timer, nothing to lose,
     nothing saved.
   - **Getting around, the same everywhere**: every game has a Games button (the four-colored grid, top left, or in the

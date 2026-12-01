@@ -99,6 +99,16 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   smoke, webkit and motion-games know the thirteenth card. Whether the counting and "What goes in next?" dishes are the
   right stretch for him is for the family (R-04).**
 
+- [x] **R-44 — Animal Kitchen: twelve more dishes (Claude, 2026-12-01):** owner: "add 12 more dishes". Twenty-four now,
+  in tier order so the new ones come early, not after the first twelve: grape smoothie (fox; tier 1); cabbage salad
+  (goat) and orange juice (gorilla; chopping); warm honey milk (kitty) and pea soup (duck; stove); banana bread
+  (squirrel), cherry pie (raccoon), berry crumble (stegosaurus, two counts) and corn muffins (chick; counting); veggie
+  noodles (elephant), an omelette (lion, two eggs) and pepper pizza (little dragon; "What goes in next?"). New foods on
+  the shelf: cherries, raspberry, peanut, cabbage (Snack Time's pictures). New dish pictures: mug, banana bread, noodles,
+  omelette, and new colours on the soup, salad, glass, pie, crumble, muffin and pizza pictures. The picker shows 4 x 6
+  (6 x 4 sideways). 35 new narrator lines (pocketsphinx 0.35, like the rest). **tests/animal-kitchen.cjs plays all 24 in
+  order (portrait), and jumps by dish id.**
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -231,6 +241,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-01 | R-44 Animal Kitchen: twelve more dishes (24 in all), four new foods, four new dish pictures; 35 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
 | 2026-11-29 | R-43 Animal Kitchen: follow a picture recipe to cook twelve dishes for Snack Time's animals (shelf foods, chop, crack, stir, stove, oven, pan, blender, toppings, serve), counting steps and picture-only steps; 63 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
 | 2026-11-27 | R-39 Firefly Festival: ten lantern puzzles, optional hints, and a firefly dance. | `codex/firefly-festival`; tests/firefly-festival.cjs, navigation, smoke, offline-ready |
 | 2026-11-26 | R-38 Cookie Shop: make the customer's cookie (shape, frosting, candies, sprinkles; five stages to a memory stage), with spoken orders and targeted hints; Train Tracks no longer loads blank when the map is used mid-trip. | `claude/admiring-mendel-ffweeh`; tests/cookie-shop.cjs, tests/train-tracks.cjs |
