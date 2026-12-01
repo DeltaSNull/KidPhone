@@ -7,7 +7,7 @@
      board (the food in more pieces each tap), cracking the egg (two taps), stirring by rubbing or by taps, the stove (the
      soup's colour), the oven (it covers the dish, then the dish), the pan, the blender, toppings, serving: "Yum!" and a
      face in the row of five; "Five happy customers! Hooray!" and a fresh row;
-   - all twelve dishes in order, the last three asking "What goes in next?", then "You cooked everything! What a chef!";
+   - all twenty-four dishes in order, the last six's foods asked as "What goes in next?", then "You cooked everything! What a chef!";
    - a quiet while: the step is said again and the right food glows; the dish picker jumps to any dish (stars on the ones
      made); every control is on screen, big enough, and nothing a child touches overlaps anything else.
    Portrait (every dish), landscape with Reduce Motion, and short Safari. Run in Chromium, or with --webkit. */
@@ -28,7 +28,8 @@ const server = http.createServer((req, res) => {
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
 const SHOTS = process.env.SHOTS;
 const YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'];
-const ORDER = ['fruitsalad', 'smoothie', 'salad', 'soup', 'crumble', 'porridge', 'pancakes', 'muffins', 'mango', 'pizza', 'pie', 'stew'];
+const ORDER = ['fruitsalad', 'smoothie', 'grapeshake', 'salad', 'slaw', 'juice', 'soup', 'crumble', 'porridge', 'honeymilk', 'peasoup', 'pancakes', 'muffins', 'mango',
+  'bananabread', 'cherrypie', 'berrycrumble', 'cornmuffins', 'pizza', 'pie', 'stew', 'noodles', 'omelette', 'pepperpizza'];
 
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -167,27 +168,27 @@ const ORDER = ['fruitsalad', 'smoothie', 'salad', 'soup', 'crumble', 'porridge',
           if (i === 4) await shot('4-crumble');
           await cook();
           check((await st()).happy === i + 1, `${tag}: ${ORDER[i]} cooked and served (${i + 1} happy)`);
-          if (i + 1 === 5 || i + 1 === 10) { await sayWait('Five happy customers! Hooray!', n); await page.waitForFunction(() => document.querySelectorAll('#akRow .ss-slot.got').length === 0, null, {timeout:15000}); check(true, `${tag}: five happy customers: "Hooray!" and a fresh row`); }
+          if ((i + 1) % 5 === 0) { await sayWait('Five happy customers! Hooray!', n); await page.waitForFunction(() => document.querySelectorAll('#akRow .ss-slot.got').length === 0, null, {timeout:15000}); check(true, `${tag}: five happy customers: "Hooray!" and a fresh row`); }
         }
         n = await log(); await sayWait('You cooked everything! What a chef!', n - 3);
         await page.waitForFunction(() => window.__toyPhone.kitchen().mode === 'intro' || window.__toyPhone.kitchen().mode === 'step', null, {timeout:15000});
-        s = await st(); check(s.recipe !== 'stew', `${tag}: after the fish stew, any other dish (${s.recipe})`);
+        s = await st(); check(s.recipe !== 'pepperpizza', `${tag}: after the pepper pizza, any other dish (${s.recipe})`);
 
         // 4. a quiet while: the step again, and the food glows
-        await page.evaluate(() => window.__toyPhone.kitchenJump(3)); await stepWait(0, 20000); n = await log();
+        await page.evaluate(() => window.__toyPhone.kitchenJump('soup')); await stepWait(0, 20000); n = await log();
         await page.waitForTimeout(15600); s = await st();
         check(await said('Chop the carrot!', n) && s.hint.join() === 'carrot', `${tag}: fifteen quiet seconds: "Chop the carrot!" again and the carrot glows`);
 
         // 5. the dish picker
         await touch('#akDishes'); n = await log();
-        check(await page.locator('#akMap .ak-pick').count() === 12 && await page.locator('#akMap .st-place-star').count() === 12, `${tag}: the dish picker: twelve dishes, a star on each one made`);
+        check(await page.locator('#akMap .ak-pick').count() === 24 && await page.locator('#akMap .st-place-star').count() === 24, `${tag}: the dish picker: twenty-four dishes, a star on each one made`);
         await sayWait('What shall we cook?', n); await shot('5-picker');
         await touch('#akMap .ak-pick[data-dish="pancakes"]'); s = await st();
         check(!s.map && s.recipe === 'pancakes', `${tag}: picking the pancakes starts them`);
         await stepWait(0, 20000); await shot('6-pancakes');
       } else {
         // the fullest dish (board, egg, oven) laid out and cooked
-        await page.evaluate(() => window.__toyPhone.kitchenJump(10)); await stepWait(0, 20000);
+        await page.evaluate(() => window.__toyPhone.kitchenJump('pie')); await stepWait(0, 20000);
         await fits('the pumpkin pie'); await shot('1-pie');
         await touch('.ak-food[data-food="pumpkin"]'); await page.waitForFunction(() => { const k = window.__toyPhone.kitchen(); return k.mode === 'step' && k.phase === 1; }, null, {timeout:5000});
         await fits('chopping'); await shot('2-board');
@@ -197,7 +198,7 @@ const ORDER = ['fruitsalad', 'smoothie', 'salad', 'soup', 'crumble', 'porridge',
         // picked just as the pig walks off (its "Yum!" over; not its chewing, a CSS animation): the fish stew, which the pie
         // leads to, mustn't take over half a second later
         await page.waitForFunction(() => document.querySelector('#akPal').getAnimations().some(a => !(a instanceof CSSAnimation)) && window.__toyPhone.kitchen().mode === 'eat', null, {polling:10, timeout:15000});
-        await page.evaluate(() => window.__toyPhone.kitchenJump(3)); await stepWait(0, 20000);
+        await page.evaluate(() => window.__toyPhone.kitchenJump('soup')); await stepWait(0, 20000);
         await doStep(); await page.waitForTimeout(4000); s = await st();
         check(s.recipe === 'soup' && s.si === 1 && s.bits === 3, `${tag}: picked straight after a meal, the carrot soup stays put (${s.recipe}, step ${s.si})`);
         await doStep();

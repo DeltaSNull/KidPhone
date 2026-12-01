@@ -1091,7 +1091,8 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .ak-shelf.off .ak-food{opacity:.55}
 .ak-food.hint{--fr:var(--f-sun); opacity:1!important; animation:ct-pulse 1s ease-in-out 3} .ak-food.wig{animation:wig .4s}
 .ak-fly{position:absolute; z-index:40; pointer-events:none} .ak-fly .px{display:block; width:100%; height:100%}
-@media (orientation:landscape){ .st-map.ak-map{padding:12px 12px 10px 84px} }   /* (sideways the corner buttons are a column on the left) */
+.st-map.ak-map{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px}   /* (twenty-four dishes) */
+@media (orientation:landscape){ .st-map.ak-map{grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; padding:10px 12px 8px 84px} }   /* (sideways the corner buttons are a column on the left) */
 .st-place.ak-pick{flex-direction:column; align-items:center; justify-content:center; padding:0; background-color:#FFFDF6}
 .ak-sample{width:min(70%, 96px); aspect-ratio:1; display:block; pointer-events:none} .ak-sample .px{width:100%; height:100%; display:block}
 .ak-who{position:absolute; left:4px; bottom:4px; width:32%; aspect-ratio:1; pointer-events:none} .ak-who .px{width:100%; height:100%; display:block}
@@ -9822,7 +9823,7 @@ const ckPlate = () => once('ckPlate', () => { const P = new Pix(40, 40);
   P.ell(20, 20, 19, 19, 'r').ell(20, 20, 15, 15, 'p').ell(20, 20, 13.5, 13.5, 'c'); P.ell(14, 12, 3, 1.4, 'w'); P.outline('o');
   return pxURL(P.canvas({r:'#F4F0EA', p:'#E2DAD0', c:'#FFFDF8', w:'#FFFFFF', o:'#B8AC9E'}), 6); });
 /* ---------- Animal Kitchen pictures: the pot, bowl, blender, pizza tray and pan (each a back and a front, with the food
-   between them), the tools, two new foods (a tomato and a hen's egg) and the twelve finished dishes, all 40x40 seen from a
+   between them), the tools, two new foods (a tomato and a hen's egg) and the twenty-four finished dishes, all 40x40 seen from a
    little above ---------- */
 const akArt = (key, w, h, draw, pal, k = 5) => once('ak-' + key, () => { const P = new Pix(w, h); draw(P); return `<img class="px" src="${pxURL(P.canvas(pal), k).slice(5, -2)}" alt="" draggable="false">`; });
 const AK_INK = '#4A3426';
@@ -9912,6 +9913,28 @@ const AK_DISH = {   // (P, top): top = how much topping is on (strawberries on t
     for (let i = 0; i < 14; i++){ const a = i/14*Math.PI*2; P.ell(20 + 15*Math.cos(a), 24.8 + 6.2*Math.sin(a), 1.8, 1.5, 'C'); } P.ell(20, 23, 3.4, 2.2, 'w'); P.outline('o'); },
     {c:'#E8B060', C:'#C98A3A', f:'#F0A040', F:'#C8782A', l:'#FFC870'}]
 };
+/* the second twelve: four new shapes, and new colours on the first twelve's */
+Object.assign(AK_DISH, {
+  honeymilk:[P => { P.ell(20, 36, 16, 3, 'p'); P.ell(34, 22, 6, 7, 'u'); P.ell(34, 22, 3, 4, '.'); P.rect(8, 12, 22, 24, 'u'); P.ell(19, 35.5, 11, 2.5, 'u'); P.shade('u', 'U', 'v', 2);
+    P.ell(19, 12, 11, 3, 'w'); P.ell(19, 12, 9.5, 2.2, 's'); P.tube(12, 12, 18, 14, 25, 11.6, .9, .9, 'h'); P.tube(15, 9, 13, 6, 15, 3, .7, .6, 'z'); P.tube(22, 9, 24, 6, 22, 2, .7, .6, 'z');
+    P.rect(13, 22, 12, 6, 'y').rect(15, 23, 8, 4, 'Y'); P.outline('o', 'z'); }, {s:'#FBEFCF', h:'#FFB320', u:'#E8689A', U:'#B84870', v:'#FFA8C8', y:'#FFE070', Y:'#FFF6C0', z:'#FFFFFFC0'}],
+  bananabread:[P => { P.ell(20, 33, 19, 5, 'p'); P.ell(20, 32.5, 14, 3, 'P'); P.rect(6, 17, 28, 14, 'b'); P.ell(20, 17, 14, 5, 'b'); P.shade('b', 'B', 'l', 2); P.rect(6, 28, 28, 3, 'B');
+    [[13, 16], [20, 14.5], [27, 16]].forEach(([x, y]) => { P.ell(x, y, 3, 2, 'y'); P.set(x, y, 'Y'); }); P.outline('o'); }, {b:'#C8843E', B:'#8E5A2A', l:'#E8B070', y:'#FFF0A0', Y:'#E8C860'}],
+  noodles:[P => { akBowlFull(P); for (let i = 0; i < 6; i++){ const y = 17 + i*1.1, x0 = 6 + (i % 2)*3; P.tube(x0, y + 2, 20, y - 3 + (i % 3), 34 - (i % 2)*3, y + 2, .8, .8, 'n'); }
+    akBlobs(P, [[12, 19, 'a', 1.8], [25, 18, 'b', 1.8], [19, 21, 'a', 1.6], [29, 20.5, 'b', 1.6], [16, 17, 'c', 1.4], [23, 21.5, 'c', 1.4]]); P.outline('o'); },
+    {s:'#F8EBC4', n:'#ECB13A', a:'#F07A30', b:'#E8384A', c:'#9A6A3A'}],
+  omelette:[P => { P.ell(20, 31, 19, 6, 'p'); P.ell(20, 30.5, 15, 4, 'P'); P.ell(20, 22, 16, 10, 'y'); P.rect(0, 0, 40, 22, '.'); P.shade('y', 'Y', 'l', 1);
+    akBlobs(P, [[12, 21.4, 'c', 2.2], [19, 21.2, 'c', 2.4], [26, 21.4, 'c', 2.2]]); P.rect(5, 22, 30, 1, 'l'); P.set(15, 26, 'g').set(23, 28, 'g').set(24, 28, 'g').set(28, 25, 'g'); P.outline('o'); },
+    {y:'#FFD95A', Y:'#E8B030', l:'#FFF0A0', c:'#FFF4C0', g:'#5CC05A'}],
+  peasoup:[AK_DISH.carrotsoup[0], {s:'#93CC5C', l:'#C2E89A', a:'#3E8E3C', b:'#F07A30'}],
+  slaw:[AK_DISH.salad[0], {s:'#F2F6DC', a:'#D8ECA8', b:'#B6D88A', c:'#F59A3C'}],
+  grapeshake:[AK_DISH.mangoshake[0], {s:'#B07AD8', S:'#7E4EA8', l:'#D8B4F2', a:'#7E4EA8'}],
+  juice:[AK_DISH.mangoshake[0], {s:'#FF8418', S:'#D85E08', l:'#FFB870', a:'#FF9A30'}],
+  cherrypie:[AK_DISH.pie[0], {f:'#D83040', F:'#A01E2C', l:'#F06070'}],
+  berrycrumble:[AK_DISH.crumble[0], {d:'#4FA3E6', D:'#2E7AB8', a:'#8A4EC0'}],
+  cornmuffins:[AK_DISH.muffins[0], {m:'#F0C850', M:'#C89A28', n:'#FFE48A', x:'#FFF6C0', k:'#8FD86A', K:'#5EB444'}],
+  pepperpizza:[AK_DISH.pizza[0], {r:'#5CC05A', R:'#3E8E3C', s:'#F06A3A'}]
+});
 const akDish = (kind, top = 0) => akArt('dish' + kind + top, 40, 40, P => AK_DISH[kind][0](P, top), {...AK_DPAL, ...AK_DISH[kind][1]});
 
 /* Nighttime props for Firefly Festival, drawn in the phone's pixel palette. */
@@ -11768,34 +11791,48 @@ const CookieShop = (() => {
    Foods come from the shelf: the right one flies into the pot; a wrong one gets "Oops! Look at the recipe!" and the step on
    the card glows, and after two tries the right food glows too. Chop: put the food on the board, then tap it into pieces;
    crack: tap the egg twice; stir: rub round in the bowl (or tap it); cook, bake or blend: tap the big button and wait for
-   the ding; then give it to the animal. Twelve dishes, from fruit salad (two foods and a stir) to fish stew (six steps):
-   chopping from the third, the stove and oven from the fourth, counting ("Add four blueberries!") from the seventh, and in
-   the last three the narrator only asks "What goes in next?" for the foods, so the card is what tells you. The dish picker
-   jumps to any dish (stars on the ones made this visit). No timer, nothing to lose, nothing saved. */
+   the ding; then give it to the animal. Twenty-four dishes in five tiers, from fruit salad (two foods and a stir) to
+   pepper pizza: mixing and blending; chopping; the stove and oven; counting ("Add four blueberries!"); and last, dishes
+   where the narrator only asks "What goes in next?" for the foods, so the card is what tells you. The dish picker jumps to
+   any dish (stars on the ones made this visit). No timer, nothing to lose, nothing saved. */
 const Kitchen = (() => {
   const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five'];
   const FOOD = {banana:['banana', 'bananas'], strawberry:['strawberry', 'strawberries'], blueberry:['blueberry', 'blueberries'], watermelon:['watermelon'], milk:['milk'],
     lettuce:['lettuce'], cucumber:['cucumber'], apple:['apple'], oats:['oats'], carrot:['carrot'], peas:['peas'], honey:['honey'], egg:['egg'], mango:['mango'],
-    cheese:['cheese'], tomato:['tomato'], pumpkin:['pumpkin'], fish:['fish'], sweetpotato:['sweet potato'], corn:['corn'], orange:['orange'], grapes:['grapes'], pepper:['pepper']};
+    cheese:['cheese'], tomato:['tomato'], pumpkin:['pumpkin'], fish:['fish'], sweetpotato:['sweet potato'], corn:['corn'], orange:['orange'], grapes:['grapes'], pepper:['pepper'],
+    cherries:['cherry', 'cherries'], raspberry:['raspberry', 'raspberries'], peanut:['peanut', 'peanuts'], cabbage:['cabbage']};
   const LIQUID = {milk:'#FFFDF4'};
-  const ALIKE = [['strawberry', 'tomato', 'apple', 'pepper'], ['orange', 'mango', 'pumpkin', 'sweetpotato'], ['banana', 'corn'], ['lettuce', 'cucumber'], ['milk', 'egg']];   // (never a look-alike beside the food it's asking for)
+  const ALIKE = [['strawberry', 'tomato', 'apple', 'pepper', 'cherries', 'raspberry'], ['orange', 'mango', 'pumpkin', 'sweetpotato'], ['banana', 'corn'], ['lettuce', 'cucumber', 'cabbage'],
+    ['milk', 'egg'], ['grapes', 'blueberry'], ['peanut', 'oats']];   // (never a look-alike beside the food it's asking for)
   const R = (id, who, dish, v, tier, steps, o = {}) => ({id, who, dish, v, tier, steps, ...o});
-  const RECIPES = [   // steps: [kind, food or appliance, how many]
+  const RECIPES = [   // steps: [kind, food or appliance, how many]; in order of the tiers, each adding something
     R('fruitsalad', 'monkey', 'fruit salad', 'bowl', 1, [['add', 'banana'], ['add', 'strawberry'], ['stir'], ['serve']], {out:'fruitsalad'}),
     R('smoothie', 'hippo', 'a watermelon smoothie', 'blender', 1, [['add', 'watermelon'], ['add', 'milk'], ['heat', 'blender'], ['serve']], {mix:'#FF8FA8', out:'pinkshake'}),
+    R('grapeshake', 'fox', 'a grape smoothie', 'blender', 1, [['add', 'grapes'], ['add', 'milk'], ['heat', 'blender'], ['serve']], {mix:'#B07AD8', out:'grapeshake'}),
     R('salad', 'sloth', 'a garden salad', 'bowl', 2, [['chop', 'lettuce'], ['chop', 'cucumber'], ['stir'], ['serve']], {out:'salad'}),
+    R('slaw', 'goat', 'cabbage salad', 'bowl', 2, [['chop', 'cabbage'], ['chop', 'carrot'], ['stir'], ['serve']], {out:'slaw'}),
+    R('juice', 'gorilla', 'orange juice', 'blender', 2, [['chop', 'orange'], ['heat', 'blender'], ['serve']], {mix:'#FF8418', out:'juice'}),
     R('soup', 'bunny', 'carrot soup', 'pot', 3, [['chop', 'carrot'], ['add', 'peas'], ['heat', 'stove'], ['stir'], ['serve']], {mix:'#F59A3C', out:'carrotsoup'}),
     R('crumble', 'horse', 'apple crumble', 'bowl', 3, [['chop', 'apple'], ['add', 'oats'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#E8C890', out:'crumble'}),
     R('porridge', 'bear', 'honey porridge', 'pot', 3, [['add', 'oats'], ['add', 'milk'], ['heat', 'stove'], ['top', 'honey'], ['serve']], {mix:'#EAD9B0', out:'porridge'}),
+    R('honeymilk', 'cat', 'warm honey milk', 'pot', 3, [['add', 'milk'], ['add', 'honey'], ['heat', 'stove'], ['stir'], ['serve']], {mix:'#FBEFCF', out:'honeymilk'}),
+    R('peasoup', 'duck', 'pea soup', 'pot', 3, [['add', 'peas'], ['chop', 'carrot'], ['heat', 'stove'], ['stir'], ['serve']], {mix:'#93CC5C', out:'peasoup'}),
     R('pancakes', 'turtle', 'strawberry pancakes', 'bowl', 4, [['crack', 'egg'], ['add', 'milk'], ['stir'], ['heat', 'pan'], ['top', 'strawberry', 3], ['serve']], {mix:'#F6DE8E', out:'pancakes'}),
     R('muffins', 'parrot', 'blueberry muffins', 'bowl', 4, [['crack', 'egg'], ['add', 'blueberry', 4], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#EFD9A6', out:'muffins'}),
     R('mango', 'toucan', 'a mango smoothie', 'blender', 4, [['add', 'mango'], ['add', 'banana', 2], ['heat', 'blender'], ['serve']], {mix:'#FFB938', out:'mangoshake'}),
+    R('bananabread', 'squirrel', 'banana bread', 'bowl', 4, [['crack', 'egg'], ['add', 'banana', 2], ['add', 'oats'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#E8CC8C', out:'bananabread'}),
+    R('cherrypie', 'raccoon', 'cherry pie', 'bowl', 4, [['add', 'cherries', 4], ['crack', 'egg'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#E8667A', out:'cherrypie'}),
+    R('berrycrumble', 'stego', 'berry crumble', 'bowl', 4, [['add', 'raspberry', 3], ['add', 'blueberry', 2], ['add', 'oats'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#C88AB0', out:'berrycrumble'}),
+    R('cornmuffins', 'chick', 'corn muffins', 'bowl', 4, [['crack', 'egg'], ['add', 'corn'], ['add', 'milk'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#F4DC7A', out:'cornmuffins'}),
     R('pizza', 'mouse', 'cheese pizza', 'tray', 5, [['chop', 'tomato'], ['add', 'cheese'], ['heat', 'oven'], ['serve']], {out:'pizza'}),
     R('pie', 'pig', 'pumpkin pie', 'bowl', 5, [['chop', 'pumpkin'], ['crack', 'egg'], ['add', 'milk'], ['stir'], ['heat', 'oven'], ['serve']], {mix:'#F0A040', out:'pie'}),
-    R('stew', 'penguin', 'fish stew', 'pot', 5, [['add', 'fish'], ['chop', 'sweetpotato'], ['add', 'peas'], ['heat', 'stove'], ['stir'], ['serve']], {mix:'#E9B872', out:'stew'})
+    R('stew', 'penguin', 'fish stew', 'pot', 5, [['add', 'fish'], ['chop', 'sweetpotato'], ['add', 'peas'], ['heat', 'stove'], ['stir'], ['serve']], {mix:'#E9B872', out:'stew'}),
+    R('noodles', 'elephant', 'veggie noodles', 'bowl', 5, [['chop', 'carrot'], ['chop', 'pepper'], ['add', 'peanut'], ['heat', 'pan'], ['serve']], {out:'noodles'}),
+    R('omelette', 'lion', 'an omelette', 'bowl', 5, [['crack', 'egg'], ['crack', 'egg'], ['add', 'cheese'], ['stir'], ['heat', 'pan'], ['serve']], {mix:'#FFD95A', out:'omelette'}),
+    R('pepperpizza', 'dragon', 'pepper pizza', 'tray', 5, [['chop', 'pepper'], ['add', 'tomato'], ['add', 'cheese'], ['heat', 'oven'], ['serve']], {out:'pepperpizza'})
   ];
   const SHELF = [0, 3, 4, 4, 5, 5];   // foods on the shelf, by tier
-  const FULL_TOP = {pancakes:3, porridge:1}, SIP = new Set(['carrotsoup', 'stew', 'porridge', 'pinkshake', 'mangoshake']);
+  const FULL_TOP = {pancakes:3, porridge:1}, SIP = new Set(['carrotsoup', 'stew', 'porridge', 'pinkshake', 'mangoshake', 'grapeshake', 'juice', 'honeymilk', 'peasoup', 'noodles']);
   const CHOPS = 4, HEAT_MS = 2800;
   const WELCOME = 'Welcome to the kitchen!', FOLLOW = "Let's follow the recipe!", PICK = 'What shall we cook?', OOPS = 'Oops! Look at the recipe!', NEXT_Q = 'What goes in next?',
     STIR = 'Stir it round and round!', CRACK = 'Crack the egg!', READY = "Ding! It's ready!", ALL = 'You cooked everything! What a chef!',
@@ -12093,7 +12130,7 @@ const Kitchen = (() => {
       RECIPES.forEach(r => { out.add(WANTS(r)); r.steps.forEach(st => { out.add(line(st, r, true)); out.add(line(st, r, false)); }); });
       return [...out];
     },
-    jump(i){ closeMap(); start(i); },   // (tests)
+    jump(i){ closeMap(); start(typeof i === 'string' ? RECIPES.findIndex(r => r.id === i) : i); },   // (tests: an index or a dish id)
     state: () => { const st = cur(); return {mode, recipe:rec && rec.id, n:ri + 1, tier:rec && rec.tier, si, step:st && st[0], food:st && st[1], count:st ? st[2] || 0 : 0, cnt, phase, misses, stirred, tops,
       steps:rec ? rec.steps.map(s => s.join(':')) : [], shelf:$$('.ak-food', shelfEl).map(b => b.dataset.food), hint:$$('.ak-food.hint', shelfEl).map(b => b.dataset.food),
       look:$$('.ak-tile.look', cardEl).length > 0, now:$$('.ak-tile', cardEl).findIndex(t => t.classList.contains('now')), ticks:$$('.ak-tile.done', cardEl).length,

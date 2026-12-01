@@ -7,12 +7,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
-- **R-43 Animal Kitchen** (Claude, 2026-11-29, `claude/admiring-mendel-ffweeh`). Owner: Cookie Shop was a hit, Firefly
-  Festival was not; a recipe/cooking game for the animals. Twelve dishes, picture recipe card, shelf, board, stove, oven,
-  pan, blender. Open after it: Codex's PR #39 (R-41) touches index.html too; merge whichever lands second carefully.
-  Local runs (Chromium, this container): animal-kitchen, navigation, motion-games, offline-ready, accessibility,
-  text-legibility, cookie-shop and smoke pass. firefly-festival times out here on the "Getting ready" card covering the
-  Games icon, on unchanged main too (not this batch); CI is the check for it and for WebKit.
+- **R-44 Animal Kitchen: twelve more dishes** (Claude, 2026-12-01, `claude/admiring-mendel-ffweeh`), after R-43 (Animal
+  Kitchen, merged in PR #41 and deployed 2026-11-29). Codex's PR #39 (R-41) is still open and touches index.html;
+  merge whichever lands second carefully. On main, Firefly Festival's WebKit test failed once on "the lantern journey
+  ends with a replay button" (passed on re-run and on every other run); probably a race in that test, not fixed yet.
 
 - **R-42 Firefly Festival first lights** (Codex, 2026-11-28, `codex/firefly-first-lights`). The default game uses
   large lanterns as the controls. The first firefly guides the first tap. Lights stay on across six short rounds,
@@ -120,6 +118,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   gradual extraction).
 
 ## History (newest first)
+
+- 2026-12-01 R-44 Animal Kitchen, twelve more dishes (Claude, owner: "add 12 more dishes"). `RECIPES` is in tier order (the new ones interleaved). New `FOOD`: cherries, raspberry, peanut, cabbage; `ALIKE` widened. New `AK_DISH` shapes honeymilk (mug), bananabread, noodles, omelette; the rest reuse a draw function with a new palette (`Object.assign(AK_DISH, ...)` after the first twelve). `kitchenJump` takes an index or a dish id. Picker: `.st-map.ak-map` 4 columns (6 sideways). 35 new lines.
 
 - 2026-11-29 R-43 Animal Kitchen (Claude, owner: "the cookie one was a hit but the firefly one was not ... following a recipe, preparing dishes for animals, cooking"). `Kitchen` module after `CookieShop`; `#kitchen` section; pictures before the Firefly art: `akArt()`, `AK_VESSEL[v]` = [back, front, palette] (food bits sit between them; `ZONE[v]` says where), `akFill(v, colour)`, `AK_DISH[kind]` = [draw(P, top), palette] (`top`: strawberries on the pancakes, honey on the porridge), `akTomato()`, `akEgg('whole'|'cracked'|'yolk')`, tools and icons. `RECIPES` = {who (a Snack Time animal), dish (as said), v (vessel), tier, steps [kind, food or appliance, count], mix (colour after stirring, or after the stove for a pot), out (finished dish)}. Step kinds: add, top, chop, crack (food from the shelf to the board, then taps), stir, heat (stove: the pot fills with `mix`; oven/pan/blender: the dish appears), serve. The pot's dish appears at the first `top` or `serve`. `SHELF[tier]` foods, decoys never in `ALIKE` with a needed food. Tier 5 add steps are said as "What goes in next?" until a miss. Lines come from `line(step, recipe, named)`; `lines()` lists both forms. Hooks `__toyPhone.kitchen()`, `kitchenJump(i)`. 63 new lines. Tests: animal-kitchen (new; CI part 2), navigation, smoke/webkit/motion-games (thirteen cards).
 
