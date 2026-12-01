@@ -100,7 +100,12 @@ const layouts = [
       assert.deepEqual(await states(), ['true','true','true'], 'touching a lit lantern leaves it lit');
 
       for (let round = 1; round < 6; round++){
+        // Next takes one tap per 110 ms (a palm-mash counts once): after a one-lantern round, two quick taps on it could land
+        // closer than that on a busy machine and the second was dropped, ending the journey a round short. Wait, then make
+        // sure the next round has begun.
+        await page.waitForTimeout(150);
         await next.tap();
+        await game.locator('.ff-lantern[data-lit="false"]').first().waitFor({timeout:5000});
         if (round === 5) await checkLayout();
         while (await game.locator('.ff-lantern[data-lit="false"]').count()){
           await game.locator('.ff-lantern[data-lit="false"]').first().tap();

@@ -68,7 +68,7 @@ const ORDER = ['fruitsalad', 'smoothie', 'grapeshake', 'salad', 'slaw', 'juice',
         if (s.step === 'add' || s.step === 'top'){
           for (let i = 0; i < (s.count || 1); i++){
             await touch(`.ak-food[data-food="${s.food}"]`);
-            if (s.count) await sayWait(['One!', 'Two!', 'Three!', 'Four!'][i], n, 5000);
+            if (s.count){ await sayWait(['One!', 'Two!', 'Three!', 'Four!'][i], n, 5000); await page.waitForTimeout(200); }   // (see the board taps below)
           }
           if (s.count){ const t = await st(); check(t.si > s.si || t.cnt === s.count, `${tag}: ${s.recipe}: counted ${s.count} ${s.food} out loud, one dot each`); }
         } else if (s.step === 'chop' || s.step === 'crack'){
@@ -77,10 +77,16 @@ const ORDER = ['fruitsalad', 'smoothie', 'grapeshake', 'salad', 'slaw', 'juice',
           await page.waitForFunction(() => { const k = window.__toyPhone.kitchen(); return k.mode === 'step' && k.phase === 1; }, null, {timeout:5000});
           check((await st()).slices === 1, `${tag}: ${s.recipe}: the ${s.food} is on the board`);
           const taps = s.step === 'chop' ? 4 : 2;
+          // each tap only once the last one has been seen to land, and a moment after: the board takes one tap per 120 ms (a
+          // palm-mash counts once), and on a busy machine two taps sent 200 ms apart can reach the page closer than that
           for (let i = 0; i < taps; i++){
+            const before = await st();
             await touch('#akBoard');
+            await page.waitForFunction(([c, si]) => { const k = window.__toyPhone.kitchen(); return k.cnt > c || k.si !== si || k.mode !== 'step'; }, [before.cnt, before.si], {timeout:3000})
+              .catch(() => { throw new Error(`${tag}: ${s.recipe}: ${s.step} tap ${i + 1} on the board didn't register (cnt ${before.cnt})`); });
             const t = await st();
-            if (i < taps - 1) check(s.step === 'chop' ? t.slices === i + 2 : t.slices === 1, `${tag}: ${s.recipe}: ${s.step === 'chop' ? `chop ${i + 1}: ${i + 2} pieces` : 'the egg cracks'}`);
+            if (i < taps - 1) check(t.cnt === i + 1 && (s.step === 'chop' ? t.slices === i + 2 : t.slices === 1), `${tag}: ${s.recipe}: ${s.step === 'chop' ? `chop ${i + 1}: ${i + 2} pieces` : 'the egg cracks'}`);
+            await page.waitForTimeout(150);
           }
         } else if (s.step === 'stir'){
           if (by === 'rub') await rub(); else for (let i = 0; i < 5; i++) await touch('#akVessel');

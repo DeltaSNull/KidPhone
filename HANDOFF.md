@@ -9,8 +9,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 - **R-44 Animal Kitchen: twelve more dishes** (Claude, 2026-12-01, `claude/admiring-mendel-ffweeh`), after R-43 (Animal
   Kitchen, merged in PR #41 and deployed 2026-11-29). Codex's PR #39 (R-41) is still open and touches index.html;
-  merge whichever lands second carefully. On main, Firefly Festival's WebKit test failed once on "the lantern journey
-  ends with a replay button" (passed on re-run and on every other run); probably a race in that test, not fixed yet.
+  merge whichever lands second carefully. Merged in PR #42. Then the deploy of PR #42 failed twice on test timing, not
+  the game: Firefly Festival's "the lantern journey ends with a replay button" (second time on main) and an Animal
+  Kitchen board tap. Both tests tapped the same control again before the page had handled the last tap, so on a busy
+  CI machine two taps could reach the page inside the control's mash guard (110-120 ms) and the second was dropped.
+  Both now wait for each tap to land, then 150 ms (PR after #42).
 
 - **R-42 Firefly Festival first lights** (Codex, 2026-11-28, `codex/firefly-first-lights`). The default game uses
   large lanterns as the controls. The first firefly guides the first tap. Lights stay on across six short rounds,
