@@ -109,6 +109,21 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   (6 x 4 sideways). 35 new narrator lines (pocketsphinx 0.35, like the rest). **tests/animal-kitchen.cjs plays all 24 in
   order (portrait), and jumps by dish id.**
 
+- [x] **R-45 — Animal Doctor (Claude, 2026-12-05):** owner: "another 5 star award winning app". Pretend vet play, eighth in
+  the Games menu: a Snack Time animal arrives sick; troubles show on it (germs, a scrape, red cheeks and sweat, a thorn,
+  a runny nose, a rumbling tummy) and are said aloud; the child picks a tool and taps the animal (anywhere: the tool goes
+  where it's needed, so the choice is the tool). Soap pops germs one by one; the bandage stays on; thermometer then three
+  rubs of ice; tweezers, three wiggles; tissue, Achoo then wiped; X-ray shows the swallowed toy (ball, rubber duck, key,
+  sock, block) and says what it is, then medicine and a burp sends it flying. The stethoscope is never wrong (heartbeat,
+  hearts). Misses: "Hmm, not that one!", then "Try the ...!" and the tool glows; fifteen quiet seconds repeat the trouble
+  and light its tool. Five stages: soap and bandage; + thermometer and ice; + tweezers and tissue; + X-ray and medicine;
+  then "Now you are the doctor!": two or three troubles and "What does it need?". Worried face turns happy; row of five;
+  stage picker (stars this visit only). New art drawn with `Pix`. 92 new clips (pocketsphinx 0.42; short exclamations
+  are its usual misses). **New tests/animal-doctor.cjs (portrait: every stage and trouble, no tool, stethoscope, wrong
+  tool and hint, five, quiet hint, picker; landscape with Reduce Motion and short Safari: the full tray, three troubles);
+  navigation, smoke, webkit and motion-games know the fourteenth card. Whether the X-ray and the burp land, and whether
+  the last stage is too much, is for the family (R-04).**
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -241,6 +256,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-05 | R-45 Animal Doctor: treat sick animals with the right tool (germs, scrapes, fevers, thorns, runny noses, a swallowed toy found by X-ray and burped out); five stages; 92 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/animal-doctor.cjs |
 | 2026-12-01 | R-44 Animal Kitchen: twelve more dishes (24 in all), four new foods, four new dish pictures; 35 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
 | 2026-11-29 | R-43 Animal Kitchen: follow a picture recipe to cook twelve dishes for Snack Time's animals (shelf foods, chop, crack, stir, stove, oven, pan, blender, toppings, serve), counting steps and picture-only steps; 63 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
 | 2026-11-27 | R-39 Firefly Festival: ten lantern puzzles, optional hints, and a firefly dance. | `codex/firefly-festival`; tests/firefly-festival.cjs, navigation, smoke, offline-ready |

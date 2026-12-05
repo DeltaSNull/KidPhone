@@ -7,6 +7,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-45 Animal Doctor** (Claude, 2026-12-05, `claude/admiring-mendel-ffweeh`). Its merge also deploys R-44 (24 dishes): the
+  last two deploys of main (PR #42 and PR #43 merges) were blocked only by WebKit test instability in CI part 1 (Firefly
+  timing, fixed in #43; story-narration's slow-clip timing once; WebKit closing during pages.cjs's second-device camera
+  check once, the crash its comment already mentions). Not investigated further yet.
+
 - **R-44 Animal Kitchen: twelve more dishes** (Claude, 2026-12-01, `claude/admiring-mendel-ffweeh`), after R-43 (Animal
   Kitchen, merged in PR #41 and deployed 2026-11-29). Codex's PR #39 (R-41) is still open and touches index.html;
   merge whichever lands second carefully. Merged in PR #42. Then the deploy of PR #42 failed twice on test timing, not
@@ -62,7 +67,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
@@ -121,6 +126,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   gradual extraction).
 
 ## History (newest first)
+
+- 2026-12-05 R-45 Animal Doctor (Claude, owner: "another 5 star award winning app"). `Doctor` module after `Kitchen`; `#doctor` section; pictures before the Firefly art: `drTool[t]()` (nine tools), `drMark` (germ, scrape, band, thorn, drop, rumble, face), `DR_TOY` drawn with letters a/b/c so `drXrayView(toy)` can redraw them in bone white, `drSign`, `drWall`. `PAT[animal]` = where the mouth, nose, forehead, cheek, tummy, leg and paw are on each 32x32 sprite (twelve patients). `PROB[k]` = the tool for each step; `STAGES[i]` = tools, scripted first patients, then random from `pool` with one of `must`; `ask` (last stage) says "What does it need?" until a miss. A tool goes where it's needed wherever the patient is tapped; the patient takes one tap per 180 ms. Hooks `__toyPhone.doctor()`, `doctorJump(stage, troubles)`. 92 new clips. Tests: animal-doctor (new; CI part 1), navigation, smoke/webkit/motion-games (fourteen cards).
 
 - 2026-12-01 R-44 Animal Kitchen, twelve more dishes (Claude, owner: "add 12 more dishes"). `RECIPES` is in tier order (the new ones interleaved). New `FOOD`: cherries, raspberry, peanut, cabbage; `ALIKE` widened. New `AK_DISH` shapes honeymilk (mug), bananabread, noodles, omelette; the rest reuse a draw function with a new palette (`Object.assign(AK_DISH, ...)` after the first twelve). `kitchenJump` takes an index or a dish id. Picker: `.st-map.ak-map` 4 columns (6 sideways). 35 new lines.
 
