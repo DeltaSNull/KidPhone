@@ -26,6 +26,7 @@
     "test:cookie-shop": "node tests/cookie-shop.cjs",
     "test:firefly-festival": "node tests/firefly-festival.cjs",
     "test:animal-kitchen": "node tests/animal-kitchen.cjs",
+    "test:animal-doctor": "node tests/animal-doctor.cjs",
     "test:learning-rounds": "node tests/learning-rounds.cjs",
     "test:audio-mix": "node tests/audio-mix.cjs",
     "test:social-play": "node tests/social-play.cjs && node tests/social-lifecycle.cjs",

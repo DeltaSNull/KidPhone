@@ -159,7 +159,7 @@ img[src^="data:image/png"]{image-rendering:-webkit-optimize-contrast; image-rend
 .art{line-height:1}
 .art > .px{width:1.15em; height:1.15em}
 /* frames: notched pixel corners, a light rim, a darker lip and a drop shadow, stretched to fit (border-image) */
-.tab,.contact,.dial,.key,.callbtn,.thumb,.pic,.song,.wt-tile,.wt-back,.wt-pad,.wt-choice,.wt-stickers,.wt-newegg,.st-food,.pp-easel,.who-btn,.sheet,.sbtn,.vopt,.confirm,.bar,.pad,.pkey,.vstage img,.pkey.blk::after,.lp-card,.lp-paper,.mg-hedge,.mg-goal,.sa-choice,.sa-think,.sa-book,.mu-face,.ck-tool,.ak-food{
+.tab,.contact,.dial,.key,.callbtn,.thumb,.pic,.song,.wt-tile,.wt-back,.wt-pad,.wt-choice,.wt-stickers,.wt-newegg,.st-food,.pp-easel,.who-btn,.sheet,.sbtn,.vopt,.confirm,.bar,.pad,.pkey,.vstage img,.pkey.blk::after,.lp-card,.lp-paper,.mg-hedge,.mg-goal,.sa-choice,.sa-think,.sa-book,.mu-face,.ck-tool,.ak-food,.dr-tool{
   border-style:solid; border-color:transparent; border-width:9px 9px 15px; border-image:var(--fr, var(--f-paper)) 9 9 15 fill / 9px 9px 15px stretch;
   border-radius:0!important; box-shadow:none!important; background:none!important}
 .word,.wt-word,.nm,.gname,.gplay,.calltime,#zoomTxt,.lp-word{border-style:solid; border-color:transparent; border-width:6px 6px 9px; border-image:var(--tg, var(--t-paper)) 6 6 9 fill / 6px 6px 9px stretch; border-radius:0!important; box-shadow:none!important; background:none!important}
@@ -1106,6 +1106,63 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 @keyframes ak-whirl{0%,100%{translate:0}25%{translate:-2% 1%}75%{translate:2% -1%}}
 @keyframes ak-flick{to{transform:scaleY(.82) translateY(8%)}}
 
+/* Animal Doctor: the patient on the exam table in the middle, its worry bubble beside it, the doctor's tools below (on the
+   right sideways) */
+.app.dr{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "tray"; overflow:hidden; background:#DFF4EE}
+@media (orientation:landscape){ .app.dr{grid-template-rows:auto minmax(0,1fr); grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"btn room row" "btn room tray"} }
+.dr-stages{position:absolute; left:80px; top:8px; z-index:5; width:64px; height:64px} .dr-stages .px{width:66%; height:66%}
+.dr .ss-row{grid-area:row; margin:0 80px 0 152px; gap:4px} .dr .ss-slot{width:28px; height:28px; border-width:2px 2px 4px}
+@media (orientation:landscape){ .dr-stages{left:8px; top:80px} .dr .lesson-replay{left:8px; right:auto; top:152px} .dr .ss-row{margin:8px 0 0; gap:3px; align-self:start; flex-direction:row} .dr .ss-slot{width:26px; height:26px} }
+.dr-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden; background:var(--dr-wall) repeat}
+.dr-sign{position:absolute; left:5%; top:4%; width:min(16cqw, 18cqh); aspect-ratio:1; pointer-events:none} .dr-sign .px{width:100%; height:100%; display:block}
+.dr-table{position:absolute; left:6%; right:6%; bottom:10%; height:18%; background:linear-gradient(#FFFFFF 0 22%, #E4ECF2 22% 30%, #8EB4CC 30% 36%, #6E9AB8 36%); border:3px solid #3A5568; border-bottom-width:5px}
+.dr-table::before,.dr-table::after{content:''; position:absolute; bottom:-60%; width:6%; height:60%; background:#3A5568}
+.dr-table::before{left:8%} .dr-table::after{right:8%}
+.dr-pal{position:absolute; left:50%; bottom:24%; width:min(78cqw, 68cqh); aspect-ratio:1; translate:-50% 0; padding:0; border:0; background:none; z-index:1; display:block; touch-action:none}
+.dr-pal > .dr-pic,.dr-pal > .dr-marks{position:absolute; inset:0; pointer-events:none; display:block} .dr-pic .px{width:100%; height:100%; display:block}
+.dr-pal.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)} .dr-pal.sad .dr-pic{animation:dr-shiver 2.4s ease-in-out infinite} .dr-pal.nope{animation:st-nope .4s}
+.dr-mark{position:absolute; translate:-50% -50%; display:block; pointer-events:none} .dr-mark .px{width:100%; height:100%; display:block}
+.dr-mark.germ{width:13%; aspect-ratio:1; animation:dr-wobble 1.1s ease-in-out infinite} .dr-mark.germ:nth-child(2n){animation-delay:-.5s} .dr-mark.germ.gone{animation:dr-pop .3s forwards}
+.dr-mark.scrape{width:15%; aspect-ratio:1} .dr-mark.band{width:19%; aspect-ratio:2; rotate:-18deg} .dr-mark.band.on{animation:hop .35s}
+.dr-mark.thorn{width:11%; aspect-ratio:1} .dr-mark.thorn.wig{animation:wig .25s} .dr-mark.thorn.out{animation:dr-fly .6s ease-in forwards}
+.dr-mark.cheek{width:13%; aspect-ratio:3/2; border-radius:50%; background:#FF4A5A; opacity:var(--heat, .7); filter:blur(1px); transition:opacity .4s}
+.dr-mark.sweat{width:6%; aspect-ratio:2/3; animation:dr-drip 1.6s ease-in infinite} .dr-mark.drip{width:6%; aspect-ratio:2/3; animation:dr-drip 1.8s ease-in infinite}
+.dr-mark.rumble{width:22%; aspect-ratio:2; animation:wig .5s infinite}
+.dr-mark.use{width:26%; aspect-ratio:1; z-index:3} .dr-mark.use.pop{animation:hop .3s}
+.dr-mark.thermo{width:30%; aspect-ratio:3; rotate:-28deg; z-index:3; translate:-90% -50%}
+.dr-mark.thermo i{position:absolute; left:20%; top:38%; height:24%; width:var(--hot, 0%); background:#E8384A; transition:width 1.2s linear; max-width:62%}
+.dr-mark.toy{width:20%; aspect-ratio:1; z-index:3} .dr-mark.toy.out{animation:dr-burp 1s cubic-bezier(.3,1.4,.6,1) forwards}
+.dr-mark.heart{width:12%; aspect-ratio:1; animation:dr-rise 1.1s ease-out forwards}
+.dr-mood{position:absolute; right:-6%; top:-4%; width:26%; aspect-ratio:1; z-index:2; pointer-events:none; display:grid; place-items:center; background:#FFFDF6; border:3px solid #5A4A3E; border-radius:50%; box-shadow:0 3px 0 #3B2B2038}
+.dr-mood .px{width:76%; height:76%}
+.dr-mood.happy{animation:hop .45s}
+.dr-xray{position:absolute; z-index:4; width:min(46cqw, 40cqh); aspect-ratio:5/4; translate:-50% -50%; pointer-events:none; border:4px solid #3A5568; background:#10284A; box-shadow:0 0 0 3px #9AD8FF66} .dr-xray[hidden]{display:none}
+.dr-xray .px{width:100%; height:100%; display:block}
+.dr-xray.scan::after{content:''; position:absolute; left:0; right:0; height:8%; background:#9AD8FF88; animation:dr-scan 1s linear 2}
+.dr-tray{grid-area:tray; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:5px; padding:4px 6px 4px; container-type:inline-size}
+.dr-tool{flex:none; width:clamp(48px, min(calc((100cqw - 40px) / 5), 8.4vh), 66px); height:clamp(48px, min(calc((100cqw - 40px) / 5), 8.4vh), 66px); padding:0; display:grid; place-items:center}
+@media (orientation:landscape){ .dr-tray{display:grid; grid-template-columns:repeat(3, auto); gap:5px; padding:4px 8px; container-type:normal} .dr-tool{width:clamp(44px, 14vh, 58px); height:clamp(44px, 14vh, 58px)} }
+.dr-tool .px{width:100%; height:100%; pointer-events:none}
+.dr-tool.on{--fr:var(--f-sun); translate:0 -6px}
+.dr-tool.hint{--fr:var(--f-sun); animation:ct-pulse 1s ease-in-out 3} .dr-tool.wig{animation:wig .4s}
+.dr-tool.new{animation:hop .5s 3}
+.dr-tray.look{background:#FFF3B0; box-shadow:0 0 0 4px #FFE45C}
+.st-map.dr-map{grid-template-columns:repeat(2, minmax(0, 1fr))}
+@media (orientation:landscape){ .st-map.dr-map{grid-template-columns:repeat(5, minmax(0, 1fr)); padding:12px 12px 10px 84px} }
+.st-place.dr-pick{flex-direction:column; align-items:center; justify-content:center; gap:6%; padding:0; background-color:#FFFDF6}
+.dr-pick-tools{display:flex; justify-content:center; flex-wrap:wrap; gap:2px; width:90%; pointer-events:none} .dr-pick-tools .px{width:min(30%, 44px); height:auto; aspect-ratio:1; display:block}
+.g-doctor{background:#D6F2EA}
+.g-doctor .gart{align-items:center; gap:2px}
+.g-doctor .gart .art .px{width:auto; height:1em}
+@keyframes dr-wobble{0%,100%{transform:none}25%{transform:rotate(-12deg) scale(1.08)}75%{transform:rotate(10deg) scale(.94)}}
+@keyframes dr-pop{to{transform:scale(1.8); opacity:0}}
+@keyframes dr-drip{0%{transform:none; opacity:0}20%{opacity:1}100%{transform:translateY(140%); opacity:0}}
+@keyframes dr-shiver{0%,100%{transform:none}48%{transform:none}50%{transform:translateX(-1.2%)}52%{transform:translateX(1.2%)}54%{transform:none}}
+@keyframes dr-fly{to{transform:translate(-160%, -240%) rotate(-200deg); opacity:0}}
+@keyframes dr-burp{0%{transform:scale(.4)}40%{transform:translate(-120%, -160%) scale(1.15)}100%{transform:translate(-210%, 120%) scale(1)}}
+@keyframes dr-rise{from{transform:none; opacity:1}to{transform:translateY(-220%) scale(1.3); opacity:0}}
+@keyframes dr-scan{from{top:0}to{top:92%}}
+
 /* ---------- Game: Snack Time (one player): each hungry animal thinks of a food; give it that one ---------- */
 .app.st{display:grid; grid-template-rows:minmax(0,1fr) auto; overflow:hidden}
 @media (orientation:landscape){ .app.st{grid-template-rows:none; grid-template-columns:auto minmax(0,1fr)} .st-foods{order:-1} }
@@ -1906,6 +1963,20 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
           <div class="ct-hand" id="ctHand" hidden></div>
         </div>
         <div class="st-map" id="ctMap" hidden role="group" aria-label="Places to visit"></div>
+      </section>
+
+      <!-- GAME: Animal Doctor (one player: pick the right tool to make each sick animal feel better) -->
+      <section class="app dr" id="doctor" hidden aria-label="Animal Doctor">
+        <button class="sc-back game-back" aria-label="Games"></button><button class="round dr-stages" id="drStages" aria-label="Which patients"></button><button class="round lesson-replay" id="drReplay" aria-label="Say it again"></button>
+        <div class="ss-row" id="drRow" aria-label="Happy patients"></div>
+        <div class="dr-room" id="drRoom">
+          <span class="dr-sign"></span>
+          <div class="dr-table"></div>
+          <button class="dr-pal" id="drPal" aria-label="Patient"><span class="dr-pic"></span><span class="dr-marks"></span><span class="dr-mood" id="drMood"></span></button>
+          <span class="dr-xray" id="drXray" hidden></span>
+        </div>
+        <div class="dr-tray" id="drTray" aria-label="Doctor's tools"></div>
+        <div class="st-map dr-map" id="drMap" hidden role="group" aria-label="Which patients"></div>
       </section>
 
       <!-- GAME: Firefly Festival (one player: light all the lanterns) -->
@@ -5591,7 +5662,7 @@ const saveSettings = () => store.set('settings', settings);
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
   letterpath:'school', abczoo:'school', abcsnack:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
 const savedAccess = store.get('access', {}) || {};
 let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? savedAccess.mode : 'full',
@@ -6373,7 +6444,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -6423,6 +6494,7 @@ function enterApp(name){
   if (name === 'tracks') Tracks.enter();
   if (name === 'cookies') CookieShop.enter();
   if (name === 'kitchen') Kitchen.enter();
+  if (name === 'doctor') Doctor.enter();
   if (name === 'fireflies') FireflyFestival.enter();
   if (name === 'dinobuddies') DinoBuddies.enter();
   if (name === 'snacktime') SnackTime.enter();
@@ -6450,6 +6522,7 @@ function leaveApp(name){
   if (name === 'tracks') Tracks.leave();
   if (name === 'cookies') CookieShop.leave();
   if (name === 'kitchen') Kitchen.leave();
+  if (name === 'doctor') Doctor.leave();
   if (name === 'fireflies') FireflyFestival.leave();
   if (name === 'dinobuddies') DinoBuddies.leave();
   if (name === 'snacktime') SnackTime.leave();
@@ -9937,6 +10010,62 @@ Object.assign(AK_DISH, {
 });
 const akDish = (kind, top = 0) => akArt('dish' + kind + top, 40, 40, P => AK_DISH[kind][0](P, top), {...AK_DPAL, ...AK_DISH[kind][1]});
 
+/* ---------- Animal Doctor pictures: the nine tools, what's wrong (germs, a scrape, a thorn, sweat, a drip, a rumble), the
+   bandage once it's on, five swallowed toys and the X-ray view of one, the worried and happy faces, the hospital sign ---------- */
+const drArt = (key, w, h, draw, pal, k = 4) => akArt('dr' + key, w, h, draw, pal, k);
+const DR_INK = '#3A2E3E';
+const DR_TOY = {   // drawn with letters a (main), b (second), c (shine) so the X-ray can draw them in bone white
+  ball:P => { P.ell(8, 8, 6.5, 6.5, 'a'); P.rect(1, 7, 14, 2, 'b'); P.ell(8, 8, 2, 2, 'b'); P.set(5, 4, 'c').set(6, 4, 'c'); },
+  duck:P => { P.ell(9, 10, 6, 4.5, 'a'); P.ell(6, 5.5, 3.5, 3.5, 'a'); P.rect(1, 5, 3, 2, 'b'); P.set(6, 4, 'k'); P.set(12, 8, 'c'); },
+  key:P => { P.ell(4.5, 8, 3.5, 3.5, 'a'); P.ell(4.5, 8, 1.4, 1.4, '.'); P.rect(7, 7, 8, 2, 'a'); P.rect(11, 9, 2, 3, 'a').rect(14, 9, 1, 2, 'a'); P.set(3, 6, 'c'); },
+  sock:P => { P.poly([[5, 1], [11, 1], [11, 10], [14, 12], [13, 15], [6, 14], [5, 11]], 'a'); P.rect(5, 1, 6, 2, 'b'); P.rect(5, 6, 6, 2, 'b'); P.set(7, 4, 'c'); },
+  block:P => { P.rect(2, 2, 12, 12, 'a'); P.rect(6, 5, 4, 1, 'b').rect(6, 5, 1, 6, 'b').rect(9, 5, 1, 6, 'b').rect(6, 8, 4, 1, 'b'); P.set(3, 3, 'c'); }
+};
+const DR_TOY_PAL = {ball:{a:'#E8384A', b:'#FFFFFF', c:'#FFC2CA'}, duck:{a:'#FFD23F', b:'#FF8A30', c:'#FFF2A0', k:'#2A2A2A'}, key:{a:'#E8B030', b:'#B8801A', c:'#FFF0A0'},
+  sock:{a:'#4FA3E6', b:'#FFFFFF', c:'#B6E2FA'}, block:{a:'#7CC96B', b:'#FFFFFF', c:'#C6F0AE'}};
+const drToy = t => drArt('toy' + t, 16, 16, P => { DR_TOY[t](P); P.outline('o'); }, {...DR_TOY_PAL[t], o:DR_INK});
+const drXrayView = t => drArt('xray' + t, 40, 32, P => {
+  P.rect(0, 0, 40, 32, 'k'); P.rect(19, 1, 2, 30, 'w');   // the spine
+  for (let i = 0; i < 4; i++){ const y = 4 + i*4; P.tube(19, y, 11, y - 1, 6, y + 4, .8, .7, 'w'); P.tube(21, y, 29, y - 1, 34, y + 4, .8, .7, 'w'); }   // ribs
+  P.tube(10, 28, 15, 24, 19, 26, 1, 1, 'w'); P.tube(30, 28, 25, 24, 21, 26, 1, 1, 'w');   // hips
+  const T = new Pix(16, 16); DR_TOY[t](T); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (T.get(x, y) && T.get(x, y) !== code('k')) P.set(12 + x, 13 + y*.9, 'x');
+}, {k:'#10284A', w:'#9AD8FF', x:'#FFFFFF'}, 5);
+const drTool = {
+  steth:() => drArt('steth', 24, 24, P => { P.tube(6, 3, 5, 10, 12, 13, 1.1, 1.1, 't'); P.tube(18, 3, 19, 10, 12, 13, 1.1, 1.1, 't'); P.tube(12, 13, 11, 17, 15, 19, 1.1, 1.1, 't');
+    P.ell(6, 3, 1.6, 1.6, 'k').ell(18, 3, 1.6, 1.6, 'k'); P.ell(17, 20, 3.8, 3.8, 'm'); P.ell(17, 20, 2.2, 2.2, 'M'); P.set(16, 19, 'w'); P.outline('o'); }, {t:'#4F7FD8', k:'#2A2A2A', m:'#C8D0D8', M:'#8A96A4', w:'#FFFFFF', o:DR_INK}),
+  soap:() => drArt('soap', 24, 26, P => { P.rect(7, 11, 12, 14, 'b'); P.shade('b', 'B', 'l', 1); P.rect(10, 7, 6, 4, 'w'); P.rect(8, 3, 11, 4, 'k'); P.rect(3, 4, 5, 2, 'k'); P.rect(9, 15, 8, 5, 'w');
+    P.ell(12.5, 17.5, 2, 1.6, 'u'); [[2, 9, 1.8], [4, 13, 1.3], [1, 15, 1]].forEach(([x, y, r]) => P.ell(x, y, r, r, 'u')); P.outline('o'); }, {b:'#6EC3F2', B:'#3E9AD8', l:'#B6E2FA', w:'#FFFFFF', k:'#E8689A', u:'#D8F2FF', o:DR_INK}),
+  bandage:() => drArt('bandage', 28, 14, P => { P.ell(4, 7, 3.5, 3.5, 's').ell(24, 7, 3.5, 3.5, 's').rect(4, 3.5, 20, 7, 's'); P.rect(10, 3.5, 8, 7, 'p'); [[5, 6], [6, 8], [21, 6], [22, 8]].forEach(([x, y]) => P.set(x, y, 'd')); P.outline('o'); },
+    {s:'#F4C69A', p:'#FFF4E6', d:'#D89A6A', o:DR_INK}),
+  thermo:() => drArt('thermo', 30, 10, P => { P.rect(2, 3, 21, 4, 'w'); P.ell(2.5, 5, 2, 2, 'w'); P.ell(24, 5, 3.6, 3.6, 'r'); [6, 10, 14, 18].forEach(x => P.set(x, 3, 'k')); P.outline('o'); }, {w:'#FFFFFF', r:'#E8384A', k:'#8A96A4', o:DR_INK}),
+  ice:() => drArt('ice', 24, 22, P => { P.ell(12, 13, 10, 8, 'b'); P.rect(9, 2, 6, 5, 'b'); P.rect(8, 5, 8, 2, 'k'); [[7, 11], [13, 10], [10, 16], [16, 15]].forEach(([x, y]) => P.rect(x, y, 4, 4, 'c').set(x, y, 'w'));
+    P.outline('o'); }, {b:'#9AD8FF', c:'#E4F6FF', w:'#FFFFFF', k:'#4F7FD8', o:DR_INK}),
+  tweezers:() => drArt('tweezers', 24, 24, P => { P.tube(19, 3, 13, 11, 4, 20, 1.4, .8, 's'); P.tube(21, 5, 15, 13, 6, 22, 1.4, .8, 's'); P.ell(20, 4, 2.4, 2.4, 'S'); P.outline('o'); }, {s:'#DCE4EC', S:'#9AA6B4', o:DR_INK}),
+  tissue:() => drArt('tissue', 26, 22, P => { P.rect(3, 10, 20, 11, 'b'); P.shade('b', 'B', 0, 1); P.rect(8, 9, 10, 2, 'k'); P.poly([[9, 10], [17, 10], [19, 2], [14, 5], [10, 1], [8, 6]], 'w'); [[6, 15], [12, 17], [18, 14]].forEach(([x, y]) => P.ell(x, y, 1.3, 1.3, 'd'));
+    P.outline('o'); }, {b:'#FFB0C8', B:'#E07898', k:'#A84870', w:'#FFFFFF', d:'#FFFFFF', o:DR_INK}),
+  xray:() => drArt('xrayicon', 24, 24, P => { P.rect(2, 2, 20, 20, 'g'); P.rect(4, 4, 16, 16, 'k'); P.rect(11, 6, 2, 12, 'w'); P.ell(10, 6, 2, 1.6, 'w').ell(14, 6, 2, 1.6, 'w').ell(10, 18, 2, 1.6, 'w').ell(14, 18, 2, 1.6, 'w');
+    P.outline('o'); }, {g:'#C8D0D8', k:'#10284A', w:'#9AD8FF', o:DR_INK}),
+  medicine:() => drArt('medicine', 26, 26, P => { P.rect(3, 9, 11, 15, 'r'); P.shade('r', 'R', 0, 1); P.rect(4, 5, 9, 4, 'w'); P.rect(5, 13, 7, 7, 'w'); P.rect(8, 14, 1, 5, 'x').rect(6, 16, 5, 1, 'x');
+    P.ell(20, 20, 4, 2.6, 's'); P.tube(17, 19, 15, 14, 18, 8, .8, .8, 's'); P.ell(20, 19.6, 2.6, 1.4, 'p'); P.outline('o'); }, {r:'#F2A040', R:'#C8782A', w:'#FFFFFF', x:'#E8384A', s:'#C8D0D8', p:'#E8689A', o:DR_INK})
+};
+const drMark = {
+  germ:v => drArt('germ' + v, 16, 16, P => { P.ell(8, 8.5, 5.5, 5.5, 'g'); [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => { const a = i*Math.PI/4; P.ell(8 + 6.4*Math.cos(a), 8.5 + 6.4*Math.sin(a), 1.4, 1.4, 'g'); }); P.shade('g', 'G', 'l', 1);
+    P.ell(6, 7, 1.6, 1.8, 'w').ell(10.5, 7, 1.6, 1.8, 'w'); P.set(6, 7, 'k').set(10, 7, 'k'); P.rect(6, 11, 5, 1, 'k'); P.outline('o'); }, v ? {g:'#B07AE0', G:'#7E4EA8', l:'#D8B4F2', w:'#FFFFFF', k:'#2A2A2A', o:DR_INK} : {g:'#7CC96B', G:'#4E9A44', l:'#B6E89A', w:'#FFFFFF', k:'#2A2A2A', o:DR_INK}),
+  scrape:() => drArt('scrape', 16, 16, P => { P.ell(8, 8, 6.5, 4.5, 'p'); [[3, 6, 12, 9], [4, 9, 12, 11], [5, 4, 11, 7]].forEach(([a, b, c, d]) => P.line(a, b, c, d, 'r')); }, {p:'#FF9AA8', r:'#D8283A'}),
+  band:() => drArt('band', 24, 12, P => { P.ell(3.5, 6, 3, 3, 's').ell(20.5, 6, 3, 3, 's').rect(3.5, 3, 17, 6, 's'); P.rect(9, 3, 6, 6, 'p'); [[4, 5], [5, 7], [18, 5], [19, 7]].forEach(([x, y]) => P.set(x, y, 'd')); P.outline('o'); },
+    {s:'#F4C69A', p:'#FFF4E6', d:'#D89A6A', o:DR_INK}),
+  thorn:() => drArt('thorn', 12, 12, P => { P.poly([[1, 11], [4, 9], [11, 1], [6, 10], [3, 12]], 't'); P.outline('o'); }, {t:'#8A5A2E', o:DR_INK}),
+  drop:() => drArt('drop', 8, 12, P => { P.ell(4, 8, 3, 3, 'b'); P.poly([[1.4, 7.5], [6.6, 7.5], [4, 1]], 'b'); P.set(3, 7, 'w'); P.outline('o'); }, {b:'#9AD8FF', w:'#FFFFFF', o:'#4F7FD8'}),
+  rumble:() => drArt('rumble', 24, 12, P => { for (const y of [3, 8]){ let x = 1; while (x < 22){ P.line(x, y, x + 2, y - 2, 'k'); P.line(x + 2, y - 2, x + 4, y, 'k'); x += 4; } } }, {k:'#5A4A6E'}),
+  face:happy => drArt('face' + happy, 16, 16, P => { P.ell(8, 8, 7, 7, 'y'); P.shade('y', 'Y', 'l', 1); P.rect(5, 6, 1, 2, 'k').rect(10, 6, 1, 2, 'k');
+    if (happy){ P.line(5, 10, 7, 12, 'k').line(7, 12, 9, 12, 'k').line(9, 12, 11, 10, 'k'); P.set(4, 9, 'p').set(12, 9, 'p'); }
+    else { P.line(5, 12, 7, 10, 'k').line(7, 10, 9, 10, 'k').line(9, 10, 11, 12, 'k'); P.rect(11, 8, 1, 2, 'b'); }
+    P.outline('o'); }, {y:'#FFD84A', Y:'#E8B030', l:'#FFF0A0', k:'#2A2A2A', p:'#FF8A9A', b:'#4FA3E6', o:DR_INK})
+};
+const drSign = () => drArt('sign', 16, 16, P => { P.rect(1, 1, 14, 14, 'w'); P.rect(6, 3, 4, 10, 'r').rect(3, 6, 10, 4, 'r'); P.outline('o'); }, {w:'#FFFFFF', r:'#E8384A', o:'#8A96A4'}, 5);
+const drWall = () => once('dr-wall', () => { const P = new Pix(12, 12); P.rect(0, 0, 12, 12, 't'); P.rect(0, 11, 12, 1, 'g').rect(11, 0, 1, 12, 'g'); P.set(2, 2, 'l').set(3, 2, 'l');
+  return pxURL(P.canvas({t:'#DFF4EE', g:'#C6E6DE', l:'#F2FCF8'}), 3); });
+
 /* Nighttime props for Firefly Festival, drawn in the phone's pixel palette. */
 const ffArt = (name, draw) => once(name, () =>
   `<img class="px" src="${pxURL(draw(),5).slice(5,-2)}" alt="" draggable="false">`);
@@ -9968,6 +10097,7 @@ const GAMES = [
   {id:'tracks', n:'Train Tracks', p:[1], cls:'g-tracks', art:`<span class="art big">${ctEngine()}</span><span class="art big">${ctStation()}</span>`},
   {id:'cookies', n:'Cookie Shop', p:[1], cls:'g-cookie', art:`<span class="art big">${ckImg({shape:'heart', frost:'pink', candies:3, sprinkles:true})}</span><span class="art">${ckJar()}</span>`},
   {id:'kitchen', n:'Animal Kitchen', p:[1], cls:'g-kitchen', art:`<span class="art big">${akDish('pancakes', 3)}</span><span class="art">${akSpoon()}</span>`},
+  {id:'doctor', n:'Animal Doctor', p:[1], cls:'g-doctor', art:`<span class="art">${drTool.steth()}</span><span class="art big">${animalPic('bunny')}</span><span class="art">${drTool.bandage()}</span>`},
   {id:'fireflies', n:'Firefly Festival', p:[1], cls:'g-fireflies', art:`<span class="art">${ffFirefly()}</span><span class="art big">${ffLantern(true)}</span>`},
   {id:'snacktime', n:'Snack Time', p:[1], cls:'g-feed', art:`<span class="art">${ART.banana}</span><span class="art big">${ART.monkey}</span><span class="art">${ART.watermelon}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', p:[1,2], cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
@@ -12139,6 +12269,266 @@ const Kitchen = (() => {
   };
 })();
 
+/* ---------- Animal Doctor (one player): sick animals come to the hospital; pick the right tool to make each one feel better.
+   What's wrong shows on the animal (germs, a scrape, red cheeks and sweat, a thorn in a paw, a runny nose, a rumbling
+   tummy) and the narrator says it. Pick a tool from the tray, then tap the animal (anywhere: the tool goes where it's
+   needed). Germs: soap, tap each germ away; a scrape: a bandage (it stays on); a fever: the thermometer first ("A
+   fever!"), then rub the ice pack on until the cheeks cool; a thorn: tweezers, three wiggles and out; a runny nose: two
+   taps of tissue (Achoo!); a tummy ache: the X-ray shows what was swallowed, then medicine, and the animal burps it out.
+   The stethoscope always works: a heartbeat and hearts. A tool that isn't needed: "Hmm, not that one!" and what's
+   wrong wiggles; after two, the right tool glows and is named. All better: the worried face turns happy, the animal
+   hops and calls, and takes a place in the row of five. Five stages, each bringing new tools ("New tools! ..."); in the
+   last, two or three things at once and the narrator asks "What does it need?" until a miss. A stage picker; no timer,
+   nothing to lose, nothing saved. */
+const Doctor = (() => {
+  const PAT = {   // where things are on each sprite (0 to 32): m mouth, n nose, h forehead, c cheek, b tummy, l leg, p paw
+    bunny:{m:[5, 19], n:[4.5, 17.5], h:[10, 12.5], c:[11, 19], b:[14, 25], l:[24, 24], p:[10, 30]},
+    dog:{m:[5, 17], n:[2, 13], h:[11, 8], c:[10, 15], b:[15, 24], l:[22, 26], p:[13, 30]},
+    cat:{m:[14, 15.5], n:[14, 14], h:[14, 8], c:[17.5, 15], b:[14, 25], l:[22, 25], p:[12, 30]},
+    pig:{m:[4, 22], n:[2, 19], h:[11, 13], c:[9, 20], b:[20, 21], l:[25, 26], p:[16, 28.5]},
+    bear:{m:[3, 18], n:[1.5, 16], h:[10, 10], c:[9, 16], b:[22, 19], l:[25, 25], p:[19, 28]},
+    monkey:{m:[15, 15], n:[15, 13], h:[14, 6], c:[11, 13], b:[15, 23], l:[22, 27], p:[12, 29]},
+    elephant:{m:[8, 17], n:[3, 27], h:[8, 7], c:[8, 13], b:[22, 17], l:[24, 26], p:[14, 30]},
+    lion:{m:[11, 16.5], n:[11, 14], h:[11, 7], c:[7, 15], b:[22, 19], l:[26, 26], p:[21, 30]},
+    panda:{m:[16, 16], n:[16, 14], h:[16, 6], c:[11, 15], b:[16, 23], l:[21, 24], p:[11, 29]},
+    penguin:{m:[5, 10], n:[6, 10], h:[15, 6], c:[16, 11.5], b:[16, 21], l:[20, 25], p:[19, 30]},
+    hippo:{m:[6, 22], n:[3, 17], h:[12, 9], c:[12, 18], b:[22, 19], l:[26, 25], p:[20, 30]},
+    fox:{m:[4, 19], n:[1, 17], h:[9, 12], c:[8, 19], b:[20, 18], l:[24, 24], p:[15, 30]}
+  };
+  const TOOL_ORDER = ['steth', 'soap', 'bandage', 'thermo', 'ice', 'tweezers', 'tissue', 'xray', 'medicine'];
+  const TOOL_NAME = {steth:'stethoscope', soap:'soap', bandage:'bandage', thermo:'thermometer', ice:'ice pack', tweezers:'tweezers', tissue:'tissue', xray:'X-ray', medicine:'medicine'};
+  const PROB = {germs:['soap'], scrape:['bandage'], fever:['thermo', 'ice'], thorn:['tweezers'], cold:['tissue'], tummy:['xray', 'medicine']};   // the tool for each step
+  const STAGES = [   // tools in the tray; the first patients' troubles in order; then random from pool (always one of must)
+    {tools:['steth', 'soap', 'bandage'], script:[['germs'], ['scrape'], ['germs', 'scrape']], pool:['germs', 'scrape'], must:['germs', 'scrape'], max:2},
+    {tools:['steth', 'soap', 'bandage', 'thermo', 'ice'], script:[['fever'], ['fever', 'germs'], ['scrape', 'fever']], pool:['germs', 'scrape', 'fever'], must:['fever'], max:2, news:'New tools! A thermometer and an ice pack!'},
+    {tools:['steth', 'soap', 'bandage', 'thermo', 'ice', 'tweezers', 'tissue'], script:[['thorn'], ['cold'], ['thorn', 'germs'], ['cold', 'fever']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold'], must:['thorn', 'cold'], max:2, news:'New tools! Tweezers and tissues!'},
+    {tools:TOOL_ORDER, script:[['tummy'], ['tummy', 'scrape'], ['cold', 'tummy']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'tummy'], must:['tummy'], max:2, news:'New tools! An X-ray and medicine!'},
+    {tools:TOOL_ORDER, script:[], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'tummy'], must:['germs', 'scrape', 'fever', 'thorn', 'cold', 'tummy'], max:3, ask:true, news:'Now you are the doctor!'}
+  ];
+  const TOYS = {ball:'ball', duck:'rubber duck', key:'key', sock:'sock', block:'block'};
+  const WELCOME = 'Welcome to the animal hospital!', HELP = "Let's help the animals feel better!", PICK = 'Which patients today?', PICK_TOOL = 'Pick a tool first!',
+    NOPE = 'Hmm, not that one!', ASK = 'What does it need?', HEART = 'Ba-dum, ba-dum! A happy heart!', BURP = 'Burp! There it is!', FIVE = 'Five happy patients! Hooray!',
+    WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are a super doctor!'],
+    SAY = {germs:['Yucky germs! Spray them with soap!'], scrape:['A boo-boo! It needs a bandage!'], fever:['Feeling hot? Use the thermometer!', 'A fever! Cool it with the ice pack!'],
+      thorn:['Ouch, a thorn! Pull it out with the tweezers!'], cold:['Achoo! A runny nose! Get a tissue!'], tummy:['A tummy ache! Look inside with the X-ray!', null]};
+  const TRY = t => `Try the ${TOOL_NAME[t]}!`, FOUND = toy => `A ${TOYS[toy]} in the tummy! Medicine will help!`;
+  const pals = () => SnackTime.places().flatMap(pl => pl.animals);
+  const who = a => pals().find(p => p.a === a) || {a, n:a, x:'pop'};
+  const SICK = a => `Oh no! The ${who(a).n} doesn't feel well!`;
+  const root = $('#doctor'), palEl = $('#drPal'), picEl = $('.dr-pic', root), marksEl = $('.dr-marks', root), moodEl = $('#drMood'), xrayEl = $('#drXray'), trayEl = $('#drTray'),
+    rowEl = $('#drRow'), mapEl = $('#drMap'), roomEl = $('#drRoom');
+  root.style.setProperty('--dr-wall', drWall()); $('.dr-sign', root).innerHTML = drSign();
+  let stage = 0, inStage = 0, happy = 0, mode = 'off', seq = 0, chain = 0, tool = null, pat = null, probs = [], misses = 0, nudgeT = 0, lastPats = [], started = false, welcomed = false, done = new Set(),
+    heard = false, shown = new Set([0]);
+  const S = () => STAGES[stage];
+  const call = p => (FX[p.x] ? FX[p.x]() : 0) || .5;
+  const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };
+  const beat = () => [0, .7].forEach(d => { tone(72, 58, .12, 'sine', .45, d); tone(66, 52, .14, 'sine', .4, d + .2); });
+  const squish = () => { tone(1500, 600, .09, 'square', .07); noise(.06, 'highpass', 3000, 2000, .1); };
+  const stick = () => { noise(.05, 'lowpass', 2500, 1200, .2); tone(620, 760, .07, 'triangle', .1); };
+  const sneeze = () => { noise(.35, 'lowpass', 500, 1400, .1); noise(.14, 'bandpass', 2400, 1300, .32, .38); tone(420, 260, .16, 'sawtooth', .07, .38, 0, 1400); };
+  const burp = () => tone(118, 82, .5, 'sawtooth', .22, 0, 6, 520);
+  const gulp = () => [0, .22].forEach(d => tone(300, 180, .1, 'sine', .2, d));
+  function step(text, fn){ const my = seq; let ok = false; const go = () => { if (!ok && my === seq){ ok = true; fn(); } }; say(text, 0, 'find', go); later(go, lineMs(text, 0) + 2500); }
+  function talk(lines, fn){ const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
+
+  /* ----- what's wrong, and what to say about it ----- */
+  const at = (spot, dx = 0, dy = 0) => { const [x, y] = PAT[pat][spot]; return `left:${(x + dx)/32*100}%; top:${(y + dy)/32*100}%`; };
+  function mark(cls, html, spot, dx, dy){ const e = document.createElement('span'); e.className = 'dr-mark ' + cls; e.innerHTML = html; e.style.cssText = at(spot, dx, dy); marksEl.appendChild(e); return e; }
+  const open = () => probs.filter(p => !p.done);
+  const need = p => PROB[p.k][p.step];
+  function line(p, named){
+    if (p.k === 'tummy' && p.step === 1) return FOUND(p.toy);
+    if (p.step === 0 && S().ask && !named) return ASK;
+    return SAY[p.k][p.step];
+  }
+  function lay(p){   // draw a trouble on the animal
+    if (p.k === 'germs') p.els = [['b', 0, 0], ['b', -5, -3], ['b', 4, 2], ['h', 1, 1], ['b', -2, 4]].slice(0, p.n).map(([sp, dx, dy], i) => mark('germ', drMark.germ(i % 2), sp, dx, dy));
+    if (p.k === 'scrape') p.els = [mark('scrape', drMark.scrape(), 'l')];
+    if (p.k === 'fever') p.els = [mark('cheek', '', 'c'), mark('sweat', drMark.drop(), 'h', 3, -2)];
+    if (p.k === 'thorn') p.els = [mark('thorn', drMark.thorn(), 'p', 0, -1)];
+    if (p.k === 'cold') p.els = [mark('drip', drMark.drop(), 'n', 0, 2)];
+    if (p.k === 'tummy') p.els = [mark('rumble', drMark.rumble(), 'b')];
+  }
+  function pickTroubles(){
+    const s = S(); if (inStage < s.script.length) return s.script[inStage];
+    const n = 1 + Math.floor(Math.random()*s.max) + (s.ask ? 1 : 0), first = rnd(s.must);
+    return [first, ...shuffle(s.pool.filter(k => k !== first))].slice(0, Math.min(n, 3));
+  }
+
+  /* ----- the tool tray ----- */
+  function tray(fresh){
+    trayEl.innerHTML = '';
+    S().tools.forEach(t => {
+      const b = document.createElement('button'); b.className = 'dr-tool' + (fresh && !STAGES[stage - 1]?.tools.includes(t) && stage ? ' new' : ''); b.dataset.tool = t; b.setAttribute('aria-label', TOOL_NAME[t]); b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = drTool[t](); tap(b, () => choose(t), {bump:false, throttle:150}); trayEl.appendChild(b);
+    });
+    root.dataset.stage = stage + 1;
+  }
+  function choose(t){
+    if (mode === 'map' || mode === 'off') return;
+    tool = tool === t ? null : t; FX.pop();
+    $$('.dr-tool', trayEl).forEach(b => { const on = b.dataset.tool === tool; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.classList.remove('hint'); });
+    trayEl.classList.remove('look');
+  }
+
+  /* ----- a patient from start to finish ----- */
+  function start(intro){
+    seq++; chain++; mode = 'intro'; misses = 0; heard = false; tool = null; unLater(nudgeT);
+    [palEl, xrayEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); xrayEl.hidden = true;
+    const all = Object.keys(PAT); pat = rnd(all.filter(a => !lastPats.includes(a))) || rnd(all); lastPats = [...lastPats.slice(-4), pat];
+    picEl.innerHTML = animalPic(pat); palEl.setAttribute('aria-label', who(pat).n); palEl.className = 'dr-pal sad';
+    marksEl.innerHTML = ''; moodEl.innerHTML = drMark.face(false); moodEl.className = 'dr-mood'; moodEl.dataset.mood = 'sad';
+    probs = pickTroubles().map(k => ({k, step:0, n:k === 'germs' ? 3 + Math.floor(Math.random()*3) : 0, hits:0, done:false, toy:k === 'tummy' ? rnd(Object.keys(TOYS)) : null}));
+    probs.forEach(lay);
+    $$('.dr-tool', trayEl).forEach(b => b.classList.remove('on', 'hint'));
+    fly(palEl, [{transform:'translateX(-70%)', opacity:0}, {transform:'none', opacity:1}], {duration:520, easing:'ease-out'});
+    later(() => call(who(pat)), 380);
+    const my = seq, lines = [...(intro || []), SICK(pat), line(probs[0])];
+    later(() => { if (my === seq) talk(lines, () => { if (my === seq && mode === 'intro') mode = 'treat'; nudge(); }); }, 650);
+    later(() => { if (my === seq && mode === 'intro') mode = 'treat'; }, 900);   // (hands can start while it talks)
+  }
+  function nudge(){ unLater(nudgeT); const my = seq; nudgeT = later(() => { const p = open()[0]; if (my === seq && mode === 'treat' && p){ talk([line(p, true)]); hint(p, true); } }, 15000); }
+  function hint(p, strong){
+    p.els?.forEach(e => e.isConnected && e.animate([{scale:1}, {scale:1.4}, {scale:1}, {scale:1.25}, {scale:1}], {duration:700}));   // (scale, so a germ keeps its wobble)
+    if (strong){ const b = $(`.dr-tool[data-tool="${need(p)}"]`, trayEl); b && b.classList.add('hint'); }
+  }
+  const tapPt = e => { const r = palEl.getBoundingClientRect(); return e && e.clientX != null ? [(e.clientX - r.left)/r.width*32, (e.clientY - r.top)/r.height*32] : PAT[pat].b; };
+  function onPatient(e){
+    if (mode === 'intro') mode = 'treat';
+    if (mode !== 'treat') return;
+    nudge();
+    if (!tool){ retrigger(palEl, 'hop'); call(who(pat)); if (open().length){ trayEl.classList.add('look'); later(() => trayEl.classList.remove('look'), 1600); talk([PICK_TOOL]); } return; }
+    if (tool === 'steth') return listen();
+    const p = open().find(q => need(q) === tool);
+    if (!p) return wrong();
+    misses = 0; $$('.dr-tool.hint', trayEl).forEach(b => b.classList.remove('hint'));
+    treat(p, tapPt(e));
+  }
+  function listen(){
+    beat(); const h = mark('heart', ART.heart, 'b', -2, -3); later(() => h.remove(), 1200);
+    later(() => { const h2 = mark('heart', ART.heart, 'b', 3, -1); later(() => h2.remove(), 1200); }, 700);
+    if (!heard){ heard = true; chain++; say(HEART, 0, 'find'); }
+  }
+  function wrong(){
+    misses++; uhuh(); retrigger(palEl, 'nope');
+    const p = open()[0]; if (!p) return;
+    const b = $(`.dr-tool[data-tool="${tool}"]`, trayEl); b && retrigger(b, 'wig');
+    hint(p, misses >= 2);
+    talk(misses >= 2 ? [NOPE, TRY(need(p))] : [NOPE]);
+  }
+  /* the tool at work, where it's needed */
+  function use(spot, t, ms = 700, dx = 0, dy = 0){ const u = mark('use pop', drTool[t](), spot, dx, dy); later(() => u.remove(), ms); return u; }
+  function treat(p, [tx, ty]){
+    const my = seq;
+    if (p.k === 'germs'){
+      const live = p.els.filter(e => !e.classList.contains('gone'));
+      const g = live.sort((a, b) => { const d = e => { const r = e.getBoundingClientRect(), q = palEl.getBoundingClientRect(); return Math.hypot((r.left + r.width/2 - q.left)/q.width*32 - tx, (r.top + r.height/2 - q.top)/q.height*32 - ty); }; return d(a) - d(b); })[0];
+      g.classList.add('gone'); squish(); const u = document.createElement('span'); u.className = 'dr-mark use pop'; u.innerHTML = drTool.soap(); u.style.cssText = g.style.cssText; marksEl.appendChild(u); later(() => u.remove(), 450);
+      later(() => g.remove(), 320);
+      if (live.length === 1) solved(p);
+      return;
+    }
+    if (p.k === 'scrape'){ use('l', 'bandage', 400); later(() => { if (my !== seq) return; p.els[0].remove(); const b = mark('band on', drMark.band(), 'l'); stick(); retrigger(b, 'on'); solved(p); }, 250); return; }
+    if (p.k === 'fever' && p.step === 0){
+      mode = 'busy'; const t = mark('thermo', drTool.thermo() + '<i></i>', 'm'); tone(400, 900, 1.2, 'triangle', .05);
+      requestAnimationFrame(() => t.style.setProperty('--hot', '62%'));
+      later(() => { if (my !== seq) return; t.remove(); tone(1320, 1320, .25, 'sine', .14); p.step = 1; mode = 'treat'; talk([line(p)]); nudge(); }, 1500);
+      return;
+    }
+    if (p.k === 'fever'){   // three rubs of the ice pack
+      p.hits++; use('h', 'ice', 380); noise(.18, 'highpass', 3500, 2400, .07);
+      p.els[0].style.setProperty('--heat', String(.7*(1 - p.hits/3)));
+      if (p.hits >= 3){ p.els[1].remove(); solved(p); }
+      return;
+    }
+    if (p.k === 'thorn'){
+      p.hits++; use('p', 'tweezers', 300, 3, -3);
+      if (p.hits < 3){ retrigger(p.els[0], 'wig'); tone(1200, 1100, .04, 'square', .05); return; }
+      p.els[0].classList.add('out'); FX.boing ? FX.boing() : tone(300, 900, .2, 'sine', .2); later(() => p.els[0].remove(), 650); solved(p);
+      return;
+    }
+    if (p.k === 'cold'){
+      p.hits++; use('n', 'tissue', 500, 2, 0);
+      if (p.hits === 1){ sneeze(); retrigger(palEl, 'hop'); return; }
+      noise(.2, 'lowpass', 1800, 900, .08); p.els[0].remove(); solved(p);
+      return;
+    }
+    if (p.k === 'tummy' && p.step === 0){
+      mode = 'busy'; const r = palEl.getBoundingClientRect(), q = roomEl.getBoundingClientRect(), [bx, by] = PAT[pat].b;
+      xrayEl.innerHTML = drXrayView(p.toy); xrayEl.style.left = `${r.left - q.left + r.width*bx/32}px`; xrayEl.style.top = `${r.top - q.top + r.height*by/32}px`; xrayEl.hidden = false; retrigger(xrayEl, 'scan');
+      tone(220, 220, 1.4, 'sawtooth', .03, 0, 0, 800);
+      later(() => { if (my !== seq) return; tone(990, 990, .12, 'square', .07); p.step = 1; mode = 'treat'; talk([line(p)]); nudge(); }, 1600);
+      later(() => { if (my === seq) xrayEl.hidden = true; }, 3600);
+      return;
+    }
+    if (p.k === 'tummy'){
+      mode = 'busy'; xrayEl.hidden = true; use('m', 'medicine', 600); gulp();
+      later(() => { if (my !== seq) return; burp(); p.els[0].remove(); const t = mark('toy out', drToy(p.toy), 'm'); later(() => t.remove(), 2600);
+        chain++; say(BURP, 0, 'find'); later(() => { if (my !== seq) return; mode = 'treat'; solved(p); }, 900); }, 700);
+    }
+  }
+  function solved(p){
+    p.done = true; p.step = PROB[p.k].length; tone(660, 990, .14, 'triangle', .1);
+    const next = open()[0];
+    if (next){ later(() => { if (mode === 'treat') talk([line(next)]); }, 500); nudge(); return; }
+    well();
+  }
+  function well(){
+    mode = 'well'; seq++; chain++; hush(); unLater(nudgeT); tool = null; $$('.dr-tool', trayEl).forEach(b => b.classList.remove('on', 'hint'));
+    const my = seq;
+    palEl.classList.remove('sad'); moodEl.innerHTML = drMark.face(true); moodEl.dataset.mood = 'happy'; retrigger(moodEl, 'happy'); retrigger(palEl, 'hop');
+    later(() => { if (my !== seq) return; const len = call(who(pat)), r = palEl.getBoundingClientRect(), sc = screenEl.getBoundingClientRect(); confetti(r.left - sc.left + r.width/2, r.top - sc.top + r.height/3, 22);
+      happy++; inStage++; done.add(stage); const slot = rowEl.children[(happy - 1) % 5]; if (slot){ slot.innerHTML = animalPic(pat); slot.classList.add('got'); retrigger(slot, 'hop'); }
+      later(() => { if (my === seq) step(WELL[(happy - 1) % WELL.length], after); }, clamp(len*1000, 400, 1200)); }, 450);
+  }
+  function after(){
+    fly(palEl, [{transform:'none', opacity:1}, {transform:'translateX(70%)', opacity:0}], {duration:520, easing:'ease-in', fill:'forwards'});
+    const five = happy % 5 === 0, up = inStage >= S().script.length && stage < STAGES.length - 1 && S().script.length, my = seq;
+    const goOn = () => later(() => { if (my !== seq) return; if (up){ stage++; inStage = 0; tray(true); start(S().news ? [S().news] : []); } else start(); }, 600);
+    if (five){ FX.cheer(); [...rowEl.children].forEach((el, i) => later(() => retrigger(el, 'hop'), 90*i)); talk([FIVE], () => { row(); goOn(); }); } else goOn();
+  }
+  function row(){ rowEl.innerHTML = '<span class="ss-slot"></span>'.repeat(5); }
+
+  /* ----- the stage picker: each stage as its tools ----- */
+  function openMap(){
+    if (!mapEl.hidden || mode === 'well') return;
+    seq++; chain++; clearLater(); hush(); mode = 'map'; unLater(nudgeT);
+    mapEl.innerHTML = ''; mapEl.hidden = false;
+    STAGES.forEach((s, i) => {
+      const fresh = i ? s.tools.filter(t => !STAGES[i - 1].tools.includes(t)) : s.tools.slice(1), show = fresh.length ? fresh : ['steth', 'xray', 'medicine'];
+      const b = document.createElement('button'); b.className = 'st-place dr-pick' + (i === stage ? ' here' : ''); b.dataset.stage = i + 1; b.setAttribute('aria-label', 'Patients ' + (i + 1));
+      b.innerHTML = `<span class="dr-pick-tools">${show.map(t => drTool[t]()).join('')}</span><span class="ck-steps">${'<i></i>'.repeat(i + 1)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
+      tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); stage = i; inStage = 0; tray(); start(); }, {bump:false});
+      mapEl.appendChild(b);
+    });
+    say(PICK, 0, 'find');
+  }
+  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; }
+
+  tap(palEl, onPatient, {bump:false, throttle:180});
+  put($('#drStages'), drTool.steth()); tap($('#drStages'), () => { FX.boop(); openMap(); }, {throttle:700});
+  put($('#drReplay'), ART.ear); tap($('#drReplay'), () => { const p = open()[0]; if (pat && p && (mode === 'treat' || mode === 'intro')){ talk([line(p, misses > 0)]); hint(p, false); } }, {throttle:700});
+  document.addEventListener('visibilitychange', () => { const p = open()[0]; if (document.visibilityState === 'visible' && current === 'doctor' && mode === 'treat' && p) later(() => talk([line(p, true)]), 600); });
+
+  return {
+    // (a visit picks up at the same stage with a new patient; the very first starts with a hello)
+    enter(){ closeMap(); if (!started){ row(); started = true; } tray(); const intro = welcomed ? [] : [WELCOME, HELP]; welcomed = true; start(intro); },
+    leave(){ seq++; chain++; mode = 'off'; unLater(nudgeT); closeMap(); xrayEl.hidden = true; [palEl, xrayEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); },
+    lines: () => {
+      const out = new Set([WELCOME, HELP, PICK, PICK_TOOL, NOPE, ASK, HEART, BURP, FIVE, ...WELL, ...STAGES.map(s => s.news).filter(Boolean)]);
+      Object.values(SAY).flat().filter(Boolean).forEach(l => out.add(l)); Object.keys(TOYS).forEach(t => out.add(FOUND(t))); TOOL_ORDER.slice(1).forEach(t => out.add(TRY(t)));
+      Object.keys(PAT).forEach(a => out.add(SICK(a)));
+      return [...out];
+    },
+    jump(i, troubles){ closeMap(); stage = i; inStage = 0; tray(); if (troubles){ STAGES[i] = {...STAGES[i], script:[troubles, ...STAGES[i].script]}; } start(); if (troubles) STAGES[i] = {...STAGES[i], script:STAGES[i].script.slice(1)}; },   // (tests)
+    state: () => ({mode, stage:stage + 1, inStage, happy, pat, tool, misses, done:[...done].map(i => i + 1), map:!mapEl.hidden, xray:!xrayEl.hidden,
+      tools:$$('.dr-tool', trayEl).map(b => b.dataset.tool), hint:$$('.dr-tool.hint', trayEl).map(b => b.dataset.tool),
+      probs:probs.map(p => ({k:p.k, step:p.step, need:p.done ? null : need(p), done:p.done, hits:p.hits, toy:p.toy, germs:p.k === 'germs' ? $$('.dr-mark.germ:not(.gone)', marksEl).length : undefined})),
+      marks:$$('.dr-mark', marksEl).map(e => e.className.replace('dr-mark ', '')), mood:moodEl.dataset.mood, said:open()[0] ? line(open()[0]) : ''})
+  };
+})();
+
 /* ---------- Paint Pals (two players): each kid gets a coloring page; rubbing (or tapping) paints it in its real colors.
    When both pictures are done, the two animals meet, then go up on the gallery shelf and a new pair arrives. ---------- */
 /* a sprite as a coloring page: the outline and eyes show from the start, every other pixel is a pale gray waiting for paint */
@@ -13245,7 +13635,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines()]
   };
 }
@@ -13298,7 +13688,7 @@ window.__toyPhone = { motionGames: () => MotionGames.state(), pic: n => ART[n] |
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,
   voiceMissing: () => voiceLines().filter(l => !(VB.map && VB.map[l.who + '|' + l.s])).map(l => l.who + '|' + l.s),
-  panorama: (k, w=1600) => Promise.resolve().then(() => { const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.round(w * WH / WW); renderScene(cv.getContext('2d'), SCENES[k], 0, 0, w / WW, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); }), dino: () => ({fill:DinoBuddies.fill(), family:DinoBuddies.family()}), snack: () => SnackTime.state(), match: () => MatchUp.state(), matchCall: a => MatchUp.callOf(a), splish: () => SplishSplash.state(), splishCall: a => SplishSplash.callOf(a), hide: () => HideSeek.state(), hideCall: a => HideSeek.callOf(a), tracks: () => Tracks.state(), tracksJump: (i, l) => Tracks.jump(i, l), cookies: () => CookieShop.state(), cookiesJump: i => CookieShop.jump(i), kitchen: () => Kitchen.state(), kitchenJump: i => Kitchen.jump(i), paint: () => PaintPals.state(), fx: () => Object.keys(FX), ringIn: () => maybeRing(true), sound: () => ({state: ctx ? ctx.state : 'none', rebuilds, held: held.length}),
+  panorama: (k, w=1600) => Promise.resolve().then(() => { const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.round(w * WH / WW); renderScene(cv.getContext('2d'), SCENES[k], 0, 0, w / WW, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); }), dino: () => ({fill:DinoBuddies.fill(), family:DinoBuddies.family()}), snack: () => SnackTime.state(), match: () => MatchUp.state(), matchCall: a => MatchUp.callOf(a), splish: () => SplishSplash.state(), splishCall: a => SplishSplash.callOf(a), hide: () => HideSeek.state(), hideCall: a => HideSeek.callOf(a), tracks: () => Tracks.state(), tracksJump: (i, l) => Tracks.jump(i, l), cookies: () => CookieShop.state(), cookiesJump: i => CookieShop.jump(i), kitchen: () => Kitchen.state(), kitchenJump: i => Kitchen.jump(i), doctor: () => Doctor.state(), doctorJump: (i, t) => Doctor.jump(i, t), paint: () => PaintPals.state(), fx: () => Object.keys(FX), ringIn: () => maybeRing(true), sound: () => ({state: ctx ? ctx.state : 'none', rebuilds, held: held.length}),
   pauseSound: () => { if (ctx) Object.defineProperty(ctx, 'state', {configurable:true, get: () => 'interrupted'}); }, photos: () => Photos.list.length, call: () => call && call.state,
   sceneView: (k, x, y, w, h, pw = 800) => { const cv = document.createElement('canvas'); cv.width = pw; cv.height = Math.round(pw*h/w); renderScene(cv.getContext('2d'), SCENES[k], x, y, pw/w, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); },   // (any part of a world, for checking by eye)
   look: () => ({ar:arMode(), following:!!AR.raw && performance.now() - AR.live < 1200 && !AR.flat && arMode(), flat:AR.flat, perm:AR.perm, x:cam.x, y:cam.y, w:vfW/camScale(), h:vfH/camScale(), scene:cam.scene}),
