@@ -7,6 +7,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-47 Animal Doctor speech clarity** (Codex, 2026-12-06, `codex/animal-doctor-voice`). Audited all 43 prompts and their
+  recorded sentences. Replaced seven prompts with plain wording, including “Try another tool.” Children hear heartbeat and
+  sneeze effects. A second miss names the tool directly. Re-recorded the affected lines and added a playback assertion to
+  the Animal Doctor browser test. Family listening remains R-04.
+
 - **R-46 Animal Doctor polish** (Codex, 2026-12-06, `codex/animal-doctor-polish`). The first patient coaches the soap tap
   and the patient tap. The sore paw gets an X-ray and a wrap, and a toy appears after five happy patients. Repeated treatments
   show progress dots, rapid taps place one bandage on a scrape, and a clipboard opens the stage picker. Tests exercise the

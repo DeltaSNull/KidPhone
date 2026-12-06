@@ -12316,14 +12316,14 @@ const Doctor = (() => {
     {tools:['steth', 'soap', 'bandage'], script:[['germs'], ['scrape'], ['germs', 'scrape']], pool:['germs', 'scrape'], must:['germs', 'scrape'], max:2},
     {tools:['steth', 'soap', 'bandage', 'thermo', 'ice'], script:[['fever'], ['fever', 'germs'], ['scrape', 'fever']], pool:['germs', 'scrape', 'fever'], must:['fever'], max:2, news:'New tools! A thermometer and an ice pack!'},
     {tools:['steth', 'soap', 'bandage', 'thermo', 'ice', 'tweezers', 'tissue'], script:[['thorn'], ['cold'], ['thorn', 'germs'], ['cold', 'fever']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold'], must:['thorn', 'cold'], max:2, news:'New tools! Tweezers and tissues!'},
-    {tools:TOOL_ORDER, script:[['paw'], ['paw', 'scrape'], ['cold', 'paw']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], must:['paw'], max:2, news:'New tools! An X-ray and a wrap!'},
+    {tools:TOOL_ORDER, script:[['paw'], ['paw', 'scrape'], ['cold', 'paw']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], must:['paw'], max:2, news:'You have an X-ray machine and a wrap.'},
     {tools:TOOL_ORDER, script:[], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], must:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], max:3, ask:true, news:'Now you are the doctor!'}
   ];
   const SOAP_GUIDE = 'Tap the soap!', PATIENT_GUIDE = 'Now tap your patient!', PICK = 'Which patients today?', PICK_TOOL = 'Pick a tool first!',
-    NOPE = 'Hmm, not that one!', ASK = 'What does it need?', HEART = 'Ba-dum, ba-dum! A happy heart!', FIVE = 'Five happy patients! Hooray!',
+    NOPE = 'Try another tool.', ASK = 'What does it need?', HEART = 'A stethoscope helps you hear the heartbeat.', FIVE = 'You helped five animals. Great work!',
     WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are a super doctor!'],
     SAY = {germs:['Yucky germs! Spray them with soap!'], scrape:['A boo-boo! It needs a bandage!'], fever:['Feeling hot? Use the thermometer!', 'A fever! Cool it with the ice pack!'],
-      thorn:['Ouch, a thorn! Pull it out with the tweezers!'], cold:['Achoo! A runny nose! Get a tissue!'], paw:['A sore paw! Time for an X-ray!', 'The paw needs a wrap!']};
+      thorn:['Ouch, a thorn! Pull it out with the tweezers!'], cold:['Use a tissue to wipe the runny nose.'], paw:['Use the X-ray to check the sore paw.', 'Put a wrap on the sore paw.']};
   const TRY = t => `Try the ${TOOL_NAME[t]}!`;
   const pals = () => SnackTime.places().flatMap(pl => pl.animals);
   const who = a => pals().find(p => p.a === a) || {a, n:a, x:'pop'};
@@ -12455,7 +12455,7 @@ const Doctor = (() => {
     const p = open()[0]; if (!p) return;
     const b = $(`.dr-tool[data-tool="${tool}"]`, trayEl); b && retrigger(b, 'wig');
     hint(p, misses >= 2);
-    talk(misses >= 2 ? [NOPE, TRY(need(p))] : [NOPE]);
+    talk([misses >= 2 ? TRY(need(p)) : NOPE]);
   }
   /* the tool at work, where it's needed */
   function use(spot, t, ms = 700, dx = 0, dy = 0){ const u = mark('use pop', drTool[t](), spot, dx, dy); later(() => u.remove(), ms); return u; }

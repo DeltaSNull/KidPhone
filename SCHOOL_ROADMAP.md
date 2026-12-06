@@ -128,6 +128,10 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   a toy after five patients, tap progress dots, single bandage placement, and a clipboard for the stage picker.
   Recorded prompts and focused browser coverage for the new flow. Family play stays R-04.
 
+- [x] **R-47 — Animal Doctor speech clarity** (Codex, 2026-12-06). Reviewed all 43 prompts and their recorded sentences.
+  Replaced seven unclear prompts, including the miss cue, with plain phrases. Automated transcription and browser playback checks
+  cover the revised recordings.
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.

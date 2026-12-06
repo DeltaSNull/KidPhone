@@ -1,11 +1,11 @@
 /* Animal Doctor, with real taps:
    - it's in the Games menu, eighth, for one player; the first patient guides the soap tap and then the patient tap; three tools at first;
    - a tap with no tool: "Pick a tool first!"; the stethoscope always works (a heartbeat, "Ba-dum, ba-dum! A happy
-     heart!") and is never a miss; a tool that isn't needed: "Hmm, not that one!", then "Try the soap!" and it glows;
+     heart!") and is never a miss; a tool that isn't needed: "Try another tool.", then "Try the soap!" and it glows after another miss;
    - every trouble treated with real taps: germs (one tap of soap each), a scrape (a bandage that stays), a fever (the
      thermometer, "A fever! ...", three rubs of ice), a thorn (three tweezer taps), a runny nose (two tissue taps: Achoo,
      then wiped), a sore paw (an X-ray shows the paw, then a wrap stays on);
-   - all better: the worried face turns happy, "All better! ...", a face in the row; five: "Five happy patients! Hooray!" and a toy surprise; each stage brings its tools ("New tools! ..."), the last asks "What does it need?";
+   - all better: the worried face turns happy, "All better! ...", a face in the row; five: "You helped five animals. Great work!" and a toy surprise; each stage brings its tools ("New tools! ..."), the last asks "What does it need?";
    - a quiet while: the trouble said again and its tool glows; the stage picker (stars on stages done); every control on
      screen, big enough, and nothing a child touches overlapping anything else.
    Portrait (every stage), landscape with Reduce Motion, and short Safari. Run in Chromium, or with --webkit. */
@@ -81,7 +81,7 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
             check((await st()).xray, `${tag}: ${s.pat}: the X-ray shows the paw`);
             await treating();
             check((await st()).probs.find(x => x.k === 'paw').need === 'wrap', 'The next treatment is a wrap');
-            await sayWait('The paw needs a wrap!', n0);
+            await sayWait('Put a wrap on the sore paw.', n0);
           }
           if (p.k === 'paw' && p.step === 1) check((await st()).marks.includes('wrap'), `${tag}: ${s.pat}: the wrap stays on`);
           if (p.k === 'fever' && p.step === 1 && q.hits < 3) {
@@ -137,10 +137,16 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
         await touch('.dr-tool[data-tool="soap"]');
         let n = await log(); await touch('#drPal'); await sayWait('Pick a tool first!', n);
         check(true, `${tag}: a tap with no tool: "Pick a tool first!"`);
-        await page.waitForTimeout(300); n = await log(); await pick('steth'); await touch('#drPal'); await sayWait('Ba-dum, ba-dum! A happy heart!', n);
+        await page.waitForTimeout(300); n = await log(); await pick('steth'); await touch('#drPal'); await sayWait('A stethoscope helps you hear the heartbeat.', n);
         s = await st(); check(s.misses === 0 && s.marks.includes('heart'), `${tag}: the stethoscope: a heartbeat and hearts, never a miss`);
-        await page.waitForTimeout(300); n = await log(); await pick('bandage'); await touch('#drPal'); await sayWait('Hmm, not that one!', n);
-        s = await st(); check(s.misses === 1 && !s.hint.length, `${tag}: the bandage on germs: "Hmm, not that one!"`);
+        await page.waitForTimeout(300); n = await log(); await pick('bandage'); await touch('#drPal'); await sayWait('Try another tool.', n);
+        s = await st(); check(s.misses === 1 && !s.hint.length, `${tag}: the bandage on germs: "Try another tool."`);
+        const feedback = 'Try another tool.';
+        await page.waitForFunction(t => {
+          const toy = window.__toyPhone;
+          return toy.voiceFile(t) && toy.voice().last?.text === t && toy.voice().last.id === 'n';
+        }, feedback, {timeout:5000});
+        check(true, 'The wrong-tool prompt plays its recorded narrator clip');
         await page.waitForTimeout(300); n = await log(); await touch('#drPal'); await sayWait('Try the soap!', n);
         s = await st(); check(s.misses === 2 && s.hint.join() === 'soap', `${tag}: again: "Try the soap!" and the soap glows`);
         await shot('2-hint');
@@ -160,10 +166,10 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
           if (s.happy === 4){ await shot('3-two'); }
           const nb = await log(); await treatAll();
           if ((await st()).happy % 5 === 0){
-            await sayWait('Five happy patients! Hooray!', nb);
+            await sayWait('You helped five animals. Great work!', nb);
             check(await page.locator('#drSurprise').isVisible(), 'A toy pops up on the fifth happy patient');
             await page.waitForFunction(() => document.querySelectorAll('#drRow .ss-slot.got').length === 0, null, {timeout:15000});
-            check(true, `${tag}: five happy patients: "Hooray!" and a fresh row`);
+            check(true, `${tag}: five happy patients: a celebration and a fresh row`);
           }
           if ((await st()).stage === 5 && s.stage === 5) break;
         }
