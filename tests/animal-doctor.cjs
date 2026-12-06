@@ -1,13 +1,11 @@
 /* Animal Doctor, with real taps:
-   - it's in the Games menu, eighth, for one player; it opens with "Welcome to the animal hospital!", "Let's help the
-     animals feel better!", the patient's "Oh no! ... doesn't feel well!" and what's wrong; three tools at first;
+   - it's in the Games menu, eighth, for one player; the first patient guides the soap tap and then the patient tap; three tools at first;
    - a tap with no tool: "Pick a tool first!"; the stethoscope always works (a heartbeat, "Ba-dum, ba-dum! A happy
      heart!") and is never a miss; a tool that isn't needed: "Hmm, not that one!", then "Try the soap!" and it glows;
    - every trouble treated with real taps: germs (one tap of soap each), a scrape (a bandage that stays), a fever (the
      thermometer, "A fever! ...", three rubs of ice), a thorn (three tweezer taps), a runny nose (two tissue taps: Achoo,
-     then wiped), a tummy ache (the X-ray shows what was swallowed and says so, then medicine: "Burp! There it is!");
-   - all better: the worried face turns happy, "All better! ...", a face in the row; five: "Five happy patients!
-     Hooray!"; each stage brings its tools ("New tools! ..."), the last asks "What does it need?";
+     then wiped), a sore paw (an X-ray shows the paw, then a wrap stays on);
+   - all better: the worried face turns happy, "All better! ...", a face in the row; five: "Five happy patients! Hooray!" and a toy surprise; each stage brings its tools ("New tools! ..."), the last asks "What does it need?";
    - a quiet while: the trouble said again and its tool glows; the stage picker (stars on stages done); every control on
      screen, big enough, and nothing a child touches overlapping anything else.
    Portrait (every stage), landscape with Reduce Motion, and short Safari. Run in Chromium, or with --webkit. */
@@ -79,8 +77,16 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
           if (p.k === 'fever' && p.step === 0){ await treating(); const n = await log(); check((await st()).probs.find(x => x.k === 'fever').step === 1, `${tag}: ${s.pat}: the thermometer: a fever`); await sayWait('A fever! Cool it with the ice pack!', n0); }
           if (p.k === 'thorn' && q.hits < 3) check(!q.done, `${tag}: ${s.pat}: the thorn wiggles (${q.hits} of 3)`);
           if (p.k === 'cold' && q.hits === 1) check(!q.done, `${tag}: ${s.pat}: Achoo! (the tissue, once)`);
-          if (p.k === 'tummy' && p.step === 0){ check((await st()).xray, `${tag}: ${s.pat}: the X-ray shows the tummy`); await treating(); await sayWait(`A ${{ball:'ball', duck:'rubber duck', key:'key', sock:'sock', block:'block'}[p.toy]} in the tummy! Medicine will help!`, n0); }
-          if (p.k === 'tummy' && p.step === 1){ await sayWait('Burp! There it is!', n0); check((await st()).marks.includes('toy out'), `${tag}: ${s.pat}: medicine, and it burps out the ${p.toy}`); }
+          if (p.k === 'paw' && p.step === 0){
+            check((await st()).xray, `${tag}: ${s.pat}: the X-ray shows the paw`);
+            await treating();
+            check((await st()).probs.find(x => x.k === 'paw').need === 'wrap', 'The next treatment is a wrap');
+            await sayWait('The paw needs a wrap!', n0);
+          }
+          if (p.k === 'paw' && p.step === 1) check((await st()).marks.includes('wrap'), `${tag}: ${s.pat}: the wrap stays on`);
+          if (p.k === 'fever' && p.step === 1 && q.hits < 3) {
+            check(await page.locator('#drProgress .filled').count() === q.hits, `${tag}: one progress dot lights for each ice pack tap`);
+          }
         }
         await page.waitForFunction(h => window.__toyPhone.doctor().happy === h + 1, h0, {timeout:15000});
         const s = await st(); check(s.mood === 'happy', `${tag}: ${s.pat} is all better: the happy face`);
@@ -110,15 +116,25 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();
       await page.touchscreen.tap(cb.x + cb.width/2, cb.y + cb.height/2);
       await page.waitForFunction(() => !document.querySelector('#doctor').hidden);
-      await sayWait('Welcome to the animal hospital!', n0); await sayWait("Let's help the animals feel better!", n0);
+      check((await page.locator('#drGuide').textContent({timeout:2500})).trim() === 'Tap the soap!', 'The first patient immediately shows the soap instruction');
+      check(await page.locator('.dr-tool[data-tool="soap"].guide').count() === 1, 'The soap is highlighted');
+      check(await page.locator('#drStages img').getAttribute('src') !== await page.locator('.dr-tool[data-tool="steth"] img').getAttribute('src'), 'The picker and the stethoscope have distinct pictures');
       let s = await st();
       check(s.stage === 1 && s.tools.join() === 'steth,soap,bandage' && s.probs.length === 1 && s.probs[0].k === 'germs' && s.mood === 'sad',
         `${tag}: the first patient (${s.pat}) has germs and a worried face; three tools ${JSON.stringify(s.tools)}`);
-      await sayWait('Yucky germs! Spray them with soap!', n0); await treating();
+      await sayWait('Tap the soap!', n0); await treating();
+      const beforePatientCue = await log();
+      await pick('soap');
+      check((await page.locator('#drGuide').textContent()).trim() === 'Now tap your patient!' &&
+        await page.locator('#drPal.guide').count() === 1, 'Picking soap points to the patient');
+      await sayWait('Now tap your patient!', beforePatientCue);
+      await tapPal();
+      check(await page.locator('#drGuide').isHidden(), 'The coach clears after the first successful treatment tap');
       await shot('1-germs'); await fits('the first patient');
 
       if (full){
         // 2. no tool, the stethoscope, the wrong tool
+        await touch('.dr-tool[data-tool="soap"]');
         let n = await log(); await touch('#drPal'); await sayWait('Pick a tool first!', n);
         check(true, `${tag}: a tap with no tool: "Pick a tool first!"`);
         await page.waitForTimeout(300); n = await log(); await pick('steth'); await touch('#drPal'); await sayWait('Ba-dum, ba-dum! A happy heart!', n);
@@ -143,10 +159,15 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
           s.probs.forEach(p => seen.add(p.k));
           if (s.happy === 4){ await shot('3-two'); }
           const nb = await log(); await treatAll();
-          if ((await st()).happy % 5 === 0){ await sayWait('Five happy patients! Hooray!', nb); await page.waitForFunction(() => document.querySelectorAll('#drRow .ss-slot.got').length === 0, null, {timeout:15000}); check(true, `${tag}: five happy patients: "Hooray!" and a fresh row`); }
+          if ((await st()).happy % 5 === 0){
+            await sayWait('Five happy patients! Hooray!', nb);
+            check(await page.locator('#drSurprise').isVisible(), 'A toy pops up on the fifth happy patient');
+            await page.waitForFunction(() => document.querySelectorAll('#drRow .ss-slot.got').length === 0, null, {timeout:15000});
+            check(true, `${tag}: five happy patients: "Hooray!" and a fresh row`);
+          }
           if ((await st()).stage === 5 && s.stage === 5) break;
         }
-        check(['germs', 'scrape', 'fever', 'thorn', 'cold', 'tummy'].every(k => seen.has(k)), `${tag}: every kind of trouble came and was treated ${JSON.stringify([...seen])}`);
+        check(['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'].every(k => seen.has(k)), `${tag}: every kind of trouble came and was treated ${JSON.stringify([...seen])}`);
 
         // 4. a quiet while: the trouble again, and its tool glows
         n = await log(); await page.evaluate(() => window.__toyPhone.doctorJump(1, ['scrape'])); await sayWait('A boo-boo! It needs a bandage!', n);   // (counted from the end of the words)
@@ -159,9 +180,23 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
         await sayWait('Which patients today?', n); await shot('4-picker');
         await touch('#drMap .dr-pick[data-stage="3"]'); s = await st();
         check(!s.map && s.stage === 3 && s.tools.length === 7, `${tag}: picking the third starts it, with its seven tools`);
+
+        // A second patient tap can land inside the bandage animation. It must never place a second bandage.
+        await page.evaluate(() => window.__toyPhone.doctorJump(0, ['scrape', 'germs']));
+        await treating();
+        await pick('bandage');
+        await page.evaluate(async () => {
+          const patient = document.querySelector('#drPal');
+          const tap = () => patient.dispatchEvent(new PointerEvent('pointerdown', {pointerType:'touch', bubbles:true, cancelable:true}));
+          tap();
+          await new Promise(resolve => setTimeout(resolve, 190));
+          tap();
+        });
+        await page.waitForTimeout(500);
+        check(await page.locator('#drPal .dr-mark.band.on').count() === 1, 'Two quick taps place only one bandage on a patient with two symptoms');
       } else {
         // the fullest tray laid out, and three troubles treated
-        await page.evaluate(() => window.__toyPhone.doctorJump(3, ['fever', 'thorn', 'tummy'])); await treating(20000);
+        await page.evaluate(() => window.__toyPhone.doctorJump(3, ['fever', 'thorn', 'paw'])); await treating(20000);
         await fits('the full tray'); await shot('1-full');
         await treatAll();
         await page.evaluate(() => window.__toyPhone.doctorJump(2, ['cold', 'germs', 'scrape'])); await treating(20000);

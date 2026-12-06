@@ -124,6 +124,10 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   navigation, smoke, webkit and motion-games know the fourteenth card. Whether the X-ray and the burp land, and whether
   the last stage is too much, is for the family (R-04).**
 
+- [x] **R-46 — Animal Doctor polish** (Codex, 2026-12-06): first-patient tool and animal cues, a sore-paw X-ray and wrap,
+  a toy after five patients, tap progress dots, single bandage placement, and a clipboard for the stage picker.
+  Recorded prompts and focused browser coverage for the new flow. Family play stays R-04.
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.

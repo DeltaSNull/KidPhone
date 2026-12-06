@@ -1127,11 +1127,12 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .dr-mark.thorn{width:11%; aspect-ratio:1} .dr-mark.thorn.wig{animation:wig .25s} .dr-mark.thorn.out{animation:dr-fly .6s ease-in forwards}
 .dr-mark.cheek{width:13%; aspect-ratio:3/2; border-radius:50%; background:#FF4A5A; opacity:var(--heat, .7); filter:blur(1px); transition:opacity .4s}
 .dr-mark.sweat{width:6%; aspect-ratio:2/3; animation:dr-drip 1.6s ease-in infinite} .dr-mark.drip{width:6%; aspect-ratio:2/3; animation:dr-drip 1.8s ease-in infinite}
-.dr-mark.rumble{width:22%; aspect-ratio:2; animation:wig .5s infinite}
+.dr-mark.sore{width:14%; aspect-ratio:1} .dr-mark.wrap{width:19%; aspect-ratio:1; rotate:-12deg}
 .dr-mark.use{width:26%; aspect-ratio:1; z-index:3} .dr-mark.use.pop{animation:hop .3s}
 .dr-mark.thermo{width:30%; aspect-ratio:3; rotate:-28deg; z-index:3; translate:-90% -50%}
 .dr-mark.thermo i{position:absolute; left:20%; top:38%; height:24%; width:var(--hot, 0%); background:#E8384A; transition:width 1.2s linear; max-width:62%}
-.dr-mark.toy{width:20%; aspect-ratio:1; z-index:3} .dr-mark.toy.out{animation:dr-burp 1s cubic-bezier(.3,1.4,.6,1) forwards}
+.dr-surprise{position:absolute; z-index:3; left:15%; bottom:14%; width:min(16cqw, 22cqh); aspect-ratio:1; pointer-events:none; animation:hop .6s}
+.dr-surprise .px{width:100%; height:100%}
 .dr-mark.heart{width:12%; aspect-ratio:1; animation:dr-rise 1.1s ease-out forwards}
 .dr-mood{position:absolute; right:-6%; top:-4%; width:26%; aspect-ratio:1; z-index:2; pointer-events:none; display:grid; place-items:center; background:#FFFDF6; border:3px solid #5A4A3E; border-radius:50%; box-shadow:0 3px 0 #3B2B2038}
 .dr-mood .px{width:76%; height:76%}
@@ -1147,6 +1148,14 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .dr-tool.hint{--fr:var(--f-sun); animation:ct-pulse 1s ease-in-out 3} .dr-tool.wig{animation:wig .4s}
 .dr-tool.new{animation:hop .5s 3}
 .dr-tray.look{background:#FFF3B0; box-shadow:0 0 0 4px #FFE45C}
+.dr-tool.guide,.dr-pal.guide{outline:3px solid #DA9814; outline-offset:2px}
+.dr-pal.guide{border-radius:24%}
+.dr-guide,.dr-progress{position:absolute; left:50%; bottom:2%; translate:-50% 0; z-index:4; pointer-events:none; white-space:nowrap; background:#FFFDF6; border:2px solid #3A5568; border-radius:16px; color:#3A2E3E}
+.dr-guide{padding:3px 9px; font-size:clamp(12px, 3.8vw, 17px); line-height:1.15}
+.dr-progress{display:flex; align-items:center; gap:7px; padding:4px 8px}
+.dr-progress i{width:12px; height:12px; border:2px solid #3A5568; border-radius:50%; background:#FFFDF6}
+.dr-progress i.filled{background:#5CBCC9; border-color:#285D78}
+.dr-progress[hidden]{display:none}
 .st-map.dr-map{grid-template-columns:repeat(2, minmax(0, 1fr))}
 @media (orientation:landscape){ .st-map.dr-map{grid-template-columns:repeat(5, minmax(0, 1fr)); padding:12px 12px 10px 84px} }
 .st-place.dr-pick{flex-direction:column; align-items:center; justify-content:center; gap:6%; padding:0; background-color:#FFFDF6}
@@ -1159,7 +1168,6 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 @keyframes dr-drip{0%{transform:none; opacity:0}20%{opacity:1}100%{transform:translateY(140%); opacity:0}}
 @keyframes dr-shiver{0%,100%{transform:none}48%{transform:none}50%{transform:translateX(-1.2%)}52%{transform:translateX(1.2%)}54%{transform:none}}
 @keyframes dr-fly{to{transform:translate(-160%, -240%) rotate(-200deg); opacity:0}}
-@keyframes dr-burp{0%{transform:scale(.4)}40%{transform:translate(-120%, -160%) scale(1.15)}100%{transform:translate(-210%, 120%) scale(1)}}
 @keyframes dr-rise{from{transform:none; opacity:1}to{transform:translateY(-220%) scale(1.3); opacity:0}}
 @keyframes dr-scan{from{top:0}to{top:92%}}
 
@@ -1974,6 +1982,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
           <div class="dr-table"></div>
           <button class="dr-pal" id="drPal" aria-label="Patient"><span class="dr-pic"></span><span class="dr-marks"></span><span class="dr-mood" id="drMood"></span></button>
           <span class="dr-xray" id="drXray" hidden></span>
+          <span class="dr-surprise" id="drSurprise" aria-hidden="true" hidden></span>
+          <span class="dr-guide" id="drGuide" role="status" hidden></span>
+          <span class="dr-progress" id="drProgress" role="img" hidden></span>
         </div>
         <div class="dr-tray" id="drTray" aria-label="Doctor's tools"></div>
         <div class="st-map dr-map" id="drMap" hidden role="group" aria-label="Which patients"></div>
@@ -10010,26 +10021,30 @@ Object.assign(AK_DISH, {
 });
 const akDish = (kind, top = 0) => akArt('dish' + kind + top, 40, 40, P => AK_DISH[kind][0](P, top), {...AK_DPAL, ...AK_DISH[kind][1]});
 
-/* ---------- Animal Doctor pictures: the nine tools, what's wrong (germs, a scrape, a thorn, sweat, a drip, a rumble), the
-   bandage once it's on, five swallowed toys and the X-ray view of one, the worried and happy faces, the hospital sign ---------- */
+/* ---------- Animal Doctor pictures: clinic tools, symptoms, a paw X-ray, and surprise toys ---------- */
 const drArt = (key, w, h, draw, pal, k = 4) => akArt('dr' + key, w, h, draw, pal, k);
 const DR_INK = '#3A2E3E';
-const DR_TOY = {   // drawn with letters a (main), b (second), c (shine) so the X-ray can draw them in bone white
+const DR_TOY = {
   ball:P => { P.ell(8, 8, 6.5, 6.5, 'a'); P.rect(1, 7, 14, 2, 'b'); P.ell(8, 8, 2, 2, 'b'); P.set(5, 4, 'c').set(6, 4, 'c'); },
   duck:P => { P.ell(9, 10, 6, 4.5, 'a'); P.ell(6, 5.5, 3.5, 3.5, 'a'); P.rect(1, 5, 3, 2, 'b'); P.set(6, 4, 'k'); P.set(12, 8, 'c'); },
-  key:P => { P.ell(4.5, 8, 3.5, 3.5, 'a'); P.ell(4.5, 8, 1.4, 1.4, '.'); P.rect(7, 7, 8, 2, 'a'); P.rect(11, 9, 2, 3, 'a').rect(14, 9, 1, 2, 'a'); P.set(3, 6, 'c'); },
-  sock:P => { P.poly([[5, 1], [11, 1], [11, 10], [14, 12], [13, 15], [6, 14], [5, 11]], 'a'); P.rect(5, 1, 6, 2, 'b'); P.rect(5, 6, 6, 2, 'b'); P.set(7, 4, 'c'); },
   block:P => { P.rect(2, 2, 12, 12, 'a'); P.rect(6, 5, 4, 1, 'b').rect(6, 5, 1, 6, 'b').rect(9, 5, 1, 6, 'b').rect(6, 8, 4, 1, 'b'); P.set(3, 3, 'c'); }
 };
-const DR_TOY_PAL = {ball:{a:'#E8384A', b:'#FFFFFF', c:'#FFC2CA'}, duck:{a:'#FFD23F', b:'#FF8A30', c:'#FFF2A0', k:'#2A2A2A'}, key:{a:'#E8B030', b:'#B8801A', c:'#FFF0A0'},
-  sock:{a:'#4FA3E6', b:'#FFFFFF', c:'#B6E2FA'}, block:{a:'#7CC96B', b:'#FFFFFF', c:'#C6F0AE'}};
+const DR_TOY_PAL = {ball:{a:'#E8384A', b:'#FFFFFF', c:'#FFC2CA'}, duck:{a:'#FFD23F', b:'#FF8A30', c:'#FFF2A0', k:'#2A2A2A'},
+  block:{a:'#7CC96B', b:'#FFFFFF', c:'#C6F0AE'}};
 const drToy = t => drArt('toy' + t, 16, 16, P => { DR_TOY[t](P); P.outline('o'); }, {...DR_TOY_PAL[t], o:DR_INK});
-const drXrayView = t => drArt('xray' + t, 40, 32, P => {
-  P.rect(0, 0, 40, 32, 'k'); P.rect(19, 1, 2, 30, 'w');   // the spine
-  for (let i = 0; i < 4; i++){ const y = 4 + i*4; P.tube(19, y, 11, y - 1, 6, y + 4, .8, .7, 'w'); P.tube(21, y, 29, y - 1, 34, y + 4, .8, .7, 'w'); }   // ribs
-  P.tube(10, 28, 15, 24, 19, 26, 1, 1, 'w'); P.tube(30, 28, 25, 24, 21, 26, 1, 1, 'w');   // hips
-  const T = new Pix(16, 16); DR_TOY[t](T); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (T.get(x, y) && T.get(x, y) !== code('k')) P.set(12 + x, 13 + y*.9, 'x');
-}, {k:'#10284A', w:'#9AD8FF', x:'#FFFFFF'}, 5);
+const drXrayView = () => drArt('xraypaw', 40, 32, P => {
+  P.rect(0, 0, 40, 32, 'k').ell(20, 16, 11, 13, 'p');
+  P.rect(17, 4, 2, 12, 'w').rect(21, 4, 2, 12, 'w').ell(20, 17, 4, 3, 'x');
+  [12, 17, 23, 28].forEach(x => {
+    const wrist = 20 + (x - 20) / 3;
+    P.tube(wrist, 16, wrist, 21, x, 25, 1, 1, 'w').ell(x, 26, 1.8, 1.8, 'x');
+  });
+}, {k:'#10284A', p:'#24476D', w:'#9AD8FF', x:'#FFFFFF'}, 5);
+const drClipboard = () => drArt('clipboard', 22, 24, P => {
+  P.rect(4, 4, 14, 18, 'b').rect(6, 6, 10, 14, 'w').rect(8, 2, 6, 5, 'g').rect(9, 1, 4, 2, 'g');
+  [10, 14, 18].forEach(y => { P.set(8, y, 'g').rect(10, y, 4, 1, 'k'); });
+  P.outline('o');
+}, {b:'#CA9364', w:'#FFFDF6', g:'#529D85', k:'#658394', o:DR_INK});
 const drTool = {
   steth:() => drArt('steth', 24, 24, P => { P.tube(6, 3, 5, 10, 12, 13, 1.1, 1.1, 't'); P.tube(18, 3, 19, 10, 12, 13, 1.1, 1.1, 't'); P.tube(12, 13, 11, 17, 15, 19, 1.1, 1.1, 't');
     P.ell(6, 3, 1.6, 1.6, 'k').ell(18, 3, 1.6, 1.6, 'k'); P.ell(17, 20, 3.8, 3.8, 'm'); P.ell(17, 20, 2.2, 2.2, 'M'); P.set(16, 19, 'w'); P.outline('o'); }, {t:'#4F7FD8', k:'#2A2A2A', m:'#C8D0D8', M:'#8A96A4', w:'#FFFFFF', o:DR_INK}),
@@ -10045,8 +10060,10 @@ const drTool = {
     P.outline('o'); }, {b:'#FFB0C8', B:'#E07898', k:'#A84870', w:'#FFFFFF', d:'#FFFFFF', o:DR_INK}),
   xray:() => drArt('xrayicon', 24, 24, P => { P.rect(2, 2, 20, 20, 'g'); P.rect(4, 4, 16, 16, 'k'); P.rect(11, 6, 2, 12, 'w'); P.ell(10, 6, 2, 1.6, 'w').ell(14, 6, 2, 1.6, 'w').ell(10, 18, 2, 1.6, 'w').ell(14, 18, 2, 1.6, 'w');
     P.outline('o'); }, {g:'#C8D0D8', k:'#10284A', w:'#9AD8FF', o:DR_INK}),
-  medicine:() => drArt('medicine', 26, 26, P => { P.rect(3, 9, 11, 15, 'r'); P.shade('r', 'R', 0, 1); P.rect(4, 5, 9, 4, 'w'); P.rect(5, 13, 7, 7, 'w'); P.rect(8, 14, 1, 5, 'x').rect(6, 16, 5, 1, 'x');
-    P.ell(20, 20, 4, 2.6, 's'); P.tube(17, 19, 15, 14, 18, 8, .8, .8, 's'); P.ell(20, 19.6, 2.6, 1.4, 'p'); P.outline('o'); }, {r:'#F2A040', R:'#C8782A', w:'#FFFFFF', x:'#E8384A', s:'#C8D0D8', p:'#E8689A', o:DR_INK})
+  wrap:() => drArt('wrap', 24, 22, P => {
+    P.rect(3, 7, 12, 12, 'b').ell(14, 13, 6, 6, 'l').ell(14, 13, 2.5, 2.5, 'd');
+    P.rect(4, 8, 6, 2, 'l').rect(4, 17, 6, 1, 'd').outline('o');
+  }, {b:'#9DD7BB', l:'#DAF1DF', d:'#569C82', o:DR_INK})
 };
 const drMark = {
   germ:v => drArt('germ' + v, 16, 16, P => { P.ell(8, 8.5, 5.5, 5.5, 'g'); [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => { const a = i*Math.PI/4; P.ell(8 + 6.4*Math.cos(a), 8.5 + 6.4*Math.sin(a), 1.4, 1.4, 'g'); }); P.shade('g', 'G', 'l', 1);
@@ -10056,7 +10073,12 @@ const drMark = {
     {s:'#F4C69A', p:'#FFF4E6', d:'#D89A6A', o:DR_INK}),
   thorn:() => drArt('thorn', 12, 12, P => { P.poly([[1, 11], [4, 9], [11, 1], [6, 10], [3, 12]], 't'); P.outline('o'); }, {t:'#8A5A2E', o:DR_INK}),
   drop:() => drArt('drop', 8, 12, P => { P.ell(4, 8, 3, 3, 'b'); P.poly([[1.4, 7.5], [6.6, 7.5], [4, 1]], 'b'); P.set(3, 7, 'w'); P.outline('o'); }, {b:'#9AD8FF', w:'#FFFFFF', o:'#4F7FD8'}),
-  rumble:() => drArt('rumble', 24, 12, P => { for (const y of [3, 8]){ let x = 1; while (x < 22){ P.line(x, y, x + 2, y - 2, 'k'); P.line(x + 2, y - 2, x + 4, y, 'k'); x += 4; } } }, {k:'#5A4A6E'}),
+  sore:() => drArt('sorepaw', 16, 16, P => {
+    P.ell(8, 8, 5, 5, 'p').line(6, 4, 9, 7, 'r').line(9, 7, 6, 9, 'r').line(6, 9, 10, 12, 'r');
+  }, {p:'#FFAA8B', r:'#B94545'}),
+  wrap:() => drArt('pawwrap', 20, 16, P => {
+    P.ell(10, 8, 8, 6, 'b').line(4, 6, 15, 9, 'l').line(5, 10, 13, 12, 'd').outline('o');
+  }, {b:'#9DD7BB', l:'#DAF1DF', d:'#569C82', o:DR_INK}),
   face:happy => drArt('face' + happy, 16, 16, P => { P.ell(8, 8, 7, 7, 'y'); P.shade('y', 'Y', 'l', 1); P.rect(5, 6, 1, 2, 'k').rect(10, 6, 1, 2, 'k');
     if (happy){ P.line(5, 10, 7, 12, 'k').line(7, 12, 9, 12, 'k').line(9, 12, 11, 10, 'k'); P.set(4, 9, 'p').set(12, 9, 'p'); }
     else { P.line(5, 12, 7, 10, 'k').line(7, 10, 9, 10, 'k').line(9, 10, 11, 12, 'k'); P.rect(11, 8, 1, 2, 'b'); }
@@ -12269,17 +12291,8 @@ const Kitchen = (() => {
   };
 })();
 
-/* ---------- Animal Doctor (one player): sick animals come to the hospital; pick the right tool to make each one feel better.
-   What's wrong shows on the animal (germs, a scrape, red cheeks and sweat, a thorn in a paw, a runny nose, a rumbling
-   tummy) and the narrator says it. Pick a tool from the tray, then tap the animal (anywhere: the tool goes where it's
-   needed). Germs: soap, tap each germ away; a scrape: a bandage (it stays on); a fever: the thermometer first ("A
-   fever!"), then rub the ice pack on until the cheeks cool; a thorn: tweezers, three wiggles and out; a runny nose: two
-   taps of tissue (Achoo!); a tummy ache: the X-ray shows what was swallowed, then medicine, and the animal burps it out.
-   The stethoscope always works: a heartbeat and hearts. A tool that isn't needed: "Hmm, not that one!" and what's
-   wrong wiggles; after two, the right tool glows and is named. All better: the worried face turns happy, the animal
-   hops and calls, and takes a place in the row of five. Five stages, each bringing new tools ("New tools! ..."); in the
-   last, two or three things at once and the narrator asks "What does it need?" until a miss. A stage picker; no timer,
-   nothing to lose, nothing saved. */
+/* ---------- Animal Doctor (one player): choose a tool, then tap the patient anywhere.
+   The first patient guides both taps. Later stages add symptoms and tools at the child's pace. ---------- */
 const Doctor = (() => {
   const PAT = {   // where things are on each sprite (0 to 32): m mouth, n nose, h forehead, c cheek, b tummy, l leg, p paw
     bunny:{m:[5, 19], n:[4.5, 17.5], h:[10, 12.5], c:[11, 19], b:[14, 25], l:[24, 24], p:[10, 30]},
@@ -12295,31 +12308,32 @@ const Doctor = (() => {
     hippo:{m:[6, 22], n:[3, 17], h:[12, 9], c:[12, 18], b:[22, 19], l:[26, 25], p:[20, 30]},
     fox:{m:[4, 19], n:[1, 17], h:[9, 12], c:[8, 19], b:[20, 18], l:[24, 24], p:[15, 30]}
   };
-  const TOOL_ORDER = ['steth', 'soap', 'bandage', 'thermo', 'ice', 'tweezers', 'tissue', 'xray', 'medicine'];
-  const TOOL_NAME = {steth:'stethoscope', soap:'soap', bandage:'bandage', thermo:'thermometer', ice:'ice pack', tweezers:'tweezers', tissue:'tissue', xray:'X-ray', medicine:'medicine'};
-  const PROB = {germs:['soap'], scrape:['bandage'], fever:['thermo', 'ice'], thorn:['tweezers'], cold:['tissue'], tummy:['xray', 'medicine']};   // the tool for each step
+  const TOOL_ORDER = ['steth', 'soap', 'bandage', 'thermo', 'ice', 'tweezers', 'tissue', 'xray', 'wrap'];
+  const TOOL_NAME = {steth:'stethoscope', soap:'soap', bandage:'bandage', thermo:'thermometer', ice:'ice pack', tweezers:'tweezers', tissue:'tissue', xray:'X-ray', wrap:'wrap'};
+  const PROB = {germs:['soap'], scrape:['bandage'], fever:['thermo', 'ice'], thorn:['tweezers'], cold:['tissue'], paw:['xray', 'wrap']};   // the tool for each step
+  const TAPS = {ice:3, tweezers:3, tissue:2};
   const STAGES = [   // tools in the tray; the first patients' troubles in order; then random from pool (always one of must)
     {tools:['steth', 'soap', 'bandage'], script:[['germs'], ['scrape'], ['germs', 'scrape']], pool:['germs', 'scrape'], must:['germs', 'scrape'], max:2},
     {tools:['steth', 'soap', 'bandage', 'thermo', 'ice'], script:[['fever'], ['fever', 'germs'], ['scrape', 'fever']], pool:['germs', 'scrape', 'fever'], must:['fever'], max:2, news:'New tools! A thermometer and an ice pack!'},
     {tools:['steth', 'soap', 'bandage', 'thermo', 'ice', 'tweezers', 'tissue'], script:[['thorn'], ['cold'], ['thorn', 'germs'], ['cold', 'fever']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold'], must:['thorn', 'cold'], max:2, news:'New tools! Tweezers and tissues!'},
-    {tools:TOOL_ORDER, script:[['tummy'], ['tummy', 'scrape'], ['cold', 'tummy']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'tummy'], must:['tummy'], max:2, news:'New tools! An X-ray and medicine!'},
-    {tools:TOOL_ORDER, script:[], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'tummy'], must:['germs', 'scrape', 'fever', 'thorn', 'cold', 'tummy'], max:3, ask:true, news:'Now you are the doctor!'}
+    {tools:TOOL_ORDER, script:[['paw'], ['paw', 'scrape'], ['cold', 'paw']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], must:['paw'], max:2, news:'New tools! An X-ray and a wrap!'},
+    {tools:TOOL_ORDER, script:[], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], must:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], max:3, ask:true, news:'Now you are the doctor!'}
   ];
-  const TOYS = {ball:'ball', duck:'rubber duck', key:'key', sock:'sock', block:'block'};
-  const WELCOME = 'Welcome to the animal hospital!', HELP = "Let's help the animals feel better!", PICK = 'Which patients today?', PICK_TOOL = 'Pick a tool first!',
-    NOPE = 'Hmm, not that one!', ASK = 'What does it need?', HEART = 'Ba-dum, ba-dum! A happy heart!', BURP = 'Burp! There it is!', FIVE = 'Five happy patients! Hooray!',
+  const SOAP_GUIDE = 'Tap the soap!', PATIENT_GUIDE = 'Now tap your patient!', PICK = 'Which patients today?', PICK_TOOL = 'Pick a tool first!',
+    NOPE = 'Hmm, not that one!', ASK = 'What does it need?', HEART = 'Ba-dum, ba-dum! A happy heart!', FIVE = 'Five happy patients! Hooray!',
     WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are a super doctor!'],
     SAY = {germs:['Yucky germs! Spray them with soap!'], scrape:['A boo-boo! It needs a bandage!'], fever:['Feeling hot? Use the thermometer!', 'A fever! Cool it with the ice pack!'],
-      thorn:['Ouch, a thorn! Pull it out with the tweezers!'], cold:['Achoo! A runny nose! Get a tissue!'], tummy:['A tummy ache! Look inside with the X-ray!', null]};
-  const TRY = t => `Try the ${TOOL_NAME[t]}!`, FOUND = toy => `A ${TOYS[toy]} in the tummy! Medicine will help!`;
+      thorn:['Ouch, a thorn! Pull it out with the tweezers!'], cold:['Achoo! A runny nose! Get a tissue!'], paw:['A sore paw! Time for an X-ray!', 'The paw needs a wrap!']};
+  const TRY = t => `Try the ${TOOL_NAME[t]}!`;
   const pals = () => SnackTime.places().flatMap(pl => pl.animals);
   const who = a => pals().find(p => p.a === a) || {a, n:a, x:'pop'};
   const SICK = a => `Oh no! The ${who(a).n} doesn't feel well!`;
   const root = $('#doctor'), palEl = $('#drPal'), picEl = $('.dr-pic', root), marksEl = $('.dr-marks', root), moodEl = $('#drMood'), xrayEl = $('#drXray'), trayEl = $('#drTray'),
-    rowEl = $('#drRow'), mapEl = $('#drMap'), roomEl = $('#drRoom');
+    rowEl = $('#drRow'), mapEl = $('#drMap'), roomEl = $('#drRoom'), guideEl = $('#drGuide'),
+    progressEl = $('#drProgress'), surpriseEl = $('#drSurprise');
   root.style.setProperty('--dr-wall', drWall()); $('.dr-sign', root).innerHTML = drSign();
   let stage = 0, inStage = 0, happy = 0, mode = 'off', seq = 0, chain = 0, tool = null, pat = null, probs = [], misses = 0, nudgeT = 0, lastPats = [], started = false, welcomed = false, done = new Set(),
-    heard = false, shown = new Set([0]);
+    heard = false, guided = false;
   const S = () => STAGES[stage];
   const call = p => (FX[p.x] ? FX[p.x]() : 0) || .5;
   const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };
@@ -12327,8 +12341,6 @@ const Doctor = (() => {
   const squish = () => { tone(1500, 600, .09, 'square', .07); noise(.06, 'highpass', 3000, 2000, .1); };
   const stick = () => { noise(.05, 'lowpass', 2500, 1200, .2); tone(620, 760, .07, 'triangle', .1); };
   const sneeze = () => { noise(.35, 'lowpass', 500, 1400, .1); noise(.14, 'bandpass', 2400, 1300, .32, .38); tone(420, 260, .16, 'sawtooth', .07, .38, 0, 1400); };
-  const burp = () => tone(118, 82, .5, 'sawtooth', .22, 0, 6, 520);
-  const gulp = () => [0, .22].forEach(d => tone(300, 180, .1, 'sine', .2, d));
   function step(text, fn){ const my = seq; let ok = false; const go = () => { if (!ok && my === seq){ ok = true; fn(); } }; say(text, 0, 'find', go); later(go, lineMs(text, 0) + 2500); }
   function talk(lines, fn){ const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
 
@@ -12338,7 +12350,6 @@ const Doctor = (() => {
   const open = () => probs.filter(p => !p.done);
   const need = p => PROB[p.k][p.step];
   function line(p, named){
-    if (p.k === 'tummy' && p.step === 1) return FOUND(p.toy);
     if (p.step === 0 && S().ask && !named) return ASK;
     return SAY[p.k][p.step];
   }
@@ -12348,7 +12359,7 @@ const Doctor = (() => {
     if (p.k === 'fever') p.els = [mark('cheek', '', 'c'), mark('sweat', drMark.drop(), 'h', 3, -2)];
     if (p.k === 'thorn') p.els = [mark('thorn', drMark.thorn(), 'p', 0, -1)];
     if (p.k === 'cold') p.els = [mark('drip', drMark.drop(), 'n', 0, 2)];
-    if (p.k === 'tummy') p.els = [mark('rumble', drMark.rumble(), 'b')];
+    if (p.k === 'paw') p.els = [mark('sore', drMark.sore(), 'p', 0, -2)];
   }
   function pickTroubles(){
     const s = S(); if (inStage < s.script.length) return s.script[inStage];
@@ -12365,32 +12376,60 @@ const Doctor = (() => {
     });
     root.dataset.stage = stage + 1;
   }
+  function setTool(t){
+    tool = t;
+    $$('.dr-tool', trayEl).forEach(b => {
+      const on = b.dataset.tool === tool;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.classList.remove('hint');
+    });
+  }
+  function updateGuide(){
+    const patientNext = guided && tool === 'soap';
+    palEl.classList.toggle('guide', patientNext);
+    $('.dr-tool[data-tool="soap"]', trayEl)?.classList.toggle('guide', guided && !patientNext);
+    guideEl.hidden = !guided;
+    guideEl.textContent = guided ? (patientNext ? PATIENT_GUIDE : SOAP_GUIDE) : '';
+    return guideEl.textContent;
+  }
+  function progress(p){
+    const total = p && TAPS[need(p)];
+    progressEl.hidden = !total;
+    if (!total) return;
+    progressEl.setAttribute('aria-label', `${p.hits} of ${total} taps`);
+    progressEl.innerHTML = '<i class="filled"></i>'.repeat(p.hits) + '<i></i>'.repeat(total - p.hits);
+  }
+  const toolTrouble = () => open().find(p => need(p) === tool);
   function choose(t){
-    if (mode === 'map' || mode === 'off') return;
-    tool = tool === t ? null : t; FX.pop();
-    $$('.dr-tool', trayEl).forEach(b => { const on = b.dataset.tool === tool; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.classList.remove('hint'); });
-    trayEl.classList.remove('look');
+    if (mode === 'map' || mode === 'off' || mode === 'well') return;
+    setTool(tool === t ? null : t); FX.pop(); trayEl.classList.remove('look');
+    progress(toolTrouble());
+    if (guided) talk([updateGuide()]);
   }
 
   /* ----- a patient from start to finish ----- */
-  function start(intro){
-    seq++; chain++; mode = 'intro'; misses = 0; heard = false; tool = null; unLater(nudgeT);
+  function start(intro = [], first = false){
+    seq++; chain++; mode = 'intro'; misses = 0; heard = false; unLater(nudgeT);
+    setTool(null); guided = first; updateGuide(); progress(); surpriseEl.hidden = true;
     [palEl, xrayEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); xrayEl.hidden = true;
     const all = Object.keys(PAT); pat = rnd(all.filter(a => !lastPats.includes(a))) || rnd(all); lastPats = [...lastPats.slice(-4), pat];
     picEl.innerHTML = animalPic(pat); palEl.setAttribute('aria-label', who(pat).n); palEl.className = 'dr-pal sad';
     marksEl.innerHTML = ''; moodEl.innerHTML = drMark.face(false); moodEl.className = 'dr-mood'; moodEl.dataset.mood = 'sad';
-    probs = pickTroubles().map(k => ({k, step:0, n:k === 'germs' ? 3 + Math.floor(Math.random()*3) : 0, hits:0, done:false, toy:k === 'tummy' ? rnd(Object.keys(TOYS)) : null}));
+    probs = pickTroubles().map(k => ({k, step:0, n:k === 'germs' ? 3 + Math.floor(Math.random()*3) : 0, hits:0, done:false}));
     probs.forEach(lay);
-    $$('.dr-tool', trayEl).forEach(b => b.classList.remove('on', 'hint'));
     fly(palEl, [{transform:'translateX(-70%)', opacity:0}, {transform:'none', opacity:1}], {duration:520, easing:'ease-out'});
-    later(() => call(who(pat)), 380);
-    const my = seq, lines = [...(intro || []), SICK(pat), line(probs[0])];
-    later(() => { if (my === seq) talk(lines, () => { if (my === seq && mode === 'intro') mode = 'treat'; nudge(); }); }, 650);
+    const my = seq;
+    if (first){
+      talk([SOAP_GUIDE]); nudge();
+    } else {
+      later(() => { if (my === seq) call(who(pat)); }, 380);
+      const lines = [...intro, SICK(pat), line(probs[0])];
+      later(() => { if (my === seq) talk(lines, () => { if (my === seq && mode === 'intro') mode = 'treat'; nudge(); }); }, 650);
+    }
     later(() => { if (my === seq && mode === 'intro') mode = 'treat'; }, 900);   // (hands can start while it talks)
   }
-  function nudge(){ unLater(nudgeT); const my = seq; nudgeT = later(() => { const p = open()[0]; if (my === seq && mode === 'treat' && p){ talk([line(p, true)]); hint(p, true); } }, 15000); }
+  function nudge(){ unLater(nudgeT); const my = seq; nudgeT = later(() => { const p = open()[0]; if (my === seq && mode === 'treat' && p){ talk([guided ? updateGuide() : line(p, true)]); hint(p, true); } }, 15000); }
   function hint(p, strong){
-    p.els?.forEach(e => e.isConnected && e.animate([{scale:1}, {scale:1.4}, {scale:1}, {scale:1.25}, {scale:1}], {duration:700}));   // (scale, so a germ keeps its wobble)
+    if (!calm()) p.els?.forEach(e => e.isConnected && e.animate([{scale:1}, {scale:1.4}, {scale:1}, {scale:1.25}, {scale:1}], {duration:700}));   // (scale, so a germ keeps its wobble)
     if (strong){ const b = $(`.dr-tool[data-tool="${need(p)}"]`, trayEl); b && b.classList.add('hint'); }
   }
   const tapPt = e => { const r = palEl.getBoundingClientRect(); return e && e.clientX != null ? [(e.clientX - r.left)/r.width*32, (e.clientY - r.top)/r.height*32] : PAT[pat].b; };
@@ -12398,11 +12437,12 @@ const Doctor = (() => {
     if (mode === 'intro') mode = 'treat';
     if (mode !== 'treat') return;
     nudge();
-    if (!tool){ retrigger(palEl, 'hop'); call(who(pat)); if (open().length){ trayEl.classList.add('look'); later(() => trayEl.classList.remove('look'), 1600); talk([PICK_TOOL]); } return; }
+    if (!tool){ retrigger(palEl, 'hop'); call(who(pat)); if (open().length){ trayEl.classList.add('look'); later(() => trayEl.classList.remove('look'), 1600); talk([guided ? SOAP_GUIDE : PICK_TOOL]); } return; }
     if (tool === 'steth') return listen();
-    const p = open().find(q => need(q) === tool);
+    const p = toolTrouble();
     if (!p) return wrong();
     misses = 0; $$('.dr-tool.hint', trayEl).forEach(b => b.classList.remove('hint'));
+    if (guided){ guided = false; updateGuide(); hush(); chain++; }
     treat(p, tapPt(e));
   }
   function listen(){
@@ -12429,53 +12469,68 @@ const Doctor = (() => {
       if (live.length === 1) solved(p);
       return;
     }
-    if (p.k === 'scrape'){ use('l', 'bandage', 400); later(() => { if (my !== seq) return; p.els[0].remove(); const b = mark('band on', drMark.band(), 'l'); stick(); retrigger(b, 'on'); solved(p); }, 250); return; }
+    if (p.k === 'scrape'){
+      mode = 'busy'; use('l', 'bandage', 400);
+      later(() => {
+        if (my !== seq) return;
+        p.els[0].remove(); mark('band on', drMark.band(), 'l'); stick();
+        mode = 'treat'; solved(p);
+      }, 250);
+      return;
+    }
     if (p.k === 'fever' && p.step === 0){
       mode = 'busy'; const t = mark('thermo', drTool.thermo() + '<i></i>', 'm'); tone(400, 900, 1.2, 'triangle', .05);
       requestAnimationFrame(() => t.style.setProperty('--hot', '62%'));
-      later(() => { if (my !== seq) return; t.remove(); tone(1320, 1320, .25, 'sine', .14); p.step = 1; mode = 'treat'; talk([line(p)]); nudge(); }, 1500);
+      later(() => { if (my !== seq) return; t.remove(); tone(1320, 1320, .25, 'sine', .14); p.step = 1; mode = 'treat'; progress(toolTrouble()); talk([line(p)]); nudge(); }, 1500);
       return;
     }
     if (p.k === 'fever'){   // three rubs of the ice pack
-      p.hits++; use('h', 'ice', 380); noise(.18, 'highpass', 3500, 2400, .07);
-      p.els[0].style.setProperty('--heat', String(.7*(1 - p.hits/3)));
-      if (p.hits >= 3){ p.els[1].remove(); solved(p); }
+      p.hits++; progress(p); use('h', 'ice', 380); noise(.18, 'highpass', 3500, 2400, .07);
+      p.els[0].style.setProperty('--heat', String(.7*(1 - p.hits/TAPS.ice)));
+      if (p.hits >= TAPS.ice){ p.els[1].remove(); solved(p); }
       return;
     }
     if (p.k === 'thorn'){
-      p.hits++; use('p', 'tweezers', 300, 3, -3);
-      if (p.hits < 3){ retrigger(p.els[0], 'wig'); tone(1200, 1100, .04, 'square', .05); return; }
+      p.hits++; progress(p); use('p', 'tweezers', 300, 3, -3);
+      if (p.hits < TAPS.tweezers){ retrigger(p.els[0], 'wig'); tone(1200, 1100, .04, 'square', .05); return; }
       p.els[0].classList.add('out'); FX.boing ? FX.boing() : tone(300, 900, .2, 'sine', .2); later(() => p.els[0].remove(), 650); solved(p);
       return;
     }
     if (p.k === 'cold'){
-      p.hits++; use('n', 'tissue', 500, 2, 0);
-      if (p.hits === 1){ sneeze(); retrigger(palEl, 'hop'); return; }
+      p.hits++; progress(p); use('n', 'tissue', 500, 2, 0);
+      if (p.hits < TAPS.tissue){ sneeze(); retrigger(palEl, 'hop'); return; }
       noise(.2, 'lowpass', 1800, 900, .08); p.els[0].remove(); solved(p);
       return;
     }
-    if (p.k === 'tummy' && p.step === 0){
-      mode = 'busy'; const r = palEl.getBoundingClientRect(), q = roomEl.getBoundingClientRect(), [bx, by] = PAT[pat].b;
-      xrayEl.innerHTML = drXrayView(p.toy); xrayEl.style.left = `${r.left - q.left + r.width*bx/32}px`; xrayEl.style.top = `${r.top - q.top + r.height*by/32}px`; xrayEl.hidden = false; retrigger(xrayEl, 'scan');
+    if (p.k === 'paw' && p.step === 0){
+      mode = 'busy'; const r = palEl.getBoundingClientRect(), q = roomEl.getBoundingClientRect();
+      xrayEl.innerHTML = drXrayView(); xrayEl.style.left = `${r.left - q.left + r.width/2}px`;
+      xrayEl.style.top = `${r.top - q.top + r.height*.55}px`; xrayEl.hidden = false; retrigger(xrayEl, 'scan');
       tone(220, 220, 1.4, 'sawtooth', .03, 0, 0, 800);
       later(() => { if (my !== seq) return; tone(990, 990, .12, 'square', .07); p.step = 1; mode = 'treat'; talk([line(p)]); nudge(); }, 1600);
       later(() => { if (my === seq) xrayEl.hidden = true; }, 3600);
       return;
     }
-    if (p.k === 'tummy'){
-      mode = 'busy'; xrayEl.hidden = true; use('m', 'medicine', 600); gulp();
-      later(() => { if (my !== seq) return; burp(); p.els[0].remove(); const t = mark('toy out', drToy(p.toy), 'm'); later(() => t.remove(), 2600);
-        chain++; say(BURP, 0, 'find'); later(() => { if (my !== seq) return; mode = 'treat'; solved(p); }, 900); }, 700);
+    if (p.k === 'paw'){
+      xrayEl.hidden = true; p.els[0].remove(); mark('wrap', drMark.wrap(), 'p', 0, -1); stick(); solved(p);
     }
   }
   function solved(p){
     p.done = true; p.step = PROB[p.k].length; tone(660, 990, .14, 'triangle', .1);
     const next = open()[0];
-    if (next){ later(() => { if (mode === 'treat') talk([line(next)]); }, 500); nudge(); return; }
+    if (next){
+      const my = seq;
+      later(() => {
+        if (my !== seq || mode !== 'treat') return;
+        progress(toolTrouble());
+        talk([line(open()[0])]);
+      }, 500);
+      nudge(); return;
+    }
     well();
   }
   function well(){
-    mode = 'well'; seq++; chain++; hush(); unLater(nudgeT); tool = null; $$('.dr-tool', trayEl).forEach(b => b.classList.remove('on', 'hint'));
+    mode = 'well'; seq++; chain++; hush(); unLater(nudgeT); setTool(null);
     const my = seq;
     palEl.classList.remove('sad'); moodEl.innerHTML = drMark.face(true); moodEl.dataset.mood = 'happy'; retrigger(moodEl, 'happy'); retrigger(palEl, 'hop');
     later(() => { if (my !== seq) return; const len = call(who(pat)), r = palEl.getBoundingClientRect(), sc = screenEl.getBoundingClientRect(); confetti(r.left - sc.left + r.width/2, r.top - sc.top + r.height/3, 22);
@@ -12486,7 +12541,11 @@ const Doctor = (() => {
     fly(palEl, [{transform:'none', opacity:1}, {transform:'translateX(70%)', opacity:0}], {duration:520, easing:'ease-in', fill:'forwards'});
     const five = happy % 5 === 0, up = inStage >= S().script.length && stage < STAGES.length - 1 && S().script.length, my = seq;
     const goOn = () => later(() => { if (my !== seq) return; if (up){ stage++; inStage = 0; tray(true); start(S().news ? [S().news] : []); } else start(); }, 600);
-    if (five){ FX.cheer(); [...rowEl.children].forEach((el, i) => later(() => retrigger(el, 'hop'), 90*i)); talk([FIVE], () => { row(); goOn(); }); } else goOn();
+    if (five){
+      FX.cheer(); [...rowEl.children].forEach((el, i) => later(() => retrigger(el, 'hop'), 90*i));
+      surpriseEl.innerHTML = drToy(rnd(Object.keys(DR_TOY))); surpriseEl.hidden = false;
+      talk([FIVE], () => { row(); goOn(); });
+    } else goOn();
   }
   function row(){ rowEl.innerHTML = '<span class="ss-slot"></span>'.repeat(5); }
 
@@ -12496,7 +12555,7 @@ const Doctor = (() => {
     seq++; chain++; clearLater(); hush(); mode = 'map'; unLater(nudgeT);
     mapEl.innerHTML = ''; mapEl.hidden = false;
     STAGES.forEach((s, i) => {
-      const fresh = i ? s.tools.filter(t => !STAGES[i - 1].tools.includes(t)) : s.tools.slice(1), show = fresh.length ? fresh : ['steth', 'xray', 'medicine'];
+      const fresh = i ? s.tools.filter(t => !STAGES[i - 1].tools.includes(t)) : s.tools.slice(1), show = fresh.length ? fresh : ['steth', 'xray', 'wrap'];
       const b = document.createElement('button'); b.className = 'st-place dr-pick' + (i === stage ? ' here' : ''); b.dataset.stage = i + 1; b.setAttribute('aria-label', 'Patients ' + (i + 1));
       b.innerHTML = `<span class="dr-pick-tools">${show.map(t => drTool[t]()).join('')}</span><span class="ck-steps">${'<i></i>'.repeat(i + 1)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
       tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); stage = i; inStage = 0; tray(); start(); }, {bump:false});
@@ -12507,24 +12566,27 @@ const Doctor = (() => {
   function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; }
 
   tap(palEl, onPatient, {bump:false, throttle:180});
-  put($('#drStages'), drTool.steth()); tap($('#drStages'), () => { FX.boop(); openMap(); }, {throttle:700});
-  put($('#drReplay'), ART.ear); tap($('#drReplay'), () => { const p = open()[0]; if (pat && p && (mode === 'treat' || mode === 'intro')){ talk([line(p, misses > 0)]); hint(p, false); } }, {throttle:700});
-  document.addEventListener('visibilitychange', () => { const p = open()[0]; if (document.visibilityState === 'visible' && current === 'doctor' && mode === 'treat' && p) later(() => talk([line(p, true)]), 600); });
+  put($('#drStages'), drClipboard()); tap($('#drStages'), () => { FX.boop(); openMap(); }, {throttle:700});
+  put($('#drReplay'), ART.ear); tap($('#drReplay'), () => { const p = open()[0]; if (pat && p && (mode === 'treat' || mode === 'intro')){ talk([guided ? updateGuide() : line(p, misses > 0)]); hint(p, false); } }, {throttle:700});
+  document.addEventListener('visibilitychange', () => { const p = open()[0]; if (document.visibilityState === 'visible' && current === 'doctor' && mode === 'treat' && p) later(() => {
+    const next = open()[0];
+    if (mode === 'treat' && next) talk([guided ? updateGuide() : line(next, true)]);
+  }, 600); });
 
   return {
-    // (a visit picks up at the same stage with a new patient; the very first starts with a hello)
-    enter(){ closeMap(); if (!started){ row(); started = true; } tray(); const intro = welcomed ? [] : [WELCOME, HELP]; welcomed = true; start(intro); },
+    // (a visit picks up at the same stage with a new patient; the very first guides the first treatment)
+    enter(){ closeMap(); if (!started){ row(); started = true; } tray(); start([], !welcomed); welcomed = true; },
     leave(){ seq++; chain++; mode = 'off'; unLater(nudgeT); closeMap(); xrayEl.hidden = true; [palEl, xrayEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); },
     lines: () => {
-      const out = new Set([WELCOME, HELP, PICK, PICK_TOOL, NOPE, ASK, HEART, BURP, FIVE, ...WELL, ...STAGES.map(s => s.news).filter(Boolean)]);
-      Object.values(SAY).flat().filter(Boolean).forEach(l => out.add(l)); Object.keys(TOYS).forEach(t => out.add(FOUND(t))); TOOL_ORDER.slice(1).forEach(t => out.add(TRY(t)));
+      const out = new Set([SOAP_GUIDE, PATIENT_GUIDE, PICK, PICK_TOOL, NOPE, ASK, HEART, FIVE, ...WELL, ...STAGES.map(s => s.news).filter(Boolean)]);
+      Object.values(SAY).flat().forEach(l => out.add(l)); TOOL_ORDER.slice(1).forEach(t => out.add(TRY(t)));
       Object.keys(PAT).forEach(a => out.add(SICK(a)));
       return [...out];
     },
     jump(i, troubles){ closeMap(); stage = i; inStage = 0; tray(); if (troubles){ STAGES[i] = {...STAGES[i], script:[troubles, ...STAGES[i].script]}; } start(); if (troubles) STAGES[i] = {...STAGES[i], script:STAGES[i].script.slice(1)}; },   // (tests)
     state: () => ({mode, stage:stage + 1, inStage, happy, pat, tool, misses, done:[...done].map(i => i + 1), map:!mapEl.hidden, xray:!xrayEl.hidden,
       tools:$$('.dr-tool', trayEl).map(b => b.dataset.tool), hint:$$('.dr-tool.hint', trayEl).map(b => b.dataset.tool),
-      probs:probs.map(p => ({k:p.k, step:p.step, need:p.done ? null : need(p), done:p.done, hits:p.hits, toy:p.toy, germs:p.k === 'germs' ? $$('.dr-mark.germ:not(.gone)', marksEl).length : undefined})),
+      probs:probs.map(p => ({k:p.k, step:p.step, need:p.done ? null : need(p), done:p.done, hits:p.hits, germs:p.k === 'germs' ? $$('.dr-mark.germ:not(.gone)', marksEl).length : undefined})),
       marks:$$('.dr-mark', marksEl).map(e => e.className.replace('dr-mark ', '')), mood:moodEl.dataset.mood, said:open()[0] ? line(open()[0]) : ''})
   };
 })();

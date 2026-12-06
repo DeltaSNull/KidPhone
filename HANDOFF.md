@@ -7,6 +7,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-46 Animal Doctor polish** (Codex, 2026-12-06, `codex/animal-doctor-polish`). The first patient coaches the soap tap
+  and the patient tap. The sore paw gets an X-ray and a wrap, and a toy appears after five happy patients. Repeated treatments
+  show progress dots, rapid taps place one bandage on a scrape, and a clipboard opens the stage picker. Tests exercise the
+  guided start, progress, wrap, toy surprise, and rapid taps. Family play remains R-04.
+
 - **R-45 Animal Doctor** (Claude, 2026-12-05, `claude/admiring-mendel-ffweeh`). Its merge also deploys R-44 (24 dishes): the
   last two deploys of main (PR #42 and PR #43 merges) were blocked only by WebKit test instability in CI part 1 (Firefly
   timing, fixed in #43; story-narration's slow-clip timing once; WebKit closing during pages.cjs's second-device camera

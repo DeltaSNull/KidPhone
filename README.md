@@ -99,14 +99,11 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     pumpkin pie, fish stew, veggie noodles, an omelette, pepper pizza). The dish button picks
     any dish (stars on the ones made this visit); the berry speaker says the step again. No timer, nothing to lose,
     nothing saved.
-  - *Animal Doctor* (1 player): sick animals come to the hospital ("Oh no! The bunny doesn't feel well!"); what's wrong
-    shows on the animal and is said aloud. Pick a tool from the tray, then tap the animal: soap for germs (one tap each),
-    a bandage for a boo-boo (it stays on), the thermometer for a fever and then three rubs of the ice pack, tweezers for a
-    thorn (three wiggles), a tissue for a runny nose (Achoo!), and for a tummy ache the X-ray shows what was swallowed,
-    then medicine, and the animal burps it out. The stethoscope always plays a heartbeat. A tool that isn't needed: "Hmm,
-    not that one!"; after two, the right tool glows and is named. All better: the worried face turns happy and the animal
-    joins the row of happy patients. Five stages bring new tools; in the last, two or three troubles at once and the
-    narrator asks "What does it need?". Stage picker, berry speaker; no timer, nothing to lose, nothing saved.
+  - *Animal Doctor* (1 player): pick a tool, then tap anywhere on the animal. The first patient highlights the soap
+    and then the animal, with a spoken prompt for each tap. Care for germs, scrapes, fevers, thorns, runny noses and
+    sore paws. Progress dots count repeated touches with the ice pack, tweezers and tissue. The stethoscope plays a
+    heartbeat, and the X-ray shows a paw before it gets a wrap. After five happy patients, a toy pops up. The clipboard
+    picks a stage and the berry speaker repeats the current clue. Five stages build up to two or three troubles at once.
   - **Getting around, the same everywhere**: every game has a Games button (the four-colored grid, top left, or in the
     tool row of the two-player games, never on a play area) back to the Games menu, as every School game has its
     School button; an arrow steps back one level (Wild Tap's screens, Story Time's shelf); the berry speaker says the
