@@ -56,11 +56,14 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
       // one tap on the patient, then wait until it has landed (the patient takes one tap per 180 ms: a palm-mash counts once)
       const sig = s => JSON.stringify([s.mode, s.probs.map(p => [p.step, p.hits, p.done, p.germs])]);
       const tapPal = async () => {
-        const b = sig(await st()), box = await page.locator('#drPal').boundingBox(), x = box.x + box.width/2, y = box.y + box.height/2, n = await log();
-        await page.touchscreen.tap(x, y);
+        const b = sig(await st()), n = await log(), patient = page.locator('#drPal');
+        // The next patient can still be sliding in. Wait for a stable, hit-testable tap target.
+        await patient.tap({timeout:4000});
         await page.waitForFunction(b => { const s = window.__toyPhone.doctor(); return JSON.stringify([s.mode, s.probs.map(p => [p.step, p.hits, p.done, p.germs])]) !== b; }, b, {timeout:4000}).catch(async () => {
-          const why = await page.evaluate(([x, y, n]) => { const e = document.elementFromPoint(x, y), s = window.__toyPhone.doctor();
-            return {tool:s.tool, misses:s.misses, mode:s.mode, at:e && (e.id || e.className), said:window.__toyPhone.voice().log.slice(n).map(l => typeof l === 'string' ? l : l.text)}; }, [x, y, n]);
+          const why = await page.evaluate(n => {
+            const box = document.querySelector('#drPal').getBoundingClientRect();
+            const e = document.elementFromPoint(box.x + box.width/2, box.y + box.height/2), s = window.__toyPhone.doctor();
+            return {tool:s.tool, misses:s.misses, mode:s.mode, at:e && (e.id || e.className), said:window.__toyPhone.voice().log.slice(n).map(l => typeof l === 'string' ? l : l.text)}; }, n);
           throw new Error(`${tag}: a tap on the patient didn't land (${b}) ${JSON.stringify(why)}`); });
         await page.waitForTimeout(200); };
       // treat everything, the way a child would: the right tool, then taps; checks what each trouble does on the way
