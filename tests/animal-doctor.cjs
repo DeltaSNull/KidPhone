@@ -57,8 +57,14 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
       const pick = async t => { if ((await st()).tool !== t){ await touch(`.dr-tool[data-tool="${t}"]`); await page.waitForFunction(t => window.__toyPhone.doctor().tool === t, t, {timeout:3000}); await page.waitForTimeout(170); } };
       // one tap on the patient, then wait until it has landed (the patient takes one tap per 180 ms: a palm-mash counts once)
       const sig = s => JSON.stringify([s.mode, s.probs.map(p => [p.step, p.hits, p.done, p.germs])]);
-      const tapPal = async () => { const b = sig(await st()); await touch('#drPal'); await page.waitForFunction(b => { const s = window.__toyPhone.doctor(); return JSON.stringify([s.mode, s.probs.map(p => [p.step, p.hits, p.done, p.germs])]) !== b; }, b, {timeout:4000})
-        .catch(() => { throw new Error(`${tag}: a tap on the patient didn't land (${b})`); }); await page.waitForTimeout(200); };
+      const tapPal = async () => {
+        const b = sig(await st()), box = await page.locator('#drPal').boundingBox(), x = box.x + box.width/2, y = box.y + box.height/2, n = await log();
+        await page.touchscreen.tap(x, y);
+        await page.waitForFunction(b => { const s = window.__toyPhone.doctor(); return JSON.stringify([s.mode, s.probs.map(p => [p.step, p.hits, p.done, p.germs])]) !== b; }, b, {timeout:4000}).catch(async () => {
+          const why = await page.evaluate(([x, y, n]) => { const e = document.elementFromPoint(x, y), s = window.__toyPhone.doctor();
+            return {tool:s.tool, misses:s.misses, mode:s.mode, at:e && (e.id || e.className), said:window.__toyPhone.voice().log.slice(n).map(l => typeof l === 'string' ? l : l.text)}; }, [x, y, n]);
+          throw new Error(`${tag}: a tap on the patient didn't land (${b}) ${JSON.stringify(why)}`); });
+        await page.waitForTimeout(200); };
       // treat everything, the way a child would: the right tool, then taps; checks what each trouble does on the way
       const treatAll = async (checks = true) => {
         const n0 = await log(), h0 = (await st()).happy;
