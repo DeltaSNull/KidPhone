@@ -132,6 +132,30 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   Replaced seven unclear prompts, including the miss cue, with plain phrases. Automated transcription and browser playback checks
   cover the revised recordings.
 
+- [x] **R-48 — Weather Wardrobe (Claude, 2026-12-08):** owner: "I like the style of the recent apps. Please create another
+  unique game." Dress-up for the weather, ninth in the Games menu. One of Animal Doctor's twelve animals wants to play
+  outside; the window shows (and the narrator says) the weather; the child taps things in the wardrobe. Raincoat, warm
+  coat, boots and scarf are painted onto the animal's own pixels (shading kept, outline and eyes untouched), so they fit
+  every animal; hats, sunglasses, the umbrella, the kite on its string and the swim ring sit on top at per-animal spots.
+  A card shows what's still needed as grey shapes (question marks in the last stage). A thing that doesn't fit the
+  weather flies on and tumbles off ("A raincoat? Silly!" "It's sunny!"); two misses: "Try the sun hat!" and it glows;
+  fifteen quiet seconds: the weather again and the next thing glows. Dressed: "All ready! Let's go outside!", an outdoor
+  scene for the weather (a swim in the sea, puddle jumping, a snowman built, the kite flying up), a face in the row of
+  five. Stages: sun and rain (two things each, the first friend shows where to tap); snow; wind; "Now you choose!".
+  80 new clips (pocketsphinx 0.40). **New tests/weather-wardrobe.cjs (portrait: every stage and weather, wrong things,
+  the hint, already-on, five, the quiet hint, the picker, and every animal's painted clothes staying inside its outline;
+  landscape with Reduce Motion and short Safari: the full wardrobe, two friends); navigation, smoke, webkit and
+  motion-games know the fifteenth card. Whether "Silly!" lands and whether the question-mark stage is right for him is
+  for the family (R-04).**
+  Then played as a three-year-old would (owner: "pretend you're a child and you're playing it"): taps on the animal,
+  the window and wrong things straight away, a palm-mash across the wardrobe. Fixed what that showed: wrong things no
+  longer block the next taps (a second quick tap and a mash were being dropped, so the hint never came and a mash put
+  nothing on); a tap on the window during the opening words plays the weather and wiggles it instead of cutting the
+  words off; a tap on a grey shape on the card says "Try the sun hat!" and lights it in the wardrobe (question marks:
+  "Look outside!"); outside lasts about three seconds longer and every tap there splashes, puffs snow or swoops the kite;
+  the window's weather is unmistakable (grass and a flower, a puddle, snow lying, a tree bending in the wind, bigger rain,
+  snow and leaves); clearer grey shapes; a bigger window and card; a one-line welcome.
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -264,6 +288,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-08 | R-48 Weather Wardrobe: dress an animal for the weather in the window (sunny, rainy, snowy, windy), clothes painted onto its own pixels, then it plays outside; four stages; 80 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/weather-wardrobe.cjs |
 | 2026-12-05 | R-45 Animal Doctor: treat sick animals with the right tool (germs, scrapes, fevers, thorns, runny noses, a swallowed toy found by X-ray and burped out); five stages; 92 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/animal-doctor.cjs |
 | 2026-12-01 | R-44 Animal Kitchen: twelve more dishes (24 in all), four new foods, four new dish pictures; 35 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |
 | 2026-11-29 | R-43 Animal Kitchen: follow a picture recipe to cook twelve dishes for Snack Time's animals (shelf foods, chop, crack, stir, stove, oven, pan, blender, toppings, serve), counting steps and picture-only steps; 63 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |

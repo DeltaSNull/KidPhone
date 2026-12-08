@@ -103,7 +103,9 @@ const ORDER = ['fruitsalad', 'smoothie', 'grapeshake', 'salad', 'slaw', 'juice',
           await page.waitForFunction(h => window.__toyPhone.kitchen().happy === h, s.happy + 1, {timeout:10000});
           return;
         }
-        await page.waitForFunction(([si, r]) => { const k = window.__toyPhone.kitchen(); return k.recipe !== r || k.si > si; }, [s.si, s.recipe], {timeout:12000});
+        await page.waitForFunction(([si, r]) => { const k = window.__toyPhone.kitchen(); return k.recipe !== r || k.si > si; }, [s.si, s.recipe], {timeout:12000}).catch(async () => {   // (say why, if it ever stalls)
+          const k = await st(), said = await page.evaluate(() => window.__toyPhone.voice().log.slice(-4));
+          throw new Error(`${tag}: ${s.recipe}: step ${s.si} (${s.step}) didn't move on ${JSON.stringify({mode:k.mode, si:k.si, step:k.step, cnt:k.cnt, phase:k.phase, recipe:k.recipe, bits:k.bits, said, errors})}`); });
       };
       const cook = async (by) => {   // a whole dish, from wherever it is
         const s0 = await st(); let guard = 0;

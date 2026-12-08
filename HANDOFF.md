@@ -7,6 +7,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-48 Weather Wardrobe** (Claude, 2026-12-08, `claude/admiring-mendel-ffweeh`). Dress-up for the weather. A child's-eye playtest
+  followed (non-blocking wrong taps, the window and card answer taps, a longer tappable outside, clearer windows). Codex's PR #39
+  (R-41) is still open from November and will need main merged into it.
+
 - **R-47 Animal Doctor speech clarity** (Codex, 2026-12-06, `codex/animal-doctor-voice`). Audited all 43 prompts and their
   recorded sentences. Replaced seven prompts with plain wording, including “Try another tool.” Children hear heartbeat and
   sneeze effects. A second miss names the tool directly. Re-recorded the affected lines and added a playback assertion to
@@ -77,7 +81,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
@@ -114,6 +118,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   refinement, play-refinement, audio-return, phone-game-review, camera-peek and delivery, plus (R-24 to R-29)
   story-narration, accessibility, learning-rounds, audio-mix, stories-together, offline-ready and navigation. Main
   deploys only when all pass. audio-mix is a model of a phone speaker, not a listening test.
+- 2026-12-08: the runner's Ubuntu package mirror timed out on every package, so `playwright install --with-deps webkit`
+  took 51 minutes and longer and the WebKit jobs hit their limits before any test ran. Each job now sets apt's timeout to
+  8 s before installing a browser (`99-quick-mirror`), so it moves on to the next mirror quickly.
 - The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
   1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
@@ -136,6 +143,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   gradual extraction).
 
 ## History (newest first)
+
+- 2026-12-08 R-48 Weather Wardrobe (Claude, owner: "another unique game" in the style of the recent apps). `Wardrobe` module after `Doctor`; `#wardrobe` section; pictures before the Firefly art: `wwItem[it]()` (ten things), `wwCloud`, `wwPuddle`, `wwSnowman`, `wwBall`, `wwRingOn` (the swim ring as worn), `wwWall`. `WW_SPOT[animal]` = nk neck, h forehead, e eye (`front` for two eyes), b tummy, p paw, cr coat radii. `wwDressed(a, worn)` paints raincoat/coat/boots/scarf onto the sprite's own pixels (`wwBase`): luminance picks the coat's dark/mid/light, pixels darker than 0.2 (outline, eyes) stay; `wwTop(a)` finds the head top for hats. `WW_OVER` items are overlays (`overlay(it)`). `STAGES[i]` = items in the wardrobe, `need[weather]`, scripted `order`, `secret` (question marks). Hooks `__toyPhone.wardrobe()`, `wardrobeJump(stage, weather)`, `wardrobeDress(a, items)`, `wardrobeLook(a, items)`, `wardrobeAnimals()`. 80 new clips. Tests: weather-wardrobe (new; CI part 1), navigation, smoke/webkit/motion-games (fifteen cards).
 
 - 2026-12-05 R-45 Animal Doctor (Claude, owner: "another 5 star award winning app"). `Doctor` module after `Kitchen`; `#doctor` section; pictures before the Firefly art: `drTool[t]()` (nine tools), `drMark` (germ, scrape, band, thorn, drop, rumble, face), `DR_TOY` drawn with letters a/b/c so `drXrayView(toy)` can redraw them in bone white, `drSign`, `drWall`. `PAT[animal]` = where the mouth, nose, forehead, cheek, tummy, leg and paw are on each 32x32 sprite (twelve patients). `PROB[k]` = the tool for each step; `STAGES[i]` = tools, scripted first patients, then random from `pool` with one of `must`; `ask` (last stage) says "What does it need?" until a miss. A tool goes where it's needed wherever the patient is tapped; the patient takes one tap per 180 ms. Hooks `__toyPhone.doctor()`, `doctorJump(stage, troubles)`. 92 new clips. Tests: animal-doctor (new; CI part 1), navigation, smoke/webkit/motion-games (fourteen cards).
 
