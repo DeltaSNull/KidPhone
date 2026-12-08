@@ -7,7 +7,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
-- **R-48 Weather Wardrobe** (Claude, 2026-12-08, `claude/admiring-mendel-ffweeh`). Dress-up for the weather. Codex's PR #39
+- **R-48 Weather Wardrobe** (Claude, 2026-12-08, `claude/admiring-mendel-ffweeh`). Dress-up for the weather. A child's-eye playtest
+  followed (non-blocking wrong taps, the window and card answer taps, a longer tappable outside, clearer windows). Codex's PR #39
   (R-41) is still open from November and will need main merged into it.
 
 - **R-47 Animal Doctor speech clarity** (Codex, 2026-12-06, `codex/animal-doctor-voice`). Audited all 43 prompts and their

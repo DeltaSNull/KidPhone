@@ -147,6 +147,14 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   landscape with Reduce Motion and short Safari: the full wardrobe, two friends); navigation, smoke, webkit and
   motion-games know the fifteenth card. Whether "Silly!" lands and whether the question-mark stage is right for him is
   for the family (R-04).**
+  Then played as a three-year-old would (owner: "pretend you're a child and you're playing it"): taps on the animal,
+  the window and wrong things straight away, a palm-mash across the wardrobe. Fixed what that showed: wrong things no
+  longer block the next taps (a second quick tap and a mash were being dropped, so the hint never came and a mash put
+  nothing on); a tap on the window during the opening words plays the weather and wiggles it instead of cutting the
+  words off; a tap on a grey shape on the card says "Try the sun hat!" and lights it in the wardrobe (question marks:
+  "Look outside!"); outside lasts about three seconds longer and every tap there splashes, puffs snow or swoops the kite;
+  the window's weather is unmistakable (grass and a flower, a puddle, snow lying, a tree bending in the wind, bigger rain,
+  snow and leaves); clearer grey shapes; a bigger window and card; a one-line welcome.
 
 ## App/game review ideas — pending, ordered for continuation
 

@@ -1,6 +1,5 @@
 /* Weather Wardrobe, with real taps:
-   - it's in the Games menu, ninth, for one player; it opens with "Welcome to the weather wardrobe!", "Let's get dressed to
-     play outside!", the friend ("The ... wants to play outside!"), "Look outside!", the weather, "Put on the things in
+   - it's in the Games menu, ninth, for one player; it opens with "Welcome to the weather wardrobe!", the friend ("The ... wants to play outside!"), "Look outside!", the weather, "Put on the things in
      the pictures!"; the first friend shows where to tap (the first thing glows: "Tap the glowing one!");
    - something that doesn't fit the weather jumps on and falls off ("A raincoat? Silly!" "It's sunny!"); after two, the
      next thing glows and is named ("Try the sun hat!"); the right thing goes on and is named ("A sun hat!"), its picture
@@ -98,7 +97,7 @@ const PLAY = {sunny:'Splash! A swim in the sea!', rainy:'Splash! Puddle jumping!
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();
       await page.touchscreen.tap(cb.x + cb.width/2, cb.y + cb.height/2);
       await page.waitForFunction(() => !document.querySelector('#wardrobe').hidden);
-      await sayWait('Welcome to the weather wardrobe!', n0); await sayWait("Let's get dressed to play outside!", n0);
+      await sayWait('Welcome to the weather wardrobe!', n0);
       let s = await st();
       await sayWait(`The ${s.name} wants to play outside!`, n0);
       await sayWait('Look outside!', n0); await sayWait("It's sunny!", n0); await sayWait('Put on the things in the pictures!', n0); await sayWait('Tap the glowing one!', n0);
@@ -131,14 +130,27 @@ const PLAY = {sunny:'Splash! A swim in the sea!', rainy:'Splash! Puddle jumping!
         await sayWait('Try the sun hat!', n); s = await st();
         check(s.misses === 2 && s.hint.join() === 'sunhat', `${tag}: boots too: "Try the sun hat!" and it glows`);
         await shot('2-hint');
+        n = await log(); await touch('.ww-need[data-item="sunglasses"]'); await sayWait('Try the sunglasses!', n); s = await st();
+        check(s.hint.includes('sunglasses'), `${tag}: a tap on the grey sunglasses on the card: "Try the sunglasses!" and they glow in the wardrobe`);
+        await page.waitForTimeout(800);
         n = await log(); await put('sunhat'); await sayWait('A sun hat!', n);
         await page.waitForFunction(() => window.__toyPhone.wardrobe().on.includes('sunhat'), null, {timeout:3000}); s = await st();   // (once it has flown onto the head)
         check(s.worn.join() === 'sunhat' && s.on.includes('sunhat') && s.list.join() === 'sunhat:got,sunglasses:todo' && s.guide.join() === 'sunglasses' && !s.hint.length,
           `${tag}: the sun hat goes on, is ticked, and the sunglasses glow next`);
         await touch('.ww-item[data-item="sunhat"]'); await page.waitForTimeout(400); s = await st();
         check(s.worn.join() === 'sunhat' && s.misses === 0, `${tag}: the sun hat again changes nothing`);
-        await dressAll(false);
+        await put('sunglasses'); await page.waitForFunction(() => window.__toyPhone.wardrobe().out, null, {timeout:15000}); await sayWait('Splash! A swim in the sea!', n);
+        const before = await page.locator('#wwOut .ww-splash').count(); await page.touchscreen.tap(viewport.width/2, viewport.height*.55); await page.waitForTimeout(120);
+        check(await page.locator('#wwOut .ww-splash').count() > before, `${tag}: outside, a tap makes another splash`);
+        await page.waitForFunction(() => window.__toyPhone.wardrobe().happy === 1, null, {timeout:15000});
         s = await st(); check(s.happy === 1 && await page.locator('#wwRow .ss-slot.got').count() === 1, `${tag}: a swim in the sea, and a face in the row`);
+
+        // quick taps all land: two wrong things in a row count as two
+        await dressing(25000); s = await st(); const w2 = s.items.filter(i => !s.needs.includes(i)); n = await log();
+        await touch(`.ww-item[data-item="${w2[0]}"]`); await page.waitForTimeout(200); await touch(`.ww-item[data-item="${w2[1]}"]`);
+        await page.waitForFunction(() => window.__toyPhone.wardrobe().misses === 2, null, {timeout:4000}); await sayWait(`Try the ${{raincoat:'raincoat', boots:'boots', sunhat:'sun hat', sunglasses:'sunglasses'}[s.needs[0]]}!`, n);
+        check((await st()).hint.join() === s.needs[0], `${tag}: two quick wrong taps both count: the hint comes`);
+        await dressAll(false);
 
         // 3. every stage and weather
         const seen = new Set(['sunny']); let lastStage = 1;
