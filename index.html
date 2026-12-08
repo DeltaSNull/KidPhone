@@ -159,7 +159,7 @@ img[src^="data:image/png"]{image-rendering:-webkit-optimize-contrast; image-rend
 .art{line-height:1}
 .art > .px{width:1.15em; height:1.15em}
 /* frames: notched pixel corners, a light rim, a darker lip and a drop shadow, stretched to fit (border-image) */
-.tab,.contact,.dial,.key,.callbtn,.thumb,.pic,.song,.wt-tile,.wt-back,.wt-pad,.wt-choice,.wt-stickers,.wt-newegg,.st-food,.pp-easel,.who-btn,.sheet,.sbtn,.vopt,.confirm,.bar,.pad,.pkey,.vstage img,.pkey.blk::after,.lp-card,.lp-paper,.mg-hedge,.mg-goal,.sa-choice,.sa-think,.sa-book,.mu-face,.ck-tool,.ak-food,.dr-tool{
+.tab,.contact,.dial,.key,.callbtn,.thumb,.pic,.song,.wt-tile,.wt-back,.wt-pad,.wt-choice,.wt-stickers,.wt-newegg,.st-food,.pp-easel,.who-btn,.sheet,.sbtn,.vopt,.confirm,.bar,.pad,.pkey,.vstage img,.pkey.blk::after,.lp-card,.lp-paper,.mg-hedge,.mg-goal,.sa-choice,.sa-think,.sa-book,.mu-face,.ck-tool,.ak-food,.dr-tool,.ww-item{
   border-style:solid; border-color:transparent; border-width:9px 9px 15px; border-image:var(--fr, var(--f-paper)) 9 9 15 fill / 9px 9px 15px stretch;
   border-radius:0!important; box-shadow:none!important; background:none!important}
 .word,.wt-word,.nm,.gname,.gplay,.calltime,#zoomTxt,.lp-word{border-style:solid; border-color:transparent; border-width:6px 6px 9px; border-image:var(--tg, var(--t-paper)) 6 6 9 fill / 6px 6px 9px stretch; border-radius:0!important; box-shadow:none!important; background:none!important}
@@ -1171,6 +1171,79 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 @keyframes dr-rise{from{transform:none; opacity:1}to{transform:translateY(-220%) scale(1.3); opacity:0}}
 @keyframes dr-scan{from{top:0}to{top:92%}}
 
+/* Weather Wardrobe: the window (today's weather) and the clothes list on top, the animal on its rug, the wardrobe below
+   (on the right sideways); "outside" covers the room while the animal plays */
+.app.ww{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "tray"; overflow:hidden; background:#FFF1DE}
+@media (orientation:landscape){ .app.ww{grid-template-rows:auto minmax(0,1fr); grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"btn room row" "btn room tray"} }
+.ww-days{position:absolute; left:80px; top:8px; z-index:5; width:64px; height:64px} .ww-days .px{width:66%; height:66%}
+.ww .ss-row{grid-area:row; margin:0 80px 0 152px; gap:4px} .ww .ss-slot{width:28px; height:28px; border-width:2px 2px 4px}
+@media (orientation:landscape){ .ww-days{left:8px; top:80px} .ww .lesson-replay{left:8px; right:auto; top:152px} .ww .ss-row{margin:8px 0 0; gap:3px; align-self:start; flex-direction:row} .ww .ss-slot{width:26px; height:26px} }
+.ww-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden; background:var(--ww-wall) repeat}
+.ww-rug{position:absolute; left:50%; bottom:4%; width:min(74cqw, 64cqh); aspect-ratio:4/1; translate:-50% 0; border-radius:50%; background:#E8689A; box-shadow:inset 0 0 0 6px #F4A0BE, inset 0 0 0 9px #E8689A, inset 0 0 0 12px #FFD23F}
+.ww-top{position:absolute; left:4%; right:4%; top:3%; height:30%; display:flex; justify-content:center; align-items:stretch; gap:4%}
+.ww-window{position:relative; height:100%; aspect-ratio:4/3; overflow:hidden; border:5px solid #8A5A2E; border-bottom-width:8px; box-shadow:inset 0 0 0 3px #FFFFFF; background:linear-gradient(#7CCBF4, #CBEFFF)}
+.ww-window::after{content:''; position:absolute; left:50%; top:0; bottom:0; width:5px; translate:-50% 0; background:#8A5A2E; box-shadow:0 0 0 0 transparent} .ww-window::before{content:''; position:absolute; top:50%; left:0; right:0; height:5px; translate:0 -50%; background:#8A5A2E; z-index:2}
+.ww-window[data-w="rainy"]{background:linear-gradient(#8A9AAE, #C6D0DC)} .ww-window[data-w="snowy"]{background:linear-gradient(#B8C8E0, #EEF4FF)} .ww-window[data-w="windy"]{background:linear-gradient(#8ED0F0, #DDF3FF)}
+.ww-sky{position:absolute; inset:0} .ww-sky .px{display:block; width:100%; height:100%}
+.ww-sky .sun{position:absolute; left:8%; top:6%; width:46%; aspect-ratio:1; animation:ww-spin 8s linear infinite} .ww-sky .cloud{position:absolute; width:52%; aspect-ratio:2; top:8%; left:30%}
+.ww-sky .cloud.b{left:-6%; top:24%; width:44%} .ww-window[data-w="windy"] .cloud{animation:ww-drift 3s linear infinite} .ww-window[data-w="windy"] .cloud.b{animation-delay:-1.5s}
+.ww-sky i{position:absolute; top:-12%; display:block}
+.ww-window[data-w="rainy"] .ww-sky i{width:2.5%; height:12%; background:#3E7AC8; animation:ww-fall .7s linear infinite}
+.ww-window[data-w="snowy"] .ww-sky i{width:5%; aspect-ratio:1; background:#FFFFFF; box-shadow:0 0 0 1px #C8D8F0; animation:ww-fall 3s linear infinite}
+.ww-window[data-w="windy"] .ww-sky i{top:auto; left:-10%; width:7%; aspect-ratio:1; background:#E8A040; animation:ww-blow 1.6s linear infinite} .ww-window[data-w="windy"] .ww-sky i:nth-child(2n){background:#7CC96B}
+.ww-window[data-w="sunny"] .ww-sky i{display:none}
+.ww-list{position:relative; height:100%; aspect-ratio:1; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:6%; padding:5%; background:#FFFDF6; border:3px solid #5A4A3E; border-bottom-width:5px; box-shadow:0 3px 0 #3B2B2038}
+.ww-list.n3{grid-template-rows:1fr 1fr} .ww-list.n2{grid-template-columns:1fr; grid-template-rows:1fr 1fr; aspect-ratio:1/2}
+.ww-need{position:relative; display:grid; place-items:center; min-width:0; min-height:0; background:#FFF6E2; border:2px dashed #E0C9A4}
+.ww-need .px{width:86%; height:86%; pointer-events:none}
+.ww-need.todo .px{filter:brightness(0); opacity:.22} .ww-need.secret .px{display:none}
+.ww-need.secret::after{content:'?'; font:700 min(9cqw, 8cqh)/1 var(--display); color:#B07AE0}
+.ww-need.got{background:#EAF8DC; border:2px solid #5EB444} .ww-need.got .ak-ok{display:block}
+.ww-need.look{box-shadow:0 0 0 4px #FFE45C, 0 0 12px 4px #FFD23D; animation:ct-pulse .6s ease-in-out 3}
+.ww-pal{position:absolute; left:50%; bottom:9%; width:min(60cqw, 52cqh); aspect-ratio:1; translate:-50% 0; padding:0; border:0; background:none; z-index:1; display:block}
+.ww-pal > span{position:absolute; inset:0; pointer-events:none; display:block} .ww-pic .px{width:100%; height:100%; display:block}
+.ww-pal.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)} .ww-pal.shake{animation:st-nope .4s 2}
+.ww-on{position:absolute; display:block; pointer-events:none} .ww-on .px{display:block; width:100%; height:100%}
+.ww-on.pop{animation:hop .35s cubic-bezier(.3,1.6,.5,1)}
+.ww-string{position:absolute; left:32%; top:94%; width:2px; height:110%; background:#5A4A3E; transform-origin:top; rotate:38deg}
+.ww-on.off{animation:ww-off .8s ease-in forwards}
+.ww-tray{grid-area:tray; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:5px; padding:4px 6px; container-type:inline-size}
+.ww-item{flex:none; width:clamp(48px, min(calc((100cqw - 40px) / 5), 8.4vh), 66px); height:clamp(48px, min(calc((100cqw - 40px) / 5), 8.4vh), 66px); padding:0; display:grid; place-items:center}
+@media (orientation:landscape){ .ww-tray{display:grid; grid-template-columns:repeat(3, auto); gap:5px; padding:4px 8px; container-type:normal} .ww-item{width:clamp(44px, 13vh, 56px); height:clamp(44px, 13vh, 56px)} }
+.ww-item .px{width:100%; height:100%; pointer-events:none}
+.ww-item.worn{opacity:.4} .ww-item.hint,.ww-item.guide{--fr:var(--f-sun); animation:ct-pulse 1s ease-in-out 3} .ww-item.guide{animation-iteration-count:infinite} .ww-item.wig{animation:wig .4s}
+.ww-item.new{animation:hop .5s 3}
+.ww-fly{position:absolute; z-index:40; pointer-events:none} .ww-fly .px{display:block; width:100%; height:100%}
+.ww-out{position:absolute; inset:0; z-index:6; overflow:hidden; pointer-events:none; background:linear-gradient(#7CCBF4 0 62%, var(--ground, #8FD86A) 62%)} .ww-out[hidden]{display:none}
+.ww-out[data-w="rainy"]{--ground:#7CA868; background:linear-gradient(#8A9AAE 0 62%, var(--ground) 62%)} .ww-out[data-w="snowy"]{--ground:#F4F8FF; background:linear-gradient(#B8C8E0 0 62%, var(--ground) 62%)}
+.ww-out[data-w="sunny"]{background:linear-gradient(#7CCBF4 0 50%, #4FA3E6 50% 66%, #F4D08A 66%)}
+.ww-out.in{animation:ww-in .4s ease-out}
+.ww-out .ww-pal{bottom:12%; z-index:2} .ww-out[data-w="sunny"] .ww-pal{bottom:30%} .ww-out[data-w="snowy"] .ww-pal{left:36%}
+.ww-prop{position:absolute; display:block} .ww-prop .px{display:block; width:100%; height:100%}
+.ww-out i{position:absolute; top:-8%; display:block; z-index:3}
+.ww-out[data-w="rainy"] i{width:1.2%; height:7%; background:#3E7AC8; animation:ww-fall .7s linear infinite}
+.ww-out[data-w="snowy"] i{width:2%; aspect-ratio:1; background:#FFFFFF; box-shadow:0 0 0 1px #C8D8F0; animation:ww-fall 3s linear infinite}
+.ww-out[data-w="windy"] i{top:auto; left:-6%; width:3%; aspect-ratio:1; background:#E8A040; animation:ww-blow 1.6s linear infinite} .ww-out[data-w="windy"] i:nth-child(2n){background:#7CC96B}
+.ww-out[data-w="sunny"] i{display:none}
+.ww-splash{position:absolute; z-index:4; width:9%; aspect-ratio:1; border-radius:50%; background:#9AD8FF; animation:ww-splash .7s ease-out forwards}
+.ww-kite-high{animation:ww-kite 2.6s ease-in-out forwards}
+.ww-snowman{animation:hop .4s cubic-bezier(.3,1.6,.5,1)}
+.st-map.ww-map{grid-template-columns:repeat(2, minmax(0, 1fr))}
+@media (orientation:landscape){ .st-map.ww-map{grid-template-columns:repeat(4, minmax(0, 1fr)); padding:12px 12px 10px 84px} }
+.st-place.ww-pick{flex-direction:column; align-items:center; justify-content:center; gap:6%; padding:0; background-color:#FFFDF6}
+.ww-pick-w{display:flex; justify-content:center; flex-wrap:wrap; gap:4px; width:90%; pointer-events:none} .ww-pick-w .px{width:min(40%, 54px); height:auto; aspect-ratio:1; display:block}
+.g-wardrobe{background:#FFE6F0}
+.g-wardrobe .gart{align-items:center; gap:2px}
+.g-wardrobe .gart .art .px{width:auto; height:1em}
+@keyframes ww-fall{to{transform:translateY(1100%)}}
+@keyframes ww-blow{from{transform:none}to{transform:translate(1600%, -200%) rotate(360deg)}}
+@keyframes ww-drift{from{transform:translateX(-40%)}to{transform:translateX(160%)}}
+@keyframes ww-spin{to{rotate:360deg}}
+@keyframes ww-off{0%{transform:none; opacity:1}30%{transform:translateY(-20%) rotate(-10deg)}100%{transform:translateY(160%) rotate(40deg); opacity:0}}
+@keyframes ww-in{from{opacity:0}to{opacity:1}}
+@keyframes ww-splash{from{transform:scale(.3); opacity:1}to{transform:translateY(-120%) scale(1.4); opacity:0}}
+@keyframes ww-kite{from{transform:none}to{transform:translate(40%, -170%) rotate(12deg)}}
+
 /* ---------- Game: Snack Time (one player): each hungry animal thinks of a food; give it that one ---------- */
 .app.st{display:grid; grid-template-rows:minmax(0,1fr) auto; overflow:hidden}
 @media (orientation:landscape){ .app.st{grid-template-rows:none; grid-template-columns:auto minmax(0,1fr)} .st-foods{order:-1} }
@@ -1988,6 +2061,20 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         </div>
         <div class="dr-tray" id="drTray" aria-label="Doctor's tools"></div>
         <div class="st-map dr-map" id="drMap" hidden role="group" aria-label="Which patients"></div>
+      </section>
+
+      <!-- GAME: Weather Wardrobe (one player: dress the animal for the weather outside, then it goes out to play) -->
+      <section class="app ww" id="wardrobe" hidden aria-label="Weather Wardrobe">
+        <button class="sc-back game-back" aria-label="Games"></button><button class="round ww-days" id="wwDays" aria-label="Which weather"></button><button class="round lesson-replay" id="wwReplay" aria-label="Say it again"></button>
+        <div class="ss-row" id="wwRow" aria-label="Happy friends"></div>
+        <div class="ww-room" id="wwRoom">
+          <div class="ww-top"><div class="ww-window" id="wwWindow" role="img" aria-label="The weather"><span class="ww-sky" id="wwSky"></span></div><div class="ww-list" id="wwList" role="list" aria-label="What to wear"></div></div>
+          <span class="ww-rug"></span>
+          <button class="ww-pal" id="wwPal" aria-label="Friend"><span class="ww-pic"></span><span class="ww-wear"></span></button>
+          <div class="ww-out" id="wwOut" hidden></div>
+        </div>
+        <div class="ww-tray" id="wwTray" aria-label="The wardrobe"></div>
+        <div class="st-map ww-map" id="wwMap" hidden role="group" aria-label="Which weather"></div>
       </section>
 
       <!-- GAME: Firefly Festival (one player: light all the lanterns) -->
@@ -5673,7 +5760,7 @@ const saveSettings = () => store.set('settings', settings);
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
   letterpath:'school', abczoo:'school', abcsnack:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
 const savedAccess = store.get('access', {}) || {};
 let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? savedAccess.mode : 'full',
@@ -6455,7 +6542,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -6506,6 +6593,7 @@ function enterApp(name){
   if (name === 'cookies') CookieShop.enter();
   if (name === 'kitchen') Kitchen.enter();
   if (name === 'doctor') Doctor.enter();
+  if (name === 'wardrobe') Wardrobe.enter();
   if (name === 'fireflies') FireflyFestival.enter();
   if (name === 'dinobuddies') DinoBuddies.enter();
   if (name === 'snacktime') SnackTime.enter();
@@ -6534,6 +6622,7 @@ function leaveApp(name){
   if (name === 'cookies') CookieShop.leave();
   if (name === 'kitchen') Kitchen.leave();
   if (name === 'doctor') Doctor.leave();
+  if (name === 'wardrobe') Wardrobe.leave();
   if (name === 'fireflies') FireflyFestival.leave();
   if (name === 'dinobuddies') DinoBuddies.leave();
   if (name === 'snacktime') SnackTime.leave();
@@ -10088,6 +10177,94 @@ const drSign = () => drArt('sign', 16, 16, P => { P.rect(1, 1, 14, 14, 'w'); P.r
 const drWall = () => once('dr-wall', () => { const P = new Pix(12, 12); P.rect(0, 0, 12, 12, 't'); P.rect(0, 11, 12, 1, 'g').rect(11, 0, 1, 12, 'g'); P.set(2, 2, 'l').set(3, 2, 'l');
   return pxURL(P.canvas({t:'#DFF4EE', g:'#C6E6DE', l:'#F2FCF8'}), 3); });
 
+/* ---------- Weather Wardrobe pictures: ten things to wear, the window's sky (sun, clouds), the outdoor props (a puddle, a
+   snowman, a beach ball), the wallpaper, and the animal dressed: coats, boots, a scarf and a swim ring are painted onto
+   the animal's own pixels (keeping its outline and shading), so they fit every shape; hats, sunglasses, the umbrella and
+   the kite sit on top ---------- */
+const wwArt = (key, w, h, draw, pal, k = 4) => akArt('ww' + key, w, h, draw, pal, k);
+const WW_INK = '#3A2E3E';
+/* where things are on each 32x32 sprite: nk neck (the scarf), h forehead, e eye (front: two eyes facing us), b tummy, p paw, cr the coat's size */
+const WW_SPOT = {
+  bunny:{nk:[12, 20], h:[10, 12.5], e:[8.5, 15.5], b:[14, 25], p:[10, 30], cr:[7, 5.5]},
+  dog:{nk:[12.5, 17], h:[11, 8], e:[10, 10.5], b:[15, 24], p:[13, 30], cr:[8, 5]},
+  cat:{nk:[14, 18], h:[14, 8], e:[13.5, 12], front:true, b:[14, 25], p:[12, 30], cr:[6.5, 5.5]},
+  pig:{nk:[12, 20], h:[11, 13], e:[8, 16.5], b:[20, 21], p:[16, 28.5], cr:[9, 5.5]},
+  bear:{nk:[12, 18.5], h:[10, 10], e:[8, 13], b:[22, 19], p:[19, 28], cr:[9.5, 6]},
+  monkey:{nk:[15, 18], h:[14, 6], e:[14, 10], front:true, b:[15, 23], p:[12, 29], cr:[6.5, 5.5]},
+  elephant:{nk:[12, 18], h:[8, 7], e:[7, 11], b:[22, 17], p:[14, 30], cr:[9, 6.5]},
+  lion:{nk:[15, 21], h:[11, 7], e:[11, 11], front:true, b:[22, 19], p:[21, 30], cr:[8.5, 5.5]},
+  panda:{nk:[16, 18.5], h:[16, 6], e:[15.5, 11], front:true, b:[16, 23], p:[11, 29], cr:[7, 5.5]},
+  penguin:{nk:[14, 14.5], h:[15, 6], e:[13, 9], b:[16, 21], p:[19, 30], cr:[6.5, 6.5]},
+  hippo:{nk:[13, 20], h:[12, 9], e:[13, 11], b:[22, 19], p:[20, 30], cr:[9.5, 6]},
+  fox:{nk:[12, 20.5], h:[9, 12], e:[8, 16], b:[20, 18], p:[15, 30], cr:[8.5, 5]}
+};
+const WW_OVER = new Set(['sunhat', 'woolhat', 'sunglasses', 'umbrella', 'kite', 'swimring']);   // (the rest are painted on)
+const wwItem = {
+  sunhat:() => wwArt('sunhat', 28, 16, P => { P.ell(14, 11.5, 13, 4, 'y'); P.ell(14, 7, 6.5, 5.5, 'y'); P.shade('y', 'Y', 'l', 1); P.rect(7.5, 8, 13, 2, 'r'); P.set(19, 10, 'r').set(20, 11, 'r'); P.outline('o'); },
+    {y:'#F4D27A', Y:'#C8A04A', l:'#FFF0B0', r:'#E8384A', o:WW_INK}),
+  woolhat:() => wwArt('woolhat', 22, 20, P => { P.ell(11, 13, 9, 9.5, 'a'); P.rect(0, 14, 22, 8, '.'); P.rect(6, 7, 10, 2, 'c').rect(3, 11, 16, 2, 'c'); P.rect(2, 13, 18, 5, 'b'); [4, 8, 12, 16].forEach(x => P.rect(x, 14, 1, 3, 'B'));
+    P.ell(11, 3, 3.2, 3.2, 'w'); P.outline('o'); }, {a:'#4F7FD8', c:'#9AC8FF', b:'#E8384A', B:'#B82838', w:'#FFFFFF', o:WW_INK}),
+  sunglasses:() => wwArt('sunglasses', 30, 10, P => { P.ell(7, 5, 5.5, 4, 'k'); P.ell(23, 5, 5.5, 4, 'k'); P.rect(12, 3, 6, 2, 'k'); P.set(5, 3, 'w').set(6, 3, 'w').set(21, 3, 'w').set(22, 3, 'w'); P.outline('o'); }, {k:'#2A2A3A', w:'#9AD8FF', o:'#8A96A4'}),
+  sunglassOne:() => wwArt('sunglass1', 14, 10, P => { P.ell(6, 5, 5.5, 4, 'k'); P.rect(10, 3, 4, 2, 'k'); P.set(4, 3, 'w').set(5, 3, 'w'); P.outline('o'); }, {k:'#2A2A3A', w:'#9AD8FF', o:'#8A96A4'}),
+  swimring:() => wwArt('swimring', 24, 24, P => { P.ell(12, 12, 11, 11, 'r'); P.ell(12, 12, 5, 5, '.'); P.each(0, 0, 23, 23, (x, y) => { if (P.get(x, y) === code('r') && Math.floor((Math.atan2(y - 11.5, x - 11.5) + Math.PI)/(Math.PI/3)) % 2) P.set(x, y, 'w'); });
+    P.outline('o'); }, {r:'#E8384A', w:'#FFFFFF', o:WW_INK}),
+  raincoat:() => wwArt('raincoat', 24, 26, P => { P.ell(12, 6, 6.5, 5.5, 'y'); P.poly([[5, 8], [19, 8], [23, 25], [1, 25]], 'y'); P.shade('y', 'Y', 'l', 1); P.ell(12, 6.5, 3.5, 3, 'Y'); P.rect(11.5, 11, 1, 14, 'Y');
+    [13, 17, 21].forEach(y => P.set(13, y, 'k')); P.outline('o'); }, {y:'#FFD23F', Y:'#D8A820', l:'#FFF08A', k:'#2A2A3A', o:WW_INK}),
+  boots:() => wwArt('boots', 26, 22, P => { [[2, 0], [14, 0]].forEach(([x]) => { P.rect(x, 2, 8, 14, 'g'); P.rect(x, 14, 11, 6, 'g'); P.rect(x, 2, 8, 2, 'l'); }); P.shade('g', 'G', 0, 1); P.outline('o'); },
+    {g:'#4FB85A', G:'#2E8A3E', l:'#9AE89A', o:WW_INK}),
+  umbrella:() => wwArt('umbrella', 28, 30, P => { P.ell(14, 13, 13, 11, 'r'); P.rect(0, 13, 28, 18, '.'); [3.5, 10.5, 17.5, 24.5].forEach(x => P.ell(x, 13.5, 3.5, 1.6, 'r'));
+    P.each(0, 0, 27, 15, (x, y) => { if (P.get(x, y) === code('r') && Math.floor((x + 1)/7) % 2) P.set(x, y, 'w'); }); P.rect(13, 1, 2, 24, 'k'); P.tube(14, 25, 14, 29, 10, 27, 1, 1, 'k'); P.outline('o'); },
+    {r:'#E8384A', w:'#FFFFFF', k:'#5A4A3E', o:WW_INK}),
+  scarf:() => wwArt('scarf', 24, 24, P => { P.tube(3, 6, 12, 11, 21, 6, 2.6, 2.6, 'a'); P.rect(13, 8, 5, 13, 'a'); P.each(0, 0, 23, 23, (x, y) => { if (P.get(x, y) === code('a') && Math.floor((x + y)/3) % 2) P.set(x, y, 'b'); });
+    [14, 16].forEach(x => P.rect(x, 21, 1, 3, 'b')); P.outline('o'); }, {a:'#E8384A', b:'#FFFFFF', o:WW_INK}),
+  coat:() => wwArt('coat', 24, 26, P => { P.poly([[6, 4], [18, 4], [23, 24], [1, 24]], 'a'); P.shade('a', 'A', 'l', 1); P.rect(11.5, 5, 1, 19, 'A'); [10, 15, 20].forEach(y => P.set(14, y, 'k'));
+    for (let x = 2; x <= 22; x += 3) P.ell(x, 24, 2, 1.8, 'w'); for (let x = 7; x <= 17; x += 3) P.ell(x, 4, 2, 1.6, 'w'); P.outline('o'); }, {a:'#E8384A', A:'#A82838', l:'#FF8A9A', w:'#FFFFFF', k:'#2A2A3A', o:WW_INK}),
+  kite:() => wwArt('kite', 24, 30, P => { P.poly([[12, 1], [22, 10], [12, 20], [2, 10]], 'a'); P.each(0, 0, 23, 20, (x, y) => { if (P.get(x, y) === code('a')) P.set(x, y, x < 12 ? (y < 10 ? 'a' : 'b') : (y < 10 ? 'c' : 'd')); });
+    P.line(12, 1, 12, 20, 'k').line(2, 10, 22, 10, 'k'); P.tube(12, 20, 16, 24, 9, 29, .5, .5, 'k'); [[14, 23], [11, 27]].forEach(([x, y]) => P.ell(x, y, 2, 1.3, 'r')); P.outline('o', 'k'); },
+    {a:'#4F7FD8', b:'#FFD23F', c:'#E8384A', d:'#7CC96B', k:'#5A4A3E', r:'#E8384A', o:WW_INK})
+};
+const wwRingOn = () => wwArt('ringon', 36, 12, P => { P.ell(18, 6, 17, 5.5, 'r'); P.ell(18, 5, 11, 2.4, '.'); P.each(0, 0, 35, 11, (x, y) => { if (P.get(x, y) === code('r') && Math.floor((Math.atan2((y - 5.5)*3, x - 17.5) + Math.PI)/(Math.PI/4)) % 2) P.set(x, y, 'w'); });
+  P.outline('o'); }, {r:'#E8384A', w:'#FFFFFF', o:WW_INK});   // (the swim ring as worn, round the middle)
+const wwCloud = () => wwArt('cloud', 32, 16, P => { P.ell(10, 10, 8, 5.5, 'w').ell(19, 7, 8, 6, 'w').ell(25, 10.5, 6, 4.5, 'w').rect(4, 10, 24, 5, 'w'); P.shade('w', 'g', 0, 1); P.outline('o'); }, {w:'#FFFFFF', g:'#D8E4F0', o:'#9AAABE'});
+const wwPuddle = () => wwArt('puddle', 40, 12, P => { P.ell(20, 6, 19, 5, 'b'); P.ell(15, 5, 7, 1.6, 'l'); P.outline('o'); }, {b:'#6EA8E0', l:'#B6E2FA', o:'#3E6AA8'});
+const wwSnowman = () => wwArt('snowman', 24, 32, P => { P.ell(12, 25, 9, 6.5, 'w').ell(12, 14.5, 6.5, 5.5, 'w').ell(12, 6, 4.8, 4.5, 'w'); P.shade('w', 'g', 0, 1); P.set(10, 5, 'k').set(14, 5, 'k');
+  P.rect(12, 7, 4, 1, 'n'); P.rect(6.5, 9.5, 11, 2, 'r'); P.rect(14, 11, 2, 4, 'r'); [13, 16, 19].forEach(y => P.set(12, y, 'k')); P.outline('o'); }, {w:'#FFFFFF', g:'#D8E4F0', k:'#2A2A3A', n:'#FF8A30', r:'#E8384A', o:'#8A9AB8'});
+const wwBall = () => wwArt('ball', 16, 16, P => { P.ell(8, 8, 7, 7, 'a'); P.each(0, 0, 15, 15, (x, y) => { if (P.get(x, y) === code('a')){ const k = Math.floor((Math.atan2(y - 7.5, x - 7.5) + Math.PI)/(Math.PI/3)) % 3; P.set(x, y, 'abc'[k]); } });
+  P.ell(8, 8, 1.6, 1.6, 'w'); P.outline('o'); }, {a:'#E8384A', b:'#FFFFFF', c:'#4F7FD8', w:'#FFD23F', o:WW_INK});
+const wwWall = () => once('ww-wall', () => { const P = new Pix(12, 12); P.rect(0, 0, 12, 12, 't'); P.set(2, 2, 'd').set(3, 2, 'd').set(2, 3, 'd').set(3, 3, 'd'); P.set(8, 8, 'e').set(9, 8, 'e').set(8, 9, 'e').set(9, 9, 'e');
+  return pxURL(P.canvas({t:'#FFF1DE', d:'#FFD8C2', e:'#F4E0B0'}), 3); });
+/* the animal's 32x32 pixels, once */
+const wwBase = a => once('wwbase' + a, () => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d');
+  const s = PIX[a] ? PX.canvas(a) : (() => { const P = new Pix(32, 32), [draw, cols] = SCHOOL_PIX[a]; draw(P); return P.canvas(cols); })();
+  g.drawImage(s, 0, 0, 32, 32); return g.getImageData(0, 0, 32, 32); });
+/* the top of the head above the forehead (ears count), for hats */
+const wwTop = a => once('wwtop' + a, () => { const d = wwBase(a).data, [hx] = WW_SPOT[a].h; for (let y = 0; y < 32; y++) for (let x = Math.max(0, Math.round(hx) - 3); x <= Math.min(31, Math.round(hx) + 3); x++) if (d[(y*32 + x)*4 + 3] > 128) return y; return 0; });
+/* the animal wearing what's painted on (raincoat, warm coat, boots, scarf) */
+const wwDressed = (a, worn) => {
+  const on = ['raincoat', 'coat', 'boots', 'scarf'].filter(k => worn.includes(k));
+  return once('wwdress' + a + on.join(), () => {
+    const base = wwBase(a), src = base.data, im = new ImageData(new Uint8ClampedArray(src), 32, 32), d = im.data, S = WW_SPOT[a];
+    const op = (x, y) => x >= 0 && y >= 0 && x < 32 && y < 32 && src[(y*32 + x)*4 + 3] > 128;
+    const lum = i => (.3*src[i] + .59*src[i + 1] + .11*src[i + 2])/255;
+    const paint = (x, y, hex) => { if (x < 0 || y < 0 || x > 31 || y > 31) return; const i = (y*32 + x)*4, [r, g, b] = rgbOf(hex); d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 255; };
+    const shadeTo = (x, y, pal) => { const L = lum((y*32 + x)*4); if (L < .2) return false; paint(x, y, L < .5 ? pal[0] : L < .78 ? pal[1] : pal[2]); return true; };   // (outlines and eyes stay)
+    let maxY = 0; for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (op(x, y)) maxY = y;
+    const inCoat = (x, y) => ((x + .5 - S.b[0])/S.cr[0])**2 + ((y + .5 - S.b[1])/S.cr[1])**2 <= 1;
+    const coat = (pal, trim, buttons) => { for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) if (op(x, y) && inCoat(x, y)){ shadeTo(x, y, pal); if (trim && !inCoat(x, y + 1) && lum((y*32 + x)*4) >= .2) paint(x, y, '#FFFFFF'); }
+      if (buttons) [-2, 1].forEach(dy => { const x = Math.round(S.b[0]), y = Math.round(S.b[1]) + dy; if (op(x, y)) paint(x, y, '#2A2A3A'); }); };
+    if (on.includes('raincoat')) coat(['#C89A10', '#FFD23F', '#FFF08A'], false, true);
+    if (on.includes('coat')) coat(['#A82838', '#E8384A', '#FF8A9A'], true, true);
+    if (on.includes('boots')) for (let y = maxY - 2; y <= maxY; y++) for (let x = 0; x < 32; x++) if (op(x, y)) shadeTo(x, y, ['#2E8A3E', '#4FB85A', '#9AE89A']);
+    if (on.includes('scarf')){
+      const [nx, ny] = S.nk;
+      for (let dx = -7; dx <= 7; dx++) for (let dy = -1; dy <= 1; dy++){ const x = Math.round(nx + dx), y = Math.round(ny + dx*.12 + dy); if (op(x, y) && lum((y*32 + x)*4) >= .2) paint(x, y, Math.floor((dx + 7)/2) % 2 ? '#FFFFFF' : '#E8384A'); }
+      for (let t = 0; t < 5; t++) for (let w = 0; w < 2; w++) paint(Math.round(nx) + 2 + w, Math.round(ny) + 2 + t, t % 2 ? '#FFFFFF' : '#E8384A');
+    }
+    const c = document.createElement('canvas'); c.width = c.height = 32; c.getContext('2d').putImageData(im, 0, 0);
+    return `<img class="px" src="${pxURL(c, 4).slice(5, -2)}" alt="" draggable="false">`;
+  });
+};
+
 /* Nighttime props for Firefly Festival, drawn in the phone's pixel palette. */
 const ffArt = (name, draw) => once(name, () =>
   `<img class="px" src="${pxURL(draw(),5).slice(5,-2)}" alt="" draggable="false">`);
@@ -10120,6 +10297,7 @@ const GAMES = [
   {id:'cookies', n:'Cookie Shop', p:[1], cls:'g-cookie', art:`<span class="art big">${ckImg({shape:'heart', frost:'pink', candies:3, sprinkles:true})}</span><span class="art">${ckJar()}</span>`},
   {id:'kitchen', n:'Animal Kitchen', p:[1], cls:'g-kitchen', art:`<span class="art big">${akDish('pancakes', 3)}</span><span class="art">${akSpoon()}</span>`},
   {id:'doctor', n:'Animal Doctor', p:[1], cls:'g-doctor', art:`<span class="art">${drTool.steth()}</span><span class="art big">${animalPic('bunny')}</span><span class="art">${drTool.bandage()}</span>`},
+  {id:'wardrobe', n:'Weather Wardrobe', p:[1], cls:'g-wardrobe', art:`<span class="art">${wwItem.umbrella()}</span><span class="art big">${wwDressed('dog', ['raincoat', 'boots'])}</span><span class="art">${wwItem.sunhat()}</span>`},
   {id:'fireflies', n:'Firefly Festival', p:[1], cls:'g-fireflies', art:`<span class="art">${ffFirefly()}</span><span class="art big">${ffLantern(true)}</span>`},
   {id:'snacktime', n:'Snack Time', p:[1], cls:'g-feed', art:`<span class="art">${ART.banana}</span><span class="art big">${ART.monkey}</span><span class="art">${ART.watermelon}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', p:[1,2], cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
@@ -12591,6 +12769,228 @@ const Doctor = (() => {
   };
 })();
 
+/* ---------- Weather Wardrobe (one player): an animal wants to play outside; look out of the window and dress it for the
+   weather, then it goes out to play. Sunny: a sun hat, sunglasses, a swim ring (then a swim in the sea); rainy: a
+   raincoat, boots, an umbrella (puddle jumping); snowy: a warm hat, a scarf, a warm coat, later boots too (a snowman);
+   windy: a kite and a scarf (the kite flies). Tap a thing in the wardrobe and it goes on. The card beside the window
+   shows what's still needed as grey shapes; in the last stage only question marks, so the window is what tells you.
+   Something that doesn't fit the weather jumps on, falls off, and the narrator laughs it off ("Sunglasses? Silly!" "It's
+   snowing!"); after two, the next thing glows and is named. The first friend shows where to tap. Four stages: sunny and
+   rainy with two things each; snow comes; wind comes; then "Now you choose!". A row of five friends; a stage picker; no
+   timer, nothing to lose, nothing saved. ---------- */
+const Wardrobe = (() => {
+  const ITEMS = ['sunhat', 'sunglasses', 'swimring', 'raincoat', 'boots', 'umbrella', 'woolhat', 'scarf', 'coat', 'kite'];
+  const NAME = {sunhat:'sun hat', sunglasses:'sunglasses', swimring:'swim ring', raincoat:'raincoat', boots:'boots', umbrella:'umbrella', woolhat:'warm hat', scarf:'scarf', coat:'warm coat', kite:'kite'};
+  const GOT = {sunhat:'A sun hat!', sunglasses:'Sunglasses!', swimring:'A swim ring!', raincoat:'A raincoat!', boots:'Boots!', umbrella:'An umbrella!', woolhat:'A warm hat!', scarf:'A scarf!', coat:'A warm coat!', kite:'A kite!'};
+  const SILLY = {sunhat:'A sun hat? Silly!', sunglasses:'Sunglasses? Silly!', swimring:'A swim ring? Silly!', raincoat:'A raincoat? Silly!', boots:'Boots? Silly!', umbrella:'An umbrella? Silly!',
+    woolhat:'A warm hat? Silly!', scarf:'A scarf? Silly!', coat:'A warm coat? Silly!', kite:'A kite? Silly!'};
+  const W = {sunny:{say:"It's sunny!", play:'Splash! A swim in the sea!'}, rainy:{say:"It's raining!", play:'Splash! Puddle jumping!'},
+    snowy:{say:"It's snowing!", play:"Let's build a snowman!"}, windy:{say:"It's windy!", play:'Up goes the kite!'}};
+  const FULL = {sunny:['sunhat', 'sunglasses', 'swimring'], rainy:['raincoat', 'boots', 'umbrella'], snowy:['woolhat', 'scarf', 'coat', 'boots'], windy:['kite', 'scarf']};
+  const STAGES = [
+    {items:['sunhat', 'sunglasses', 'raincoat', 'boots'], need:{sunny:['sunhat', 'sunglasses'], rainy:['raincoat', 'boots']}, order:['sunny', 'rainy', 'rainy', 'sunny']},
+    {items:['sunhat', 'sunglasses', 'swimring', 'raincoat', 'boots', 'umbrella', 'woolhat', 'scarf', 'coat'], need:{sunny:FULL.sunny, rainy:FULL.rainy, snowy:['woolhat', 'scarf', 'coat']},
+      order:['snowy', 'rainy', 'snowy', 'sunny'], news:'Now it can snow!'},
+    {items:ITEMS, need:FULL, order:['windy', 'snowy', 'windy', 'rainy'], news:'A windy day! Fly a kite!'},
+    {items:ITEMS, need:FULL, order:[], secret:true, news:'Now you choose!'}
+  ];
+  const WELCOME = 'Welcome to the weather wardrobe!', HELP = "Let's get dressed to play outside!", LOOK = 'Look outside!', PICTURES = 'Put on the things in the pictures!', ASK = 'What does it need?',
+    READY = "All ready! Let's go outside!", FIVE = 'Five happy friends! Hooray!', PICK = 'Which weather today?', TAP = 'Tap the glowing one!';
+  const TRY = it => `Try the ${NAME[it]}!`;
+  const pals = () => SnackTime.places().flatMap(pl => pl.animals);
+  const who = a => pals().find(p => p.a === a) || {a, n:a, x:'pop'};
+  const WANTS = a => `The ${who(a).n} wants to play outside!`;
+  const root = $('#wardrobe'), palEl = $('#wwPal'), picEl = $('.ww-pic', root), wearEl = $('.ww-wear', root), winEl = $('#wwWindow'), skyEl = $('#wwSky'), listEl = $('#wwList'),
+    trayEl = $('#wwTray'), rowEl = $('#wwRow'), mapEl = $('#wwMap'), outEl = $('#wwOut'), roomEl = $('#wwRoom');
+  root.style.setProperty('--ww-wall', wwWall());
+  let stage = 0, inStage = 0, happy = 0, mode = 'off', seq = 0, chain = 0, pal = null, weather = null, worn = [], misses = 0, nudgeT = 0, lastPals = [], lastW = null,
+    started = false, welcomed = false, guided = false, done = new Set();
+  const S = () => STAGES[stage];
+  const needs = () => S().need[weather];
+  const left = () => needs().filter(it => !worn.includes(it));
+  const call = p => (FX[p.x] ? FX[p.x]() : 0) || .5;
+  const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };
+  const puton = () => { tone(520, 880, .12, 'triangle', .14); noise(.06, 'lowpass', 2400, 1200, .08, .05); };
+  function step(text, fn){ const my = seq; let ok = false; const go = () => { if (!ok && my === seq){ ok = true; fn(); } }; say(text, 0, 'find', go); later(go, lineMs(text, 0) + 2500); }
+  function talk(lines, fn){ const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
+  const prompt = () => S().secret ? ASK : PICTURES;
+
+  /* ----- the weather: the window, its sound ----- */
+  function sky(w, el, n){
+    el.innerHTML = (w === 'sunny' ? `<span class="sun">${schoolPic('sun')}</span>` : '') + `<span class="cloud">${wwCloud()}</span>` + (w === 'rainy' || w === 'windy' ? `<span class="cloud b">${wwCloud()}</span>` : '')
+      + Array.from({length:n}, (_, i) => `<i style="left:${Math.round(sr(i*3.7 + 1)*96)}%; ${w === 'windy' ? `top:${Math.round(20 + sr(i*5.1)*70)}%;` : ''} animation-delay:-${(sr(i*2.3)*3).toFixed(2)}s"></i>`).join('');
+  }
+  function weatherFx(w){
+    if (w === 'rainy') for (let i = 0; i < 18; i++) noise(.03, 'highpass', 3000 + Math.random()*3000, 2000, .05, i*.09 + Math.random()*.05);
+    if (w === 'windy') [0, .9].forEach(d => noise(.8, 'bandpass', 400, 1400, .12, d));
+    if (w === 'snowy') [1320, 1568, 1760].forEach((f, i) => tone(f, f, .5, 'sine', .05, i*.25));
+    if (w === 'sunny' && FX.tweet) FX.tweet();
+  }
+
+  /* ----- the animal and what it wears ----- */
+  const at = (x, y) => `left:${x/32*100}%; top:${y/32*100}%`;
+  function overlay(it, cls = ''){
+    const S2 = WW_SPOT[pal], hatY = Math.max(wwTop(pal) + 3, S2.h[1] - 2), e = document.createElement('span'); e.className = 'ww-on ' + cls; e.dataset.item = it;
+    if (it === 'sunhat'){ e.style.cssText = `${at(S2.h[0], hatY)}; width:46%; aspect-ratio:28/16; translate:-50% -88%`; e.innerHTML = wwItem.sunhat(); }
+    if (it === 'woolhat'){ e.style.cssText = `${at(S2.h[0], hatY + .5)}; width:34%; aspect-ratio:22/20; translate:-50% -88%`; e.innerHTML = wwItem.woolhat(); }
+    if (it === 'sunglasses'){ e.style.cssText = S2.front ? `${at(S2.e[0], S2.e[1])}; width:34%; aspect-ratio:3; translate:-50% -50%` : `${at(S2.e[0], S2.e[1])}; width:17%; aspect-ratio:14/10; translate:-40% -50%`;
+      e.innerHTML = S2.front ? wwItem.sunglasses() : wwItem.sunglassOne(); }
+    if (it === 'umbrella'){ e.style.cssText = `${at(S2.h[0] + (S2.front ? 9 : 8), hatY)}; width:56%; aspect-ratio:28/30; translate:-50% -72%`; e.innerHTML = wwItem.umbrella(); }   // (held behind the head)
+    if (it === 'kite'){ e.style.cssText = `${at(Math.min(30, S2.b[0] + S2.cr[0]), S2.h[1] - 2)}; width:34%; aspect-ratio:24/30; translate:-20% -80%`; e.innerHTML = wwItem.kite() + '<b class="ww-string"></b>'; }   // (up behind, on its string)
+    if (it === 'swimring'){ e.style.cssText = `${at(S2.b[0], S2.b[1] + 1)}; width:${(S2.cr[0]*2 + 8)/32*100}%; aspect-ratio:3; translate:-50% -50%`; e.innerHTML = wwRingOn(); }
+    return e;
+  }
+  function draw(into = palEl){
+    $('.ww-pic', into).innerHTML = wwDressed(pal, worn);
+    const wear = $('.ww-wear', into); wear.innerHTML = '';
+    ['umbrella', 'kite', 'swimring', 'sunhat', 'woolhat', 'sunglasses'].filter(it => worn.includes(it)).forEach(it => wear.appendChild(overlay(it)));
+  }
+  /* where a thing goes on the animal, for its flight from the wardrobe */
+  function spotOf(it){ const S2 = WW_SPOT[pal];
+    if (it === 'sunhat' || it === 'woolhat' || it === 'umbrella') return [S2.h[0], Math.max(wwTop(pal) + 1, S2.h[1] - 4)];
+    if (it === 'sunglasses') return S2.e; if (it === 'boots') return [S2.p[0], S2.p[1] - 1]; if (it === 'kite') return [Math.min(30, S2.b[0] + S2.cr[0]) + 3, S2.h[1] - 6];
+    if (it === 'scarf') return S2.nk;
+    return S2.b; }
+  function toss(fromEl, it, fn){
+    const s = screenEl.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), z = palEl.getBoundingClientRect(), w = Math.min(a.width, a.height)*.8, [sx, sy] = spotOf(it);
+    const e = document.createElement('span'); e.className = 'ww-fly'; e.innerHTML = wwItem[it]();
+    e.style.cssText = `left:${a.left - s.left + a.width/2 - w/2}px; top:${a.top - s.top + a.height/2 - w/2}px; width:${w}px; height:${w}px`; screenEl.appendChild(e);
+    const dx = z.left + z.width*sx/32 - (a.left + a.width/2), dy = z.top + z.height*sy/32 - (a.top + a.height/2);
+    const an = fly(e, [{transform:'none'}, {transform:`translate(${dx*.5}px, ${dy*.5 - 50}px) scale(.95)`, offset:.5}, {transform:`translate(${dx}px, ${dy}px) scale(.7)`}], {duration:480, easing:'ease-in-out', fill:'forwards'});
+    const my = seq; let ok = false; const end = () => { if (ok) return; ok = true; e.remove(); if (my === seq) fn(); };
+    an.onfinish = end; an.oncancel = () => e.remove(); later(end, 900);
+  }
+
+  /* ----- the card of what to wear, and the wardrobe ----- */
+  function list(){
+    const n = needs(); listEl.className = 'ww-list n' + n.length; listEl.innerHTML = '';
+    n.forEach(it => { const d = document.createElement('span'); d.dataset.item = it; d.setAttribute('role', 'listitem'); d.setAttribute('aria-label', NAME[it]);
+      d.className = 'ww-need ' + (worn.includes(it) ? 'got' : 'todo' + (S().secret ? ' secret' : '')); d.innerHTML = wwItem[it]() + `<span class="ak-ok">${ART.check}</span>`; listEl.appendChild(d); });
+  }
+  function tray(fresh){
+    trayEl.innerHTML = '';
+    S().items.forEach(it => { const b = document.createElement('button'); b.className = 'ww-item' + (fresh && stage && !STAGES[stage - 1].items.includes(it) ? ' new' : ''); b.dataset.item = it; b.setAttribute('aria-label', NAME[it]);
+      b.innerHTML = wwItem[it](); tap(b, () => pick(it, b), {bump:false, throttle:180}); trayEl.appendChild(b); });
+    root.dataset.stage = stage + 1;
+  }
+  function marks(){ $$('.ww-item', trayEl).forEach(b => b.classList.toggle('worn', worn.includes(b.dataset.item))); list(); guide(); }
+  function guide(){ $$('.ww-item.guide', trayEl).forEach(b => b.classList.remove('guide')); if (guided && left().length) $(`.ww-item[data-item="${left()[0]}"]`, trayEl)?.classList.add('guide'); }
+
+  /* ----- a friend from start to finish ----- */
+  function start(intro){
+    seq++; chain++; mode = 'intro'; misses = 0; worn = []; unLater(nudgeT); outEl.hidden = true; outEl.innerHTML = '';
+    [palEl].forEach(e => e.getAnimations().forEach(a => a.cancel()));
+    const all = Object.keys(WW_SPOT); pal = rnd(all.filter(a => !lastPals.includes(a))) || rnd(all); lastPals = [...lastPals.slice(-4), pal];
+    const ws = Object.keys(S().need); weather = inStage < S().order.length ? S().order[inStage] : rnd(ws.filter(w => w !== lastW)) || rnd(ws); lastW = weather;
+    guided = stage === 0 && inStage === 0 && !done.has(0);
+    palEl.className = 'ww-pal'; palEl.setAttribute('aria-label', who(pal).n); draw();
+    winEl.dataset.w = weather; winEl.setAttribute('aria-label', W[weather].say.replace(/^It's /, '').replace('!', '')); sky(weather, skyEl, weather === 'sunny' ? 0 : 10);
+    $$('.ww-item', trayEl).forEach(b => b.classList.remove('hint')); marks();
+    fly(palEl, [{transform:'translateX(-70%)', opacity:0}, {transform:'none', opacity:1}], {duration:520, easing:'ease-out'});
+    later(() => call(who(pal)), 380); later(() => weatherFx(weather), 900);
+    const my = seq, lines = [...(intro || []), WANTS(pal), LOOK, W[weather].say, prompt(), ...(guided ? [TAP] : [])];
+    later(() => { if (my === seq) talk(lines, () => { if (my === seq && mode === 'intro') mode = 'dress'; nudge(); }); }, 650);
+    later(() => { if (my === seq && mode === 'intro') mode = 'dress'; }, 900);   // (hands can start while it talks)
+  }
+  function nudge(){ unLater(nudgeT); const my = seq; nudgeT = later(() => { if (my === seq && mode === 'dress' && left().length){ talk([LOOK, W[weather].say, prompt()]); hint(true); } }, 15000); }
+  function hint(strong){
+    const it = left()[0]; if (!it) return; const slot = $(`.ww-need[data-item="${it}"]`, listEl); slot && retrigger(slot, 'look');
+    if (strong) $(`.ww-item[data-item="${it}"]`, trayEl)?.classList.add('hint');
+  }
+  function pick(it, b){
+    if (mode === 'intro') mode = 'dress';
+    if (mode !== 'dress') return;
+    nudge();
+    if (worn.includes(it)){ retrigger(b, 'wig'); FX.boop(); return; }
+    if (needs().includes(it)){
+      worn.push(it); misses = 0; chain++; say(GOT[it], 0, 'find'); $$('.ww-item.hint', trayEl).forEach(x => x.classList.remove('hint'));
+      const last = !left().length; if (last){ mode = 'busy'; unLater(nudgeT); }
+      marks();
+      toss(b, it, () => { draw(); puton(); retrigger(palEl, 'hop'); const o = $(`.ww-on[data-item="${it}"]`, wearEl); o && retrigger(o, 'pop'); if (last) ready(); });
+      return;
+    }
+    misses++; mode = 'busy';
+    toss(b, it, () => {   // it jumps on, and falls off
+      let o; if (WW_OVER.has(it)) o = overlay(it, 'off');
+      else { const [sx, sy] = spotOf(it); o = document.createElement('span'); o.className = 'ww-on off'; o.dataset.item = it; o.innerHTML = wwItem[it](); o.style.cssText = `${at(sx, sy)}; width:30%; aspect-ratio:1; translate:-50% -50%`; }
+      wearEl.appendChild(o); later(() => o.remove(), 900); uhuh(); retrigger(palEl, 'shake'); mode = 'dress';
+      retrigger(b, 'wig'); hint(misses >= 2);
+      talk(misses >= 2 ? [SILLY[it], W[weather].say, TRY(left()[0])] : [SILLY[it], W[weather].say]);
+    });
+  }
+  function ready(){
+    mode = 'out'; seq++; chain++; hush(); unLater(nudgeT); guided = false; guide();
+    const my = seq;
+    later(() => { if (my === seq) talk([READY], () => { if (my === seq) outside(); }); }, 400);
+  }
+  /* ----- outside: the animal plays in the weather ----- */
+  function outside(){
+    const my = seq, w = weather; outEl.dataset.w = w; outEl.innerHTML = ''; outEl.hidden = false; retrigger(outEl, 'in');
+    const prop = (html, css) => { const e = document.createElement('span'); e.className = 'ww-prop'; e.innerHTML = html; e.style.cssText = css; outEl.appendChild(e); return e; };
+    if (w === 'sunny'){ prop(schoolPic('sun'), 'right:8%; top:6%; width:18%; aspect-ratio:1'); prop(wwBall(), 'left:12%; bottom:10%; width:12%; aspect-ratio:1'); }
+    if (w === 'rainy'){ prop(wwCloud(), 'left:6%; top:6%; width:34%; aspect-ratio:2'); prop(wwCloud(), 'right:6%; top:12%; width:30%; aspect-ratio:2'); prop(wwPuddle(), 'left:50%; bottom:7%; width:62%; aspect-ratio:40/12; translate:-50% 0'); }
+    if (w === 'snowy'){ prop(wwCloud(), 'left:10%; top:6%; width:34%; aspect-ratio:2'); }
+    if (w === 'windy'){ prop(wwCloud(), 'left:6%; top:8%; width:30%; aspect-ratio:2; animation:ww-drift 3s linear infinite'); }
+    outEl.insertAdjacentHTML('beforeend', Array.from({length:w === 'sunny' ? 0 : 16}, (_, i) => `<i style="left:${Math.round(sr(i*4.3 + 2)*98)}%; ${w === 'windy' ? `top:${Math.round(10 + sr(i*6.1)*80)}%;` : ''} animation-delay:-${(sr(i*1.9)*3).toFixed(2)}s"></i>`).join(''));
+    const p = document.createElement('div'); p.className = 'ww-pal'; p.innerHTML = '<span class="ww-pic"></span><span class="ww-wear"></span>'; outEl.appendChild(p); draw(p);
+    fly(p, [{transform:'translateX(-120%)'}, {transform:'none'}], {duration:600, easing:'ease-out'});
+    const S2 = WW_SPOT[pal];
+    later(() => {
+      if (my !== seq) return; retrigger(p, 'hop'); call(who(pal));
+      if (w === 'rainy' || w === 'sunny'){ (FX.splash || FX.pop)(); const r = p.getBoundingClientRect(), q = outEl.getBoundingClientRect();
+        for (let i = 0; i < 6; i++){ const d = document.createElement('span'); d.className = 'ww-splash'; d.style.left = `${r.left - q.left + r.width*(.25 + i*.1)}px`; d.style.top = `${r.top - q.top + r.height*.9}px`; d.style.animationDelay = `${i*.05}s`; outEl.appendChild(d); } }
+      if (w === 'snowy'){ const sm = prop(wwSnowman(), 'right:5%; bottom:10%; width:30%; aspect-ratio:24/32'); sm.classList.add('ww-snowman'); [1320, 1568, 2093].forEach((f, i) => tone(f, f, .3, 'sine', .08, i*.15)); }
+      if (w === 'windy'){ const k = $(`.ww-on[data-item="kite"]`, p); k && k.classList.add('ww-kite-high'); noise(1.2, 'bandpass', 500, 1600, .12); tone(500, 1100, 1, 'sine', .05); }
+    }, 700);
+    later(() => { if (my === seq) step(W[w].play, () => { if (my !== seq) return;
+      happy++; inStage++; done.add(stage); const slot = rowEl.children[(happy - 1) % 5]; if (slot){ slot.innerHTML = animalPic(pal); slot.classList.add('got'); retrigger(slot, 'hop'); }
+      later(() => { if (my === seq) after(); }, 900); }); }, 1100);   // (unless a weather was picked meanwhile)
+  }
+  function after(){
+    const my = seq; outEl.hidden = true; outEl.innerHTML = '';
+    const five = happy % 5 === 0, up = S().order.length && inStage >= S().order.length && stage < STAGES.length - 1;
+    const goOn = () => later(() => { if (my !== seq) return; if (up){ stage++; inStage = 0; tray(true); start(S().news ? [S().news] : []); } else start(); }, 400);
+    if (five){ FX.cheer(); [...rowEl.children].forEach((el, i) => later(() => retrigger(el, 'hop'), 90*i)); talk([FIVE], () => { if (my === seq){ row(); goOn(); } }); } else goOn();
+  }
+  function row(){ rowEl.innerHTML = '<span class="ss-slot"></span>'.repeat(5); }
+
+  /* ----- the stage picker: each stage as its weathers ----- */
+  const WICON = {sunny:() => schoolPic('sun'), rainy:() => wwItem.umbrella(), snowy:() => wwSnowman(), windy:() => wwItem.kite()};
+  function openMap(){
+    if (!mapEl.hidden || mode === 'out') return;
+    seq++; chain++; clearLater(); hush(); mode = 'map'; unLater(nudgeT); outEl.hidden = true;
+    mapEl.innerHTML = ''; mapEl.hidden = false;
+    STAGES.forEach((s, i) => {
+      const b = document.createElement('button'); b.className = 'st-place ww-pick' + (i === stage ? ' here' : ''); b.dataset.stage = i + 1; b.setAttribute('aria-label', 'Weather ' + (i + 1));
+      b.innerHTML = `<span class="ww-pick-w">${Object.keys(s.need).map(w => WICON[w]()).join('')}</span><span class="ck-steps">${'<i></i>'.repeat(i + 1)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
+      tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); stage = i; inStage = 0; tray(); start(); }, {bump:false});
+      mapEl.appendChild(b);
+    });
+    say(PICK, 0, 'find');
+  }
+  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; }
+
+  tap(palEl, () => { if (pal && (mode === 'dress' || mode === 'intro')){ retrigger(palEl, 'hop'); call(who(pal)); } }, {bump:false, throttle:800});
+  put($('#wwDays'), wwItem.umbrella()); tap($('#wwDays'), () => { FX.boop(); openMap(); }, {throttle:700});
+  put($('#wwReplay'), ART.ear); tap($('#wwReplay'), () => { if (pal && (mode === 'dress' || mode === 'intro')){ talk([LOOK, W[weather].say, prompt()]); hint(false); } }, {throttle:700});
+  tap(winEl, () => { if (pal && (mode === 'dress' || mode === 'intro')){ weatherFx(weather); talk([W[weather].say]); } }, {bump:false, throttle:800});
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current === 'wardrobe' && mode === 'dress') later(() => talk([LOOK, W[weather].say, prompt()]), 600); });
+
+  return {
+    // (a visit picks up at the same stage with a new friend; the very first starts with a hello)
+    enter(){ closeMap(); if (!started){ row(); started = true; } tray(); const intro = welcomed ? [] : [WELCOME, HELP]; welcomed = true; start(intro); },
+    leave(){ seq++; chain++; mode = 'off'; unLater(nudgeT); closeMap(); outEl.hidden = true; outEl.innerHTML = ''; palEl.getAnimations().forEach(a => a.cancel()); $$('.ww-fly').forEach(e => e.remove()); },
+    lines: () => [...new Set([WELCOME, HELP, LOOK, PICTURES, ASK, READY, FIVE, PICK, TAP, ...Object.values(GOT), ...Object.values(SILLY), ...ITEMS.map(TRY),
+      ...Object.values(W).flatMap(w => [w.say, w.play]), ...STAGES.map(s => s.news).filter(Boolean), ...Object.keys(WW_SPOT).map(WANTS)])],
+    dress(a, items){ pal = a; worn = items.slice(); draw(); },   // (tests and screenshots: any animal in anything)
+    jump(i, w){ closeMap(); stage = i; inStage = 0; tray(); if (w){ const o = STAGES[i].order; STAGES[i] = {...STAGES[i], order:[w, ...o]}; start(); STAGES[i] = {...STAGES[i], order:o}; } else start(); },   // (tests)
+    state: () => ({mode, stage:stage + 1, inStage, happy, pal, name:pal && who(pal).n, weather, worn:[...worn], needs:weather ? needs() : [], left:weather ? left() : [], misses, guided, done:[...done].map(i => i + 1), map:!mapEl.hidden, out:!outEl.hidden,
+      items:$$('.ww-item', trayEl).map(b => b.dataset.item), hint:$$('.ww-item.hint', trayEl).map(b => b.dataset.item), guide:$$('.ww-item.guide', trayEl).map(b => b.dataset.item),
+      list:$$('.ww-need', listEl).map(d => d.dataset.item + ':' + (d.classList.contains('got') ? 'got' : d.classList.contains('secret') ? 'secret' : 'todo')),
+      on:$$('.ww-on', wearEl).map(e => e.dataset.item + (e.classList.contains('off') ? ':off' : ''))})
+  };
+})();
+
 /* ---------- Paint Pals (two players): each kid gets a coloring page; rubbing (or tapping) paints it in its real colors.
    When both pictures are done, the two animals meet, then go up on the gallery shelf and a new pair arrives. ---------- */
 /* a sprite as a coloring page: the outline and eyes show from the start, every other pixel is a pale gray waiting for paint */
@@ -13697,7 +14097,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines()]
   };
 }
@@ -13750,7 +14150,7 @@ window.__toyPhone = { motionGames: () => MotionGames.state(), pic: n => ART[n] |
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,
   voiceMissing: () => voiceLines().filter(l => !(VB.map && VB.map[l.who + '|' + l.s])).map(l => l.who + '|' + l.s),
-  panorama: (k, w=1600) => Promise.resolve().then(() => { const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.round(w * WH / WW); renderScene(cv.getContext('2d'), SCENES[k], 0, 0, w / WW, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); }), dino: () => ({fill:DinoBuddies.fill(), family:DinoBuddies.family()}), snack: () => SnackTime.state(), match: () => MatchUp.state(), matchCall: a => MatchUp.callOf(a), splish: () => SplishSplash.state(), splishCall: a => SplishSplash.callOf(a), hide: () => HideSeek.state(), hideCall: a => HideSeek.callOf(a), tracks: () => Tracks.state(), tracksJump: (i, l) => Tracks.jump(i, l), cookies: () => CookieShop.state(), cookiesJump: i => CookieShop.jump(i), kitchen: () => Kitchen.state(), kitchenJump: i => Kitchen.jump(i), doctor: () => Doctor.state(), doctorJump: (i, t) => Doctor.jump(i, t), paint: () => PaintPals.state(), fx: () => Object.keys(FX), ringIn: () => maybeRing(true), sound: () => ({state: ctx ? ctx.state : 'none', rebuilds, held: held.length}),
+  panorama: (k, w=1600) => Promise.resolve().then(() => { const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.round(w * WH / WW); renderScene(cv.getContext('2d'), SCENES[k], 0, 0, w / WW, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); }), dino: () => ({fill:DinoBuddies.fill(), family:DinoBuddies.family()}), snack: () => SnackTime.state(), match: () => MatchUp.state(), matchCall: a => MatchUp.callOf(a), splish: () => SplishSplash.state(), splishCall: a => SplishSplash.callOf(a), hide: () => HideSeek.state(), hideCall: a => HideSeek.callOf(a), tracks: () => Tracks.state(), tracksJump: (i, l) => Tracks.jump(i, l), cookies: () => CookieShop.state(), cookiesJump: i => CookieShop.jump(i), kitchen: () => Kitchen.state(), kitchenJump: i => Kitchen.jump(i), doctor: () => Doctor.state(), doctorJump: (i, t) => Doctor.jump(i, t), wardrobe: () => Wardrobe.state(), wardrobeJump: (i, w) => Wardrobe.jump(i, w), wardrobeDress: (a, items) => Wardrobe.dress(a, items), wardrobeLook: (a, items) => wwDressed(a, items), wardrobeAnimals: () => Object.keys(WW_SPOT), paint: () => PaintPals.state(), fx: () => Object.keys(FX), ringIn: () => maybeRing(true), sound: () => ({state: ctx ? ctx.state : 'none', rebuilds, held: held.length}),
   pauseSound: () => { if (ctx) Object.defineProperty(ctx, 'state', {configurable:true, get: () => 'interrupted'}); }, photos: () => Photos.list.length, call: () => call && call.state,
   sceneView: (k, x, y, w, h, pw = 800) => { const cv = document.createElement('canvas'); cv.width = pw; cv.height = Math.round(pw*h/w); renderScene(cv.getContext('2d'), SCENES[k], x, y, pw/w, cv.width, cv.height, 3, true); return cv.toDataURL('image/png'); },   // (any part of a world, for checking by eye)
   look: () => ({ar:arMode(), following:!!AR.raw && performance.now() - AR.live < 1200 && !AR.flat && arMode(), flat:AR.flat, perm:AR.perm, x:cam.x, y:cam.y, w:vfW/camScale(), h:vfH/camScale(), scene:cam.scene}),

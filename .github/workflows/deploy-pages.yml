@@ -135,6 +135,10 @@ jobs:
         if: matrix.part == 1
         run: node tests/animal-doctor.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Weather Wardrobe
+        if: matrix.part == 1
+        run: node tests/weather-wardrobe.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Firefly Festival
         if: matrix.part == 1
         run: node tests/firefly-festival.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

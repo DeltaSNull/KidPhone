@@ -104,6 +104,16 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     sore paws. Progress dots count repeated touches with the ice pack, tweezers and tissue. The stethoscope plays a
     heartbeat, and the X-ray shows a paw before it gets a wrap. After five happy patients, a toy pops up. The clipboard
     picks a stage and the berry speaker repeats the current clue. Five stages build up to two or three troubles at once.
+  - *Weather Wardrobe* (1 player): an animal wants to play outside ("The puppy wants to play outside!"). Look out of the
+    window: sunny, raining, snowing or windy, said aloud too. Tap things in the wardrobe to dress it: a sun hat,
+    sunglasses and a swim ring for the sun; a raincoat, boots and an umbrella for the rain; a warm hat, a scarf, a warm
+    coat (and boots) for the snow; a kite and a scarf for the wind. Coats, boots and the scarf are painted onto the
+    animal's own pixels, so they fit every shape. The card beside the window shows what's still needed as grey shapes.
+    Something that doesn't fit jumps on and falls off ("Sunglasses? Silly!" "It's snowing!"); after two, the next thing
+    glows and is named. Dressed: "All ready! Let's go outside!" and it plays outside (a swim in the sea, puddle jumping, a
+    snowman, the kite flying up), then joins the row of happy friends. Four stages: sun and rain; snow; wind; then the card
+    shows only question marks and the window is the clue ("Now you choose!"). The first friend shows where to tap. Stage
+    picker, berry speaker; no timer, nothing to lose, nothing saved.
   - **Getting around, the same everywhere**: every game has a Games button (the four-colored grid, top left, or in the
     tool row of the two-player games, never on a play area) back to the Games menu, as every School game has its
     School button; an arrow steps back one level (Wild Tap's screens, Story Time's shelf); the berry speaker says the
