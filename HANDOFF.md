@@ -118,6 +118,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   refinement, play-refinement, audio-return, phone-game-review, camera-peek and delivery, plus (R-24 to R-29)
   story-narration, accessibility, learning-rounds, audio-mix, stories-together, offline-ready and navigation. Main
   deploys only when all pass. audio-mix is a model of a phone speaker, not a listening test.
+- 2026-12-08: the runner's Ubuntu package mirror timed out on every package, so `playwright install --with-deps webkit`
+  took 51 minutes and longer and the WebKit jobs hit their limits before any test ran. Each job now sets apt's timeout to
+  8 s before installing a browser (`99-quick-mirror`), so it moves on to the next mirror quickly.
 - The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
   1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests

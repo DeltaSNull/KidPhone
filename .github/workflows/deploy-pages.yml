@@ -37,6 +37,11 @@ jobs:
 
       - run: npm ci
 
+      - name: Give up on a slow package mirror quickly
+        # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
+        # WebKit's libraries took 51 minutes and longer, past the jobs' limits. 8 s per try moves on to the next mirror.)
+        run: echo 'Acquire::http::Timeout "8";' | sudo tee /etc/apt/apt.conf.d/99-quick-mirror
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
@@ -88,6 +93,11 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Give up on a slow package mirror quickly
+        # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
+        # WebKit's libraries took 51 minutes and longer, past the jobs' limits. 8 s per try moves on to the next mirror.)
+        run: echo 'Acquire::http::Timeout "8";' | sudo tee /etc/apt/apt.conf.d/99-quick-mirror
 
       - name: Install ${{ matrix.engine }}
         run: npx playwright install --with-deps ${{ matrix.engine }}
@@ -200,6 +210,11 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Give up on a slow package mirror quickly
+        # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
+        # WebKit's libraries took 51 minutes and longer, past the jobs' limits. 8 s per try moves on to the next mirror.)
+        run: echo 'Acquire::http::Timeout "8";' | sudo tee /etc/apt/apt.conf.d/99-quick-mirror
 
       - name: Install WebKit
         run: npx playwright install --with-deps webkit
