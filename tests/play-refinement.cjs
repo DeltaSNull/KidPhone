@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
   await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
   await context.route('https://fonts.gstatic.com/**',r=>r.abort());
   await context.route('**/assets/voice/voice.json',r=>r.fulfill({status:404,body:''}));
-  await context.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',vol:1})));
+  await context.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off',vol:1})));
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const check=(v,msg)=>{assert.ok(v,label+': '+msg);console.log('ok '+label+': '+msg);};
   const tap=async s=>{await page.locator(s).first().tap();await page.waitForTimeout(160);};
