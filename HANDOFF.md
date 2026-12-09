@@ -162,6 +162,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   or the moving pretend camera on (the defaults) the getting-ready card covers the toy. Suites set `tilt:'off'` and
   `look:'drag'` (or dismiss the card, as smoke and pages do). CI's Chromium doesn't have it yet. Settings values are
   checked on load: an unknown one (camera-peek and phone-game-review had `tilt:'touch'`) becomes the default.
+- Deploy: on 2026-12-09 `deploy-pages` found no `github-pages` artifact a moment after the upload (GitHub's listing
+  lagging). Re-running that failed job can't help: the first attempt's artifact stays, and `deploy-pages` refuses two
+  ("Multiple artifacts named github-pages"). Start a fresh run instead: the next merge to main, or `workflow_dispatch`.
 - pages.cjs: WebKit has closed during the second device's camera check (three deploys blocked); a browser exit now runs
   that device's checks again once in a fresh browser (2026-12-09).
 - The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
