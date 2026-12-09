@@ -7,9 +7,16 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-49 Whole-toy review** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). Owner: review the whole app with fresh
+  eyes and polish what the newer games taught us. A crawl of every screen in three layouts, a toddler-style chaos run of
+  every activity, a scan for pictures that ignore a tap. Shipped: `QUIET` (the fifteen-second reminder for every
+  activity that waits for an answer), Delivery/Hide and Seek/Train Tracks taps that did nothing, ABC Snack's invisible
+  speaker, visible empty stars, Paint Pals' empty shelf as a picture, the WebKit-exit retry in pages.cjs, and test
+  settings for newer Chromium. **Codex's R-41 (PR #39) is carried in** (its four commits, authorship kept, on current
+  main with its tests passing); PR #39 can be closed once this merges. Family listening to the reminder stays R-04.
+
 - **R-48 Weather Wardrobe** (Claude, 2026-12-08, `claude/admiring-mendel-ffweeh`). Dress-up for the weather. A child's-eye playtest
-  followed (non-blocking wrong taps, the window and card answer taps, a longer tappable outside, clearer windows). Codex's PR #39
-  (R-41) is still open from November and will need main merged into it.
+  followed (non-blocking wrong taps, the window and card answer taps, a longer tappable outside, clearer windows).
 
 - **R-47 Animal Doctor speech clarity** (Codex, 2026-12-06, `codex/animal-doctor-voice`). Audited all 43 prompts and their
   recorded sentences. Replaced seven prompts with plain wording, including “Try another tool.” Children hear heartbeat and
@@ -38,6 +45,15 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   large lanterns as the controls. The first firefly guides the first tap. Lights stay on across six short rounds,
   and the original linked puzzles are opt-in under Switches. Each switch previews the changed lanterns. Two
   recorded prompts cover direct taps and hints.
+
+- **R-41 KidPhone polish** (Codex, 2026-11-27, `codex/kidphone-polish`). The offline check waits for the recordings
+  list, retries stale or partial lists, and rechecks when available apps change. Music instruments respond to keyboard activation. School keeps focus
+  as pages and choices change. Train Tracks gives a hint while a child is still trying, and both Train Tracks and
+  Cookie Shop place their landscape pickers clear of the side controls. Phone and Photos guard asynchronous playback
+  and writes when a call ends or the album is cleared. Chromium portrait smoke, game and School checks, and the
+  delayed call/photo regressions passed locally. Offline readiness, Music audio recovery and Story Time passed
+  in Chromium and WebKit. Follow CI before release. Real-device play stays R-04.
+
 
 - **R-40 Phone and game refinements** (Codex, 2026-11-27, [PR #38](https://github.com/DeltaSNull/KidPhone/pull/38)).
   Cookie Shop's “Mmm, delicious!” uses one sustained hum. Firefly Festival resumes the current board when returning
@@ -99,6 +115,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   `python3 tools/voices/make_voices.py --model kokoro-fp32.onnx --voices voices.npz` (see tools/voices/README.md; it
   records only what's new and prunes unused clips). Then `window.__toyPhone.voiceMissing()` must be empty. Voice areas
   `school` and `find` always speak; the others follow Settings ("Opening apps" is off by default).
+- **Quiet reminder:** an activity that waits for an answer registers `QUIET.when(app, waiting, speakerButton)`; after
+  15 s with no trusted touch and no voice it presses the speaker (twice at most until a touch; never behind Settings,
+  the PIN, the getting-ready card, a call or the break). Kitchen, Doctor and Wardrobe have their own `nudge()` and aren't
+  registered. Test hooks `__toyPhone.quiet()`, `quietAfter(ms)`.
 - **Waiting on the voice:** anything that moves on after a line uses `say(text, who, area, then)` (then runs when the
   voice has really finished; hush cancels it), not a guess from `lineMs`. Leaving goes through `go()`, which clears
   `later()` timers, hushes and fades the screen's sounds (`fadeFx`).
@@ -121,6 +141,12 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 - 2026-12-08: the runner's Ubuntu package mirror timed out on every package, so `playwright install --with-deps webkit`
   took 51 minutes and longer and the WebKit jobs hit their limits before any test ran. Each job now sets apt's timeout to
   8 s before installing a browser (`99-quick-mirror`), so it moves on to the next mirror quickly.
+- Test settings: newer Chromium (153 here) has `DeviceOrientationEvent.requestPermission` like Safari, so with tilt games
+  or the moving pretend camera on (the defaults) the getting-ready card covers the toy. Suites set `tilt:'off'` and
+  `look:'drag'` (or dismiss the card, as smoke and pages do). CI's Chromium doesn't have it yet. Settings values are
+  checked on load: an unknown one (camera-peek and phone-game-review had `tilt:'touch'`) becomes the default.
+- pages.cjs: WebKit has closed during the second device's camera check (three deploys blocked); a browser exit now runs
+  that device's checks again once in a fresh browser (2026-12-09).
 - The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
   1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
@@ -144,6 +170,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## History (newest first)
 
+- 2026-12-09 R-49 whole-toy review (Claude, owner: "a complete review ... really polish the app as a whole"). `QUIET` before `schoolTools` (which registers ABC Snack, 123 Snack and Dino Picnic itself); `QUIET.when` also in Letter Path (`.lp-ear` in a Hear/Find round), Delivery, SchoolAdventures (each activity's `phase === 'ask'`), Wild Tap (Find It), Cookie Shop, Train Tracks and Snack Time (bubble wiggle when its speaker is hidden). Delivery `spotAt(x, y)`: a ring, or the box/table/tree's nearest ring (`OWN`), for taps on `#adWorld` and drops. Hide and Seek `.hs-pal.tap` while it waits to hide. Train Tracks `.ct-station` tappable (bell). `PIX.earInk`. Codex's R-41 commits cherry-picked (e422864, 811d5d5, d85d475, 18e62ff). Tests: quiet-reminder (new; CI part 2), pages (exit retry), seven suites' settings.
+
 - 2026-12-08 R-48 Weather Wardrobe (Claude, owner: "another unique game" in the style of the recent apps). `Wardrobe` module after `Doctor`; `#wardrobe` section; pictures before the Firefly art: `wwItem[it]()` (ten things), `wwCloud`, `wwPuddle`, `wwSnowman`, `wwBall`, `wwRingOn` (the swim ring as worn), `wwWall`. `WW_SPOT[animal]` = nk neck, h forehead, e eye (`front` for two eyes), b tummy, p paw, cr coat radii. `wwDressed(a, worn)` paints raincoat/coat/boots/scarf onto the sprite's own pixels (`wwBase`): luminance picks the coat's dark/mid/light, pixels darker than 0.2 (outline, eyes) stay; `wwTop(a)` finds the head top for hats. `WW_OVER` items are overlays (`overlay(it)`). `STAGES[i]` = items in the wardrobe, `need[weather]`, scripted `order`, `secret` (question marks). Hooks `__toyPhone.wardrobe()`, `wardrobeJump(stage, weather)`, `wardrobeDress(a, items)`, `wardrobeLook(a, items)`, `wardrobeAnimals()`. 80 new clips. Tests: weather-wardrobe (new; CI part 1), navigation, smoke/webkit/motion-games (fifteen cards).
 
 - 2026-12-05 R-45 Animal Doctor (Claude, owner: "another 5 star award winning app"). `Doctor` module after `Kitchen`; `#doctor` section; pictures before the Firefly art: `drTool[t]()` (nine tools), `drMark` (germ, scrape, band, thorn, drop, rumble, face), `DR_TOY` drawn with letters a/b/c so `drXrayView(toy)` can redraw them in bone white, `drSign`, `drWall`. `PAT[animal]` = where the mouth, nose, forehead, cheek, tummy, leg and paw are on each 32x32 sprite (twelve patients). `PROB[k]` = the tool for each step; `STAGES[i]` = tools, scripted first patients, then random from `pool` with one of `must`; `ask` (last stage) says "What does it need?" until a miss. A tool goes where it's needed wherever the patient is tapped; the patient takes one tap per 180 ms. Hooks `__toyPhone.doctor()`, `doctorJump(stage, troubles)`. 92 new clips. Tests: animal-doctor (new; CI part 1), navigation, smoke/webkit/motion-games (fourteen cards).
@@ -151,6 +179,13 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 - 2026-12-01 R-44 Animal Kitchen, twelve more dishes (Claude, owner: "add 12 more dishes"). `RECIPES` is in tier order (the new ones interleaved). New `FOOD`: cherries, raspberry, peanut, cabbage; `ALIKE` widened. New `AK_DISH` shapes honeymilk (mug), bananabread, noodles, omelette; the rest reuse a draw function with a new palette (`Object.assign(AK_DISH, ...)` after the first twelve). `kitchenJump` takes an index or a dish id. Picker: `.st-map.ak-map` 4 columns (6 sideways). 35 new lines.
 
 - 2026-11-29 R-43 Animal Kitchen (Claude, owner: "the cookie one was a hit but the firefly one was not ... following a recipe, preparing dishes for animals, cooking"). `Kitchen` module after `CookieShop`; `#kitchen` section; pictures before the Firefly art: `akArt()`, `AK_VESSEL[v]` = [back, front, palette] (food bits sit between them; `ZONE[v]` says where), `akFill(v, colour)`, `AK_DISH[kind]` = [draw(P, top), palette] (`top`: strawberries on the pancakes, honey on the porridge), `akTomato()`, `akEgg('whole'|'cracked'|'yolk')`, tools and icons. `RECIPES` = {who (a Snack Time animal), dish (as said), v (vessel), tier, steps [kind, food or appliance, count], mix (colour after stirring, or after the stove for a pot), out (finished dish)}. Step kinds: add, top, chop, crack (food from the shelf to the board, then taps), stir, heat (stove: the pot fills with `mix`; oven/pan/blender: the dish appears), serve. The pot's dish appears at the first `top` or `serve`. `SHELF[tier]` foods, decoys never in `ALIKE` with a needed food. Tier 5 add steps are said as "What goes in next?" until a miss. Lines come from `line(step, recipe, named)`; `lines()` lists both forms. Hooks `__toyPhone.kitchen()`, `kitchenJump(i)`. 63 new lines. Tests: animal-kitchen (new; CI part 2), navigation, smoke/webkit/motion-games (thirteen cards).
+
+- 2026-11-28 R-41. The offline check distinguishes an incomplete recording list from an incomplete download.
+  Train Tracks counts attempts against the furthest track lit and offers its hint on the twelfth attempt. The
+  Train Tracks and Cookie Shop pickers reserve the left rail in landscape. School and Music keep keyboard play
+  working within their screens. Family playback callbacks stay with the initiating call and state. Photo writes
+  preserve existing files on failure and honor the parent's Clear Photos while a capture is finishing.
+
 
 - 2026-11-27 R-40. The voice generator sends a written hum as contiguous /m/ phonemes and gives affected lines a new
   cache filename. Regular letter names keep their original clips. Firefly preserves its in-memory board on reentry

@@ -5,7 +5,7 @@ const {chromium,webkit}=require('playwright');
   const browser=await(process.argv.includes('--webkit')?webkit:chromium).launch();
   try {
     const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
-    await page.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',tilt:'off'})));
+    await page.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off'})));
     await page.goto('file://'+path.join(process.env.SOCIAL_ROOT||path.resolve(__dirname,'..'),'index.html'));
     await page.waitForFunction(()=>window.__toyPhone);
     const go=id=>page.evaluate(id=>window.__toyPhone.go(id),id);

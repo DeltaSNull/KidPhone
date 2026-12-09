@@ -148,10 +148,21 @@ async function run(browser, origin, name) {
   const origin = `http://127.0.0.1:${srv.address().port}`;
   try {
     for (const name of Object.keys(PHONES)){
-      // Give each device its own process. WebKit sometimes exits during the second device's camera check.
-      const browser = await BROWSER.launch();
-      try { await run(browser, origin, name); }
-      finally { await browser.close(); }
+      // Give each device its own process. WebKit sometimes exits during the second device's camera check (CI, 2026-11-27,
+      // 2026-12-03 and 2026-12-08: "Target page, context or browser has been closed" with no page error before it).
+      // If the browser itself goes away, that device's checks all run again once in a fresh browser; any other error,
+      // or a second exit, fails the run as before.
+      for (let attempt = 1; ; attempt++){
+        const browser = await BROWSER.launch(), before = failures.length;
+        try { await run(browser, origin, name); break; }
+        catch (e){
+          const gone = /Target page, context or browser has been closed|Browser has been closed|browser has disconnected/i.test(String(e && e.message));
+          if (!gone || attempt > 1) throw e;
+          failures.length = before;
+          console.log(`  (the ${ENGINE} browser closed during ${name}; running that device's checks again in a new browser)`);
+        }
+        finally { await browser.close().catch(() => {}); }
+      }
     }
   } finally {
     srv.close();

@@ -34,7 +34,7 @@ const layouts = [
     for (const {width, height, reducedMotion} of layouts) {
       const context = await browser.newContext({viewport:{width,height}, reducedMotion, isMobile:true, hasTouch:true});
       await context.addInitScript(() => {
-        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', tilt:'off'}));
+        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off'}));
       });
       const page = await context.newPage();
       const errors = [];
