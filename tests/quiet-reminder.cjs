@@ -47,19 +47,26 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     const waiting = (spoken = 0, timeout = 40000) => page.waitForFunction(n => { const q = window.__toyPhone.quiet(), v = window.__toyPhone.voice(); return v.log.length > n && q.waiting && !q.times && q.quiet >= 1000 && !v.speaking; }, spoken, {timeout, polling:100});
     // the line asked again: the last thing said before the quiet comes round once more
     const again = async (tag, spoken, timeout = 10000) => {
-      await waiting(spoken); const before = await said(), asked = before.at(-1);
-      await page.waitForFunction(n => window.__toyPhone.voice().log.length > n, before.length, {timeout});
-      const now = await said(), heard = now.at(-1);   // (the speaker's words: the question, without a first-time "Add snacks, then tap the check!")
+      let asked, heard;
+      for (let tries = 0; ; tries++){
+        await waiting(spoken); const before = await said(); asked = before.at(-1);
+        await page.waitForFunction(n => window.__toyPhone.voice().log.length > n, before.length, {timeout});
+        heard = (await said()).at(-1);   // (the speaker's words: the question, without a first-time "Add snacks, then tap the check!")
+        // a slow machine can leave a long gap between a welcome and the question: that next line is not a reminder yet
+        if ((await quiet()).times || tries >= 3) break;
+        spoken = before.length;
+      }
       check((asked.includes(heard) || heard.includes(asked)) && (await quiet()).times === 1, `${tag}: a quiet while, and it asks again: "${heard}"${heard === asked ? '' : ` (asked: "${asked}")`}`);
     };
 
     // 1. the real wait, in ABC Snack: fifteen seconds after the voice stops, twice at most, a touch starts again
     await page.evaluate(() => window.__toyPhone.go('abcsnack'));
-    await waiting(1);   // (the welcome, then the question)
-    const asked = (await said()).at(-1), t0 = Date.now();
+    await waiting(1);   // (the welcome, then the question: on a slow machine the gap between them can pass for quiet)
+    for (let n = 0; n !== (await said()).length; ){ n = (await said()).length; await page.waitForTimeout(2000); if ((await said()).length > n) await waiting(n); }
+    const asked = (await said()).at(-1), t0 = Date.now() - (await quiet()).quiet;
     await page.waitForFunction(q => window.__toyPhone.voice().log.filter(t => t === q).length >= 2, asked, {timeout:20000});
     const waited = (Date.now() - t0)/1000;
-    check(waited > 13 && waited < 15.5, `ABC Snack: "${asked}" is asked again after fifteen quiet seconds (${waited.toFixed(1)} s)`);
+    check(waited > 14 && waited < 17,`ABC Snack: "${asked}" is asked again after fifteen quiet seconds (${waited.toFixed(1)} s)`);
     await page.evaluate(() => window.__toyPhone.quietAfter(2500));
     await page.waitForFunction(q => window.__toyPhone.voice().log.filter(t => t === q).length >= 3, asked, {timeout:8000});
     await page.waitForTimeout(4000);

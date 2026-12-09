@@ -163,6 +163,31 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   snow and leaves); clearer grey shapes; a bigger window and card; a one-line welcome.
 
 
+- [x] **R-49 — A whole-toy review with fresh eyes (Claude, 2026-12-09):** owner: "a complete review of the Kid Phone
+  app ... fixes that over time may have been needing to be done, accumulated based off of knowledge and things that
+  we've done related to other apps ... really polish the app as a whole." Method: every screen in three layouts
+  (screenshots, off-screen and overlapping controls, broken pictures, clipped text), a toddler-style chaos run of every
+  game and School activity (random taps, palm mashes, pickers, leaving and coming back mid-animation, then 22 quiet
+  seconds), a scan for big pictures with nothing listening to a tap, unnamed buttons, long lines, and the bug kinds the
+  newer games taught us (stale timers after a round or picker, wrong answers that block, words cut off). No game threw
+  an error or got stuck; every button has a name. Fixed:
+  - **A quiet reminder everywhere a question waits** (`QUIET`): fifteen seconds with no touch and no voice and the
+    question is asked again by its speaker button, twice at most until the next touch; never behind Settings, a call or
+    the break. ABC Snack, 123 Snack, Dino Picnic, Letter Path, Animal Delivery, Sorting, Pattern Train, More Snacks, Story
+    Time's questions, Feelings, Snack Time (a bubble wiggle when Animal names is off), Wild Tap's Find It, Cookie Shop,
+    Train Tracks. Kitchen, Doctor and Wardrobe keep their own.
+  - **Taps that did nothing:** Animal Delivery's box, table and tree count as their nearest spot ("Put the ball on the
+    table!" and a child taps the table); Hide and Seek's animal calls when tapped while it waits to hide; Train Tracks'
+    station rings a bell.
+  - **Pictures that didn't show:** ABC Snack's thought bubble holds a red "listen" speaker (the white one vanished on the
+    white bubble); the stars still to earn in School and on Delivery's route are grey, not near-invisible gold; Paint
+    Pals' empty shelf shows a picture instead of a sentence.
+  - **Codex's R-41 polish** (PR #39, open since November) carried onto current main with its tests.
+  - **Tests and CI:** pages.cjs runs a device again once if WebKit itself closes (it blocked three deploys); nine
+    suites set `tilt:'off'`/`look:'drag'` so newer Chromium's motion-permission API doesn't put the getting-ready card
+    over the toy (two had `tilt:'touch'`, not a setting, which the toy turns back into tilt on). **New tests/quiet-reminder.cjs (the real fifteen seconds, two at most, a touch restarts, nothing behind
+    Settings, every registered activity).** Whether the reminder feels like a nudge and not nagging is for the family (R-04).
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -295,6 +320,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-09 | R-49 Whole-toy review: a quiet reminder in every activity that waits for an answer, taps that did nothing (Delivery's places, Hide and Seek's waiting animal, Train Tracks' station), ABC Snack's invisible speaker, visible empty stars, Codex's R-41 carried in, CI hardening (WebKit exit retry, motion-permission test settings). | `claude/admiring-mendel-ffweeh`; new tests/quiet-reminder.cjs; full Chromium suite locally, CI before merge |
 | 2026-12-08 | R-48 Weather Wardrobe: dress an animal for the weather in the window (sunny, rainy, snowy, windy), clothes painted onto its own pixels, then it plays outside; four stages; 80 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/weather-wardrobe.cjs |
 | 2026-12-05 | R-45 Animal Doctor: treat sick animals with the right tool (germs, scrapes, fevers, thorns, runny noses, a swallowed toy found by X-ray and burped out); five stages; 92 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/animal-doctor.cjs |
 | 2026-12-01 | R-44 Animal Kitchen: twelve more dishes (24 in all), four new foods, four new dish pictures; 35 new narrator lines. | `claude/admiring-mendel-ffweeh`; tests/animal-kitchen.cjs |

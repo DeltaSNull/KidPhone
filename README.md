@@ -52,7 +52,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     star in the middle), then 4x4, then 5x5; every animal makes its own call as it turns over.
   - *Splish Splash* (1 player): an animal jumps in a mud puddle; rub it into foam, rinse it clean, and five clean friends
     make a bubble party.
-  - *Hide and Seek* (1 player): "Here comes the zebra!" An animal walks in, makes its call, "Watch!", and hides behind one
+  - *Hide and Seek* (1 player): "Here comes the zebra!" An animal walks in, makes its call (tap it and it calls again), "Watch!", and hides behind one
     of three bushes. The first two rounds the bushes stay put; then they swap places, slowly (one swap, then two, then
     three), and the child finds where it went: "Where is the Zebra?" The right bush: the animal pops up with its call, a
     star along the top, and "Yes! You found the Zebra!". A wrong bush only rustles (sometimes a butterfly flutters out)
@@ -165,6 +165,12 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     the pages (in the wood strip sideways): the berry speaker, a circle (an idea: paint in circles) and the picture
     frame, which opens the finished pictures (the brush goes back to painting).
 
+  **A quiet reminder** (every game and School activity that waits for an answer): when nothing has been touched and
+  nothing said for fifteen seconds, it asks its question again, just as the berry speaker would (the same words and
+  wiggle), at most twice until the next touch, so a phone left on the table doesn't keep talking. Snack Time with
+  *Animal names* off only wiggles the thought bubble. Animal Kitchen, Animal Doctor and Weather Wardrobe have their own
+  version that also lights the next thing to tap. Never behind Settings, a call or the break screen.
+
 - **School**: learning games, made for a home-school morning. Letters are drawn in a school-print pixel alphabet (circles
   and sticks, the way children learn to write them: one-story a and g, a crossed t, a tailed q), each letter always in
   its own color; numbers are drawn the same way. The School menu shows its seven games as picture cards (two across,
@@ -239,7 +245,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     for snack time at home. Snack Time's animals whose snacks you can count take turns (every snack its own).
   - *Animal Delivery*: a nine-stop route for vocabulary and following directions. The voice says "Put the apple
     under the tree!" A single object starts the route; after three deliveries the child chooses the requested object
-    from three parcels, then drags it or taps its destination. In the box/on the table come first, then under the table,
+    from three parcels, then drags it or taps its destination (the ring, or the box, table or tree itself). In the box/on the table come first, then under the table,
     then under the tree/next to the box in a mirrored garden. The speaker replays the instruction. Wrong objects and
     destinations get gentle feedback and hints after two tries. Nine stars show route progress, followed by a present
     and a play button for another route. No carrier animal sits beside the pickup. Objects: apple, banana, present,
@@ -603,6 +609,8 @@ The automated test runs in Chromium, so these need a person and the phone:
 - [ ] Play time (settings: 15 min): when it's up, the moon shows and the voice gives the heads-up; leaving the game
       brings the sleepy owl; the clock hold (and PIN) gets a grown-up to *Start a new session*
 - [ ] School sounds Off: the School games are quiet except the voice, and the other apps still make their sounds
+- [ ] The quiet reminder: leave a School game or Snack Time alone and the question comes again after fifteen seconds,
+      twice at most; it should feel like a nudge, not nagging
 - [ ] 123 Snack, Count myself: adding, taking back and the green check feel right for the 3-year-old; Help count for the toddler
 - [ ] Listen to *If You're Happy and You Know It*. Its melody was written from memory, so check it by ear
       (notes live in the `SONGS` list in `index.html`)

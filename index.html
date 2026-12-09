@@ -671,7 +671,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 #dbCue:empty{display:none}.db-side[data-turn="true"]{box-shadow:inset 0 0 0 7px #FFF6E0}
 .db-side:focus-visible,.pp-side:focus-visible{outline:6px solid #FFF6E0;outline-offset:-9px}
 .social-shelf{position:absolute;inset:0;z-index:15;background:#FFF1DC;padding:12px;overflow:auto;text-align:center}
-#ppShelfPictures{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}#ppShelfPictures button{width:64px;height:64px}#ppShelfPictures img{width:48px;height:48px;object-fit:contain}#ppShelfPreview img{width:min(50vmin,230px);height:min(50vmin,230px);object-fit:contain}
+#ppShelfPictures{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}#ppShelfPictures button{width:64px;height:64px}#ppShelfPictures img{width:48px;height:48px;object-fit:contain}#ppShelfPreview img{width:min(50vmin,230px);height:min(50vmin,230px);object-fit:contain}#ppShelfPreview .pp-empty img{width:min(36vmin,150px);height:min(36vmin,150px);opacity:.35;filter:grayscale(1)}
 #call.talking{grid-template-rows:minmax(0,1fr) auto auto auto auto;grid-template-areas:"face" "name" "time" "mission" "btns"}
 #friendMission,#missionPanel{grid-area:mission}
 @media (orientation:landscape){#call.talking{grid-template-rows:auto auto auto auto;grid-template-areas:"face name" "face time" "face mission" "face btns"}#call.talking .callbtns .round{width:72px;height:72px}#call.talking .callbtns{padding-top:0}}
@@ -13223,7 +13223,7 @@ const PaintPals = (() => {
   tap($('#ppShelf'), () => {
     $('#ppShelfPanel').hidden = false; $('#ppShelfPictures').innerHTML = ''; $('#ppShelfPreview').innerHTML = '';
     gallery.forEach(n => { const b = document.createElement('button'); b.setAttribute('aria-label', nameOf(n)); put(b, ART[n]); tap(b, () => { put($('#ppShelfPreview'), ART[n]); say(ONE(n), 0, 'names'); }); $('#ppShelfPictures').appendChild(b); });
-    if (!gallery.length) $('#ppShelfPreview').textContent = 'Your finished pictures will go here.';
+    if (!gallery.length) $('#ppShelfPreview').innerHTML = `<span class="pp-empty">${ICON.photos}</span><span class="sr">Your finished pictures will go here.</span>`;   // (a picture, not words: the children can't read)
     S.forEach(s => s.el.inert = true); $('.social-tools', root).inert = true; $('#ppShelfClose').focus();
   });
   function closeShelf(){ $('#ppShelfPanel').hidden = true; S.forEach(s => s.el.inert = false); $('.social-tools', root).inert = false; }

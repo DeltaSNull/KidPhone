@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
  for(const [label,width,height] of [['portrait',390,844],['landscape',844,390],['safari-bars',390,664]]){
   const context=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true});
   await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));await context.route('https://fonts.gstatic.com/**',r=>r.abort());
-  await context.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'touch'})));
+  await context.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off'})));
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const check=(v,msg)=>{assert.ok(v,label+': '+msg);console.log('ok '+label+': '+msg);};
   const go=async name=>{await page.evaluate(name=>window.__toyPhone.go(name),name);await page.waitForTimeout(350);};
