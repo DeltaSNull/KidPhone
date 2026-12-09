@@ -8767,9 +8767,35 @@ const AbcZoo = (() => {
    Nothing is ever lost: a wrong cookie gets a head shake and the voice names the letter that was tapped ("That's N!");
    after two tries the right one glows. ----- */
 /* Visible learning controls: replays never answer, and take-back is available only during independent counting. */
+/* ---------- The quiet reminder ----------
+   Animal Kitchen, Animal Doctor and Weather Wardrobe say the goal again after fifteen quiet seconds, and a child who has
+   drifted off comes back to it. The same for every activity that waits for an answer: while it waits, fifteen seconds with
+   no touch and no voice and its question is asked again (its speaker button, as if tapped: the same words, the same wiggle),
+   at most twice until the next touch, so a phone left on the table doesn't keep talking. Never behind Settings, the PIN,
+   the getting-ready card, a call or the break. `when(app, waiting, again)`: `again` is the speaker button (or a function
+   that returns it, or that asks itself). */
+const QUIET = (() => {
+  const waits = new Map(), COVERS = ['settings', 'parentGate', 'ready', 'breakTime', 'call'];
+  let last = 0, times = 0, on = null, wait = 15000;
+  const covered = () => COVERS.some(id => { const e = document.getElementById(id); return e && !e.hidden; });
+  const usable = el => el.getClientRects().length && !el.disabled && !el.closest('[hidden], [inert]');
+  const touched = e => { if (e.isTrusted){ last = performance.now(); times = 0; } };
+  document.addEventListener('pointerdown', touched, true); document.addEventListener('keydown', touched, true);
+  setInterval(() => {
+    const w = waits.get(current), now = performance.now();
+    if (current !== on){ on = current; last = now; times = 0; }
+    if (!w || document.hidden || covered() || speaking() || !w.ready()){ last = now; return; }
+    if (times >= 2 || now - last < wait) return;
+    times++; last = now;
+    const b = typeof w.again === 'function' ? w.again() : w.again;
+    if (b instanceof Element && usable(b)) b.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true, cancelable:true}));
+  }, 500);
+  return {when: (id, ready, again) => { waits.set(id, {ready, again}); }, after: ms => { wait = ms; }, state: () => ({times, quiet:Math.round(performance.now() - last), waiting:!!waits.get(current)?.ready()})};
+})();
 function schoolTools(prefix, {repeat, remove, ready, manual, hasSnacks}){
   const replay=$('#'+prefix+'Replay'), undo=$('#'+prefix+'Undo');
   put(replay,ART.ear);tap(replay,repeat,{throttle:1200});
+  QUIET.when(replay.closest('#apps > section').id, ready, replay);
   if(undo){put(undo,ICON.left);tap(undo,remove,{throttle:180});}
   return ()=>{replay.disabled=!ready();if(undo){undo.hidden=!manual();undo.disabled=!ready()||!hasSnacks();}};
 }
@@ -9123,6 +9149,7 @@ const LetterPath = (() => {
   tap($('#lpBack'), () => { FX.boop(); toTrail(false); });
   build();
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => { if (current === 'letterpath') layout(); }).observe(map);
+  QUIET.when('letterpath', () => !lesson.hidden && !busy && !!$('.lp-ear', stage), () => $('.lp-ear', stage));   // (a Hear or Find round)
   return {
     enter(){ lesson.hidden = true; stopTrace(); L = null; busy = false; paint(); layout(); retrigger(owl, 'hop'); say(P_SAY.path, 0, 'school'); },
     leave(){ stopTrace(); lesson.hidden = true; L = null; busy = false; },
@@ -9511,7 +9538,7 @@ const Delivery = (() => {
     const [x,y]=rel(world);confetti(x,y,18); later(()=>rights===total()?finish():next(false),2100);
   }
   function enter(more=false){advanced=more===true; order=advanced?ROUNDS[0]:null;placed=[];tray.inert=false;$('.ad-tools',root).inert=false;world.inert=false;epoch++; rights=0; last=cur=selected=null; done=false; seen.clear(); drag?.f.remove(); drag=null; $('#adFinish').hidden=true; $('#adReplay').hidden=false; world.innerHTML=''; next(true);}
-  tap($('#adReplay'),ask,{throttle:1500}); tap($('#adAgain'),()=>enter()); tap($('#adMore'),()=>enter(true)); tap($('#adChallenge'),()=>enter(true)); tap($('#adUndo'),undo); tap($('#adCheck'),check);
+  tap($('#adReplay'),ask,{throttle:1500}); QUIET.when('delivery',()=>!busy&&!done&&!!cur,$('#adReplay')); tap($('#adAgain'),()=>enter()); tap($('#adMore'),()=>enter(true)); tap($('#adChallenge'),()=>enter(true)); tap($('#adUndo'),undo); tap($('#adCheck'),check);
   return {
     enter, leave(){epoch++; busy=true; placed=[]; $$('.ad-float',root).forEach(f=>f.getAnimations().forEach(a=>a.cancel())); $$('.ad-float',root).forEach(f=>f.remove()); drag=null;},
     state:()=>({advanced,want:order?.want||1,got:placed.length,attribute:order?.attribute||null,item:cur?.n,itemKey:cur?.k,selected,target,level:level(),spots:$$('.ad-spot',world).map(b=>b.dataset.spot),rights,misses,pickMisses,busy,done,mirrored:mirror(),choices:$$('.ad-parcel',tray).map(b=>b.dataset.item),placed:$$('.ad-item',world).length,hint:$$('.ad-spot.hint',world).map(b=>b.dataset.spot)}),
@@ -10468,6 +10495,7 @@ const WildTap = (() => {
   let target = null, nChoices = 2, streak = 0, locked = false, stickerCount = 0;
   $('#wtRepeat').innerHTML = EAR;
   tap($('#wtRepeat'), () => { if (target) say(WHERE(target), 0, 'find'); });
+  QUIET.when('wildtap', () => cur === 'find' && !!target && !locked, $('#wtRepeat'));
   function newRound(){
     if (current !== 'wildtap' || cur !== 'find') return;
     locked = false;
@@ -11440,6 +11468,8 @@ const SnackTime = (() => {
   /* tap the animal for its call, or the bubble to hear what it wants */
   tap(animalEl, () => { const now = performance.now(); if (eating || !cur || now < quietUntil) return; act('hop'); quietUntil = now + call(cur)*1000; }, {bump:false});
   tap(think, () => { if (eating || !cur) return; FX.pop(); retrigger(think, 'wig'); hush(); wants(); }, {bump:false});
+  // quiet: what it wants again (the speaker, when Animal names is on; otherwise the bubble wiggles with a pop)
+  QUIET.when('snacktime', () => !!cur && !eating && mapEl.hidden, () => { if (!$('#stReplay').hidden) return $('#stReplay'); FX.pop(); retrigger(think, 'wig'); });
   put($('#stReplay'), ART.ear); tap($('#stReplay'), () => { if (eating || !cur) return; retrigger(think, 'wig'); hush(); wants(); }, {throttle:700});   // the berry speaker, as in School
   put($('#stMapBtn'), schoolPic('map')); tap($('#stMapBtn'), () => { FX.boop(); openMap(); }, {throttle:700});
   return {
@@ -11802,6 +11832,7 @@ const Tracks = (() => {
   }
   put(mapButton, schoolPic('map')); tap(mapButton, event => { FX.boop(); openMap(event); }, {throttle:700});
   put(replay, ART.ear); tap(replay, () => { if (!pz || (mode !== 'play' && mode !== 'intro')) return; hush(); say(pz.goal, 0, 'find'); }, {throttle:700});
+  QUIET.when('tracks', () => !!pz && mode === 'play', replay);
   if (window.ResizeObserver) new ResizeObserver(() => { if (current === 'tracks') fit(); }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current === 'tracks' && mode === 'play') later(() => say(pz.goal, 0, 'find'), 600); });
 
@@ -12199,7 +12230,8 @@ const CookieShop = (() => {
   tap(thinkEl, peek, {bump:false, throttle:300});
   tap(palEl, () => { if (pal && making()){ retrigger(palEl, 'hop'); call(pal); } }, {bump:false, throttle:800});
   put(mapButton, ckImg({shape:'star', frost:'pink', candies:3, sprinkles:true})); tap(mapButton, event => { FX.boop(); openMap(event); }, {throttle:700});
-  put(replay, ART.ear); tap(replay, () => { if (order && making()){ hush(); say(said(order), 0, 'find'); } }, {throttle:700});
+  put(replay, ART.ear); tap(replay, () => { if (order && making()){ hush(); retrigger(thinkEl, 'wig'); say(said(order), 0, 'find'); } }, {throttle:700});
+  QUIET.when('cookies', () => !!order && making(), replay);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current === 'cookies' && mode === 'make' && order) later(() => say(said(order), 0, 'find'), 600); });
 
   return {
@@ -14227,6 +14259,7 @@ const SchoolAdventures = (() => {
     }
     $('.sc-back', s).innerHTML = ICON.grid; tap($('.sc-back', s), event => { FX.boop(); if (id === k && e.shelf && phase !== 'shelf') returnToShelf(e, event); else returnToActivityMenu('school', event); });
     // the speaker says what's on screen again: the page, the question (not once it's answered: the next round is coming), or the shelf
+    QUIET.when(k, () => id === k && phase === 'ask' && !busy && !!cur(), e.replay);
     put(e.replay, ART.ear); tap(e.replay, () => { if (id !== k) return; const r = cur(); if (phase === 'page') readPage(); else if (r && phase === 'ask' && !busy) speak(r.ask); else if (phase === 'shelf') speak(SAY.storytime.pick); }, {throttle:700});
     if (e.shelf) BOOKS.forEach(b => {   // a cover for each story: its friend and its last page
       const c = document.createElement('button'); c.className = 'sa-book'; c.dataset.book = b.key; c.setAttribute('aria-label', b.title);
@@ -14347,7 +14380,7 @@ async function renderMix(events, secs = 2, vol = settings.vol){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { motionGames: () => MotionGames.state(), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

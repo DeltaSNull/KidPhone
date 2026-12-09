@@ -200,6 +200,10 @@ jobs:
         if: matrix.part == 2
         run: node tests/animal-kitchen.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Quiet reminder
+        if: matrix.part == 2
+        run: node tests/quiet-reminder.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
 
   webkit-smoke:
     name: WebKit iPhone smoke
