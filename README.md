@@ -632,6 +632,7 @@ The automated test runs in Chromium, so these need a person and the phone:
 | `tools/voices/` | Records the voice (see its README) |
 | `tests/smoke.cjs` | Playwright smoke test |
 | `tests/pages.cjs` | GitHub Pages check: builds the site like the workflow, serves it under `/KidPhone/` and opens it as an iPhone and an Android phone |
+| `tests/retry-crash.cjs` | Runs a test file once more if the browser engine crashed before any check failed (CI runs every browser test through it) |
 | `.github/workflows/deploy-pages.yml` | Publishes the toy to GitHub Pages |
 | `tools/make-icons.cjs` | Makes the home-screen icon PNGs from the `appIcon` sprite |
 | `tools/sprite-sheet.cjs` | Draws every sprite on one sheet (`screenshots/sprites.png`) |

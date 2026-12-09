@@ -7,7 +7,12 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
-- **R-50 Game stages and Settings tabs** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). Owner: the stage
+- **R-51 Crash retry in CI** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). WebKit crashed partway through a
+  test file twice in one day (navigation.cjs "Target crashed"; pages.cjs before), each time stopping main from
+  deploying. Every CI browser test now runs through `tests/retry-crash.cjs`, which runs a file once more only when the
+  engine crashed and no check had failed. Next: Today's Adventure (P3-01, P3-07, P3-08, I-01).
+
+- **R-50 Game stages and Settings tabs** (Claude, 2026-12-09, merged in PR #47). Owner: the stage
   buttons undo the build-up, so a parent setting, off by default; Settings more intuitive and condensed, with sections
   to open; no volume setting (the phone sets it). Shipped: *Game stages* (Step by step / Pick any stage), Firefly's
   lanterns leading on to its switch puzzles, Settings in five tabs with Letter Path's letters folded, shorter
@@ -167,6 +172,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   ("Multiple artifacts named github-pages"). Start a fresh run instead: the next merge to main, or `workflow_dispatch`.
 - pages.cjs: WebKit has closed during the second device's camera check (three deploys blocked); a browser exit now runs
   that device's checks again once in a fresh browser (2026-12-09).
+- retry-crash.cjs (R-51): every browser test in the workflow is `node tests/retry-crash.cjs tests/<file>.cjs [--webkit]`.
+  If the file fails, its output names an engine crash ("Target crashed", "Page crashed", "Target page, context or
+  browser has been closed", "Browser has been closed", "browser has disconnected") and no check failed before it (no
+  AssertionError, "FAIL" line or "check(s) failed"), the whole file runs once more. A failed check, any other error or
+  a second crash still fails the step. Add new suites to the workflow the same way.
 - The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
   1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
@@ -190,6 +200,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## History (newest first)
 
+- 2026-12-09 R-51 crash retry in CI (Claude): `tests/retry-crash.cjs` runs a browser test file once more when the engine
+  crashed before any check failed; every test step in the workflow uses it. Checked with stand-in files (a crash then a
+  pass runs twice and passes; a crash twice, a failed check then a crash, an assertion, another error: each fails at once).
 - 2026-12-09 R-50 game stages and Settings tabs (Claude, owner: the skip buttons "defeat the progressive nature" of the games; "a parental setting ... turned off by default"; Settings "more intuitive and condensed ... open different sections like the abcs"; "the volume could be taken away entirely"). `stages` setting with `step-only` CSS; Firefly `last()` keeps lanterns going into switches step by step; Settings markup regrouped into five tab panels (rows unchanged inside, ids kept); `foldPath` for Letter Path's grid; `TOY_VOL` replaces `VOLS[settings.vol]` (and `renderMix`'s third argument is now a gain); new tests/game-stages.cjs.
 
 - 2026-12-09 R-49 whole-toy review (Claude, owner: "a complete review ... really polish the app as a whole"). `QUIET` before `schoolTools` (which registers ABC Snack, 123 Snack and Dino Picnic itself); `QUIET.when` also in Letter Path (`.lp-ear` in a Hear/Find round), Delivery, SchoolAdventures (each activity's `phase === 'ask'`), Wild Tap (Find It), Cookie Shop, Train Tracks and Snack Time (bubble wiggle when its speaker is hidden). Delivery `spotAt(x, y)`: a ring, or the box/table/tree's nearest ring (`OWN`), for taps on `#adWorld` and drops. Hide and Seek `.hs-pal.tap` while it waits to hide. Train Tracks `.ct-station` tappable (bell). `PIX.earInk`. Codex's R-41 commits cherry-picked (e422864, 811d5d5, d85d475, 18e62ff). Tests: quiet-reminder (new; CI part 2), pages (exit retry), seven suites' settings.

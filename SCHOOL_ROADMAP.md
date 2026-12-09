@@ -209,6 +209,12 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
     refinement's gesture checks use School sounds instead of Volume; audio-mix checks the one level. Family check
     (R-04): whether step by step feels right, and whether the full level is comfortable with the phone's buttons.
 
+- [x] **R-51 — Crash retry in CI (Claude, 2026-12-09):** WebKit on the CI runners sometimes crashes a page or exits
+  partway through a long test file ("Target crashed" in navigation.cjs; "Target page, context or browser has been
+  closed" in pages.cjs), which stopped main from deploying twice in one day. Every browser test step now runs through
+  `tests/retry-crash.cjs`: the file runs once more from the start only if the engine crashed and no check had failed;
+  a failed check still fails at once. Nothing in the toy changes.
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -341,6 +347,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-09 | R-51 Crash retry in CI: a browser test file runs once more when the engine crashed before any check failed (tests/retry-crash.cjs, every test step). | `claude/admiring-mendel-ffweeh`; [handoff](HANDOFF.md) |
 | 2026-12-09 | R-50 Game stages: step by step by default (no map or stage buttons; Firefly's lanterns lead on to its switch puzzles), Pick any stage in Settings; Settings in five tabs with Letter Path's letters folded and shorter explanations; no volume setting (full level, the phone's buttons). | `claude/admiring-mendel-ffweeh`; new tests/game-stages.cjs |
 | 2026-12-09 | R-49 Whole-toy review: a quiet reminder in every activity that waits for an answer, taps that did nothing (Delivery's places, Hide and Seek's waiting animal, Train Tracks' station), ABC Snack's invisible speaker, visible empty stars, Codex's R-41 carried in, CI hardening (WebKit exit retry, motion-permission test settings). | `claude/admiring-mendel-ffweeh`; new tests/quiet-reminder.cjs; full Chromium suite locally, CI before merge |
 | 2026-12-08 | R-48 Weather Wardrobe: dress an animal for the weather in the window (sunny, rainy, snowy, windy), clothes painted onto its own pixels, then it plays outside; four stages; 80 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/weather-wardrobe.cjs |

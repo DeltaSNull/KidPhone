@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+# Every browser test runs through tests/retry-crash.cjs: if the browser engine itself crashes partway through a file
+# (WebKit on these runners, now and then) and no check had failed, that file runs once more from the start. A failed
+# check still fails the step at once. (pages.cjs has its own per-device retry.)
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -46,7 +50,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run ${{ matrix.viewport }} smoke suite
-        run: ONLY=${{ matrix.viewport }} npm test
+        run: ONLY=${{ matrix.viewport }} node tests/retry-crash.cjs tests/smoke.cjs
 
       - name: Upload smoke-test screenshots on failure
         if: failure()
@@ -105,107 +109,108 @@ jobs:
       - name: Text and number legibility
         if: matrix.part == 1
         run: |
-          node tests/text-legibility.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/accessibility.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/text-legibility.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/accessibility.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Parent controls (Chromium)
         if: matrix.part == 1 && matrix.engine == 'chromium'
-        run: npm run test:parents
+        run: node tests/retry-crash.cjs tests/parent-controls.cjs
 
       - name: Parent controls (WebKit)
         if: matrix.part == 1 && matrix.engine == 'webkit'
-        run: npm run test:parents:webkit
+        run: node tests/retry-crash.cjs tests/parent-controls.cjs --webkit
 
       - name: Play-time preview
         if: matrix.part == 1
-        run: node tests/break-preview.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/break-preview.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Run Pages/offline checks
         if: matrix.part == 1
         run: |
           ${{ matrix.command }}
-          node tests/offline-ready.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/offline-ready.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Motion games
         if: matrix.part == 1
-        run: node tests/motion-games.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/motion-games.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Expanded Delivery and School activities
         if: matrix.part == 1
         run: |
-          node tests/delivery-expanded.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/school-activities.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/more-snacks.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/story-narration.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/stories-together.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/learning-rounds.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/cookie-shop.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/delivery-expanded.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/school-activities.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/more-snacks.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/story-narration.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/stories-together.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/learning-rounds.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/cookie-shop.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Animal Doctor
         if: matrix.part == 1
-        run: node tests/animal-doctor.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/animal-doctor.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Weather Wardrobe
         if: matrix.part == 1
-        run: node tests/weather-wardrobe.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/weather-wardrobe.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Firefly Festival
         if: matrix.part == 1
-        run: node tests/firefly-festival.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/firefly-festival.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Cooperative play and interruption recovery
         if: matrix.part == 1
         run: |
-          node tests/social-play.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/social-lifecycle.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/social-play.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/social-lifecycle.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Interaction refinement
         if: matrix.part == 1
-        run: node tests/refinement.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/refinement.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Learning controls and photo navigation
         if: matrix.part == 1
-        run: node tests/play-refinement.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/play-refinement.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Audio return and piano
         if: matrix.part == 2
         run: |
-          node tests/audio-return.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/audio-mix.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/audio-return.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/audio-mix.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Phone layout and game navigation
         if: matrix.part == 2
         run: |
-          node tests/phone-game-review.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/navigation.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/snack-time.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/match-up.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/splish-splash.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/hide-seek.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
-          node tests/train-tracks.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/phone-game-review.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/navigation.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/snack-time.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/match-up.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/splish-splash.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/hide-seek.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+          node tests/retry-crash.cjs tests/train-tracks.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Pretend-camera hide and pop out
         if: matrix.part == 2
-        run: node tests/camera-peek.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/camera-peek.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Phone and photo lifecycle
         if: matrix.part == 2 && matrix.engine == 'chromium'
-        run: npm run test:photo-call-lifecycle
+        run: node tests/retry-crash.cjs tests/photo-call-lifecycle.cjs
 
       - name: Animal Delivery
         if: matrix.part == 2
-        run: node tests/delivery.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/delivery.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Animal Kitchen
         if: matrix.part == 2
-        run: node tests/animal-kitchen.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/animal-kitchen.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Quiet reminder
         if: matrix.part == 2
-        run: node tests/quiet-reminder.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/quiet-reminder.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Game stages and Settings tabs
         if: matrix.part == 1
-        run: node tests/game-stages.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+        run: node tests/retry-crash.cjs tests/game-stages.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
 
   webkit-smoke:
@@ -230,7 +235,7 @@ jobs:
       - name: Install WebKit
         run: npx playwright install --with-deps webkit
 
-      - run: npm run test:webkit
+      - run: node tests/retry-crash.cjs tests/webkit.cjs
 
   deploy:
     name: Deploy
