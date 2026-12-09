@@ -117,6 +117,7 @@ async function checkPhotos(context, origin){
   await page.waitForFunction(() => window.encodedPhoto)
     .catch(error => { throw Error('The real shutter did not encode a frame', {cause:error}); });
   await page.evaluate(() => window.lifecycleProbe.openSettings());
+  await page.locator('[data-settings-jump="settingsTools"]').tap();   // (Photos is under More)
   await page.locator('#clearBtn').tap();
   await page.locator('#yesClear').tap();
   await page.evaluate(() => {

@@ -48,6 +48,8 @@
     "test:photo-call-lifecycle": "node tests/photo-call-lifecycle.cjs",
     "test:quiet-reminder": "node tests/quiet-reminder.cjs",
     "test:quiet-reminder:webkit": "node tests/quiet-reminder.cjs --webkit",
+    "test:game-stages": "node tests/game-stages.cjs",
+    "test:game-stages:webkit": "node tests/game-stages.cjs --webkit",
     "test:camera-peek": "node tests/camera-peek.cjs",
     "test:camera-peek:webkit": "node tests/camera-peek.cjs --webkit",
     "test:break-preview": "node tests/break-preview.cjs",

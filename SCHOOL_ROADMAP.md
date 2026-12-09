@@ -188,6 +188,27 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
     over the toy (two had `tilt:'touch'`, not a setting, which the toy turns back into tilt on). **New tests/quiet-reminder.cjs (the real fifteen seconds, two at most, a touch restarts, nothing behind
     Settings, every registered activity).** Whether the reminder feels like a nudge and not nagging is for the family (R-04).
 
+- [x] **R-50 — Game stages as a grown-up setting; Settings in tabs (Claude, 2026-12-09):** owner: the buttons that
+  jump to any stage undo the games' step-by-step build-up, so make them a parent setting that's off by default; make
+  the parent settings more intuitive and condensed, with sections to open (the ABCs took up a huge part); and take the
+  volume setting away, since the phone sets it.
+  - **Game stages** (Settings > Games): *Step by step* (the default) hides Snack Time's and Train Tracks' maps, the
+    Cookie Shop/Animal Kitchen/Animal Doctor/Weather Wardrobe pickers, Firefly Festival's Lanterns/Switches choice and
+    Animal Delivery's shortcut to its harder rounds (still offered after a finished route). Firefly's lanterns now lead
+    on to its switch puzzles step by step (before, the switches could only be reached with the choice). *Pick any
+    stage* brings them all back. One class on the page (`step-only`), so a game's own code is unchanged.
+  - **Settings in five tabs**, one shown at a time: Access (PIN, app access, play time, calls), Sound (silent switch,
+    School sounds, voice), Camera, Games (game stages, tilt games, then School: ABC Snack, 123 Snack, Letter Path) and
+    More (offline, photos, Try it). It reopens on the last tab used this visit; arrow keys move between tabs. Letter
+    Path's 26 letters, their pages and *Start the path over* fold under **Every letter** (the "Learned: n of 26" line
+    stays). The seven longest explanations are shorter. The longest tab is about a third of the old single sheet.
+  - **No volume setting:** the toy plays at full level (the old *Loud*) and the phone's buttons set how loud it is;
+    a saved volume is dropped. Modelled audio at that level: nothing clips, the instruments and the narrator stay balanced.
+  - Tests: new tests/game-stages.cjs (both layouts, CI part 1); the eight game suites that use a map or picker set
+    `stages:'pick'`; the Settings suites open a control's tab first (smoke's helpers do it for every tap);
+    refinement's gesture checks use School sounds instead of Volume; audio-mix checks the one level. Family check
+    (R-04): whether step by step feels right, and whether the full level is comfortable with the phone's buttons.
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -320,6 +341,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-09 | R-50 Game stages: step by step by default (no map or stage buttons; Firefly's lanterns lead on to its switch puzzles), Pick any stage in Settings; Settings in five tabs with Letter Path's letters folded and shorter explanations; no volume setting (full level, the phone's buttons). | `claude/admiring-mendel-ffweeh`; new tests/game-stages.cjs |
 | 2026-12-09 | R-49 Whole-toy review: a quiet reminder in every activity that waits for an answer, taps that did nothing (Delivery's places, Hide and Seek's waiting animal, Train Tracks' station), ABC Snack's invisible speaker, visible empty stars, Codex's R-41 carried in, CI hardening (WebKit exit retry, motion-permission test settings). | `claude/admiring-mendel-ffweeh`; new tests/quiet-reminder.cjs; full Chromium suite locally, CI before merge |
 | 2026-12-08 | R-48 Weather Wardrobe: dress an animal for the weather in the window (sunny, rainy, snowy, windy), clothes painted onto its own pixels, then it plays outside; four stages; 80 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/weather-wardrobe.cjs |
 | 2026-12-05 | R-45 Animal Doctor: treat sick animals with the right tool (germs, scrapes, fevers, thorns, runny noses, a swallowed toy found by X-ray and burped out); five stages; 92 new narrator clips. | `claude/admiring-mendel-ffweeh`; tests/animal-doctor.cjs |

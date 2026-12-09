@@ -41,7 +41,7 @@ const ORDER = ['fruitsalad', 'smoothie', 'grapeshake', 'salad', 'slaw', 'juice',
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       await context.addInitScript(() => {
-        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off'}));
+        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick'}));
         let s = 4242; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;   // (the same shelves every run)
       });
       const page = await context.newPage(), errors = [];

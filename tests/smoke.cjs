@@ -157,10 +157,13 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await sleep(500);
 
   const cdp = await context.newCDPSession(page);
-  const center = async sel => { const l = page.locator(sel).first(); if (await l.isVisible()) await l.evaluate(el => el.scrollIntoView({ block: 'nearest' })); const b = await l.boundingBox(); if (!b) throw new Error('not visible: ' + sel); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  // Settings shows one tab at a time, and Letter Path's letters fold away: tap the tab (and the fold) a control is in first
+  const opener = l => l.evaluate(el => { const p = el.closest('#settings .spane'); if (p && p.hidden) return `[data-settings-jump="${p.id}"]`; const f = el.closest('#settings .sfold'); return f && f.hidden ? `[aria-controls="${f.id}"]` : null; });
+  const reveal = async l => { for (let i = 0; i < 2; i++){ const o = await opener(l); if (!o) return; await tap(o); await sleep(200); } };
+  const center = async sel => { const l = page.locator(sel).first(); await reveal(l); if (await l.isVisible()) await l.evaluate(el => el.scrollIntoView({ block: 'nearest' })); const b = await l.boundingBox(); if (!b) throw new Error('not visible: ' + sel); return [b.x + b.width / 2, b.y + b.height / 2]; };
   const tapXY = async (x, y) => { await page.touchscreen.tap(x, y); await sleep(140); };
   const tap = async sel => { const [x, y] = await center(sel); await tapXY(x, y); };
-  const tapAll = async sel => { const n = await page.locator(sel).count(); for (let i = 0; i < n; i++) { const loc = page.locator(sel).nth(i); await loc.evaluate(el => { if (el.closest('.sheet')) el.scrollIntoView({ block: 'center' }); }); const b = await loc.boundingBox(); if (b) await tapXY(b.x + b.width / 2, b.y + b.height / 2); } return n; };
+  const tapAll = async sel => { const n = await page.locator(sel).count(); for (let i = 0; i < n; i++) { const loc = page.locator(sel).nth(i); await reveal(loc); await loc.evaluate(el => { if (el.closest('.sheet')) el.scrollIntoView({ block: 'center' }); }); const b = await loc.boundingBox(); if (b) await tapXY(b.x + b.width / 2, b.y + b.height / 2); } return n; };
   const touch = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
   const drag = async (from, to, steps = 10) => { await touch('touchStart', [from]); for (let i = 1; i <= steps; i++) { await touch('touchMove', [[from[0] + (to[0] - from[0]) * i / steps, from[1] + (to[1] - from[1]) * i / steps]]); await sleep(16); } await touch('touchEnd', []); await sleep(150); };
   const shot = async n => page.screenshot({ path: path.join(OUT, `${name}-${n}.png`) });
@@ -341,12 +344,12 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   const savedVoice = await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).voice);
   check(savedVoice.menus && savedVoice.names && savedVoice.camera && !savedVoice.numbers && !savedVoice.music && savedVoice.calls, `voice choices are saved ${JSON.stringify(savedVoice)}`);
   await page.evaluate(() => { document.querySelector('#settings .sheet').scrollTop = 0; }); await sleep(100);
-  await tapAll('[data-vol]');
+  check(await page.locator('[data-vol]').count() === 0, 'no volume setting: the phone\'s own buttons set how loud the toy is');
   await tap('[data-incoming="1"]'); await tap('[data-incoming="0"]');
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).incoming) === false, 'incoming calls setting is saved');
   await tap('[data-silent="0"]'); check(await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).silent) === false, 'the silent-switch setting turns off');
   await tap('[data-silent="1"]'); check(await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).silent) === true, 'and back on (the default)');
-  check(await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).vol) === 3, 'volume setting is saved');
+  check(!('vol' in JSON.parse(await page.evaluate(() => localStorage.getItem('toyphone.settings')))), 'and an old saved volume is dropped (the toy plays at full level)');
   await tap('#testSound');
   await tap('#testRing'); await sleep(1500);
   check(await state() === 'ringing', 'Ring now starts an incoming call');
@@ -388,7 +391,7 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await tap('#zoomBtn'); await sleep(400);
 
   const holdClock = async () => { const [x, y] = await center('#clock'); await touch('touchStart', [[x, y]]); await sleep(3300); await touch('touchEnd', []); await sleep(300); };
-  const tapSetting = async sel => { await page.evaluate(sel => document.querySelector(sel).scrollIntoView({ block: 'center' }), sel); await sleep(150); await tap(sel); };   // clear of the sticky header
+  const tapSetting = async sel => { await reveal(page.locator(sel).first()); await page.evaluate(sel => document.querySelector(sel).scrollIntoView({ block: 'center' }), sel); await sleep(150); await tap(sel); };   // clear of the sticky header
   // --- LOOK AROUND: the pretend scenes follow the phone (orientation readings stand in for an iPhone's)
   const look = () => page.evaluate(() => window.__toyPhone.look());
   const orient = (a, b, g) => page.evaluate(([a, b, g]) => window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: a, beta: b, gamma: g })), [a, b, g]);

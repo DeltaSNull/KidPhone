@@ -52,7 +52,8 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     });
     const url = `http://127.0.0.1:${server.address().port}/KidPhone/index.html`;
     const visible = id => page.locator(id).isVisible();
-    const tap = async selector => { await page.locator(selector).first().tap(); await page.waitForTimeout(140); };
+    const reveal = async selector => { for (let i = 0; i < 2; i++){ const o = await page.locator(selector).first().evaluate(el => { const p = el.closest('#settings .spane'); if (p && p.hidden) return `[data-settings-jump="${p.id}"]`; const f = el.closest('#settings .sfold'); return f && f.hidden ? `[aria-controls="${f.id}"]` : null; }); if (!o) return; await page.locator(o).tap(); await page.waitForTimeout(160); } };   // (Settings shows one tab at a time)
+    const tap = async selector => { await reveal(selector); await page.locator(selector).first().tap(); await page.waitForTimeout(140); };
     const waitVisible = id => page.locator(id).waitFor({state:'visible'});
     const pin = async digits => { for (const digit of digits) await tap(`[data-pin="${digit}"]`); };
     const hold = async () => {
@@ -70,8 +71,9 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     await hold(); await waitVisible('#settings');
     check(await page.locator('#parentPinToggle').getAttribute('aria-checked') === 'false', 'PIN is off by default and appears before app access');
     check(await page.locator('#settings .srow').first().locator('#parentPinToggle').count() === 1, 'PIN toggle is at the top of settings');
-    await tap('[data-vol="3"]');
-    check(await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).vol) === 3, 'volume still saves from the expanded settings sheet');
+    await tap('[data-schoolfx="quiet"]');
+    check(await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).schoolFx) === 'quiet', 'a setting on another tab still saves (School sounds, on Sound)');
+    await tap('[data-schoolfx="on"]');
     await tap('[data-access="school"]');
     check(!(await visible('#parentGate')), 'School only works without forcing PIN setup');
     await tap('#doneBtn'); await go('games');

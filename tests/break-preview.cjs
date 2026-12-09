@@ -30,7 +30,8 @@ const server=http.createServer((req,res)=>{const f=path.join(root,new URL(req.ur
   await p.keyboard.down('Enter');
   await p.locator('#settings').waitFor({state:'visible'});
   await p.keyboard.up('Enter');};
-  const preview=async()=>{await p.locator('#testBreak').scrollIntoViewIfNeeded();
+  const tab=async id=>{await p.locator(`[data-settings-jump="${id}"]`).click();};   // (Settings shows one tab at a time)
+  const preview=async()=>{await tab('settingsTools');await p.locator('#testBreak').scrollIntoViewIfNeeded();
   await p.locator('#testBreak').focus();
   await p.keyboard.press('Enter');};
   const stored=()=>p.evaluate(()=>localStorage.getItem('toyphone.session'));
@@ -55,7 +56,7 @@ await hold();
   await p.locator('#doneBtn').click();
   check(await p.locator('#breakTime').isVisible(),'closing settings preserves the real timeout lock');
 await hold();
-  await p.locator('#playReset').scrollIntoViewIfNeeded();
+  await tab('settingsAccess');await p.locator('#playReset').scrollIntoViewIfNeeded();
   await p.locator('#playReset').click();
   const reset=await stored(), usedBefore=await p.evaluate(()=>window.__toyPhone.session().used);
   await preview();
@@ -83,7 +84,7 @@ await hold();
   await p.waitForFunction(()=>window.__toyPhone.session().ending);
   await hold();
   const grace=await stored(),usedGrace=await p.evaluate(()=>window.__toyPhone.session().used);
-  await p.locator('[data-count="help"]').scrollIntoViewIfNeeded();
+  await tab('settingsSchool');await p.locator('[data-count="help"]').scrollIntoViewIfNeeded();
   await p.locator('[data-count="help"]').click();
   await preview();
   await p.locator('#breakTime').waitFor({state:'visible',timeout:10000});

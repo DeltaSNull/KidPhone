@@ -1623,8 +1623,16 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 #settings .sheet{scroll-padding-top:120px; scroll-padding-bottom:8px}
 #settings .shead{display:grid; grid-template-columns:minmax(0,1fr) auto}
 #settings h2{font-size:clamp(19px,5.2vw,24px)}
-.snav{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; width:100%; grid-column:1/-1}
-.snav .sbtn{min-width:0; min-height:44px; font-size:15px; padding:0 2px}
+.snav{display:flex; gap:3px; width:100%; grid-column:1/-1}
+.snav .sbtn{flex:1 0 auto; min-width:0; min-height:46px; font-size:14px; padding:0; border-width:7px 5px 12px; border-image:var(--fr, var(--f-paper)) 9 9 15 fill / 7px 5px 12px stretch}   /* (sized to their words: five fit a small phone) */
+@media (max-width:360px){.snav .sbtn{font-size:12px}}
+.snav .sbtn.on{--fr:var(--f-sun)}   /* the open tab */
+.spane > .srow:first-child{border-top:0}
+.ssub{margin:14px 0 2px; font-size:19px; font-weight:700; border-top:3px solid rgba(59,43,32,.22); padding-top:10px}
+.sfold-btn{flex-basis:100%}
+.sfold-btn::after{content:''; display:inline-block; margin-left:10px; border:7px solid transparent; border-top-color:currentColor; border-bottom:0; vertical-align:middle}
+.sfold-btn[aria-expanded="true"]::after{border-top:0; border-bottom:7px solid currentColor}
+.sfold{flex-basis:100%; display:flex; flex-wrap:wrap; gap:8px}
 #clock:focus-visible{outline:3px solid var(--ink); outline-offset:-3px}
 .srow{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; padding:10px 0; border-top:2px dashed rgba(59,43,32,.14)}
 .srow > span{font-weight:700}
@@ -1636,6 +1644,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sbtn.danger,.sbtn.done{text-shadow:1px 0 0 var(--ink),-1px 0 0 var(--ink),0 1px 0 var(--ink),0 -1px 0 var(--ink),0 2px 0 var(--ink)}   /* white alone on the green is 2.4:1 */
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}   /* for screen readers only */
 .sbtn:disabled{opacity:.45}
+/* Game stages: step by step hides the maps and stage pickers (and Delivery's shortcut to its harder rounds, still offered
+   after a finished route; Firefly Festival's Lanterns/Switches choice) */
+.step-only #stMapBtn,.step-only #ctMapBtn,.step-only #ckLevels,.step-only #akDishes,.step-only #drStages,.step-only #wwDays,.step-only #adChallenge,.step-only #ffLevels{display:none!important}
 .vhint{flex-basis:100%; font-weight:500; font-size:14px; color:#6A5848; line-height:1.3}
 .vlist{display:grid; gap:4px; padding:0 0 8px}
 .vopt{display:flex; align-items:center; gap:10px; min-height:58px; padding:0 4px; text-align:left; --fr:var(--f-cream)}
@@ -2201,77 +2212,94 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
     <section id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="sheet">
         <div class="shead"><h2 id="settingsTitle">Parent settings</h2><button class="sbtn done" id="doneBtn">Done</button>
-          <nav class="snav" aria-label="Jump to settings"><button class="sbtn" data-settings-jump="settingsAccess">Access</button><button class="sbtn" data-settings-jump="settingsSound">Sound</button><button class="sbtn" data-settings-jump="settingsSchool">School</button><button class="sbtn" data-settings-jump="settingsTools">Tools</button></nav></div>
-        <div class="srow" id="settingsAccess"><span>Parent PIN</span><button class="sbtn" id="parentPinToggle" role="switch" aria-label="Parent PIN protection" aria-checked="false">Off</button><button class="sbtn" id="parentPinBtn" hidden>Change PIN</button>
-          <span class="vhint" id="parentPinNote">Off by default. Hold the clock to open settings. Turn on to also require a four-digit PIN. App restrictions work either way.</span></div>
-        <div class="srow"><span>App access</span>
-          <div class="seg"><button class="sbtn" data-access="school">School only</button><button class="sbtn" data-access="custom">Custom</button><button class="sbtn" data-access="full">Full phone</button></div>
-          <span class="vhint">School only opens straight into School and keeps Home there. Custom lets you choose the available apps. Set a parent PIN to protect restrictions.</span>
-          <span class="vhint" id="accessNote" aria-live="polite"></span>
+          <div class="snav" role="tablist" aria-label="Settings"><button class="sbtn" role="tab" id="tabAccess" aria-controls="settingsAccess" data-settings-jump="settingsAccess">Access</button><button class="sbtn" role="tab" id="tabSound" aria-controls="settingsSound" data-settings-jump="settingsSound">Sound</button><button class="sbtn" role="tab" id="tabCamera" aria-controls="settingsCamera" data-settings-jump="settingsCamera">Camera</button><button class="sbtn" role="tab" id="tabSchool" aria-controls="settingsSchool" data-settings-jump="settingsSchool">Games</button><button class="sbtn" role="tab" id="tabTools" aria-controls="settingsTools" data-settings-jump="settingsTools">More</button></div></div>
+        <div class="spane" id="settingsAccess" role="tabpanel" aria-labelledby="tabAccess">
+          <div class="srow"><span>Parent PIN</span><button class="sbtn" id="parentPinToggle" role="switch" aria-label="Parent PIN protection" aria-checked="false">Off</button><button class="sbtn" id="parentPinBtn" hidden>Change PIN</button>
+            <span class="vhint" id="parentPinNote">Off by default. Hold the clock to open settings. Turn on to also require a four-digit PIN. App restrictions work either way.</span></div>
+          <div class="srow"><span>App access</span>
+            <div class="seg"><button class="sbtn" data-access="school">School only</button><button class="sbtn" data-access="custom">Custom</button><button class="sbtn" data-access="full">Full phone</button></div>
+            <span class="vhint">School only opens straight into School and keeps Home there. Custom lets you choose the available apps. Set a parent PIN to protect restrictions.</span>
+            <span class="vhint" id="accessNote" aria-live="polite"></span>
+          </div>
+          <div class="vlist" id="accessApps" hidden></div>
+          <div class="srow"><span>Play time</span>
+            <div class="seg"><button class="sbtn" data-play="0">Off</button><button class="sbtn" data-play="15"><b class="n">15</b> min</button><button class="sbtn" data-play="30"><b class="n">30</b> min</button><button class="sbtn" data-play="60">1 hour</button></div>
+            <span class="vhint">When time is up, the child gets up to two minutes to finish, then a sleepy owl covers the toy. Only a grown-up starts more play: hold the clock (and enter the PIN, if set). Only time on screen counts; each day starts fresh.</span>
+            <span class="vhint" id="playNote" aria-live="polite"></span>
+            <button class="sbtn" id="playReset">Start a new session</button></div>
+          <div class="srow"><span>Incoming calls</span>
+            <div class="seg"><button class="sbtn" data-incoming="1">On</button><button class="sbtn" data-incoming="0">Off</button></div></div>
         </div>
-        <div class="vlist" id="accessApps" hidden></div>
-        <div class="srow"><span>Play time</span>
-          <div class="seg"><button class="sbtn" data-play="0">Off</button><button class="sbtn" data-play="15"><b class="n">15</b> min</button><button class="sbtn" data-play="30"><b class="n">30</b> min</button><button class="sbtn" data-play="60">1 hour</button></div>
-          <span class="vhint">When the time is up, the voice says it's almost time for a break and the child can finish what they're doing (up to two minutes); then a sleepy owl covers the toy. Only a grown-up starts more play: hold the clock (and enter the PIN, if set). Only time with the toy on screen counts, and each day starts fresh.</span>
-          <span class="vhint" id="playNote" aria-live="polite"></span>
-          <button class="sbtn" id="playReset">Start a new session</button></div>
-        <div class="srow"><span>Incoming calls</span>
-          <div class="seg"><button class="sbtn" data-incoming="1">On</button><button class="sbtn" data-incoming="0">Off</button></div></div>
-        <div class="srow" id="settingsSound"><span>Volume</span><div class="seg" id="volSeg"></div></div>
-        <div class="srow"><span>Sound when the phone is on silent</span>
-          <div class="seg"><button class="sbtn" data-silent="1">On</button><button class="sbtn" data-silent="0">Off</button></div>
-          <span class="vhint">On: the toy plays even with the ring/silent switch set to silent. Off: it follows the switch.</span></div>
-        <div class="srow"><span>Camera</span>
-          <div class="seg"><button class="sbtn" data-camera="pretend">Pretend</button><button class="sbtn" data-camera="real">Real</button><button class="sbtn" data-camera="both">Both</button></div>
-          <span class="vhint">Pretend: drag around a pixel-art safari. Real: the phone's own camera, with fun looks, and animal costumes for selfies. Both: the kids switch between them. Photos stay on this phone.</span>
-          <span class="vhint" id="camNote"></span></div>
-        <div class="srow"><span>Pretend camera</span>
-          <div class="seg"><button class="sbtn" data-look="move">Move the phone</button><button class="sbtn" data-look="drag">Drag only</button></div>
-          <span class="vhint">Move the phone: the pretend scenes go all the way round. Turn around to see the rest, tip the phone up for the sky and down for the ground; dragging still works too. Laid flat, the phone goes back to dragging. Safari asks once to allow motion: tap Move the phone here to answer it. Drag only: the scenes move only when dragged.</span>
-          <span class="vhint" id="lookNote"></span></div>
-        <div class="srow"><span>Tilt games</span>
-          <div class="seg"><button class="sbtn" data-tilt="on">Tilt and touch</button><button class="sbtn" data-tilt="off">Touch only</button></div>
-          <span class="vhint">Ball Trail and Star Flight: tip the phone to steer, or hold a finger where to go. Safari asks once to allow motion: tap Tilt and touch here to answer it (or Start on the getting-ready card), so the question never pops up during play.</span>
-          <span class="vhint" id="tiltNote"></span></div>
-        <div class="srow" id="settingsSchool"><span>ABC Snack</span>
-          <div class="seg"><button class="sbtn" data-abc="auto">Grows</button><button class="sbtn" data-abc="big">Big letters</button><button class="sbtn" data-abc="little">Little letters</button></div>
-          <span class="vhint">The animal asks for a letter out loud and the child finds it (the letter is never shown first). Grows: big letters by name until the child gets eight in a row, then mostly little letters. The animals always ask by the letter's name ("Puppy wants an S!", "Frog wants a little b!"), never its sound. Letters come a few at a time, A to Z like the Letter Path.</span>
-          <span class="vhint" id="abcNote"></span></div>
-        <div class="srow"><span>123 Snack</span>
-          <div class="seg"><button class="sbtn" data-count="self">Count myself</button><button class="sbtn" data-count="help">Help count</button></div>
-          <span class="vhint">Count myself: the animal asks for a number; the child adds snacks (tap a box to take one back) and taps the green check when it's right. Too few or too many is said gently, and after two tries the boxes it wants glow. Help count: the boxes show how many, and the animal eats as soon as they're full.</span></div>
-        <div class="srow"><span>Letter Path</span>
-          <div class="seg"><button class="sbtn" data-path="order">In order</button><button class="sbtn" data-path="open">All open</button></div>
-          <span class="vhint">One letter at a time, A to Z: meet it, trace it, find the picture that starts with it, then find the letter. The lessons use letter names for now (the sounds are on each letter's page, to check). In order: each letter opens when the one before it is done. All open: any letter, any time. Tap a letter below to hear it and see how to say its sound.</span>
-          <span class="vhint" id="pathNote"></span>
-          <div class="lp-grid" id="pathGrid"></div>
-          <div class="lp-info" id="pathInfo" hidden></div>
-          <button class="sbtn danger" id="pathReset">Start the path over</button></div>
-        <div class="confirm" id="confirmPath" hidden>
-          <span>Clear the stars on every letter?</span>
-          <button class="sbtn danger" id="yesPath">Yes, start over</button>
-          <button class="sbtn" id="noPath">Keep them</button>
+        <div class="spane" id="settingsSound" role="tabpanel" aria-labelledby="tabSound" hidden>
+          <div class="srow"><span>Sound when the phone is on silent</span>
+            <div class="seg"><button class="sbtn" data-silent="1">On</button><button class="sbtn" data-silent="0">Off</button></div>
+            <span class="vhint">On: the toy plays even with the ring/silent switch set to silent. Off: it follows the switch.</span></div>
+          <div class="srow"><span>School sounds</span>
+            <div class="seg"><button class="sbtn" data-schoolfx="on">On</button><button class="sbtn" data-schoolfx="quiet">Quieter</button><button class="sbtn" data-schoolfx="off">Off</button></div>
+            <span class="vhint">Animal sounds, crunches and cheers in the School games. The lesson voice always speaks, so a question the child has to listen to never goes silent.</span></div>
+          <div class="srow"><span>Voice</span><span class="vhint">Where the talking voice speaks. Animal sounds and music always play (in School, as set above).</span></div>
+          <div class="vlist" id="voiceList"></div>
+          <p class="note" id="soundNote"></p>
+          <p class="note" id="voiceNote"></p>
         </div>
-        <div class="srow"><span>School sounds</span>
-          <div class="seg"><button class="sbtn" data-schoolfx="on">On</button><button class="sbtn" data-schoolfx="quiet">Quieter</button><button class="sbtn" data-schoolfx="off">Off</button></div>
-          <span class="vhint">Animal sounds, crunches and cheers in the School games. The lesson voice always speaks, so a question the child has to listen to never goes silent.</span></div>
-        <div class="srow"><span>Voice</span><span class="vhint">Where the talking voice speaks. Animal sounds and music always play (in School, as set above).</span></div>
-        <div class="vlist" id="voiceList"></div>
-        <div class="srow" id="offlineRow"><span>Offline</span>
-          <span class="vhint" id="offlineNote" role="status" aria-live="polite">Checking what's saved on this phone…</span>
-          <div class="seg"><button class="sbtn" id="offlineGet">Save for offline</button><button class="sbtn" id="offlineAll">Save everything</button></div>
-          <span class="vhint">The voice and sounds of the parts that are switched on in App access download by themselves after the first tap; Save everything adds the rest (about 17 MB). Ready offline appears only once every file has been checked on this phone.</span></div>
-        <div class="srow" id="settingsTools"><span id="photoCount">Photos</span><button class="sbtn danger" id="clearBtn">Clear photos</button></div>
-        <div class="confirm" id="confirmClear" hidden>
-          <span>Delete every photo?</span>
-          <button class="sbtn danger" id="yesClear">Yes, delete</button>
-          <button class="sbtn" id="noClear">Keep them</button>
+        <div class="spane" id="settingsCamera" role="tabpanel" aria-labelledby="tabCamera" hidden>
+          <div class="srow"><span>Camera</span>
+            <div class="seg"><button class="sbtn" data-camera="pretend">Pretend</button><button class="sbtn" data-camera="real">Real</button><button class="sbtn" data-camera="both">Both</button></div>
+            <span class="vhint">Pretend: drag around a pixel-art safari. Real: the phone's own camera, with fun looks, and animal costumes for selfies. Both: the kids switch between them. Photos stay on this phone.</span>
+            <span class="vhint" id="camNote"></span></div>
+          <div class="srow"><span>Pretend camera</span>
+            <div class="seg"><button class="sbtn" data-look="move">Move the phone</button><button class="sbtn" data-look="drag">Drag only</button></div>
+            <span class="vhint">Move the phone: the pretend scenes go all the way round (tip up for the sky, down for the ground; dragging still works, and laid flat it drags). Safari asks once to allow motion: tap Move the phone to answer. Drag only: the scenes move only when dragged.</span>
+            <span class="vhint" id="lookNote"></span></div>
         </div>
-        <div class="srow"><span>Try it</span>
-          <div class="seg"><button class="sbtn" id="testRing">Ring now</button><button class="sbtn" id="testSound">Test sound</button><button class="sbtn" id="testBreak">Play-time preview</button></div></div>
-        <p class="note" id="soundNote"></p>
-        <p class="note" id="voiceNote"></p>
-        <p class="note" id="familyNote"></p>
+        <div class="spane" id="settingsSchool" role="tabpanel" aria-labelledby="tabSchool" hidden>
+          <div class="srow"><span>Game stages</span>
+            <div class="seg"><button class="sbtn" data-stages="step">Step by step</button><button class="sbtn" data-stages="pick">Pick any stage</button></div>
+            <span class="vhint">Step by step: Train Tracks, Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival and Animal Delivery start easy and move on by themselves, with no button to skip ahead. Pick any stage: a map or stage button lets the child jump to any place or level.</span></div>
+          <div class="srow"><span>Tilt games</span>
+            <div class="seg"><button class="sbtn" data-tilt="on">Tilt and touch</button><button class="sbtn" data-tilt="off">Touch only</button></div>
+            <span class="vhint">Ball Trail and Star Flight: tip the phone to steer, or hold a finger where to go. Tap Tilt and touch to answer Safari's motion question now, so it never pops up during play.</span>
+            <span class="vhint" id="tiltNote"></span></div>
+          <h3 class="ssub">School</h3>
+          <div class="srow"><span>ABC Snack</span>
+            <div class="seg"><button class="sbtn" data-abc="auto">Grows</button><button class="sbtn" data-abc="big">Big letters</button><button class="sbtn" data-abc="little">Little letters</button></div>
+            <span class="vhint">An animal asks for a letter out loud, always by its name ("Puppy wants an S!", "Frog wants a little b!"), and the child finds it; the letter is never shown first. Grows: big letters until eight in a row, then mostly little ones. Letters come a few at a time, A to Z.</span>
+            <span class="vhint" id="abcNote"></span></div>
+          <div class="srow"><span>123 Snack</span>
+            <div class="seg"><button class="sbtn" data-count="self">Count myself</button><button class="sbtn" data-count="help">Help count</button></div>
+            <span class="vhint">Count myself: the child adds snacks (tap a box to take one back) and taps the green check; after two tries the boxes it wants glow. Help count: the boxes show how many, and the animal eats when they're full.</span></div>
+          <div class="srow"><span>Letter Path</span>
+            <div class="seg"><button class="sbtn" data-path="order">In order</button><button class="sbtn" data-path="open">All open</button></div>
+            <span class="vhint">One letter at a time, A to Z: meet it, trace it, find a picture that starts with it, then find the letter. In order: each letter opens after the one before. All open: any letter, any time.</span>
+            <span class="vhint" id="pathNote"></span>
+            <button class="sbtn sfold-btn" id="pathFoldBtn" aria-expanded="false" aria-controls="pathFold">Every letter</button>
+            <div class="sfold" id="pathFold" hidden>
+              <span class="vhint">Tap a letter to hear it and see how to say its sound.</span>
+              <div class="lp-grid" id="pathGrid"></div>
+              <div class="lp-info" id="pathInfo" hidden></div>
+              <button class="sbtn danger" id="pathReset">Start the path over</button>
+            </div></div>
+          <div class="confirm" id="confirmPath" hidden>
+            <span>Clear the stars on every letter?</span>
+            <button class="sbtn danger" id="yesPath">Yes, start over</button>
+            <button class="sbtn" id="noPath">Keep them</button>
+          </div>
+        </div>
+        <div class="spane" id="settingsTools" role="tabpanel" aria-labelledby="tabTools" hidden>
+          <div class="srow" id="offlineRow"><span>Offline</span>
+            <span class="vhint" id="offlineNote" role="status" aria-live="polite">Checking what's saved on this phone…</span>
+            <div class="seg"><button class="sbtn" id="offlineGet">Save for offline</button><button class="sbtn" id="offlineAll">Save everything</button></div>
+            <span class="vhint">The voice and sounds of the apps allowed in App access download by themselves after the first tap; Save everything adds the rest (about 17 MB). Ready offline shows once every file is checked.</span></div>
+          <div class="srow"><span id="photoCount">Photos</span><button class="sbtn danger" id="clearBtn">Clear photos</button></div>
+          <div class="confirm" id="confirmClear" hidden>
+            <span>Delete every photo?</span>
+            <button class="sbtn danger" id="yesClear">Yes, delete</button>
+            <button class="sbtn" id="noClear">Keep them</button>
+          </div>
+          <div class="srow"><span>Try it</span>
+            <div class="seg"><button class="sbtn" id="testRing">Ring now</button><button class="sbtn" id="testSound">Test sound</button><button class="sbtn" id="testBreak">Play-time preview</button></div></div>
+          <p class="note" id="familyNote"></p>
+        </div>
       </div>
     </section>
   </div>
@@ -5750,7 +5778,7 @@ const VOICE = [
   {k:'numbers', on:false, t:'Keypad numbers', d:'Says each number you press.'},
   {k:'music', on:false, t:'Music', d:'Names the instruments and songs.'}
 ];
-const settings = Object.assign({incoming:true, vol:2, silent:true, camera:'both', abc:'auto', path:'order', look:'move', tilt:'on', schoolFx:'on', play:0, count:'self'}, store.get('settings', {}));
+const settings = Object.assign({incoming:true, vol:2, silent:true, camera:'both', abc:'auto', path:'order', look:'move', tilt:'on', schoolFx:'on', play:0, count:'self', stages:'step'}, store.get('settings', {}));
 if (settings.abc === 'sound') settings.abc = 'little';   // (letter sounds left ABC Snack: it asks by name only)
 if (!['auto','big','little'].includes(settings.abc)) settings.abc = settings.abc === 'case' ? 'little' : settings.abc === 'listen' ? 'big' : 'auto';
 if (!['pretend','real','both'].includes(settings.camera)) settings.camera = 'both';
@@ -5760,12 +5788,17 @@ if (!['on','off'].includes(settings.tilt)) settings.tilt = 'on';
 if (!['on','quiet','off'].includes(settings.schoolFx)) settings.schoolFx = 'on';
 if (![0, 15, 30, 60].includes(settings.play)) settings.play = 0;
 if (!['self','help'].includes(settings.count)) settings.count = 'self';
-settings.vol = clamp(settings.vol|0, 0, 3);
+if (!['step','pick'].includes(settings.stages)) settings.stages = 'step';   // (the games' stage pickers: a grown-up turns them on)
 settings.voice = Object.assign(Object.fromEntries(VOICE.map(v => [v.k, v.on])), settings.voice || {});
 /* a listening question (School, Find It) can never go silent: those areas always speak */
 const VOICE_NEED = new Set(VOICE.filter(v => v.need).map(v => v.k));
 const voiceOn = area => !area || VOICE_NEED.has(area) || !!settings.voice[area];
 const saveSettings = () => store.set('settings', settings);
+if ('vol' in settings){ delete settings.vol; saveSettings(); }   // (no volume setting any more: the phone's own buttons set how loud the toy is)
+/* Game stages: step by step (the default) hides every button that jumps to another place or stage, so the games build up
+   in order; a grown-up can turn the pickers on in Settings */
+const renderStages = () => document.documentElement.classList.toggle('step-only', settings.stages !== 'pick');
+renderStages();
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
@@ -5798,7 +5831,7 @@ function saveAccess(next){
    - Safari only starts sound when a finger lifts (touchend/click), and a phone call or Siri can pause it. A sound asked
      for while the engine isn't running is held for a moment and played as soon as it runs again. Every touch checks
      the engine; one that won't restart is replaced with a new one. */
-const VOLS = [.25, .45, .7, 1];
+const TOY_VOL = 1;   // the toy plays at full level; the phone's volume buttons do the rest
 /* the master compressor (also used when the tests render a sound to measure it) */
 /* (then a safety curve: the compressor's 4 ms attack lets a clap's first crack through, and eight quick claps at Loud
    peaked at 0.99 in tests/audio-mix.cjs. The curve is exactly linear up to 0.85 and rounds off what's above, never
@@ -5837,7 +5870,7 @@ function audio(){
       const c = ctx = new (window.AudioContext || window.webkitAudioContext)();
       audioNeedsReset = document.visibilityState !== 'visible';
       const comp = squash(c);  // two kids mashing at once never clips
-      master = c.createGain(); master.gain.value = VOLS[settings.vol];
+      master = c.createGain(); master.gain.value = TOY_VOL;
       master.connect(comp.in); comp.out.connect(c.destination);
       fx = c.createGain(); fx.gain.value = fxLv; fx.connect(master);   // sound effects and animal calls; the voice goes straight to master
       c.onstatechange = () => { if (c !== ctx) return; if (c.state === 'running'){ stuck = 0; playHeld(); } showSound(); };
@@ -6297,7 +6330,7 @@ function speakNow(text, pitch, vol, w){
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(speakable(text));
     if (voice){ u.voice = voice; u.lang = voice.lang; }
-    u.rate = .9; u.pitch = pitch || 1.15; u.volume = vol ?? Math.min(1, VOLS[settings.vol] + .3);
+    u.rate = .9; u.pitch = pitch || 1.15; u.volume = vol ?? TOY_VOL;
     const t0 = performance.now();   // (an "end" at once means nothing was said: no voice on this device)
     u.onend = u.onerror = ev => { if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') try{ ctx.resume().catch(() => {}); }catch(e){}
       if (ev.type === 'end' && performance.now() - t0 > 300) lineHeard(w); };   // (otherwise the wait runs out the line's length: see speakOr)
@@ -11889,7 +11922,8 @@ const FireflyFestival = (() => {
   const config = () => LEVELS[level];
   const solved = () => lit === target;
   const direct = () => level === 0;
-  const last = () => (direct() || level === LEVELS.length - 1) && round === config().setups.length - 1;
+  // the lanterns lead on to the switch puzzles, step by step; with the stage pickers on they're two games, chosen at the top
+  const last = () => (direct() ? settings.stages === 'pick' : level === LEVELS.length - 1) && round === config().setups.length - 1;
   const symbols = mask => SHAPES.filter((_, i) => mask & (1 << i));
   const mark = shape => `<span aria-hidden="true" class="ff-symbol" data-shape="${shape}"></span>`;
   const prompt = () => direct() ? TAP_LAMP : GOAL + ' ' + PAIRS;
@@ -13752,8 +13786,6 @@ const OFFLINE = (() => {
   tapInScroll($('#offlineAll'), () => { FX.pop(); save(true); });
   return {save, check, render, state: () => ({...st, failed:st.failed.length, missing:st.missing && st.missing.length, supported:supported(), busy:!!job, files:all => files(all)})};
 })();
-const volSeg = $('#volSeg');
-['Quiet','Soft','Medium','Loud'].forEach((l, i) => { const b = document.createElement('button'); b.className = 'sbtn'; b.textContent = l; b.dataset.vol = i; volSeg.appendChild(b); });
 /* one checkbox per place the voice can talk; a scroll that starts on a row doesn't flip it */
 VOICE.forEach(v => {
   const b = document.createElement('button'); b.className = 'vopt'; b.dataset.voice = v.k; b.setAttribute('role', 'checkbox');
@@ -13767,18 +13799,18 @@ function renderSettings(){
   $$('[data-voice]').forEach(b => { const on = voiceOn(b.dataset.voice); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   $$('[data-schoolfx]').forEach(b => b.classList.toggle('on', b.dataset.schoolfx === settings.schoolFx));
   $$('[data-count]').forEach(b => b.classList.toggle('on', b.dataset.count === settings.count));
+  $$('[data-stages]').forEach(b => b.classList.toggle('on', b.dataset.stages === settings.stages));
   PLAY.render();
   $$('[data-incoming]').forEach(b => b.classList.toggle('on', (b.dataset.incoming === '1') === settings.incoming));
   $$('[data-silent]').forEach(b => b.classList.toggle('on', (b.dataset.silent === '1') === settings.silent));
-  $$('[data-vol]').forEach(b => b.classList.toggle('on', +b.dataset.vol === settings.vol));
   renderCamNote(); renderLookNote(); renderTiltNote(); renderAbcNote(); renderPathNote();
   const n = Photos.list.length; $('#photoCount').textContent = n + (n === 1 ? ' photo' : ' photos');
   $('#clearBtn').disabled = !n;
-  $$('[data-schoolfx],[data-count],[data-incoming],[data-silent],[data-vol],[data-camera],[data-look],[data-tilt],[data-abc],[data-path],[data-play]').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
+  $$('[data-schoolfx],[data-count],[data-incoming],[data-silent],[data-camera],[data-look],[data-tilt],[data-abc],[data-path],[data-play],[data-stages]').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
 }
 function sizeSettings(){ $('#settings .sheet').style.scrollPaddingTop=($('#settings .shead').offsetHeight+8)+'px'; }
 let countAtOpen=settings.count;
-function openSettings(){ PLAY.cancelPreview(); countAtOpen=settings.count; renderAccess(); hush(); OFFLINE.render(); OFFLINE.check(); $('#confirmClear').hidden = true; $('#confirmPath').hidden = true; renderSettings(); pickVoice(); showSound(); shield(true); $('#settings').hidden = false; sizeSettings(); $('#settings .sheet').scrollTop=0; $('#doneBtn').focus({preventScroll:true}); FX.cheer(); }
+function openSettings(){ PLAY.cancelPreview(); countAtOpen=settings.count; renderAccess(); hush(); OFFLINE.render(); OFFLINE.check(); $('#confirmClear').hidden = true; $('#confirmPath').hidden = true; foldPath(false); renderSettings(); pickVoice(); showSound(); shield(true); $('#settings').hidden = false; sizeSettings(); showTab(settingsTab); $('#doneBtn').focus({preventScroll:true}); FX.cheer(); }
 /* is the sound engine running? (the animals, drums and ringtones all come from it; the voice doesn't) */
 function showSound(){
   const n = $('#soundNote'); if (!n) return;
@@ -13789,10 +13821,21 @@ function showSound(){
     + (rebuilds ? ` (Restarted ${rebuilds} time${rebuilds > 1 ? 's' : ''}.)` : '');
 }
 function closeSettings(){ const refreshCount=!$('#settings').hidden && countAtOpen!==settings.count && ['numsnack','dinopicnic'].includes(current); const opened=!$('#settings').hidden||!$('#parentGate').hidden;cancelGate(); $('#settings').hidden = true; shield(false); if(refreshCount)go(current); if (current === 'letterpath') LetterPath.refresh(); if(opened && document.visibilityState==='visible'){clock.focus({preventScroll:true}); if(!refreshCount)resumeHooks.forEach(f => f());} }
-$$('[data-settings-jump]').forEach(b=>tapInScroll(b,()=>{
-  const sheet=$('#settings .sheet'), target=$('#'+b.dataset.settingsJump), header=$('#settings .shead');
-  sheet.scrollTop += target.getBoundingClientRect().top-header.getBoundingClientRect().bottom-8;
-}));
+/* Settings in tabs: one section at a time (Access, Sound, Camera, Games, More); it opens on the last one used this visit */
+let settingsTab = 'settingsAccess';
+function showTab(id, focus){
+  settingsTab = id;
+  $$('#settings .spane').forEach(p => { p.hidden = p.id !== id; });
+  $$('#settings [role="tab"]').forEach(t => { const on = t.getAttribute('aria-controls') === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
+  $('#settings .sheet').scrollTop = 0;
+  if (focus) $(`#settings [aria-controls="${id}"]`).focus({preventScroll:true});
+}
+$$('[data-settings-jump]').forEach(b => tapInScroll(b, () => { if (settingsTab !== b.dataset.settingsJump) FX.pop(); showTab(b.dataset.settingsJump); }));
+$('#settings .snav').addEventListener('keydown', e => {   // (arrow keys move between the tabs)
+  const tabs = $$('#settings [role="tab"]'), i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+  if (j < 0) return; e.preventDefault(); showTab(tabs[j].getAttribute('aria-controls'), true);
+});
 // Escape closes Settings even when focus has dropped out of it (a button that disables itself, like Save for offline)
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#settings').hidden && !e.defaultPrevented){e.preventDefault();closeSettings();} });
 $('#settings').addEventListener('keydown',e=>{
@@ -13807,6 +13850,10 @@ $$('[data-abc]').forEach(b => tap(b, () => { settings.abc = b.dataset.abc; saveS
 $$('[data-count]').forEach(b => tap(b, () => { settings.count = b.dataset.count; saveSettings(); renderSettings(); FX.pop(); }));
 $$('[data-schoolfx]').forEach(b => tap(b, () => { settings.schoolFx = b.dataset.schoolfx; saveSettings(); syncFx(); renderSettings(); FX.pop(); }));
 $$('[data-path]').forEach(b => tap(b, () => { settings.path = b.dataset.path; saveSettings(); renderSettings(); FX.cheer(); }));
+$$('[data-stages]').forEach(b => tap(b, () => { settings.stages = b.dataset.stages; saveSettings(); renderStages(); renderSettings(); FX.cheer(); }));
+/* Letter Path's letters, their stars and the reset fold away under one button */
+function foldPath(open){ $('#pathFold').hidden = !open; $('#pathFoldBtn').setAttribute('aria-expanded', String(open)); if (!open){ pathSel = null; $('#confirmPath').hidden = true; renderPathNote(); } }
+tapInScroll($('#pathFoldBtn'), () => { FX.pop(); foldPath($('#pathFold').hidden); });
 tap($('#pathReset'), () => { $('#confirmPath').hidden = false; });
 tap($('#noPath'), () => { $('#confirmPath').hidden = true; });
 tap($('#yesPath'), () => { LetterPath.reset(); pathSel = null; $('#confirmPath').hidden = true; renderSettings(); });
@@ -13826,7 +13873,6 @@ $$('[data-tilt]').forEach(b => tap(b, () => { settings.tilt = b.dataset.tilt; sa
 onLift($('[data-tilt="on"]'), () => { if (tiltMotion()) askMotion().then(renderTiltNote); });
 onLift($('#doneBtn'), () => { if ((camMotion() && !AR.ok) || (tiltMotion() && AR.perm !== 'granted')) askMotion(); });
 $$('[data-silent]').forEach(b => tap(b, () => { settings.silent = b.dataset.silent === '1'; saveSettings(); setSession(); renderSettings(); showSound(); FX.cheer(); }));
-$$('[data-vol]').forEach(b => tap(b, () => { settings.vol = +b.dataset.vol; saveSettings(); if (master) master.gain.value = VOLS[settings.vol]; renderSettings(); FX.cheer(); }));
 tap($('#clearBtn'), () => { if (Photos.list.length) $('#confirmClear').hidden = false; });
 tap($('#noClear'), () => { $('#confirmClear').hidden = true; });
 tap($('#yesClear'), () => { Photos.clear(); store.set('seeded', true); $('#confirmClear').hidden = true; renderSettings(); if (current === 'photos'){ closeViewer(true); renderGrid(); } showThumb(); });
@@ -14378,10 +14424,10 @@ async function renderPad(kind, i, secs=2){
 /* test hook: render a mix offline through the toy's own output (the volume setting's level, then the compressor): pads,
    effects and narrator clips at given times, e.g. [{pad:'drum', i:0, at:0}, {fx:'cheer', at:.2}, {voice:'file.mp3', at:.3}],
    to check clipping and balance at every volume */
-async function renderMix(events, secs = 2, vol = settings.vol){
+async function renderMix(events, secs = 2, vol = TOY_VOL){
   const off = new OfflineAudioContext(1, Math.round(44100*secs), 44100), comp = squash(off), clips = {};
   for (const e of events) if (e.voice && !clips[e.voice]) clips[e.voice] = await off.decodeAudioData(await (await fetch('assets/voice/' + e.voice)).arrayBuffer());
-  const out = off.createGain(); out.gain.value = VOLS[vol]; out.connect(comp.in); comp.out.connect(off.destination);
+  const out = off.createGain(); out.gain.value = vol; out.connect(comp.in); comp.out.connect(off.destination);
   const play = e => {
     const prev = [ctx, master, fx, OUT, noiseBuf]; [ctx, master, fx, OUT] = [off, out, null, null];
     try{

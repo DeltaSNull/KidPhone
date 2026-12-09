@@ -37,7 +37,7 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       await context.addInitScript(() => {
-        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off'}));
+        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick'}));
         let s = 2718; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;   // (the same patients every run)
       });
       const page = await context.newPage(), errors = [];

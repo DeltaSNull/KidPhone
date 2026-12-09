@@ -376,8 +376,8 @@ games, and every animal on the phone has its own voice:
 - **Made for the phone's speaker**: a phone's own speaker plays almost nothing below 300 Hz, and some voices carry
   more down there than others, so every clip is voiced for it (a little less bass, a little more clarity around
   3 kHz) and levelled by how loud that speaker plays it: every character comes out at the same loudness, 3 dB over the
-  animal calls. Clips play through the same sound engine as the animals, so they follow the volume setting and never
-  cut them off.
+  animal calls. Clips play through the same sound engine as the animals, so they follow the phone's volume buttons and
+  never cut them off.
 - **Offline**: clips are small MP3s (`assets/voice/`, about 17 MB in all). After the first tap (with the offline helper,
   the service worker, installed), the clips of the parts of the toy switched on in App access download in the background (a few at a time, each tried three times) into the
   offline cache. **Settings → Offline** says how far it got, offers **Try again** for files that didn't come through,
@@ -503,7 +503,7 @@ top of the screen, which would leave a status-bar-high strip empty at the bottom
 
 ## Parent settings
 
-Hold the clock in the top-left corner for **3 seconds**. If **Parent PIN** is On, enter it to open settings. A quick tap only wiggles the clock. With a keyboard, focus the clock and hold Enter or Space; with VoiceOver it's announced as "Parent settings: hold for 3 seconds" (double-tap and hold). While Settings or the PIN screen is open, the rest of the screen is out of reach, Escape closes it and focus returns to the clock; the PIN screen tells a screen reader how many digits are in. With **Reduce Motion** on, animations play once and flying snacks and treats jump straight to where they go.
+Hold the clock in the top-left corner for **3 seconds**. If **Parent PIN** is On, enter it to open settings. A quick tap only wiggles the clock. Settings is in five tabs along the top, one shown at a time: **Access** (PIN, app access, play time, calls), **Sound** (silent switch, School sounds, voice), **Camera**, **Games** (game stages, tilt games, and School's ABC Snack, 123 Snack and Letter Path) and **More** (offline, photos, Try it). It opens on the last tab used since the toy started; the arrow keys move between tabs. With a keyboard, focus the clock and hold Enter or Space; with VoiceOver it's announced as "Parent settings: hold for 3 seconds" (double-tap and hold). While Settings or the PIN screen is open, the rest of the screen is out of reach, Escape closes it and focus returns to the clock; the PIN screen tells a screen reader how many digits are in. With **Reduce Motion** on, animations play once and flying snacks and treats jump straight to where they go.
 
 ### App access and parent PIN
 
@@ -536,16 +536,20 @@ this is the one moment it can be asked without the kids seeing it. Nothing to as
 turned off in settings): no card.
 
 - Incoming calls on/off
-- Volume (Quiet / Soft / Medium / Loud)
+- No volume setting: the toy plays at full level and the phone's own volume buttons set how loud it is
 - Sound when the phone is on silent (on by default)
+- **Game stages**: Step by step (the default) or Pick any stage. Step by step, the games that build up (Train Tracks,
+  Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival) have no map or stage
+  button, so they start easy and move on by themselves (Firefly Festival's lanterns lead into its switch puzzles), and
+  Animal Delivery offers its harder rounds only after a finished route. Pick any stage brings the maps and pickers back
 - **ABC Snack**: Grows (the default), or fixed at Big letters or Little letters, with the current stage and the
   letters the child knows (picked right by name on the first try three times)
 - **123 Snack**: Count myself (the default: the child decides how many and taps the check) or Help count (the boxes
   show how many)
 - **School sounds**: On (the default), Quieter or Off: animal sounds, crunches and cheers in the School games. The lesson
   voice always speaks, so a question the child has to listen to never goes silent
-- **Letter Path**: In order (the default: each letter opens when the one before is done) or All open, every letter
-  with its stars, and a page for each letter: its words, how to say its sound, *Hear the sound* and *Hear the words*.
+- **Letter Path**: In order (the default: each letter opens when the one before is done) or All open, and how many are
+  learned; **Every letter** unfolds every letter with its stars, and a page for each letter: its words, how to say its sound, *Hear the sound* and *Hear the words*.
   *Start the path over* clears the stars, with a confirm step
 - **Camera**: Both (the default: the pretend safari plus the phone's camera), Real (the phone's camera only) or
   Pretend (no real camera), with a note on whether the camera is allowed and how to allow it
@@ -650,7 +654,8 @@ node tests/story-narration.cjs   # story pages turn after the voice ends; replay
 node tests/text-legibility.cjs   # clear digits everywhere, readable settings text
 node tests/accessibility.cjs     # parent entry for assistive tech, dialog focus, every number's font/size/clipping, reduced motion
 node tests/learning-rounds.cjs   # Pattern Train/Sorting: no shortcut answers over 300 plays, gentle order with demonstrations, drawn sizes in 3 layouts and after rotating
-node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice with effects at all 4 volumes: no clipping, balance (not a substitute for listening on the phone)
+node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice with effects at the toy's full level: no clipping, balance (not a substitute for listening on the phone)
+node tests/game-stages.cjs       # Game stages: step by step by default (no map or stage button; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
 node tests/stories-together.cjs  # Story Time read-together (pages wait for the arrow, no questions) and Feelings' reactions and two right helps
 node tests/offline-ready.cjs     # Settings' offline status: switched-on apps first, retries and Try again, Save everything, verified before "Ready offline"
 node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving 21 activities stops timers/voice/sound/animation

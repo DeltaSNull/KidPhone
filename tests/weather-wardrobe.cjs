@@ -40,7 +40,7 @@ const PLAY = {sunny:'Splash! A swim in the sea!', rainy:'Splash! Puddle jumping!
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       await context.addInitScript(() => {
-        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off'}));
+        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick'}));
         let s = 1618; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;   // (the same friends every run)
       });
       const page = await context.newPage(), errors = [];

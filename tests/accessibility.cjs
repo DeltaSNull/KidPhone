@@ -97,10 +97,15 @@ function auditDigits(){
       await page.keyboard.press('Shift+Tab');
       check(await page.evaluate(() => !!document.activeElement.closest('#settings')), `${tag}: Shift+Tab from the first control wraps inside Settings`);
       check(await page.locator('#doneBtn').evaluate(el => getComputedStyle(el).textShadow !== 'none'), `${tag}: the white Done label has its ink outline`);
-      // numbers in Settings, scrolled through
-      const sheet = page.locator('#settings .sheet'), height = await sheet.evaluate(e => e.scrollHeight);
+      // numbers in Settings: every tab (Letter Path's letters opened too), scrolled through
+      const sheet = page.locator('#settings .sheet');
       let inSettings = 0;
-      for (let y = 0; y < height; y += Math.round(viewport.height*.6)){ await sheet.evaluate((e, y) => { e.scrollTop = y; }, y); inSettings += (await page.evaluate(auditDigits)).filter(x => !x.clear || x.clip || x.size < 10).length; }
+      for (const id of ['settingsAccess', 'settingsSound', 'settingsCamera', 'settingsSchool', 'settingsTools']){
+        await page.locator(`[data-settings-jump="${id}"]`).tap(); await page.waitForTimeout(150);
+        if (id === 'settingsSchool'){ await page.locator('#pathFoldBtn').scrollIntoViewIfNeeded(); await page.locator('#pathFoldBtn').tap(); await page.waitForTimeout(150); }
+        const height = await sheet.evaluate(e => e.scrollHeight);
+        for (let y = 0; y < height; y += Math.round(viewport.height*.6)){ await sheet.evaluate((e, y) => { e.scrollTop = y; }, y); inSettings += (await page.evaluate(auditDigits)).filter(x => !x.clear || x.clip || x.size < 10).length; }
+      }
       check(inSettings === 0, `${tag} settings: every number on the sheet is clear and unclipped`);
       await page.keyboard.press('Escape');
       check(await page.locator('#settings').isHidden() && await page.evaluate(() => document.activeElement.id) === 'clock', `${tag}: Escape closes Settings and focus returns to the clock`);

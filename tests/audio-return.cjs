@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{
  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
  await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));await context.route('https://fonts.gstatic.com/**',r=>r.abort());
  await context.addInitScript(()=>{
-  localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off',vol:1,schoolFx:'quiet'}));
+  localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off',schoolFx:'quiet'}));
   window.__audioContexts=[];window.__osc=0;window.__src=0;window.__stops=[];
   const AC=window.AudioContext||window.webkitAudioContext,osc=AC.prototype.createOscillator,src=AC.prototype.createBufferSource;
   AC.prototype.createOscillator=function(){if(!window.__audioContexts.includes(this))window.__audioContexts.push(this);window.__osc++;const o=osc.call(this),stop=o.stop.bind(o);o.stop=t=>{window.__stops.push(t-this.currentTime);stop(t);};return o;};
@@ -74,7 +74,7 @@ const server=http.createServer((req,res)=>{
  for(const kind of ['hidden','frozen','bfcache','closed','hidden'])await recover(kind);
  await page.evaluate(()=>window.__toyPhone.go('numsnack'));await page.waitForTimeout(1200);
  check(await page.evaluate(()=>window.__toyPhone.fxLevel())===.35,'School quiet setting survives recovery');
- check(await page.evaluate(()=>JSON.parse(localStorage.getItem('toyphone.settings')).vol)===1,'parent volume selection survives recovery');
+ check(await page.evaluate(()=>JSON.parse(localStorage.getItem('toyphone.settings')).schoolFx)==='quiet','the parent\'s School sounds choice survives recovery');
  const spokenBefore=await page.evaluate(()=>window.__toyPhone.voice().played);
  await tap('#nsReplay');await page.waitForTimeout(1800);
  check(await page.evaluate(()=>window.__toyPhone.voice().played)>spokenBefore,'recorded lesson narration still plays after recovery');
