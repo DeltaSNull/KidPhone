@@ -18,10 +18,11 @@ const server=http.createServer((req,res)=>{
   await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:''}));
   await context.route('https://fonts.gstatic.com/**',r=>r.abort());
   await context.route('**/assets/voice/voice.json',r=>r.fulfill({status:404,body:''}));
-  await context.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off',vol:1})));
+  await context.addInitScript(()=>localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off'})));
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const check=(v,msg)=>{assert.ok(v,label+': '+msg);console.log('ok '+label+': '+msg);};
-  const tap=async s=>{await page.locator(s).first().tap();await page.waitForTimeout(160);};
+  const reveal = async selector => { for (let i = 0; i < 2; i++){ const o = await page.locator(selector).first().evaluate(el => { const p = el.closest('#settings .spane'); if (p && p.hidden) return `[data-settings-jump="${p.id}"]`; const f = el.closest('#settings .sfold'); return f && f.hidden ? `[aria-controls="${f.id}"]` : null; }); if (!o) return; await page.locator(o).tap(); await page.waitForTimeout(160); } };   // (Settings shows one tab at a time)
+  const tap=async s=>{await reveal(s);await page.locator(s).first().tap();await page.waitForTimeout(160);};
   let holds=0;
   const hold=async()=>{const key=holds++%2?'Space':'Enter';await page.locator('#clock').focus();await page.keyboard.down(key);await page.locator('#settings').waitFor({state:'visible',timeout:10000});await page.keyboard.up(key);};
   await page.goto(`http://127.0.0.1:${server.address().port}/KidPhone/`);await page.waitForFunction(()=>window.__toyPhone);
@@ -35,13 +36,13 @@ const server=http.createServer((req,res)=>{
    check(await page.evaluate(id=>{const t=document.getElementById(id).getBoundingClientRect(),h=document.querySelector('#settings .shead').getBoundingClientRect(),s=document.querySelector('#settings .sheet').getBoundingClientRect();return t.top>=h.bottom-2&&t.top<s.bottom;},target),'shortcut reveals '+target+' below sticky header');
   }
   await tap('[data-settings-jump="settingsSound"]');
-  const vol=page.locator('[data-vol="3"]'),value=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('toyphone.settings')).vol);
+  const vol=page.locator('[data-schoolfx="off"]'),value=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('toyphone.settings')||'{}').schoolFx||'on');   // (School sounds: On, the default)
   const event=(type,extra={})=>vol.dispatchEvent(type,{pointerId:9,clientX:100,clientY:200,...extra});
-  await event('pointerdown');check(await value()===1,'touch-down does not change settings');await event('pointermove',{clientY:240});await event('pointerup',{clientY:240});check(await value()===1,'scroll gesture does not change settings');
-  await event('pointerdown');await event('pointercancel');await event('pointerup');check(await value()===1,'canceled gesture does not change settings');
-  await event('pointerdown');await page.locator('#settings .sheet').dispatchEvent('scroll');await event('pointerup');check(await value()===1,'scroll event cancels pending setting tap');
-  await tap('[data-vol="3"]');check(await value()===3&&await vol.getAttribute('aria-pressed')==='true','normal touch saves and announces selection');
-  await page.locator('[data-vol="2"]').focus();await page.keyboard.press('Space');check(await value()===2,'keyboard changes a setting');
+  await event('pointerdown');check(await value()==='on','touch-down does not change settings');await event('pointermove',{clientY:240});await event('pointerup',{clientY:240});check(await value()==='on','scroll gesture does not change settings');
+  await event('pointerdown');await event('pointercancel');await event('pointerup');check(await value()==='on','canceled gesture does not change settings');
+  await event('pointerdown');await page.locator('#settings .sheet').dispatchEvent('scroll');await event('pointerup');check(await value()==='on','scroll event cancels pending setting tap');
+  await tap('[data-schoolfx="off"]');check(await value()==='off'&&await vol.getAttribute('aria-pressed')==='true','normal touch saves and announces selection');
+  await page.locator('[data-schoolfx="quiet"]').focus();await page.keyboard.press('Space');check(await value()==='quiet','keyboard changes a setting');
   // A non-idempotent toggle catches duplicate pointer/click activation.
   await tap('[data-settings-jump="settingsAccess"]');await tap('[data-access="custom"]');await tap('[data-allow="games"]');
   check(await page.locator('[data-allow="games"]').getAttribute('aria-checked')==='false','one physical tap toggles exactly once');
@@ -50,8 +51,8 @@ const server=http.createServer((req,res)=>{
   await hold();check(await page.locator('#settings .sheet').evaluate(el=>el.scrollTop)===0,'reopening resets settings to the top');
   await page.locator('#doneBtn').focus();await page.keyboard.press('Shift+Tab');check(await page.locator('#settings').evaluate(el=>el.contains(document.activeElement)&&document.activeElement.id!=='doneBtn'),'Shift+Tab wraps within settings');await page.keyboard.press('Tab');check(await page.locator('#doneBtn').evaluate(el=>el===document.activeElement),'Tab wraps to Done');
   // The sticky header must not cover scrollIntoView/focus targets (regression found by short-screen smoke).
-  for(const selector of ['[data-vol="3"]','[data-incoming="1"]','[data-incoming="0"]','[data-silent="0"]','[data-silent="1"]']){
-   const button=page.locator(selector).first();await button.evaluate(el=>el.scrollIntoView({block:'nearest'}));
+  for(const selector of ['[data-schoolfx="on"]','[data-incoming="1"]','[data-incoming="0"]','[data-silent="0"]','[data-silent="1"]']){
+   await reveal(selector);const button=page.locator(selector).first();await button.evaluate(el=>el.scrollIntoView({block:'nearest'}));
    check(await button.evaluate(el=>{const b=el.getBoundingClientRect(),h=document.querySelector('#settings .shead').getBoundingClientRect();return b.top>=h.bottom;}),'scrollIntoView clears header: '+selector);
    await button.tap();await page.waitForTimeout(160);
    check(await page.locator('#settings').isVisible(),'setting tap keeps dialog open');

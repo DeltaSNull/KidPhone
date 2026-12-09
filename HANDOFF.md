@@ -7,13 +7,19 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
-- **R-49 Whole-toy review** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). Owner: review the whole app with fresh
+- **R-50 Game stages and Settings tabs** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). Owner: the stage
+  buttons undo the build-up, so a parent setting, off by default; Settings more intuitive and condensed, with sections
+  to open; no volume setting (the phone sets it). Shipped: *Game stages* (Step by step / Pick any stage), Firefly's
+  lanterns leading on to its switch puzzles, Settings in five tabs with Letter Path's letters folded, shorter
+  explanations, Volume removed (full level). Family check stays R-04.
+
+- **R-49 Whole-toy review** (Claude, 2026-12-09, merged in PR #46). Owner: review the whole app with fresh
   eyes and polish what the newer games taught us. A crawl of every screen in three layouts, a toddler-style chaos run of
   every activity, a scan for pictures that ignore a tap. Shipped: `QUIET` (the fifteen-second reminder for every
   activity that waits for an answer), Delivery/Hide and Seek/Train Tracks taps that did nothing, ABC Snack's invisible
   speaker, visible empty stars, Paint Pals' empty shelf as a picture, the WebKit-exit retry in pages.cjs, and test
   settings for newer Chromium. **Codex's R-41 (PR #39) is carried in** (its four commits, authorship kept, on current
-  main with its tests passing); PR #39 can be closed once this merges. Family listening to the reminder stays R-04.
+  main with its tests passing); PR #39 can be closed now that #46 is merged. Family listening to the reminder stays R-04.
 
 - **R-48 Weather Wardrobe** (Claude, 2026-12-08, `claude/admiring-mendel-ffweeh`). Dress-up for the weather. A child's-eye playtest
   followed (non-blocking wrong taps, the window and card answer taps, a longer tappable outside, clearer windows).
@@ -115,6 +121,14 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   `python3 tools/voices/make_voices.py --model kokoro-fp32.onnx --voices voices.npz` (see tools/voices/README.md; it
   records only what's new and prunes unused clips). Then `window.__toyPhone.voiceMissing()` must be empty. Voice areas
   `school` and `find` always speak; the others follow Settings ("Opening apps" is off by default).
+- **Game stages:** `settings.stages` is `'step'` (default) or `'pick'`; `renderStages()` puts `step-only` on `<html>`,
+  and one CSS rule hides every jump control (`#stMapBtn, #ctMapBtn, #ckLevels, #akDishes, #drStages, #wwDays,
+  #adChallenge, #ffLevels`). A new game with a map or stage picker adds its button to that rule and makes sure step by
+  step still reaches every stage by itself (Firefly's `last()` does this for its switch puzzles).
+- **Settings tabs:** five `.spane` panels (`settingsAccess`, `settingsSound`, `settingsCamera`, `settingsSchool` for the
+  Games tab, `settingsTools` for More), shown by `showTab(id)` from the `[data-settings-jump]` tabs; it reopens on
+  `settingsTab`. A new row goes in the panel it belongs to; a folding part uses `.sfold` with an `aria-controls` button
+  (Letter Path's `foldPath`). No volume setting: `TOY_VOL` is 1 and the phone's buttons do the rest.
 - **Quiet reminder:** an activity that waits for an answer registers `QUIET.when(app, waiting, speakerButton)`; after
   15 s with no trusted touch and no voice it presses the speaker (twice at most until a touch; never behind Settings,
   the PIN, the getting-ready card, a call or the break). Kitchen, Doctor and Wardrobe have their own `nudge()` and aren't
@@ -141,6 +155,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 - 2026-12-08: the runner's Ubuntu package mirror timed out on every package, so `playwright install --with-deps webkit`
   took 51 minutes and longer and the WebKit jobs hit their limits before any test ran. Each job now sets apt's timeout to
   8 s before installing a browser (`99-quick-mirror`), so it moves on to the next mirror quickly.
+- Settings tests: a control is only tappable on its tab, so tests open the tab first (smoke's `center`/`tapAll`
+  helpers, parent-controls' and refinement's `tap` do it for every Settings control, the letters fold too). Games
+  with a map or picker need `stages:'pick'` in their test settings.
 - Test settings: newer Chromium (153 here) has `DeviceOrientationEvent.requestPermission` like Safari, so with tilt games
   or the moving pretend camera on (the defaults) the getting-ready card covers the toy. Suites set `tilt:'off'` and
   `look:'drag'` (or dismiss the card, as smoke and pages do). CI's Chromium doesn't have it yet. Settings values are
@@ -169,6 +186,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   gradual extraction).
 
 ## History (newest first)
+
+- 2026-12-09 R-50 game stages and Settings tabs (Claude, owner: the skip buttons "defeat the progressive nature" of the games; "a parental setting ... turned off by default"; Settings "more intuitive and condensed ... open different sections like the abcs"; "the volume could be taken away entirely"). `stages` setting with `step-only` CSS; Firefly `last()` keeps lanterns going into switches step by step; Settings markup regrouped into five tab panels (rows unchanged inside, ids kept); `foldPath` for Letter Path's grid; `TOY_VOL` replaces `VOLS[settings.vol]` (and `renderMix`'s third argument is now a gain); new tests/game-stages.cjs.
 
 - 2026-12-09 R-49 whole-toy review (Claude, owner: "a complete review ... really polish the app as a whole"). `QUIET` before `schoolTools` (which registers ABC Snack, 123 Snack and Dino Picnic itself); `QUIET.when` also in Letter Path (`.lp-ear` in a Hear/Find round), Delivery, SchoolAdventures (each activity's `phase === 'ask'`), Wild Tap (Find It), Cookie Shop, Train Tracks and Snack Time (bubble wiggle when its speaker is hidden). Delivery `spotAt(x, y)`: a ring, or the box/table/tree's nearest ring (`OWN`), for taps on `#adWorld` and drops. Hide and Seek `.hs-pal.tap` while it waits to hide. Train Tracks `.ct-station` tappable (bell). `PIX.earInk`. Codex's R-41 commits cherry-picked (e422864, 811d5d5, d85d475, 18e62ff). Tests: quiet-reminder (new; CI part 2), pages (exit retry), seven suites' settings.
 

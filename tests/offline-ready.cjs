@@ -58,6 +58,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     const cached = files => page.evaluate(async files => { const hits = await Promise.all(files.map(f => caches.match(f))); return hits.filter(Boolean).length; }, files);
     const openSettings = async () => { await page.locator('#clock').focus(); await page.keyboard.down('Enter'); await page.waitForTimeout(3250); await page.keyboard.up('Enter'); await page.locator('#settings').waitFor({state:'visible'}); };
     const closeSettings = async () => { await page.locator('#doneBtn').tap(); await page.locator('#settings').waitFor({state:'hidden'}); };
+    const tab = id => page.locator(`[data-settings-jump="${id}"]`).tap();   // (Settings shows one tab at a time)
     const idle = () => page.waitForFunction(() => { const o = window.__toyPhone.offline(); return !o.busy && o.missing !== null; }, null, {timeout:180000});
 
     // A missing voice index never allows a shell-only offline readiness claim.
@@ -102,7 +103,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     check(/Not ready offline: 4 files couldn't download/.test(await note()) && await page.locator('#offlineGet').innerText() === 'Try again',
       `Settings says it isn't ready and offers Try again ("${await note()}")`);
     blocked = new Set();
-    await page.locator('#offlineGet').scrollIntoViewIfNeeded(); await page.locator('#offlineGet').tap();
+    await tab('settingsTools'); await page.locator('#offlineGet').scrollIntoViewIfNeeded(); await page.locator('#offlineGet').tap();
     await page.waitForTimeout(200); await idle();
     await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     check(await page.locator('#settings').isHidden(), 'Escape still closes Settings after the Save button had the focus (it disables itself while saving)');
@@ -112,7 +113,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     check(await cached(school) === school.length, `every one of School's ${school.length} files is really in the cache`);
 
     // Changing Access while Settings is open changes which files the current readiness result covers.
-    await page.locator('[data-access="full"]').tap();
+    await tab('settingsAccess'); await page.locator('[data-access="full"]').tap();
     await idle();
     check((await off()).total === every.length && /Not ready offline yet/.test(await note()), 'enabling the full phone rechecks the newly available apps');
     await page.locator('[data-access="school"]').tap();
@@ -125,7 +126,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     check(/^Not ready offline yet: [\d,]+ of [\d,]+ files saved for School\.$/.test(await note()) && (await off()).missing === 1, `a file gone from the cache: "${await note()}"`);
 
     // everything
-    await page.locator('#offlineAll').tap(); await page.waitForTimeout(200); await idle();
+    await tab('settingsTools'); await page.locator('#offlineAll').tap(); await page.waitForTimeout(200); await idle();
     check(/^Ready offline: everything \([\d,]+ files checked on this phone\)\.$/.test(await note()) && await cached(every) === every.length,
       `Save everything: "${await note()}", all ${every.length} files cached (the animals' own voices too)`);
 

@@ -39,7 +39,7 @@ const YAY = ['You did it!', 'Great driving!', 'The train made it!', 'Toot toot! 
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       await context.addInitScript(() => {
-        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off'}));
+        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick'}));
         let s = 2024; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;   // (the same puzzles every run)
       });
       const page = await context.newPage(), errors = [];

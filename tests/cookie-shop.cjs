@@ -38,7 +38,7 @@ const YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'];
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       await context.addInitScript(() => {
-        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off'}));
+        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick'}));
         let s = 31337; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;   // (the same customers every run)
       });
       const page = await context.newPage(), errors = [];
