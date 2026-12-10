@@ -13709,10 +13709,10 @@ const MyPet = (() => {
   const BITES = 3, BUBBLES = 8, THROWS = 3;
   const root = $('#mypet'), room = $('#mpRoom'), pal = $('#mpPal'), picEl = $('.mp-pic', pal), fxEl = $('.mp-fx', pal), wishEl = $('#mpWish'), stuff = $('#mpStuff'),
     front = $('#mpFront'), night = $('#mpNight'), care = $('#mpCare'), pickEl = $('#mpPick'), swap = $('#mpSwap'), replay = $('#mpReplay'), buttons = $$('.mp-do', care);
-  let pet = null, mode = 'off', wish = null, last = null, busy = null, count = 0, held = false, since = 0, rubAt = null, petFx = 0, loved = 0, sleepTimers = [];
+  let pet = null, mode = 'off', wish = null, last = null, busy = null, count = 0, held = false, since = 0, rubAt = null, petFx = 0, loved = 0, sleepTimers = [], nextT = 0, round = 0;
   const call = (at = 0) => (FX[pet.x] && FX[pet.x](at)) || at + .5;
   const icon = k => k === 'eat' ? animalPic(pet.food) : k === 'bath' ? ART.bubbles : k === 'play' ? schoolPic('ball') : schoolPic('moon');
-  const talk = text => { hush(); say(text, 0, 'find'); };
+  const talk = (text, then) => { hush(); say(text, 0, 'find', then); };
   const squish = () => { tone(1500, 600, .09, 'square', .06); noise(.06, 'highpass', 3000, 2000, .08); };
   const steps = () => [0, .14, .28, .42].forEach(d => tone(200, 160, .06, 'sine', .12, d));
   const box = () => pal.getBoundingClientRect();
@@ -13733,7 +13733,7 @@ const MyPet = (() => {
   function choose(p, b){
     if (mode !== 'pick') return;
     mode = 'chosen'; pet = p; store.set('pet', {a:p.a}); retrigger(b, 'hop'); FX.pop();
-    later(() => { pickEl.hidden = true; root.classList.remove('picking'); mode = 'room'; draw(); retrigger(pal, 'hop'); call(); talk(YOURS(p.n)); later(next, 3200); }, 450);
+    later(() => { pickEl.hidden = true; root.classList.remove('picking'); mode = 'room'; draw(); retrigger(pal, 'hop'); call(); talk(YOURS(p.n)); nextIn(3200); }, 450);
   }
   function draw(){
     picEl.innerHTML = animalPic(pet.a); pal.setAttribute('aria-label', pet.n);
@@ -13741,9 +13741,10 @@ const MyPet = (() => {
   }
 
   /* ----- what it wants: one thing at a time, never the same twice in a row ----- */
+  const nextIn = ms => { unLater(nextT); nextT = later(next, ms); };   // (only ever one wish on its way)
   function next(){
-    if (mode !== 'room') return;
-    if (busy){ later(next, 1500); return; }
+    if (mode !== 'room' || wish) return;
+    if (busy){ nextIn(1500); return; }
     want(rnd(NEEDS.filter(k => k !== last)));
   }
   function want(k){
@@ -13760,27 +13761,31 @@ const MyPet = (() => {
   /* ----- looking after it ----- */
   function start(k){
     if (mode !== 'room') return;
-    if (busy === k){ retrigger(stuff.firstChild || pal, 'wiggle'); return; }
+    if (busy === k){ retrigger(front.firstChild || stuff.firstChild || pal, 'wiggle'); return; }
     stop(); busy = k; count = 0; glow(null); buttons.forEach(b => b.classList.toggle('on', b.dataset.do === k));
-    if (k === 'eat'){ const bowl = el('mp-bowl', '<span class="mp-dish"></span>'); for (let i = 0; i < BITES; i++){ const b = el('mp-bite', animalPic(pet.food), bowl); b.setAttribute('aria-label', 'Food'); tap(b, () => bite(b), {bump:false}); } FX.pop(); }
+    if (k === 'eat'){   // the bowl sits in front of the pet; a tap anywhere on it (or on the pet) feeds the next bite
+      const bowl = el('mp-bowl', '<span class="mp-dish"></span>', front);
+      for (let i = 0; i < BITES; i++){ const b = el('mp-bite', animalPic(pet.food), bowl); b.setAttribute('aria-label', 'Food'); tap(b, () => bite(b), {bump:false}); }
+      bowl.addEventListener('pointerdown', e => { if (!e.target.closest('.mp-bite')) feed(); }); FX.pop(); }
     if (k === 'bath'){ el('mp-tub', '', front); FX.splash(); talk(RUB); }
     if (k === 'play'){ const ball = el('mp-ball', schoolPic('ball')); ball.setAttribute('aria-label', 'Ball'); tap(ball, () => toss(ball), {bump:false}); FX.boing(); }
     if (k === 'sleep') sleep();
   }
   function stop(){
-    busy = null; count = 0; held = false; rubAt = null; stuff.innerHTML = ''; front.innerHTML = ''; fxEl.innerHTML = ''; $$('.mp-z', room).forEach(z => z.remove()); night.hidden = true; room.classList.remove('night');
+    round++; busy = null; count = 0; held = false; rubAt = null; stuff.innerHTML = ''; front.innerHTML = ''; fxEl.innerHTML = ''; $$('.mp-z', room).forEach(z => z.remove()); night.hidden = true; room.classList.remove('night');
     pal.classList.remove('asleep', 'east'); pal.style.left = ''; sleepTimers.forEach(unLater); sleepTimers = []; buttons.forEach(b => b.classList.remove('on'));
   }
-  function bite(b){
-    if (busy !== 'eat' || b.classList.contains('gone') || held) return;
-    held = true; b.classList.add('gone');
+  const feed = () => { const b = $('.mp-bite:not(.gone)', front); if (b) bite(b); };
+  function bite(b){   // quick taps are fine: each bite flies on its own
+    if (busy !== 'eat' || b.classList.contains('gone')) return;
+    const r0 = round; b.classList.add('gone');
     const r = b.getBoundingClientRect(), s = screenEl.getBoundingClientRect(), [mx, my] = mouth(), [x1, y1] = onPet(mx, my), x0 = r.left - s.left + r.width/2, y0 = r.top - s.top + r.height/2;
     const f = document.createElement('span'); f.className = 'mp-flyfood'; f.innerHTML = animalPic(pet.food); f.style.cssText = `left:${x0 - r.width/2}px; top:${y0 - r.height/2}px; width:${r.width}px; height:${r.height}px`;
     screenEl.appendChild(f); FX.swoosh();
     fly(f, [{transform:'none'}, {transform:`translate(${x1 - x0}px, ${y1 - y0}px) scale(.45)`, opacity:.6}], {duration:380, easing:'ease-in'}).onfinish = () => {
-      f.remove(); if (busy !== 'eat') return;
-      held = false; count++; retrigger(pal, 'chomp'); FX.munch();
-      if (count >= BITES){ busy = 'done'; later(() => { call(); talk(YUM); later(() => finish('eat'), 1100); }, 600); }
+      f.remove(); if (busy !== 'eat' || round !== r0) return;
+      count++; retrigger(pal, 'chomp'); FX.munch();
+      if (count >= BITES){ busy = 'done'; later(() => { stop(); call(); done('eat', YUM); }, 600); }
     };
   }
   function bubble(x, y){
@@ -13795,7 +13800,7 @@ const MyPet = (() => {
       FX.splash(); noise(1, 'bandpass', 2600, 1800, .12);
       later(() => {
         $$('.mp-bub', fxEl).forEach((b, i) => { b.style.animationDelay = i*.04 + 's'; b.classList.add('pop'); });
-        later(() => { fxEl.innerHTML = ''; front.innerHTML = ''; for (let i = 0; i < 5; i++) float('mp-spark', ART.starBright, .15 + Math.random()*.7, .2 + Math.random()*.55, i*.1); call(); talk(CLEAN); later(() => finish('bath'), 1300); }, 450);
+        later(() => { stop(); for (let i = 0; i < 5; i++) float('mp-spark', ART.starBright, .15 + Math.random()*.7, .2 + Math.random()*.55, i*.1); call(); done('bath', CLEAN); }, 450);
       }, 900);
     }, 500);
   }
@@ -13807,7 +13812,7 @@ const MyPet = (() => {
     later(() => { if (busy !== 'play') return; ball.hidden = true; pal.classList.remove('east'); pal.style.left = ''; steps();
       const [mx, my] = mouth(), h = el('mp-held', schoolPic('ball'), fxEl); h.style.left = mx*100 + '%'; h.style.top = my*100 + '%'; }, 1250);
     later(() => { if (busy !== 'play') return; fxEl.innerHTML = ''; ball.classList.remove('fly'); ball.style.left = ''; ball.hidden = false; retrigger(pal, 'hop'); call(); held = false;
-      if (count >= THROWS){ busy = 'done'; later(() => finish('play'), 700); } }, 2100);
+      if (count >= THROWS){ busy = 'done'; later(() => { stop(); done('play'); }, 700); } }, 2100);
   }
   function sleep(){
     el('mp-bed'); room.classList.add('night'); night.hidden = false; pal.classList.add('asleep'); since = performance.now(); talk(NIGHT);
@@ -13818,13 +13823,15 @@ const MyPet = (() => {
   }
   function wake(){
     if (busy !== 'sleep') return;
-    busy = 'done'; sleepTimers.forEach(unLater); sleepTimers = []; room.classList.remove('night'); night.hidden = true; pal.classList.remove('asleep'); front.innerHTML = '';
-    $$('.mp-z', room).forEach(z => z.remove()); retrigger(pal, 'hop'); FX.yawn(); talk(MORNING); later(() => finish('sleep'), 1300);
+    stop(); retrigger(pal, 'hop'); FX.yawn(); done('sleep', MORNING);
   }
-  function finish(k){
-    stop();
-    if (k === wish){ last = k; wish = null; wishEl.hidden = true; loved++; hearts(6); call(); retrigger(pal, 'hop'); talk(LOVE(pet.n)); later(next, 7000 + Math.random()*3000); }
-    else { hearts(2); if (wish) later(() => { if (wish && !busy) retrigger(wishEl, 'wig'); }, 900); }
+  /* done (already tidied up): its own line ("Yum yum!"), then, if it was what it wanted, "Puppy loves you!" once that
+     line is over; a while later it wants something else */
+  function done(k, line){
+    const wanted = k === wish;
+    if (wanted){ last = k; wish = null; wishEl.hidden = true; glow(null); loved++; nextIn(8000 + Math.random()*3000); }
+    const love = () => { if (mode !== 'room') return; hearts(wanted ? 6 : 2); if (wanted){ call(); retrigger(pal, 'hop'); talk(LOVE(pet.n)); } else if (wish && !busy) retrigger(wishEl, 'wig'); };
+    if (line) talk(line, love); else love();
   }
 
   /* ----- touching the pet: stroking makes hearts; a tap helps with what's going on (a bite, a bubble, waking up) ----- */
@@ -13835,13 +13842,13 @@ const MyPet = (() => {
     if (rubAt && Math.hypot(e.clientX - rubAt[0], e.clientY - rubAt[1]) < r.width*.12) return;
     rubAt = [e.clientX, e.clientY];
     if (busy === 'bath'){ bubble(x, y); return; }
-    if (busy === 'eat' && down){ const b = $('.mp-bite:not(.gone)', stuff); if (b) bite(b); return; }
+    if (busy === 'eat' && down){ feed(); return; }
     if (busy === 'sleep' && down){ if (performance.now() - since > 1500) wake(); return; }
     if (busy) return;
     float('mp-heart', ART.heart, x, y);
     const now = performance.now(); if (now - petFx > 1300){ petFx = now; call(); retrigger(pal, 'wiggle'); }
   }
-  room.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; rubAt = null; room.setPointerCapture?.(e.pointerId); keepAwake(); touch(e, true); });
+  room.addEventListener('pointerdown', e => { if (e.target.closest('button, .mp-bowl')) return; rubAt = null; room.setPointerCapture?.(e.pointerId); keepAwake(); touch(e, true); });
   room.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') touch(e, false); });
   room.addEventListener('pointerup', () => { rubAt = null; }); room.addEventListener('pointercancel', () => { rubAt = null; });
   buttons.forEach(b => tap(b, () => { FX.pop(); start(b.dataset.do); }, {throttle:400}));
@@ -13854,11 +13861,11 @@ const MyPet = (() => {
       if (!pet){ showPick(); return; }
       stop(); mode = 'room'; pickEl.hidden = true; root.classList.remove('picking'); wishEl.hidden = true; draw();
       later(() => { retrigger(pal, 'hop'); call(); talk(HELLO(pet.n)); }, 350);
-      later(next, 3400);
+      nextIn(3400);
     },
     leave(){ mode = 'off'; stop(); },
-    wish: k => { if (mode === 'room' && NEEDS.includes(k)){ stop(); want(k); } },
-    state: () => ({mode, pet:pet?.a || null, name:pet?.n || null, wish, busy, count, loved, last, night:room.classList.contains('night'), east:pal.classList.contains('east'), picked:store.get('pet', null)}),
+    wish: k => { if (mode === 'room' && NEEDS.includes(k)){ unLater(nextT); stop(); want(k); } },
+    state: () => ({mode, pet:pet?.a || null, name:pet?.n || null, wish, busy, count, held, loved, last, night:room.classList.contains('night'), east:pal.classList.contains('east'), picked:store.get('pet', null)}),
     lines: () => [PICK, YUM, RUB, CLEAN, FETCH, NIGHT, MORNING, ...PETS.flatMap(p => [HELLO(p.n), YOURS(p.n), LOVE(p.n), ...NEEDS.map(k => WANT[k](p.n))])]
   };
 })();

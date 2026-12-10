@@ -25,7 +25,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
 const PLAY = {wildtap:'#wt-menu .wt-tile', matchup:'#muBoard .mu-card', splish:'#ssPal, #ssDuck', hideseek:'#hideseek .hs-bush', tracks:'#ctBoard .ct-cell', cookies:'#cookies .ck-tool, #ckPlate, #ckPal, #ckThink', kitchen:'#kitchen .ak-food, #akVessel, #akPal, #akCard', doctor:'#doctor .dr-tool, #drPal', wardrobe:'#wardrobe .ww-item, #wwPal', fireflies:'.ff-switch, .ff-lantern', snacktime:'#stFoods .st-food, #stAnimal, #stThink', dinobuddies:'.db-side, #dbEgg', paintpals:'.pp-easel',
   balltrail:'#balltrail .mg-board', starflight:'#starflight .mg-board'};
 const CONTROLS = '.round, .sc-back, .wt-back, .who-btn';
-const ACTIVITIES = ['wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cookies', 'kitchen', 'doctor', 'wardrobe', 'fireflies', 'dinobuddies', 'snacktime', 'paintpals', 'balltrail', 'starflight', 'letterpath', 'abczoo', 'abcsnack', 'numzoo', 'numsnack', 'delivery', 'dinopicnic',
+const ACTIVITIES = ['wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cookies', 'kitchen', 'doctor', 'wardrobe', 'mypet', 'fireflies', 'dinobuddies', 'snacktime', 'paintpals', 'balltrail', 'starflight', 'letterpath', 'abczoo', 'abcsnack', 'numzoo', 'numsnack', 'delivery', 'dinopicnic',
   'sorting', 'patterntrain', 'moresnacks', 'storytime', 'feelings', 'today', 'playtogether', 'phone', 'camera', 'photos', 'music'];
 
 (async () => {
