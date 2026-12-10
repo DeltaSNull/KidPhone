@@ -1738,6 +1738,50 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
   .td-do{grid-row:1 / 3; width:min(48vw, 420px); height:min(52vh, 200px)}
   .td-again{justify-self:start} .td-end .sa-together{text-align:left; margin:0}
 }
+/* ---------- School: Play Together ----------
+   One big picture in the middle (tap it), the grown-up's arrows and a written idea along the bottom. */
+.g-together{background:#FDDCC0}
+.app.pt{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); gap:8px; padding:6px 10px 12px; overflow:hidden}
+.pt .sc-back,.pt .lesson-replay{top:6px}
+.pt-stage{grid-row:2; min-height:0; display:grid; place-items:center; container-type:size}
+.pt-pic{position:relative; width:min(86cqw, 92cqh); height:min(86cqw, 92cqh); display:flex; align-items:center; justify-content:center; gap:4%}
+.pt-pic .px{width:100%; height:100%}
+.pt-big{width:84%; height:84%}
+.pt-big.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1) 2}
+.pt-big.clap{animation:pt-clap .38s ease-in-out 3}
+.pt-big.wave{animation:pt-wave .4s ease-in-out 4; transform-origin:50% 90%}
+.pt-big.stomp{animation:pt-stomp .42s ease-in 3}
+@keyframes pt-clap{50%{transform:scale(.86, 1.06)}}
+@keyframes pt-wave{25%{transform:rotate(-16deg)} 75%{transform:rotate(16deg)}}
+@keyframes pt-stomp{40%{transform:translateY(-10%)} 70%{transform:translateY(2%) scale(1.04, .96)}}
+.pt-inout{display:block}
+.pt-box{position:absolute; left:8%; bottom:12%; width:58%; height:58%; z-index:2}
+.pt-box.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-ball{position:absolute; right:4%; bottom:12%; width:30%; height:30%; z-index:1; transition:right .45s ease-in-out, bottom .45s ease-in-out}
+.pt-ball.in{right:44%; bottom:44%}
+.pt-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4%; width:100%}
+.pt-one{width:40%; height:auto; aspect-ratio:1} .pt-one.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-crate{position:absolute; left:15%; bottom:6%; width:70%; height:70%; z-index:2}
+.pt-crate.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-surprise{position:absolute; left:31%; bottom:26%; width:38%; height:38%; z-index:1; opacity:0; transform:scale(.4); transition:bottom .35s cubic-bezier(.3,1.5,.5,1), opacity .15s, transform .35s cubic-bezier(.3,1.5,.5,1)}
+.pt-surprise.up{bottom:58%; opacity:1; transform:none}
+.pt-pair{display:grid; grid-template:minmax(0,1fr) minmax(0,1fr) / minmax(0,1fr) minmax(0,1fr); gap:6%; width:100%; height:100%; padding:2%}
+.pt-target{grid-column:1 / -1; justify-self:center; width:50%; height:100%; padding:3%; border-radius:18px; background:#FFF1A6; box-shadow:0 0 0 5px #F5C542}
+.pt-choice{width:100%; height:100%; padding:6%; border-radius:18px; background:rgba(255,255,255,.55)}
+.pt-target.hop, .pt-choice.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-choice.same{background:#FFF1A6; box-shadow:0 0 0 5px #F5C542}
+.pt-kid{width:44%; height:62%; padding:2%; border-radius:16px; opacity:.55; transition:opacity .2s}
+.pt-kid.on{opacity:1; background:#FFF1A6; box-shadow:0 0 0 5px #F5C542} .pt-kid.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-pic.enter{animation:pt-pop .3s cubic-bezier(.25,1.3,.5,1)}
+@keyframes pt-pop{from{transform:scale(.7); opacity:.3}}
+.pt-pic.wig{animation:wig .3s 2}
+.pt-bar{grid-row:3; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:0}
+.pt-bar .round{width:76px; height:76px} .pt-bar .px{width:46%; height:46%}
+@media (orientation:landscape){   /* the picture gets the full height: the School button and the speaker sit in the top corners beside it */
+  .app.pt{grid-template-rows:minmax(0,1fr) auto} .pt-stage{grid-row:1} .pt-bar{grid-row:2}
+  .pt-pic{width:min(58cqw, 98cqh); height:min(58cqw, 98cqh)}
+}
+.pt-idea{flex:1; margin:0; text-align:center; font-family:var(--reading); font-weight:600; font-size:15px; line-height:1.35; color:#5A4A3E}
 .on-trip #adChallenge{display:none!important}   /* (in Today's Adventure, a stop is just its three deliveries) */
 .sa-choice.yes{--fr:var(--f-sun)} .sa-choice.hint{--fr:var(--f-lit); animation:st-hint 1.1s ease-in-out infinite} .sa-choice.wig{animation:wig .3s 2}
 .sa-finish{display:grid; justify-items:center; align-content:center; gap:14px; text-align:center; grid-row:2 / -1}
@@ -1910,6 +1954,14 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
           <button class="round go td-again" id="tdAgain" aria-label="Another adventure"></button>
           <p class="sa-together" id="tdTogether"></p>
         </div>
+      </section>
+
+      <!-- SCHOOL: Play Together (for the toddler, with a grown-up: a big picture to point at and name, copy-me actions, in and out, one and more, turns) -->
+      <section class="app pt" id="playtogether" hidden aria-label="Play Together">
+        <button class="sc-back" aria-label="School"></button>
+        <button class="round lesson-replay" id="ptReplay" aria-label="Say it again"></button>
+        <div class="pt-stage" id="ptStage"><div class="pt-pic" id="ptPic" role="button"></div></div>
+        <div class="pt-bar"><button class="round pt-prev" id="ptPrev" aria-label="Picture back"></button><p class="pt-idea" id="ptIdea"></p><button class="round go pt-next" id="ptNext" aria-label="Next picture"></button></div>
       </section>
 
       <!-- SCHOOL: ABC Zoo (tap a letter: its name, a word and picture for it, and the picture's sound) -->
@@ -5856,7 +5908,7 @@ renderStages();
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
 const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
-  today:'school', letterpath:'school', abczoo:'school', abcsnack:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
+  today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
 const savedAccess = store.get('access', {}) || {};
 let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? savedAccess.mode : 'full',
   apps:Object.fromEntries(ACCESS_APPS.map(k => [k, savedAccess.apps?.[k] !== false])),
@@ -6649,7 +6701,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','today','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','today','playtogether','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -6710,6 +6762,7 @@ function enterApp(name){
   if (['sorting','patterntrain','moresnacks','storytime','feelings'].includes(name)) SchoolAdventures.enter(name);
   if (name === 'school') say(SCHOOL_SAY.school, 0, 'menus');
   if (name === 'today') Today.enter();
+  if (name === 'playtogether') PlayTogether.enter();
   if (name === 'abczoo') AbcZoo.enter();
   if (name === 'abcsnack') AbcSnack.enter();
   if (name === 'letterpath') LetterPath.enter();
@@ -6720,6 +6773,7 @@ function enterApp(name){
 }
 function leaveApp(name){
   if (name === 'today') Today.leave();
+  if (name === 'playtogether') PlayTogether.leave();
   if (['sorting','patterntrain','moresnacks','storytime','feelings'].includes(name)) SchoolAdventures.leave();
   if (name === 'camera') stopCamera();
   if (name === 'music') stopSong();
@@ -8408,6 +8462,10 @@ const SCHOOL_PIX = {
   box:[P => { P.poly([[3,12],[16,16],[16,30],[3,26]], 'b').poly([[16,16],[29,12],[29,26],[16,30]], 'B'); P.poly([[3,12],[16,8],[29,12],[16,16]], 'd');
     P.poly([[3,12],[0,7],[13,4],[16,8]], 'l').poly([[29,12],[32,7],[19,4],[16,8]], 'l'); P.line(16, 16, 16, 30, 'D'); P.line(8, 19, 12, 20, 'D'); P.outline('o'); },
     {b:'#D8A866', B:'#B07A3E', d:'#7A4A1E', l:'#E8C080', D:'#7A4A1E', o:'#3B2314'}],
+  /* (the same box with its flaps shut and taped, for Play Together's open and closed) */
+  boxShut:[P => { P.poly([[3,12],[16,16],[16,30],[3,26]], 'b').poly([[16,16],[29,12],[29,26],[16,30]], 'B'); P.poly([[3,12],[16,8],[29,12],[16,16]], 'l');
+    P.line(9, 10, 22, 14, 'D'); P.line(10, 10, 23, 14, 'D'); P.line(16, 16, 16, 30, 'D'); P.line(8, 19, 12, 20, 'D'); P.outline('o'); },
+    {b:'#D8A866', B:'#B07A3E', l:'#E8C080', D:'#7A4A1E', o:'#3B2314'}],
   /* (for Animal Delivery: a place under, a table to put things on or under, and a ball to deliver) */
   tree:[P => { P.rect(13, 17, 6, 15, 'b'); P.ell(16, 11, 13, 9, 'g').ell(7.5, 14, 6, 5, 'g').ell(24.5, 14, 6, 5, 'g').ell(16, 5, 8.5, 5, 'g');
     P.shade('g', 'G', 'l', 2); P.rect(17, 18, 2, 14, 'B'); P.set(9, 9, 'a').set(10, 9, 'a').set(21, 7, 'a').set(22, 7, 'a').set(18, 14, 'a').set(19, 14, 'a').set(6, 15, 'a'); P.outline('o'); },
@@ -8730,7 +8788,8 @@ const SCHOOL = [
   {id:'sorting', n:'Sorting Station', note:'Find what belongs', cls:'g-sorting', art:() => `<span class="art">${saShape('red','square')}</span><span class="art">${saShape('blue','circle')}</span><span class="art">${saShape('yellow','triangle')}</span>`},
   {id:'patterntrain', n:'Pattern Train', note:'What comes next?', cls:'g-pattern', art:() => `<span class="art">${saShape('red','circle')}</span><span class="art">${saShape('blue','circle')}</span><span class="art">${saShape('red','circle')}</span>`},
   {id:'storytime', n:'Story Time', note:'Pick a story', cls:'g-story', art:() => `<span class="art">${schoolPic('book')}</span><span class="art">${saCard('rainbow')}</span>`},
-  {id:'feelings', n:'Feelings Friends', note:'How do you feel?', cls:'g-feelings', art:() => `<span class="art">${saFace('happy')}</span><span class="art">${saFace('sad')}</span>`}
+  {id:'feelings', n:'Feelings Friends', note:'How do you feel?', cls:'g-feelings', art:() => `<span class="art">${saFace('happy')}</span><span class="art">${saFace('sad')}</span>`},
+  {id:'playtogether', n:'Play Together', note:'With a grown-up', cls:'g-together', art:() => `<span class="art big">${schoolPic('grownup')}</span><span class="art">${ART.duck}</span>`}
 ];
 SCHOOL.forEach(g => {
   const b = document.createElement('button'); b.className = 'gamecard ' + g.cls; b.setAttribute('aria-label', g.n);
@@ -9070,6 +9129,116 @@ const Today = (() => {
     state: () => ({phase, line, plan:trip?.plan || null, at:trip?.at ?? null, friend:trip?.friend || null, doFor:trip?.doFor || null, inStop, act:trip?.act || null, won:!!trip?.won, spot, shape:shape()}),
     force(p, doFor){ forced = {plan:p, doFor}; },   // (tests: the next adventure's stops)
     lines: () => [START, STAR, END, ...KINDS.flatMap((k, i) => k.map(app => STOP(i, app))), ...Object.values(DO).map(d => d.say)]
+  };
+})();
+
+/* ----- Play Together (P3-03): for the toddler, with a grown-up. One big picture at a time to point at and name
+   ("Where's the duck?" and a tap: "Duck! Quack quack!"), copy-me actions (clap, wave, stomp), in and out (a ball and a
+   box), one and more (apples), and taking turns. No right or wrong, nothing to win, nothing stored, and no quiet
+   reminder: the grown-up leads, turning the pages with the arrows, and a small written idea under each picture says
+   what to do together. The pictures come in a new order each time. ----- */
+const PlayTogether = (() => {
+  const clap = (at = 0) => { [0, .38, .76].forEach(t => { [0, .012, .026].forEach(d => noise(.04, 'bandpass', 1600, 1400, 1.4, at + t + d)); noise(.16, 'bandpass', 1400, 1000, .8, at + t + .03); }); return at + 1.1; };
+  const beep = (at = 0) => { [0, .26].forEach(d => { tone(660, 660, .14, 'square', .1, at + d); tone(990, 990, .14, 'square', .05, at + d); }); return at + .5; };
+  const NAMES = [
+    {art:ART.duck, n:'duck', ask:"Where's the duck?", tap:'Duck! Quack quack!', fx:at => FX.quack(at), idea:'Point to the duck and say "duck". Then quack together.'},
+    {art:ART.cow, n:'cow', ask:"Where's the cow?", tap:'Cow! Moo!', fx:at => FX.moo(at), idea:'Point and name it together: "cow". Can you both moo?'},
+    {art:ART.dog, n:'dog', ask:"Where's the dog?", tap:'Dog! Woof woof!', fx:at => FX.woof(at), idea:'Say "dog" together and pat the dog. Woof!'},
+    {art:ART.cat, n:'cat', ask:"Where's the cat?", tap:'Cat! Meow!', fx:at => FX.meow(at), idea:'Name the cat together, then meow softly like a little cat.'},
+    {art:ART.frog, n:'frog', ask:"Where's the frog?", tap:'Frog! Ribbit!', fx:at => FX.ribbit(at), idea:'Say "frog", then hop like a frog together.'},
+    {art:schoolPic('ball'), n:'ball', ask:"Where's the ball?", tap:'Ball! Bounce, bounce!', fx:at => FX.boing(at), idea:'Point to the ball and say "ball". Find a real ball to roll back and forth.'},
+    {art:schoolPic('apple'), n:'apple', ask:"Where's the apple?", tap:'Apple! Crunch!', fx:at => FX.crunch(at), idea:'Name the apple together. Pretend to take a big crunchy bite.'},
+    {art:ART.bus, n:'bus', ask:"Where's the bus?", tap:'Bus! Beep beep!', fx:beep, idea:'Say "bus" and "beep beep" together. Drive a pretend bus.'}
+  ].map(p => ({...p, kind:'name'}));
+  const COPY = [
+    {art:ART.clap, n:'clap', ask:'Can you clap?', tap:'Clap, clap, clap!', fx:clap, move:'clap', idea:'Clap together, then let your child lead and you copy.'},
+    {art:ART.hand, n:'wave', ask:'Can you wave?', tap:'Wave hello! Wave bye-bye!', fx:at => FX.pop(at), move:'wave', idea:'Wave hello and bye-bye. Wave to a toy or to someone in the room.'},
+    {art:ART.kidA, n:'stomp', ask:'Can you stomp?', tap:'Stomp, stomp, stomp!', fx:at => FX.stomp(at), move:'stomp', idea:'Stomp like a big dinosaur, then tiptoe quietly like a mouse.'}
+  ].map(p => ({...p, kind:'copy'}));
+  const INOUT = {kind:'inout', n:'in and out', ask:'The ball and the box!', idea:'Put a toy in a box and take it out again. Say "in" and "out" each time.'};
+  const MORE = {kind:'more', n:'one and more', ask:'One apple.', idea:'Give one, then more. Say "one" and "more" at snack time too.'};
+  const TURNS = {kind:'turns', n:'taking turns', ask:"Let's take turns!", idea:'Take turns tapping the picture: "my turn", "your turn". Waiting for a turn is the game.'};
+  const OPEN = {kind:'open', n:'open and closed', ask:"What's in the box?", idea:'Open and close a real box, a door or a cupboard together, saying "open" and "closed". What could be inside?'};
+  const MATCH = {kind:'match', n:'the same', ask:'Find the same one!', idea:'Point to each picture and name it. Then find two things that are the same at home: two socks, two spoons.'};
+  const IN = 'In!', OUT = 'Out!', MOREL = 'More apples!', MINE = 'My turn!', YOURS = 'Your turn!', OPENED = 'Open!', SHUT = 'Closed!', SAME = 'The same!';
+  const SURPRISES = [[ART.duck, 'quack'], [ART.chick, 'peep'], [ART.frog, 'ribbit'], [schoolPic('bunny'), 'pop'], [ART.starBright, 'cheer'], [schoolPic('ball'), 'boing']];
+  const root = $('#playtogether'), stage = $('#ptStage'), pic = $('#ptPic'), idea = $('#ptIdea'), prevB = $('#ptPrev'), nextB = $('#ptNext'), replay = $('#ptReplay');
+  let deck = [], at = 0, inBox = false, apples = 1, turn = 0, open = false, surprise = 0, match = null, quietUntil = 0;
+  /* a new order each time: a name, then something else, and so on */
+  function shuffleDeck(){
+    const n = shuffle(NAMES), o = shuffle([...COPY, INOUT, MORE, TURNS, OPEN, MATCH]), d = [];
+    while (n.length || o.length){ if (n.length) d.push(n.shift()); if (o.length) d.push(o.shift()); }
+    return d;
+  }
+  /* the same one: a picture to match and two to choose from, its twin and another (each named when tapped) */
+  function deal(){
+    const prev = match && match.target, [t, other] = shuffle(NAMES.filter(p => p !== prev));
+    match = {target:t, choices:shuffle([t, other])};
+  }
+  const page = () => deck[at];
+  function draw(){
+    const p = page();
+    pic.className = 'pt-pic pt-' + p.kind; pic.setAttribute('aria-label', p.n);
+    if (p.kind === 'inout') pic.innerHTML = `<span class="pt-box">${schoolPic('box')}</span><span class="pt-ball${inBox ? ' in' : ''}">${schoolPic('ball')}</span>`;
+    else if (p.kind === 'more') pic.innerHTML = `<span class="pt-row">${Array.from({length:apples}, () => `<span class="pt-one">${schoolPic('apple')}</span>`).join('')}</span>`;
+    else if (p.kind === 'turns') pic.innerHTML = [ART.kidA, ART.kidB].map((a, i) => `<span class="pt-kid${i === turn ? ' on' : ''}">${a}</span>`).join('');
+    else if (p.kind === 'open') pic.innerHTML = `<span class="pt-surprise${open ? ' up' : ''}">${SURPRISES[surprise][0]}</span><span class="pt-crate">${schoolPic(open ? 'box' : 'boxShut')}</span>`;
+    else if (p.kind === 'match') pic.innerHTML = `<span class="pt-pair"><span class="pt-target">${match.target.art}</span>${match.choices.map(c => `<span class="pt-choice" data-n="${c.n}">${c.art}</span>`).join('')}</span>`;
+    else pic.innerHTML = `<span class="pt-big">${p.art}</span>`;
+    idea.textContent = p.idea;
+  }
+  function show(){
+    const p = page(); inBox = false; apples = 1; turn = 0; open = false; surprise = Math.floor(Math.random()*SURPRISES.length); if (p.kind === 'match') deal();
+    hush(); draw(); retrigger(pic, 'enter');
+    say(p.ask, 0, 'school');
+  }
+  /* a sound and then its word: taps wait until the word has started (say() starts it once the sound is over) */
+  const sayAfter = (fx, line, now) => { fx(0); quietUntil = now + clamp(fxEnd - performance.now(), 0, 1500) + 400; say(line, 0, 'school'); };
+  function act(e){
+    const p = page(), now = performance.now();
+    if (now < quietUntil) return;
+    if (p.kind === 'match'){
+      const c = e && e.target.closest && e.target.closest('.pt-choice, .pt-target');
+      if (!c) return;
+      hush();
+      const one = c.classList.contains('pt-target') ? match.target : NAMES.find(q => q.n === c.dataset.n);
+      if (one !== match.target || c.classList.contains('pt-target')){ retrigger(c, 'hop'); sayAfter(one.fx, one.tap, now); return; }
+      c.classList.add('same'); retrigger(c, 'hop'); retrigger($('.pt-target', pic), 'hop'); FX.cheer(); say(SAME, 0, 'school');
+      quietUntil = now + 1900; later(() => { if (page() === p){ deal(); draw(); FX.pop(); } }, 1700); return;
+    }
+    hush();
+    if (p.kind === 'name' || p.kind === 'copy'){ retrigger($('.pt-big', pic), p.move || 'hop'); sayAfter(p.fx, p.tap, now); return; }
+    if (p.kind === 'open'){
+      open = !open;
+      if (open){ surprise = (surprise + 1 + Math.floor(Math.random()*(SURPRISES.length - 1))) % SURPRISES.length; draw(); retrigger($('.pt-crate', pic), 'hop'); sayAfter(at => { FX.boing(at); return FX[SURPRISES[surprise][1]](at + .3); }, OPENED, now); }
+      else { draw(); FX.knock(); say(SHUT, 0, 'school'); quietUntil = now + 500; }
+      return;
+    }
+    if (p.kind === 'inout'){ inBox = !inBox; FX.swoosh(); $('.pt-ball', pic).classList.toggle('in', inBox); retrigger($('.pt-box', pic), 'hop'); say(inBox ? IN : OUT, 0, 'school'); quietUntil = now + 500; return; }
+    if (p.kind === 'more'){
+      if (apples >= 4){ apples = 1; draw(); FX.pop(); say(p.ask, 0, 'school'); }
+      else { apples++; draw(); FX.pop(); retrigger(pic.querySelector('.pt-one:last-child'), 'hop'); say(MOREL, 0, 'school'); }
+      quietUntil = now + 400; return;
+    }
+    if (p.kind === 'turns'){ turn = 1 - turn; draw(); FX.pop(); retrigger(pic.querySelector('.pt-kid.on'), 'hop'); say(turn ? YOURS : MINE, 0, 'school'); quietUntil = now + 400; }
+  }
+  function step(d){
+    at += d;
+    if (at >= deck.length){ deck = shuffleDeck(); at = 0; }
+    if (at < 0) at = deck.length - 1;
+    FX.boop(); show();
+  }
+  tap(pic, act, {bump:false});
+  put(prevB, ICON.left); put(nextB, ICON.right); put(replay, ART.ear);
+  tap(prevB, () => step(-1), {throttle:350}); tap(nextB, () => step(1), {throttle:350});
+  tap(replay, () => { FX.pop(); hush(); retrigger(pic, 'wig'); say(page().ask, 0, 'school'); }, {throttle:1200});
+  const paint = BG.grad(['#FFF4E8', '#FDE6CF', '#F8D6B6']); bgFor.set(root, paint); if (bgWatch) bgWatch.observe(root);
+  return {
+    enter(){ paintBG(root, bgFor.get(root), true); deck = shuffleDeck(); at = 0; show(); },
+    leave(){ quietUntil = 0; },
+    state: () => ({at, kind:page()?.kind || null, n:page()?.n || null, pages:deck.length, ask:page()?.ask || null, inBox, apples, turn, open,
+      match:page()?.kind === 'match' && match ? {target:match.target.n, choices:match.choices.map(c => c.n)} : null, idea:idea.textContent, order:deck.map(p => p.n)}),
+    lines: () => [...NAMES, ...COPY].flatMap(p => [p.ask, p.tap]).concat([INOUT.ask, MORE.ask, TURNS.ask, OPEN.ask, MATCH.ask, IN, OUT, MOREL, MINE, YOURS, OPENED, SHUT, SAME])
   };
 })();
 
@@ -14637,7 +14806,7 @@ function areaLines(){
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
     games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
-    school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines()]
+    school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()]
   };
 }
 function voiceLines(){
@@ -14684,7 +14853,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

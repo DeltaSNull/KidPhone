@@ -7,10 +7,23 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-55 Curriculum map** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). P4-05: a table in the roadmap of
+  which activities practise what, and what isn't covered yet (numerals past ten, two-step real-world directions, behind
+  and in front; sounds and rhyme wait on T-04).
+
+- **R-54 Play Together: open/closed and the same** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). The rest of
+  P3-03: a taped box that opens on a surprise, and finding the same picture (the other one is only named). Sixteen
+  pages, a name and then something else in turn.
+
+- **R-53 Play Together** (Claude, 2026-12-10, merged in PR #49). The plan's next item (P3-03). The last
+  School card, for a toddler with a grown-up: big pictures to name, copy-me moves, in/out, one to four apples and
+  turn-taking, a written idea for the grown-up on each; no right or wrong, no reminders, nothing stored. Family check
+  stays R-04/P3-09.
+
 - **R-52 Today's Adventure** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). The plan's next item (P3-01,
   P3-07, P3-08, I-01). A card across the top of School: three short School games along a path (letters, counting,
   thinking or directions), a star for each, then "That's today's adventure!" and something to do away from the phone.
-  Nothing stored. Family check stays R-04/P3-09. Next: Toddler Play Together (P3-03).
+  Nothing stored. Family check stays R-04/P3-09. Merged in PR #48 with R-51.
 
 - **R-51 Crash retry in CI** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). WebKit crashed partway through a
   test file twice in one day (navigation.cjs "Target crashed"; pages.cjs before), each time stopping main from
@@ -86,8 +99,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   (the usability and reliability pass after PR #19, one PR per batch; see History), each merged once CI passes in
   Chromium and WebKit.
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
-  the corner Games button with a toddler); Toddler Play Together (P3-03), sketched in the roadmap. Today's Adventure
-  shipped (R-52). Sound Safari (P3-05) waits on T-04.
+  the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
+  Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
+  of their own, behind/in front in Animal Delivery, two-step directions away from the phone; ask the owner first.
 
 ## Owner's decisions in effect
 
@@ -131,6 +145,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   `python3 tools/voices/make_voices.py --model kokoro-fp32.onnx --voices voices.npz` (see tools/voices/README.md; it
   records only what's new and prunes unused clips). Then `window.__toyPhone.voiceMissing()` must be empty. Voice areas
   `school` and `find` always speak; the others follow Settings ("Opening apps" is off by default).
+- **Play Together:** `PlayTogether` (after `Today`), screen `#playtogether`, last in `SCHOOL`. Pages are data:
+  `NAMES` and `COPY` (art, ask, tap line, sound, idea) plus the five special pages (in/out, one/more, turns, open,
+  match), drawn by `draw()` and shuffled so a name and something else alternate. The picture's element gets the class
+  `pt-<kind>`, so inner parts need other names (`.pt-pair`, not `.pt-match`). It has no `QUIET` entry on purpose (the grown-up
+  leads), and a tap is ignored until its word has started (`say` waits for the sound before it).
 - **Today's Adventure:** `Today` (before `AbcSnack`), screen `#today`, first in `SCHOOL`. A stop's game counts only
   when the path opened it (`Today.on(app)`); its win point calls `Today.done(app, ms)`, which goes back to the path
   (ABC Snack, 123 Snack, Dino Picnic after three fed; Delivery's `total()` is 3; Sorting/Pattern Train's rounds go
@@ -211,6 +230,12 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## History (newest first)
 
+- 2026-12-10 R-55 curriculum map (Claude; P4-05): *Curriculum map* section in SCHOOL_ROADMAP.md, checked against the
+  README's descriptions of each activity.
+- 2026-12-10 R-54 Play Together open/closed and the same (Claude; P3-03): `OPEN`, `MATCH`, `SURPRISES`, `deal()`, a
+  `boxShut` picture; 4 narrator lines recorded. tests/play-together.cjs passes in Chromium (both layouts, five runs).
+- 2026-12-10 R-53 Play Together (Claude; P3-03): `PlayTogether` module and `#playtogether` screen, last on the School
+  menu; 30 narrator lines recorded. tests/play-together.cjs passes in Chromium (both layouts).
 - 2026-12-09 R-52 Today's Adventure (Claude; P3-01, P3-07, P3-08, I-01): `Today` module and `#today` screen; the card
   leads the School menu; hooks in AbcSnack, NumSnack, DinoPicnic, Delivery and SchoolAdventures; 15 narrator lines
   recorded. tests/today-adventure.cjs passes in Chromium (78 checks, both layouts).

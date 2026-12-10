@@ -1,5 +1,5 @@
 /* Today's Adventure (R-52: P3-01, P3-07, P3-08), with real taps, in portrait and landscape:
-   - the card leads the School menu (the whole width) and the twelve games follow in their order;
+   - the card leads the School menu (the whole width) and the thirteen games follow in their order;
    - an adventure is letters, then counting, then thinking or directions; it starts on the path with the friend, who walks
      to each stop; the stop to play glows, the others wait, and a tap on one that isn't next only points to the right one;
    - each stop is three right answers in the game itself (ABC Snack, 123 Snack, Dino Picnic, Animal Delivery, Sorting
@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
-const GAMES = 'ABC Zoo,123 Zoo,Letter Path,ABC Snack,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends';
+const GAMES = 'ABC Zoo,123 Zoo,Letter Path,ABC Snack,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends,Play Together';
 const START = "Today's adventure! Three stops. Let's go!", STAR = 'Hooray! A star!', END = "That's today's adventure!";
 
 (async () => {
