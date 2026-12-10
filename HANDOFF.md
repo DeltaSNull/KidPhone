@@ -7,7 +7,17 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
-- **R-50 Game stages and Settings tabs** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). Owner: the stage
+- **R-52 Today's Adventure** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). The plan's next item (P3-01,
+  P3-07, P3-08, I-01). A card across the top of School: three short School games along a path (letters, counting,
+  thinking or directions), a star for each, then "That's today's adventure!" and something to do away from the phone.
+  Nothing stored. Family check stays R-04/P3-09. Next: Toddler Play Together (P3-03).
+
+- **R-51 Crash retry in CI** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). WebKit crashed partway through a
+  test file twice in one day (navigation.cjs "Target crashed"; pages.cjs before), each time stopping main from
+  deploying. Every CI browser test now runs through `tests/retry-crash.cjs`, which runs a file once more only when the
+  engine crashed and no check had failed.
+
+- **R-50 Game stages and Settings tabs** (Claude, 2026-12-09, merged in PR #47). Owner: the stage
   buttons undo the build-up, so a parent setting, off by default; Settings more intuitive and condensed, with sections
   to open; no volume setting (the phone sets it). Shipped: *Game stages* (Step by step / Pick any stage), Firefly's
   lanterns leading on to its switch puzzles, Settings in five tabs with Letter Path's letters folded, shorter
@@ -76,8 +86,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   (the usability and reliability pass after PR #19, one PR per batch; see History), each merged once CI passes in
   Chromium and WebKit.
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
-  the corner Games button with a toddler); Today's Adventure (P3-01, P3-07, P3-08) and Toddler Play Together (P3-03),
-  both sketched in the roadmap. Sound Safari (P3-05) waits on T-04.
+  the corner Games button with a toddler); Toddler Play Together (P3-03), sketched in the roadmap. Today's Adventure
+  shipped (R-52). Sound Safari (P3-05) waits on T-04.
 
 ## Owner's decisions in effect
 
@@ -121,6 +131,12 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   `python3 tools/voices/make_voices.py --model kokoro-fp32.onnx --voices voices.npz` (see tools/voices/README.md; it
   records only what's new and prunes unused clips). Then `window.__toyPhone.voiceMissing()` must be empty. Voice areas
   `school` and `find` always speak; the others follow Settings ("Opening apps" is off by default).
+- **Today's Adventure:** `Today` (before `AbcSnack`), screen `#today`, first in `SCHOOL`. A stop's game counts only
+  when the path opened it (`Today.on(app)`); its win point calls `Today.done(app, ms)`, which goes back to the path
+  (ABC Snack, 123 Snack, Dino Picnic after three fed; Delivery's `total()` is 3; Sorting/Pattern Train's rounds go
+  through `Today.trim`). `returnToActivityMenu` sends a stop's School button to the path (`Today.owns`), and
+  `enterApp` calls `Today.follow(name)`, which ends the adventure when the child leaves School. A new stop game needs
+  those two calls and a line in `KINDS`/`NAME`/`DO`. Test hooks `today()`, `todayPlan(plan, doFor)`, `todayDone(app)`.
 - **Game stages:** `settings.stages` is `'step'` (default) or `'pick'`; `renderStages()` puts `step-only` on `<html>`,
   and one CSS rule hides every jump control (`#stMapBtn, #ctMapBtn, #ckLevels, #akDishes, #drStages, #wwDays,
   #adChallenge, #ffLevels`). A new game with a map or stage picker adds its button to that rule and makes sure step by
@@ -162,8 +178,16 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   or the moving pretend camera on (the defaults) the getting-ready card covers the toy. Suites set `tilt:'off'` and
   `look:'drag'` (or dismiss the card, as smoke and pages do). CI's Chromium doesn't have it yet. Settings values are
   checked on load: an unknown one (camera-peek and phone-game-review had `tilt:'touch'`) becomes the default.
+- Deploy: on 2026-12-09 `deploy-pages` found no `github-pages` artifact a moment after the upload (GitHub's listing
+  lagging). Re-running that failed job can't help: the first attempt's artifact stays, and `deploy-pages` refuses two
+  ("Multiple artifacts named github-pages"). Start a fresh run instead: the next merge to main, or `workflow_dispatch`.
 - pages.cjs: WebKit has closed during the second device's camera check (three deploys blocked); a browser exit now runs
   that device's checks again once in a fresh browser (2026-12-09).
+- retry-crash.cjs (R-51): every browser test in the workflow is `node tests/retry-crash.cjs tests/<file>.cjs [--webkit]`.
+  If the file fails, its output names an engine crash ("Target crashed", "Page crashed", "Target page, context or
+  browser has been closed", "Browser has been closed", "browser has disconnected") and no check failed before it (no
+  AssertionError, "FAIL" line or "check(s) failed"), the whole file runs once more. A failed check, any other error or
+  a second crash still fails the step. Add new suites to the workflow the same way.
 - The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
   1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
@@ -187,6 +211,12 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## History (newest first)
 
+- 2026-12-09 R-52 Today's Adventure (Claude; P3-01, P3-07, P3-08, I-01): `Today` module and `#today` screen; the card
+  leads the School menu; hooks in AbcSnack, NumSnack, DinoPicnic, Delivery and SchoolAdventures; 15 narrator lines
+  recorded. tests/today-adventure.cjs passes in Chromium (78 checks, both layouts).
+- 2026-12-09 R-51 crash retry in CI (Claude): `tests/retry-crash.cjs` runs a browser test file once more when the engine
+  crashed before any check failed; every test step in the workflow uses it. Checked with stand-in files (a crash then a
+  pass runs twice and passes; a crash twice, a failed check then a crash, an assertion, another error: each fails at once).
 - 2026-12-09 R-50 game stages and Settings tabs (Claude, owner: the skip buttons "defeat the progressive nature" of the games; "a parental setting ... turned off by default"; Settings "more intuitive and condensed ... open different sections like the abcs"; "the volume could be taken away entirely"). `stages` setting with `step-only` CSS; Firefly `last()` keeps lanterns going into switches step by step; Settings markup regrouped into five tab panels (rows unchanged inside, ids kept); `foldPath` for Letter Path's grid; `TOY_VOL` replaces `VOLS[settings.vol]` (and `renderMix`'s third argument is now a gain); new tests/game-stages.cjs.
 
 - 2026-12-09 R-49 whole-toy review (Claude, owner: "a complete review ... really polish the app as a whole"). `QUIET` before `schoolTools` (which registers ABC Snack, 123 Snack and Dino Picnic itself); `QUIET.when` also in Letter Path (`.lp-ear` in a Hear/Find round), Delivery, SchoolAdventures (each activity's `phase === 'ask'`), Wild Tap (Find It), Cookie Shop, Train Tracks and Snack Time (bubble wiggle when its speaker is hidden). Delivery `spotAt(x, y)`: a ring, or the box/table/tree's nearest ring (`OWN`), for taps on `#adWorld` and drops. Hide and Seek `.hs-pal.tap` while it waits to hide. Train Tracks `.ct-station` tappable (bell). `PIX.earInk`. Codex's R-41 commits cherry-picked (e422864, 811d5d5, d85d475, 18e62ff). Tests: quiet-reminder (new; CI part 2), pages (exit retry), seven suites' settings.
