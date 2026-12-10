@@ -52,6 +52,8 @@
     "test:game-stages:webkit": "node tests/game-stages.cjs --webkit",
     "test:today": "node tests/today-adventure.cjs",
     "test:today:webkit": "node tests/today-adventure.cjs --webkit",
+    "test:together": "node tests/play-together.cjs",
+    "test:together:webkit": "node tests/play-together.cjs --webkit",
     "test:camera-peek": "node tests/camera-peek.cjs",
     "test:camera-peek:webkit": "node tests/camera-peek.cjs --webkit",
     "test:break-preview": "node tests/break-preview.cjs",

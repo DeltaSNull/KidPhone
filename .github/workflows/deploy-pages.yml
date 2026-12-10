@@ -212,6 +212,10 @@ jobs:
         if: matrix.part == 2
         run: node tests/retry-crash.cjs tests/today-adventure.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Play Together
+        if: matrix.part == 1
+        run: node tests/retry-crash.cjs tests/play-together.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Game stages and Settings tabs
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/game-stages.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

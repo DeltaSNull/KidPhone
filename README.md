@@ -174,7 +174,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
 - **School**: learning games, made for a home-school morning. Letters are drawn in a school-print pixel alphabet (circles
   and sticks, the way children learn to write them: one-story a and g, a crossed t, a tailed q), each letter always in
   its own color; numbers are drawn the same way. The School menu has *Today's Adventure* across the top, then its twelve
-  games as picture cards (two across, four in landscape). A grid button in each game goes back to the School menu.
+  games as picture cards (two across, four in landscape), then *Play Together* for a toddler and a grown-up. A grid button in each game goes back to the School menu.
   - *Today's Adventure* (the card across the top): three short School games in a row, with a beginning, a path and an
     end. A friend (a kangaroo, penguin, monkey, frog, owl or panda) walks across a meadow to each stop: letters first
     (ABC Snack), then counting (123 Snack or Dino Picnic), then thinking or directions (Sorting Station, Pattern Train or
@@ -305,6 +305,13 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     time, stars along the top, a gentle "uh-uh" and a hint for a wrong one and a glow after two, and the next round
     coming by itself after a cheer. The end screen has play again and one idea for doing it together away from the
     phone.
+  - *Play Together* (the last card): for a toddler with a grown-up beside them. One big picture at a time, with its
+    line spoken when it shows and a short idea for the grown-up written underneath; the arrows turn the pictures both
+    ways, in a new order each time. Animals and things to point at and name ("Where's the duck?", and a tap says "Duck!
+    Quack quack!" after the quack), copy-me moves (clap, wave, stomp), a ball that goes in and out of a box, apples from
+    one up to four ("More apples!"), and two children taking turns ("Your turn!", "My turn!"). There's no right or
+    wrong: no stars, hints or quiet reminders, nothing stored. A tap waits for the word to start, so fast tapping still
+    hears it.
   - Parents get a page in settings: every Letter Path letter with its stars (tap one to hear its sound and lesson
     line, see its words and how to say the sound), In order or All open, and starting the path over; and ABC Snack's
     stage and the letters it has seen the child know, with a way to fix it at big letters, little letters or sounds.
@@ -668,11 +675,12 @@ node tests/text-legibility.cjs   # clear digits everywhere, readable settings te
 node tests/accessibility.cjs     # parent entry for assistive tech, dialog focus, every number's font/size/clipping, reduced motion
 node tests/learning-rounds.cjs   # Pattern Train/Sorting: no shortcut answers over 300 plays, gentle order with demonstrations, drawn sizes in 3 layouts and after rotating
 node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice with effects at the toy's full level: no clipping, balance (not a substitute for listening on the phone)
+node tests/play-together.cjs     # Play Together: the last card, a new order, every kind of picture tapped (name, copy-me, in/out, one to four apples, turns), the arrows both ways, no stars or reminders, nothing stored
 node tests/today-adventure.cjs   # Today's Adventure: the card first, the path, each kind of stop won in its game, the School button back to the path, the ending and its away-from-the-phone line, resuming, nothing stored
 node tests/game-stages.cjs       # Game stages: step by step by default (no map or stage button; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
 node tests/stories-together.cjs  # Story Time read-together (pages wait for the arrow, no questions) and Feelings' reactions and two right helps
 node tests/offline-ready.cjs     # Settings' offline status: switched-on apps first, retries and Try again, Save everything, verified before "Ready offline"
-node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving 21 activities stops timers/voice/sound/animation
+node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving all 33 activities stops timers/voice/sound/animation
 node tests/snack-time.cjs        # Snack Time journey: 54 animals with 54 unique snacks, offers without look-alikes, "two" rounds, the farm parade and bus to the forest, the map (and Reduce Motion)
 node tests/social-play.cjs       # call hello game, Dino turns, Paint Pals extras and interruptions
 # also: refinement, play-refinement, audio-return, phone-game-review, camera-peek, break-preview, delivery-expanded
