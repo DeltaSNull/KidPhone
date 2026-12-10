@@ -159,7 +159,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   food, sound, mouth pixel) and four needs; `want(k)` shows the thought bubble, `start(k)` sets up the bowl (in
   `#mpFront`, in front of the pet, so the pet never hides a bite), tub, ball or bed, and `done(k, line)` says its own
   line and then, through `say`'s callback, "loves you" if it was the wish. Only one next wish is ever pending
-  (`nextIn`); `stop()` tidies everything and bumps `round` so a bite still flying from before doesn't count. It stores
+  (`nextIn`), and it comes when `settled()`: not asleep or mid-animation, and a bowl or ball left untouched for 6 s
+  doesn't block it (a toddler chaos run found the pet going quiet for good otherwise); `stop()` tidies everything and bumps `round` so a bite still flying from before doesn't count. It stores
   only `toyphone.pet` = `{a}`; there is deliberately no decay, sadness or score (the owner asked for a pet to care for,
   not a test). Registered with `QUIET` (a wish waits). Hooks `__toyPhone.pet()`, `petWish(k)`.
 - **Today's Adventure:** `Today` (before `AbcSnack`), screen `#today`, first in `SCHOOL`. A stop's game counts only
@@ -243,7 +244,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 ## History (newest first)
 
 - 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
-  34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (three runs);
+  34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (four runs), and a
+  minute of random taps and rubs in each layout gave no page errors and no stuck state;
   smoke, webkit, motion-games and navigation count sixteen games.
 - 2026-12-10 R-55 curriculum map (Claude; P4-05): *Curriculum map* section in SCHOOL_ROADMAP.md, checked against the
   README's descriptions of each activity.

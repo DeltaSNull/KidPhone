@@ -13709,7 +13709,7 @@ const MyPet = (() => {
   const BITES = 3, BUBBLES = 8, THROWS = 3;
   const root = $('#mypet'), room = $('#mpRoom'), pal = $('#mpPal'), picEl = $('.mp-pic', pal), fxEl = $('.mp-fx', pal), wishEl = $('#mpWish'), stuff = $('#mpStuff'),
     front = $('#mpFront'), night = $('#mpNight'), care = $('#mpCare'), pickEl = $('#mpPick'), swap = $('#mpSwap'), replay = $('#mpReplay'), buttons = $$('.mp-do', care);
-  let pet = null, mode = 'off', wish = null, last = null, busy = null, count = 0, held = false, since = 0, rubAt = null, petFx = 0, loved = 0, sleepTimers = [], nextT = 0, round = 0;
+  let pet = null, mode = 'off', wish = null, last = null, busy = null, count = 0, held = false, since = 0, rubAt = null, petFx = 0, loved = 0, sleepTimers = [], nextT = 0, round = 0, busyAt = 0;
   const call = (at = 0) => (FX[pet.x] && FX[pet.x](at)) || at + .5;
   const icon = k => k === 'eat' ? animalPic(pet.food) : k === 'bath' ? ART.bubbles : k === 'play' ? schoolPic('ball') : schoolPic('moon');
   const talk = (text, then) => { hush(); say(text, 0, 'find', then); };
@@ -13742,9 +13742,11 @@ const MyPet = (() => {
 
   /* ----- what it wants: one thing at a time, never the same twice in a row ----- */
   const nextIn = ms => { unLater(nextT); nextT = later(next, ms); };   // (only ever one wish on its way)
+  /* not while it sleeps or something is happening; a bowl or ball left out untouched for a while doesn't stop it asking */
+  const settled = () => !busy || (busy !== 'sleep' && busy !== 'done' && !held && performance.now() - busyAt > 6000);
   function next(){
     if (mode !== 'room' || wish) return;
-    if (busy){ nextIn(1500); return; }
+    if (!settled()){ nextIn(1500); return; }
     want(rnd(NEEDS.filter(k => k !== last)));
   }
   function want(k){
@@ -13754,8 +13756,10 @@ const MyPet = (() => {
   const glow = k => buttons.forEach(b => b.classList.toggle('want', b.dataset.do === k));
   function again(){   // the speaker, or the quiet reminder: say it again and light its button
     if (mode === 'pick'){ talk(PICK); return; }
-    if (wish && !busy){ retrigger(wishEl, 'wig'); glow(wish); talk(WANT[wish](pet.n)); return; }
-    if (!busy){ retrigger(pal, 'hop'); call(); }
+    if (busy === 'sleep'){ talk(NIGHT); return; }
+    if (busy === 'done') return;
+    if (wish){ retrigger(wishEl, 'wig'); glow(wish); talk(WANT[wish](pet.n)); return; }
+    retrigger(pal, 'hop'); call();
   }
 
   /* ----- looking after it ----- */
@@ -13848,13 +13852,14 @@ const MyPet = (() => {
     float('mp-heart', ART.heart, x, y);
     const now = performance.now(); if (now - petFx > 1300){ petFx = now; call(); retrigger(pal, 'wiggle'); }
   }
+  root.addEventListener('pointerdown', () => { busyAt = performance.now(); }, true);
   room.addEventListener('pointerdown', e => { if (e.target.closest('button, .mp-bowl')) return; rubAt = null; room.setPointerCapture?.(e.pointerId); keepAwake(); touch(e, true); });
   room.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') touch(e, false); });
   room.addEventListener('pointerup', () => { rubAt = null; }); room.addEventListener('pointercancel', () => { rubAt = null; });
   buttons.forEach(b => tap(b, () => { FX.pop(); start(b.dataset.do); }, {throttle:400}));
   tap(swap, () => { FX.boop(); showPick(); }, {throttle:600});
   put(replay, ART.ear); tap(replay, () => { FX.pop(); again(); }, {throttle:900});
-  QUIET.when('mypet', () => mode === 'room' && !!wish && !busy, again);
+  QUIET.when('mypet', () => mode === 'room' && !!wish && settled(), again);
   return {
     enter(){
       const kept = store.get('pet', null); pet = PETS.find(p => p.a === (kept && kept.a)) || null; wish = null; last = null; loved = 0;

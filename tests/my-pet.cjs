@@ -5,7 +5,7 @@
    - food: a bowl of three, each tapped (or the pet tapped) flies to its mouth, then "Yum yum!"; bath: rubbing makes
      bubbles, then a rinse and "All clean!"; ball: three throws, the pet runs to it and brings it back ("Fetch!");
      bed: night, z's, then "Good morning!" (a tap wakes it early); doing what it wanted gets "Puppy loves you!" and then
-     a different wish; something else is fine too, and the wish stays;
+     a different wish (a ball left out untouched doesn't stop it); something else is fine too, and the wish stays;
    - stroking makes hearts; another button mid-way switches; the speaker or the quiet reminder says the wish again and
      lights its button; the paw button picks another pet (its food on the food button), and coming back says hello;
    - leaving tidies up; nothing else is stored; every line is recorded; everything fits on screen.
@@ -153,13 +153,15 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       await spot(.4, .4); await wait(150);
       check(await page.locator('#mpPal .mp-heart').count() >= 1, `${tag}: a tap on the pet makes a heart`);
 
-      // 9. a different wish comes after love; the speaker says it again and lights its button
-      st = await until(async () => { const s = await pet(); return s.wish && s; }, 13000, 'the next wish');
+      // 9. a different wish comes after love, even with the ball left out untouched; the speaker says it again and lights its button
+      await touch('.mp-do[data-do="play"]'); await wait(200);
+      st = await until(async () => { const s = await pet(); return s.wish && s; }, 14000, 'the next wish');
       check(st.wish !== st.last, `${tag}: then it wants something different (${st.last}, then ${st.wish})`);
+      check(st.busy === 'play' && await page.locator('.mp-ball').count() === 1, `${tag}: a ball left out untouched doesn't stop it asking`);
       n = (await said()).length; await wait(1300); await touch('#mpReplay'); await wait(500);
       const line = {eat:'Puppy is hungry!', bath:'Puppy wants a bath!', play:'Puppy wants to play!', sleep:'Puppy is sleepy!'}[st.wish];
       check(await heardSince(n, line) && await page.locator(`.mp-do[data-do="${st.wish}"].want`).count() === 1, `${tag}: the speaker says "${line}" again and lights its button`);
-      check((await page.evaluate(() => window.__toyPhone.quiet())).waiting, `${tag}: the quiet reminder waits on a wish`);
+      check(!!await until(async () => (await page.evaluate(() => window.__toyPhone.quiet())).waiting, 8000, 'the quiet reminder to wait'), `${tag}: the quiet reminder waits on a wish`);
 
       // 10. another pet, and coming back
       await touch('#mpSwap'); await wait(600);
