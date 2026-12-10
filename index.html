@@ -1761,6 +1761,15 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .pt-ball.in{right:44%; bottom:44%}
 .pt-row{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4%; width:100%}
 .pt-one{width:40%; height:auto; aspect-ratio:1} .pt-one.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-crate{position:absolute; left:15%; bottom:6%; width:70%; height:70%; z-index:2}
+.pt-crate.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-surprise{position:absolute; left:31%; bottom:26%; width:38%; height:38%; z-index:1; opacity:0; transform:scale(.4); transition:bottom .35s cubic-bezier(.3,1.5,.5,1), opacity .15s, transform .35s cubic-bezier(.3,1.5,.5,1)}
+.pt-surprise.up{bottom:58%; opacity:1; transform:none}
+.pt-pair{display:grid; grid-template:minmax(0,1fr) minmax(0,1fr) / minmax(0,1fr) minmax(0,1fr); gap:6%; width:100%; height:100%; padding:2%}
+.pt-target{grid-column:1 / -1; justify-self:center; width:50%; height:100%; padding:3%; border-radius:18px; background:#FFF1A6; box-shadow:0 0 0 5px #F5C542}
+.pt-choice{width:100%; height:100%; padding:6%; border-radius:18px; background:rgba(255,255,255,.55)}
+.pt-target.hop, .pt-choice.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.pt-choice.same{background:#FFF1A6; box-shadow:0 0 0 5px #F5C542}
 .pt-kid{width:44%; height:62%; padding:2%; border-radius:16px; opacity:.55; transition:opacity .2s}
 .pt-kid.on{opacity:1; background:#FFF1A6; box-shadow:0 0 0 5px #F5C542} .pt-kid.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
 .pt-pic.enter{animation:pt-pop .3s cubic-bezier(.25,1.3,.5,1)}
@@ -8453,6 +8462,10 @@ const SCHOOL_PIX = {
   box:[P => { P.poly([[3,12],[16,16],[16,30],[3,26]], 'b').poly([[16,16],[29,12],[29,26],[16,30]], 'B'); P.poly([[3,12],[16,8],[29,12],[16,16]], 'd');
     P.poly([[3,12],[0,7],[13,4],[16,8]], 'l').poly([[29,12],[32,7],[19,4],[16,8]], 'l'); P.line(16, 16, 16, 30, 'D'); P.line(8, 19, 12, 20, 'D'); P.outline('o'); },
     {b:'#D8A866', B:'#B07A3E', d:'#7A4A1E', l:'#E8C080', D:'#7A4A1E', o:'#3B2314'}],
+  /* (the same box with its flaps shut and taped, for Play Together's open and closed) */
+  boxShut:[P => { P.poly([[3,12],[16,16],[16,30],[3,26]], 'b').poly([[16,16],[29,12],[29,26],[16,30]], 'B'); P.poly([[3,12],[16,8],[29,12],[16,16]], 'l');
+    P.line(9, 10, 22, 14, 'D'); P.line(10, 10, 23, 14, 'D'); P.line(16, 16, 16, 30, 'D'); P.line(8, 19, 12, 20, 'D'); P.outline('o'); },
+    {b:'#D8A866', B:'#B07A3E', l:'#E8C080', D:'#7A4A1E', o:'#3B2314'}],
   /* (for Animal Delivery: a place under, a table to put things on or under, and a ball to deliver) */
   tree:[P => { P.rect(13, 17, 6, 15, 'b'); P.ell(16, 11, 13, 9, 'g').ell(7.5, 14, 6, 5, 'g').ell(24.5, 14, 6, 5, 'g').ell(16, 5, 8.5, 5, 'g');
     P.shade('g', 'G', 'l', 2); P.rect(17, 18, 2, 14, 'B'); P.set(9, 9, 'a').set(10, 9, 'a').set(21, 7, 'a').set(22, 7, 'a').set(18, 14, 'a').set(19, 14, 'a').set(6, 15, 'a'); P.outline('o'); },
@@ -9145,14 +9158,22 @@ const PlayTogether = (() => {
   const INOUT = {kind:'inout', n:'in and out', ask:'The ball and the box!', idea:'Put a toy in a box and take it out again. Say "in" and "out" each time.'};
   const MORE = {kind:'more', n:'one and more', ask:'One apple.', idea:'Give one, then more. Say "one" and "more" at snack time too.'};
   const TURNS = {kind:'turns', n:'taking turns', ask:"Let's take turns!", idea:'Take turns tapping the picture: "my turn", "your turn". Waiting for a turn is the game.'};
-  const IN = 'In!', OUT = 'Out!', MOREL = 'More apples!', MINE = 'My turn!', YOURS = 'Your turn!';
+  const OPEN = {kind:'open', n:'open and closed', ask:"What's in the box?", idea:'Open and close a real box, a door or a cupboard together, saying "open" and "closed". What could be inside?'};
+  const MATCH = {kind:'match', n:'the same', ask:'Find the same one!', idea:'Point to each picture and name it. Then find two things that are the same at home: two socks, two spoons.'};
+  const IN = 'In!', OUT = 'Out!', MOREL = 'More apples!', MINE = 'My turn!', YOURS = 'Your turn!', OPENED = 'Open!', SHUT = 'Closed!', SAME = 'The same!';
+  const SURPRISES = [[ART.duck, 'quack'], [ART.chick, 'peep'], [ART.frog, 'ribbit'], [schoolPic('bunny'), 'pop'], [ART.starBright, 'cheer'], [schoolPic('ball'), 'boing']];
   const root = $('#playtogether'), stage = $('#ptStage'), pic = $('#ptPic'), idea = $('#ptIdea'), prevB = $('#ptPrev'), nextB = $('#ptNext'), replay = $('#ptReplay');
-  let deck = [], at = 0, inBox = false, apples = 1, turn = 0, quietUntil = 0;
-  /* a new order each time: names in between the other kinds */
+  let deck = [], at = 0, inBox = false, apples = 1, turn = 0, open = false, surprise = 0, match = null, quietUntil = 0;
+  /* a new order each time: a name, then something else, and so on */
   function shuffleDeck(){
-    const n = shuffle(NAMES), c = shuffle(COPY), others = shuffle([INOUT, MORE, TURNS]), d = [];
-    while (n.length || c.length || others.length){ if (n.length) d.push(n.shift()); if (c.length) d.push(c.shift()); if (n.length) d.push(n.shift()); if (others.length) d.push(others.shift()); }
+    const n = shuffle(NAMES), o = shuffle([...COPY, INOUT, MORE, TURNS, OPEN, MATCH]), d = [];
+    while (n.length || o.length){ if (n.length) d.push(n.shift()); if (o.length) d.push(o.shift()); }
     return d;
+  }
+  /* the same one: a picture to match and two to choose from, its twin and another (each named when tapped) */
+  function deal(){
+    const prev = match && match.target, [t, other] = shuffle(NAMES.filter(p => p !== prev));
+    match = {target:t, choices:shuffle([t, other])};
   }
   const page = () => deck[at];
   function draw(){
@@ -9161,21 +9182,37 @@ const PlayTogether = (() => {
     if (p.kind === 'inout') pic.innerHTML = `<span class="pt-box">${schoolPic('box')}</span><span class="pt-ball${inBox ? ' in' : ''}">${schoolPic('ball')}</span>`;
     else if (p.kind === 'more') pic.innerHTML = `<span class="pt-row">${Array.from({length:apples}, () => `<span class="pt-one">${schoolPic('apple')}</span>`).join('')}</span>`;
     else if (p.kind === 'turns') pic.innerHTML = [ART.kidA, ART.kidB].map((a, i) => `<span class="pt-kid${i === turn ? ' on' : ''}">${a}</span>`).join('');
+    else if (p.kind === 'open') pic.innerHTML = `<span class="pt-surprise${open ? ' up' : ''}">${SURPRISES[surprise][0]}</span><span class="pt-crate">${schoolPic(open ? 'box' : 'boxShut')}</span>`;
+    else if (p.kind === 'match') pic.innerHTML = `<span class="pt-pair"><span class="pt-target">${match.target.art}</span>${match.choices.map(c => `<span class="pt-choice" data-n="${c.n}">${c.art}</span>`).join('')}</span>`;
     else pic.innerHTML = `<span class="pt-big">${p.art}</span>`;
     idea.textContent = p.idea;
   }
   function show(){
-    const p = page(); inBox = false; apples = 1; turn = 0; hush(); draw(); retrigger(pic, 'enter');
+    const p = page(); inBox = false; apples = 1; turn = 0; open = false; surprise = Math.floor(Math.random()*SURPRISES.length); if (p.kind === 'match') deal();
+    hush(); draw(); retrigger(pic, 'enter');
     say(p.ask, 0, 'school');
   }
-  function act(){
+  /* a sound and then its word: taps wait until the word has started (say() starts it once the sound is over) */
+  const sayAfter = (fx, line, now) => { fx(0); quietUntil = now + clamp(fxEnd - performance.now(), 0, 1500) + 400; say(line, 0, 'school'); };
+  function act(e){
     const p = page(), now = performance.now();
     if (now < quietUntil) return;
+    if (p.kind === 'match'){
+      const c = e && e.target.closest && e.target.closest('.pt-choice, .pt-target');
+      if (!c) return;
+      hush();
+      const one = c.classList.contains('pt-target') ? match.target : NAMES.find(q => q.n === c.dataset.n);
+      if (one !== match.target || c.classList.contains('pt-target')){ retrigger(c, 'hop'); sayAfter(one.fx, one.tap, now); return; }
+      c.classList.add('same'); retrigger(c, 'hop'); retrigger($('.pt-target', pic), 'hop'); FX.cheer(); say(SAME, 0, 'school');
+      quietUntil = now + 1900; later(() => { if (page() === p){ deal(); draw(); FX.pop(); } }, 1700); return;
+    }
     hush();
-    if (p.kind === 'name' || p.kind === 'copy'){
-      p.fx(0); quietUntil = now + clamp(fxEnd - performance.now(), 0, 1500) + 400;   // (say() starts the word once the sound is over: taps wait for it)
-      const big = $('.pt-big', pic); retrigger(big, p.move || 'hop');
-      say(p.tap, 0, 'school'); return;
+    if (p.kind === 'name' || p.kind === 'copy'){ retrigger($('.pt-big', pic), p.move || 'hop'); sayAfter(p.fx, p.tap, now); return; }
+    if (p.kind === 'open'){
+      open = !open;
+      if (open){ surprise = (surprise + 1 + Math.floor(Math.random()*(SURPRISES.length - 1))) % SURPRISES.length; draw(); retrigger($('.pt-crate', pic), 'hop'); sayAfter(at => { FX.boing(at); return FX[SURPRISES[surprise][1]](at + .3); }, OPENED, now); }
+      else { draw(); FX.knock(); say(SHUT, 0, 'school'); quietUntil = now + 500; }
+      return;
     }
     if (p.kind === 'inout'){ inBox = !inBox; FX.swoosh(); $('.pt-ball', pic).classList.toggle('in', inBox); retrigger($('.pt-box', pic), 'hop'); say(inBox ? IN : OUT, 0, 'school'); quietUntil = now + 500; return; }
     if (p.kind === 'more'){
@@ -9199,8 +9236,9 @@ const PlayTogether = (() => {
   return {
     enter(){ paintBG(root, bgFor.get(root), true); deck = shuffleDeck(); at = 0; show(); },
     leave(){ quietUntil = 0; },
-    state: () => ({at, kind:page()?.kind || null, n:page()?.n || null, pages:deck.length, ask:page()?.ask || null, inBox, apples, turn, idea:idea.textContent, order:deck.map(p => p.n)}),
-    lines: () => [...NAMES, ...COPY].flatMap(p => [p.ask, p.tap]).concat([INOUT.ask, MORE.ask, TURNS.ask, IN, OUT, MOREL, MINE, YOURS])
+    state: () => ({at, kind:page()?.kind || null, n:page()?.n || null, pages:deck.length, ask:page()?.ask || null, inBox, apples, turn, open,
+      match:page()?.kind === 'match' && match ? {target:match.target.n, choices:match.choices.map(c => c.n)} : null, idea:idea.textContent, order:deck.map(p => p.n)}),
+    lines: () => [...NAMES, ...COPY].flatMap(p => [p.ask, p.tap]).concat([INOUT.ask, MORE.ask, TURNS.ask, OPEN.ask, MATCH.ask, IN, OUT, MOREL, MINE, YOURS, OPENED, SHUT, SAME])
   };
 })();
 

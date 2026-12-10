@@ -307,9 +307,11 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     phone.
   - *Play Together* (the last card): for a toddler with a grown-up beside them. One big picture at a time, with its
     line spoken when it shows and a short idea for the grown-up written underneath; the arrows turn the pictures both
-    ways, in a new order each time. Animals and things to point at and name ("Where's the duck?", and a tap says "Duck!
-    Quack quack!" after the quack), copy-me moves (clap, wave, stomp), a ball that goes in and out of a box, apples from
-    one up to four ("More apples!"), and two children taking turns ("Your turn!", "My turn!"). There's no right or
+    ways, in a new order each time, a picture to name and then something else. Animals and things to point at and name
+    ("Where's the duck?", and a tap says "Duck! Quack quack!" after the quack), copy-me moves (clap, wave, stomp), a
+    ball that goes in and out of a box, apples from one up to four ("More apples!"), two children taking turns ("Your
+    turn!", "My turn!"), a taped box that opens on a surprise ("Open!", "Closed!"), and find the same one (two pictures
+    under a third: the other one is just named, its twin gets "The same!" and a new picture comes). There's no right or
     wrong: no stars, hints or quiet reminders, nothing stored. A tap waits for the word to start, so fast tapping still
     hears it.
   - Parents get a page in settings: every Letter Path letter with its stars (tap one to hear its sound and lesson
@@ -675,7 +677,7 @@ node tests/text-legibility.cjs   # clear digits everywhere, readable settings te
 node tests/accessibility.cjs     # parent entry for assistive tech, dialog focus, every number's font/size/clipping, reduced motion
 node tests/learning-rounds.cjs   # Pattern Train/Sorting: no shortcut answers over 300 plays, gentle order with demonstrations, drawn sizes in 3 layouts and after rotating
 node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice with effects at the toy's full level: no clipping, balance (not a substitute for listening on the phone)
-node tests/play-together.cjs     # Play Together: the last card, a new order, every kind of picture tapped (name, copy-me, in/out, one to four apples, turns), the arrows both ways, no stars or reminders, nothing stored
+node tests/play-together.cjs     # Play Together: the last card, a new order, every kind of picture tapped (name, copy-me, in/out, one to four apples, turns, open/closed, the same), the arrows both ways, no stars or reminders, nothing stored
 node tests/today-adventure.cjs   # Today's Adventure: the card first, the path, each kind of stop won in its game, the School button back to the path, the ending and its away-from-the-phone line, resuming, nothing stored
 node tests/game-stages.cjs       # Game stages: step by step by default (no map or stage button; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
 node tests/stories-together.cjs  # Story Time read-together (pages wait for the arrow, no questions) and Feelings' reactions and two right helps
