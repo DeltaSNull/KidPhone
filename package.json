@@ -54,6 +54,8 @@
     "test:today:webkit": "node tests/today-adventure.cjs --webkit",
     "test:together": "node tests/play-together.cjs",
     "test:together:webkit": "node tests/play-together.cjs --webkit",
+    "test:pet": "node tests/my-pet.cjs",
+    "test:pet:webkit": "node tests/my-pet.cjs --webkit",
     "test:camera-peek": "node tests/camera-peek.cjs",
     "test:camera-peek:webkit": "node tests/camera-peek.cjs --webkit",
     "test:break-preview": "node tests/break-preview.cjs",
