@@ -7,6 +7,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-56 My Pet** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). Owner's request for their son: a pet to feed
+  and look after, maybe different animals, no stages. A Games card (after Weather Wardrobe): puppy, kitty, bunny or
+  chick; it asks for food, a bath, the ball or bed, one at a time, and the four picture buttons answer. No meters,
+  nothing runs down, no score; only the chosen pet is stored. Family check stays R-04.
+
 - **R-55 Curriculum map** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). P4-05: a table in the roadmap of
   which activities practise what, and what isn't covered yet (numerals past ten, two-step real-world directions, behind
   and in front; sounds and rhyme wait on T-04).
@@ -127,7 +132,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
@@ -150,6 +155,13 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   match), drawn by `draw()` and shuffled so a name and something else alternate. The picture's element gets the class
   `pt-<kind>`, so inner parts need other names (`.pt-pair`, not `.pt-match`). It has no `QUIET` entry on purpose (the grown-up
   leads), and a tap is ignored until its word has started (`say` waits for the sound before it).
+- **My Pet:** `MyPet` (after `Wardrobe`), screen `#mypet`, card `g-pet` after Weather Wardrobe. `PETS` (animal, name,
+  food, sound, mouth pixel) and four needs; `want(k)` shows the thought bubble, `start(k)` sets up the bowl (in
+  `#mpFront`, in front of the pet, so the pet never hides a bite), tub, ball or bed, and `done(k, line)` says its own
+  line and then, through `say`'s callback, "loves you" if it was the wish. Only one next wish is ever pending
+  (`nextIn`); `stop()` tidies everything and bumps `round` so a bite still flying from before doesn't count. It stores
+  only `toyphone.pet` = `{a}`; there is deliberately no decay, sadness or score (the owner asked for a pet to care for,
+  not a test). Registered with `QUIET` (a wish waits). Hooks `__toyPhone.pet()`, `petWish(k)`.
 - **Today's Adventure:** `Today` (before `AbcSnack`), screen `#today`, first in `SCHOOL`. A stop's game counts only
   when the path opened it (`Today.on(app)`); its win point calls `Today.done(app, ms)`, which goes back to the path
   (ABC Snack, 123 Snack, Dino Picnic after three fed; Delivery's `total()` is 3; Sorting/Pattern Train's rounds go
@@ -230,6 +242,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## History (newest first)
 
+- 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
+  34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (three runs);
+  smoke, webkit, motion-games and navigation count sixteen games.
 - 2026-12-10 R-55 curriculum map (Claude; P4-05): *Curriculum map* section in SCHOOL_ROADMAP.md, checked against the
   README's descriptions of each activity.
 - 2026-12-10 R-54 Play Together open/closed and the same (Claude; P3-03): `OPEN`, `MATCH`, `SURPRISES`, `deal()`, a

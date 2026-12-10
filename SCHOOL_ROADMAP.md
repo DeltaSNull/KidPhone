@@ -242,6 +242,16 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   nothing wrong), the twin gets a cheer and "The same!", and a new picture to match comes. A new closed-box picture;
   four new narrator lines. tests/play-together.cjs covers both pages.
 
+- [x] **R-56 — My Pet (Claude, 2026-12-10; owner request, not a School item):** owner: "My son wants an app where
+  you sort of simulate having a pet. It doesn't have to be the stage one like the rest. Just a dog that you feed and
+  care after. Maybe different animals." A Games card: pick a puppy, kitty, bunny or chick (the paw button picks
+  again); it says what it wants, one thing at a time and never the same twice running (food, a bath, the ball, bed),
+  and four picture buttons look after it: three bites to tap from a bowl, eight bubbles rubbed on then a rinse, three
+  throws it fetches, and bed with night and z's until a tap or "Good morning!". What it wanted gets hearts and
+  "Puppy loves you!"; stroking always makes hearts. Deliberately no hunger meters, no sad or sick pet, nothing that
+  runs down while away, no score and no stages. Stores only which pet was picked (`toyphone.pet`). 34 narrator lines;
+  tests/my-pet.cjs.
+
 ## App/game review ideas — pending, ordered for continuation
 
 Purpose: a playful pretend phone with satisfying cause/effect for toddlers, meaningful choices for preschoolers, and opportunities to play with a grown-up or sibling. Keep free play available; no new learner records, competitive rankings, punitive lives or timed learning tests. These suggestions are **not shipped** and do not override the existing School plan or its holds. Work on one bounded batch at a time, with the existing audio quality and offline gates.
@@ -366,7 +376,7 @@ what the games ask a child to do; it says nothing about what a particular child 
 | Patterns and sequencing | Pattern Train (what comes next, harder patterns), Story Time (what happened first and last), Today's Adventure (first, next and last stop), Animal Kitchen (steps in order) | |
 | Spatial words and routes | Animal Delivery (in the box, on the table, under, next to), Play Together (in and out, open and closed), Train Tracks (joining a route), Ball Trail (rolling round the hedges) | Behind, in front of, over |
 | Thinking and memory | Match Up (memory), Hide and Seek (where did it go), Train Tracks (planning a route), Sorting Station's rule switch, Weather Wardrobe (what to wear for the weather), Animal Doctor (which tool helps) | |
-| Feelings and getting along | Feelings Friends (how a friend feels from what happened, and what helps), Dino Buddies and Paint Pals (two players side by side, turn-taking in Dino Buddies), Play Together (taking turns with a grown-up), the hello calls (say hello, wave, bye bye) | |
+| Feelings and getting along | Feelings Friends (how a friend feels from what happened, and what helps), Dino Buddies and Paint Pals (two players side by side, turn-taking in Dino Buddies), Play Together (taking turns with a grown-up), My Pet (noticing what a pet needs and looking after it), the hello calls (say hello, wave, bye bye) | |
 | Hands and movement | Letter Path tracing, Ball Trail and Star Flight (finger or tilt control), Splish Splash and Paint Pals (rubbing), Music (xylophone, drums, animal piano), Play Together's clap, wave and stomp | Writing letters beyond tracing |
 | Away from the phone, together | Today's Adventure's ending (one thing to do, with an idea for the grown-up), every School game's end screen idea, Play Together's idea on each page, Story Time's read-together mode | |
 
@@ -398,6 +408,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-10 | R-56 My Pet (owner request): pick a puppy, kitty, bunny or chick and look after it when it asks (food, bath, ball, bed); hearts and "loves you" for what it wanted; nothing runs down, no score or stages; only the chosen pet is kept. | `claude/admiring-mendel-ffweeh`; tests/my-pet.cjs |
 | 2026-12-10 | R-55 Curriculum map (P4-05): a table of which activities practise letters, vocabulary, directions, number, comparing, shapes, patterns, spatial words, thinking, feelings, movement and play away from the phone, with what isn't covered yet. | [roadmap](SCHOOL_ROADMAP.md#curriculum-map-p4-05) |
 | 2026-12-10 | R-54 Play Together, the rest of P3-03: open and closed (a taped box opening on a surprise) and find the same picture (the other one only named); sixteen pages, names in turn with the rest. | `claude/admiring-mendel-ffweeh`; tests/play-together.cjs |
 | 2026-12-10 | R-53 Play Together: a toddler-and-grown-up card at the end of School: big pictures to name, copy-me moves, in/out, one/more, turn-taking, an idea for the grown-up on each; no right or wrong, nothing stored (P3-03). | `claude/admiring-mendel-ffweeh`; tests/play-together.cjs |

@@ -114,6 +114,15 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     snowman, the kite flying up), then joins the row of happy friends. Four stages: sun and rain; snow; wind; then the card
     shows only question marks and the window is the clue ("Now you choose!"). The first friend shows where to tap. Stage
     picker, berry speaker; no timer, nothing to lose, nothing saved.
+  - *My Pet* (1 player): a pet of your own to look after. The first time, pick one: a puppy, a kitty, a bunny or a
+    chick ("Pick a pet!"); the paw button picks again. It lives in a little room and, now and then, a thought bubble
+    and its voice say what it wants ("Puppy is hungry!", "...wants a bath!", "...wants to play!", "...is sleepy!").
+    Four picture buttons answer it: food (a bowl of three bones, fish, carrots or corn to tap, each flying to its
+    mouth), a bath (rub it to make eight bubbles, then a rinse), a ball (throw it three times; it runs and brings it
+    back) and bed (the room goes dark, z's float up; a tap wakes it, or it wakes by itself: "Good morning!"). Doing
+    what it wanted gets hearts and "Puppy loves you!"; anything else is fine too, and stroking it makes hearts any
+    time. It never gets sad or ill, nothing runs down while you're away, and there is no score. Only which pet you
+    picked is kept. No stages.
   - **Getting around, the same everywhere**: every game has a Games button (the four-colored grid, top left, or in the
     tool row of the two-player games, never on a play area) back to the Games menu, as every School game has its
     School button; an arrow steps back one level (Wild Tap's screens, Story Time's shelf); the berry speaker says the
@@ -677,12 +686,13 @@ node tests/text-legibility.cjs   # clear digits everywhere, readable settings te
 node tests/accessibility.cjs     # parent entry for assistive tech, dialog focus, every number's font/size/clipping, reduced motion
 node tests/learning-rounds.cjs   # Pattern Train/Sorting: no shortcut answers over 300 plays, gentle order with demonstrations, drawn sizes in 3 layouts and after rotating
 node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice with effects at the toy's full level: no clipping, balance (not a substitute for listening on the phone)
+node tests/my-pet.cjs            # My Pet: the card, picking a pet (kept), each wish answered with real taps (bites, bubbles, three throws, bed and waking), switching mid-way, the speaker, swapping pets, leaving tidies up
 node tests/play-together.cjs     # Play Together: the last card, a new order, every kind of picture tapped (name, copy-me, in/out, one to four apples, turns, open/closed, the same), the arrows both ways, no stars or reminders, nothing stored
 node tests/today-adventure.cjs   # Today's Adventure: the card first, the path, each kind of stop won in its game, the School button back to the path, the ending and its away-from-the-phone line, resuming, nothing stored
 node tests/game-stages.cjs       # Game stages: step by step by default (no map or stage button; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
 node tests/stories-together.cjs  # Story Time read-together (pages wait for the arrow, no questions) and Feelings' reactions and two right helps
 node tests/offline-ready.cjs     # Settings' offline status: switched-on apps first, retries and Try again, Save everything, verified before "Ready offline"
-node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving all 33 activities stops timers/voice/sound/animation
+node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving all 34 activities stops timers/voice/sound/animation
 node tests/snack-time.cjs        # Snack Time journey: 54 animals with 54 unique snacks, offers without look-alikes, "two" rounds, the farm parade and bus to the forest, the map (and Reduce Motion)
 node tests/social-play.cjs       # call hello game, Dino turns, Paint Pals extras and interruptions
 # also: refinement, play-refinement, audio-return, phone-game-review, camera-peek, break-preview, delivery-expanded
