@@ -173,9 +173,21 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
 
 - **School**: learning games, made for a home-school morning. Letters are drawn in a school-print pixel alphabet (circles
   and sticks, the way children learn to write them: one-story a and g, a crossed t, a tailed q), each letter always in
-  its own color; numbers are drawn the same way. The School menu shows its seven games as picture cards (two across,
-  four in landscape). A grid button in each game goes back to the School menu.
-  - *ABC Zoo* (first in School): all 26 letters, little letters first. Tap one to see it little and big, with a word
+  its own color; numbers are drawn the same way. The School menu has *Today's Adventure* across the top, then its twelve
+  games as picture cards (two across, four in landscape). A grid button in each game goes back to the School menu.
+  - *Today's Adventure* (the card across the top): three short School games in a row, with a beginning, a path and an
+    end. A friend (a kangaroo, penguin, monkey, frog, owl or panda) walks across a meadow to each stop: letters first
+    (ABC Snack), then counting (123 Snack or Dino Picnic), then thinking or directions (Sorting Station, Pattern Train or
+    Animal Delivery), a different mix from the last one. The stop to play glows and the voice names it ("First stop:
+    letter snacks!"); a tap on another stop just points to the right one. A stop is three right answers in the game
+    itself (three animals fed, three deliveries, Sorting's or Pattern Train's first three questions), then it's back to
+    the path for a star on that stop. After the third, the friend reaches the big star: "That's today's adventure!",
+    then a picture and a line for something to do away from the phone that goes with one of the stops ("Now find three
+    toys!", "Now put a toy under the table!", "Now clap, stomp, clap, stomp!"), with a written idea for the grown-up
+    and a button for another adventure. A stop's grid button goes back to the path, and that stop is still next; the
+    card picks an unfinished adventure up where it was; the same games opened from the list don't count, and leaving
+    School ends it. Nothing is stored.
+  - *ABC Zoo* (first of the games): all 26 letters, little letters first. Tap one to see it little and big, with a word
     and picture for it; the picture makes its sound, then the voice says "L is for lion!" Tap the big letters to hear
     the letter again, or the picture for its word. A button switches the board to capitals and back, and the song
     button plays the ABC song (the Twinkle Twinkle tune) with each letter lighting up in time. Words: apple, butterfly,
@@ -656,6 +668,7 @@ node tests/text-legibility.cjs   # clear digits everywhere, readable settings te
 node tests/accessibility.cjs     # parent entry for assistive tech, dialog focus, every number's font/size/clipping, reduced motion
 node tests/learning-rounds.cjs   # Pattern Train/Sorting: no shortcut answers over 300 plays, gentle order with demonstrations, drawn sizes in 3 layouts and after rotating
 node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice with effects at the toy's full level: no clipping, balance (not a substitute for listening on the phone)
+node tests/today-adventure.cjs   # Today's Adventure: the card first, the path, each kind of stop won in its game, the School button back to the path, the ending and its away-from-the-phone line, resuming, nothing stored
 node tests/game-stages.cjs       # Game stages: step by step by default (no map or stage button; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
 node tests/stories-together.cjs  # Story Time read-together (pages wait for the arrow, no questions) and Feelings' reactions and two right helps
 node tests/offline-ready.cjs     # Settings' offline status: switched-on apps first, retries and Try again, Save everything, verified before "Ready offline"

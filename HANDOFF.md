@@ -7,10 +7,15 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## Active batch
 
+- **R-52 Today's Adventure** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). The plan's next item (P3-01,
+  P3-07, P3-08, I-01). A card across the top of School: three short School games along a path (letters, counting,
+  thinking or directions), a star for each, then "That's today's adventure!" and something to do away from the phone.
+  Nothing stored. Family check stays R-04/P3-09. Next: Toddler Play Together (P3-03).
+
 - **R-51 Crash retry in CI** (Claude, 2026-12-09, `claude/admiring-mendel-ffweeh`). WebKit crashed partway through a
   test file twice in one day (navigation.cjs "Target crashed"; pages.cjs before), each time stopping main from
   deploying. Every CI browser test now runs through `tests/retry-crash.cjs`, which runs a file once more only when the
-  engine crashed and no check had failed. Next: Today's Adventure (P3-01, P3-07, P3-08, I-01).
+  engine crashed and no check had failed.
 
 - **R-50 Game stages and Settings tabs** (Claude, 2026-12-09, merged in PR #47). Owner: the stage
   buttons undo the build-up, so a parent setting, off by default; Settings more intuitive and condensed, with sections
@@ -81,8 +86,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   (the usability and reliability pass after PR #19, one PR per batch; see History), each merged once CI passes in
   Chromium and WebKit.
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
-  the corner Games button with a toddler); Today's Adventure (P3-01, P3-07, P3-08) and Toddler Play Together (P3-03),
-  both sketched in the roadmap. Sound Safari (P3-05) waits on T-04.
+  the corner Games button with a toddler); Toddler Play Together (P3-03), sketched in the roadmap. Today's Adventure
+  shipped (R-52). Sound Safari (P3-05) waits on T-04.
 
 ## Owner's decisions in effect
 
@@ -126,6 +131,12 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
   `python3 tools/voices/make_voices.py --model kokoro-fp32.onnx --voices voices.npz` (see tools/voices/README.md; it
   records only what's new and prunes unused clips). Then `window.__toyPhone.voiceMissing()` must be empty. Voice areas
   `school` and `find` always speak; the others follow Settings ("Opening apps" is off by default).
+- **Today's Adventure:** `Today` (before `AbcSnack`), screen `#today`, first in `SCHOOL`. A stop's game counts only
+  when the path opened it (`Today.on(app)`); its win point calls `Today.done(app, ms)`, which goes back to the path
+  (ABC Snack, 123 Snack, Dino Picnic after three fed; Delivery's `total()` is 3; Sorting/Pattern Train's rounds go
+  through `Today.trim`). `returnToActivityMenu` sends a stop's School button to the path (`Today.owns`), and
+  `enterApp` calls `Today.follow(name)`, which ends the adventure when the child leaves School. A new stop game needs
+  those two calls and a line in `KINDS`/`NAME`/`DO`. Test hooks `today()`, `todayPlan(plan, doFor)`, `todayDone(app)`.
 - **Game stages:** `settings.stages` is `'step'` (default) or `'pick'`; `renderStages()` puts `step-only` on `<html>`,
   and one CSS rule hides every jump control (`#stMapBtn, #ctMapBtn, #ckLevels, #akDishes, #drStages, #wwDays,
   #adChallenge, #ffLevels`). A new game with a map or stage picker adds its button to that rule and makes sure step by
@@ -200,6 +211,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.)
 
 ## History (newest first)
 
+- 2026-12-09 R-52 Today's Adventure (Claude; P3-01, P3-07, P3-08, I-01): `Today` module and `#today` screen; the card
+  leads the School menu; hooks in AbcSnack, NumSnack, DinoPicnic, Delivery and SchoolAdventures; 15 narrator lines
+  recorded. tests/today-adventure.cjs passes in Chromium (78 checks, both layouts).
 - 2026-12-09 R-51 crash retry in CI (Claude): `tests/retry-crash.cjs` runs a browser test file once more when the engine
   crashed before any check failed; every test step in the workflow uses it. Checked with stand-in files (a crash then a
   pass runs twice and passes; a crash twice, a failed check then a crash, an assertion, another error: each fails at once).
