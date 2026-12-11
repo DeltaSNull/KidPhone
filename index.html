@@ -6681,9 +6681,29 @@ function unlock(){
 document.addEventListener('touchend', unlock, {capture:true, passive:true});
 document.addEventListener('click', unlock, true);
 
-/* keep the screen awake while playing (ignored where not allowed) */
-let wake = null;
-async function keepAwake(){ try{ if (!wake && navigator.wakeLock){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } }catch(e){} }
+/* keep the screen awake while playing (ignored where not allowed); let it sleep on the break screen and after three
+   minutes with nothing touched (a phone left on the table), and ask again on the next tap. Only one request at a time. */
+let wake = null, wakeAsking = false, wakeIdle = 0, wakeGen = 0;
+let WAKE_IDLE = 180000;
+function keepAwake(){
+  clearTimeout(wakeIdle);
+  if (document.getElementById('breakTime')?.hidden === false){ letSleep(); return; }
+  wakeIdle = setTimeout(letSleep, WAKE_IDLE);
+  if (wake || wakeAsking || !navigator.wakeLock) return;
+  wakeAsking = true; const gen = wakeGen;
+  let asked; try{ asked = navigator.wakeLock.request('screen'); }catch(e){ wakeAsking = false; return; }
+  Promise.resolve(asked).then(lock => {
+    wakeAsking = false;
+    if (gen !== wakeGen){ lock.release().catch(() => {}); return; }   // (it was told to sleep while asking)
+    wake = lock; lock.addEventListener('release', () => { if (wake === lock) wake = null; });
+  }, () => { wakeAsking = false; });
+}
+function letSleep(){
+  clearTimeout(wakeIdle); wakeGen++;
+  const lock = wake; wake = null;
+  if (lock) try{ lock.release().catch(() => {}); }catch(e){}
+}
+document.addEventListener('pointerdown', keepAwake, {capture:true, passive:true});   // (any touch counts, not only on buttons)
 
 /* ---------- Tap helpers ---------- */
 /* Native buttons already produce a detail=0 click for keyboard/assistive activation. Pointer taps are handled
@@ -14273,7 +14293,7 @@ const PLAY = (() => {
   function show(on){ el.hidden = !on; if (on){ put($('#btMoon'), schoolPic('moon')); put(owl, ART.owl); $$('.bt-star', el).forEach(x => put(x, ART.star)); } }
   /* (leaving: go() is already on its way home, so don't navigate again; a plain timer, since go() clears screen timers) */
   function end(leaving){
-    st.ended = true; ending = 0; save(); soon(false);
+    st.ended = true; ending = 0; save(); soon(false); letSleep();
     hush(); stopSong(); if (call){ stopCallSounds(); closeCall(); }
     if (!leaving) go(accessHome());
     show(true);
@@ -15139,7 +15159,7 @@ window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET
   schoolPics: names => names.map(n => schoolPic(n) || ART[n] || ''),   // (pictures by name, for checking them by eye)
   numbers: () => ({zoo:NumZoo.state(), snack:NumSnack.state()}),
   delivery: () => Delivery.state(), dinos: () => DinoPicnic.state(),
-  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv,
+  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv, awake: () => ({on:!!wake, asking:wakeAsking}), awakeIdle: ms => { WAKE_IDLE = ms; },
   path: () => LetterPath.state(), pathPts: () => LetterPath.strokePts(), pathProgress: () => LetterPath.progress(),
   glyphSheet: () => { const k = 3, cw = 34, ch = 46, c = document.createElement('canvas'); c.width = 26*cw*k; c.height = 2*ch*k; const g = c.getContext('2d'); g.fillStyle = '#FFFDF6'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = false;
     LETTERS.forEach((L, i) => { g.drawImage(glyphCanvas(L), i*cw*k, 0, cw*k, ch*k); g.drawImage(glyphCanvas(L.toLowerCase()), i*cw*k, ch*k, cw*k, ch*k); });

@@ -56,6 +56,8 @@
     "test:together:webkit": "node tests/play-together.cjs --webkit",
     "test:pet": "node tests/my-pet.cjs",
     "test:pet:webkit": "node tests/my-pet.cjs --webkit",
+    "test:robustness": "node tests/robustness.cjs",
+    "test:robustness:webkit": "node tests/robustness.cjs --webkit",
     "test:camera-peek": "node tests/camera-peek.cjs",
     "test:camera-peek:webkit": "node tests/camera-peek.cjs --webkit",
     "test:break-preview": "node tests/break-preview.cjs",
