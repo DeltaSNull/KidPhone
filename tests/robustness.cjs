@@ -2,6 +2,7 @@
    - The screen may sleep: one wake-lock request however fast the taps come; let go after a while with nothing touched
      and on the break screen; asked for again on the next tap (not on the break screen).
    - Unlocked Settings close by themselves after a minute with nothing touched inside.
+   - The phone's motion is listened to only while the pretend camera is on screen (not after going home).
    - Nothing from other sites: with every other site blocked the words still use Pixelify Sans (it's bundled), and no
      request leaves the toy's own site.
    - Saved data of the wrong shape (photos that aren't a list, half-written settings, odd saved games) never stops the
@@ -115,6 +116,26 @@ const BASE = {incoming:false, camera:'pretend', look:'drag', tilt:'off'};
       check(await page.locator('#settings').isVisible(), '6: a touch inside keeps them open');
       await page.waitForFunction(() => document.getElementById('settings').hidden, null, {timeout:4000});
       check(await page.locator('#settings').isHidden() && await page.locator('#parentGate').isHidden(), '6: and with nothing touched they close by themselves');
+      await context.close();
+    }
+
+    /* ---------- 8. the phone's motion is listened to only while the pretend camera shows ---------- */
+    {
+      const count = () => {
+        try{ Object.defineProperty(DeviceOrientationEvent, 'requestPermission', {configurable:true, value:undefined}); }catch(e){}   // (motion allowed without asking, as on Android)
+        window.__orient = 0; const add = window.addEventListener, remove = window.removeEventListener, seen = new Set();
+        window.addEventListener = function(t, f, o){ if (t === 'deviceorientation' && !seen.has(f)){ seen.add(f); window.__orient++; } return add.call(this, t, f, o); };
+        window.removeEventListener = function(t, f, o){ if (t === 'deviceorientation' && seen.has(f)){ seen.delete(f); window.__orient--; } return remove.call(this, t, f, o); };
+      };
+      const {context, page} = await open({store:{'toyphone.settings':JSON.stringify({...BASE, look:'move'})}, init:count});
+      const orient = () => page.evaluate(() => window.__orient);
+      await page.evaluate(() => window.__toyPhone.go('home')); await page.waitForTimeout(400);
+      const atHome = await orient();
+      await page.evaluate(() => window.__toyPhone.go('camera')); await page.waitForTimeout(800);
+      const inCamera = await orient();
+      await page.evaluate(() => window.__toyPhone.go('home')); await page.waitForTimeout(400);
+      const after = await orient();
+      check(atHome === 0 && inCamera === 1 && after === 0, `8: Move the phone listens only while the pretend camera is up (home ${atHome}, camera ${inCamera}, home again ${after})`);
       await context.close();
     }
 

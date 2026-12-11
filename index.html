@@ -7724,7 +7724,12 @@ function onOrient(e){
     AR.ok = true; AR.yaw = null; renderLookNote();
   }
 }
-function listenMotion(){ if (appAllowed('camera') && settings.look === 'move' && !AR.listening){ AR.listening = true; window.addEventListener('deviceorientation', onOrient); } }
+/* the phone's motion is listened to only while the pretend camera is on screen with Move the phone on (permission, once
+   given, lasts; the listener comes and goes) */
+function motionOn(){ if (!AR.listening){ AR.listening = true; window.addEventListener('deviceorientation', onOrient); } }
+function motionOff(){ if (AR.listening){ AR.listening = false; window.removeEventListener('deviceorientation', onOrient); } }
+const camLooking = () => current === 'camera' && !!cam.raf;
+function listenMotion(){ if (appAllowed('camera') && settings.look === 'move' && camLooking()) motionOn(); }
 /* motion is wanted by the pretend camera (Move the phone) and by the tilt games (Tilt and touch); either may ask */
 const camMotion = () => appAllowed('camera') && settings.look === 'move';
 const tiltMotion = () => appAllowed('games') && settings.tilt === 'on';
@@ -7797,6 +7802,7 @@ function stopCamera(){ stopPretend(); closeStream(); stopFx(); vswipe = null; }
 /* the pretend camera: a pixel-art world to drag around */
 function startPretend(){
   sizeCamera(); setScene(cam.scene, false); AR.flat = false;
+  if (camMotion() && AR.perm === 'granted') motionOn();
   cancelAnimationFrame(cam.raf); cam.last = performance.now();
   const loop = now => {
     cam.raf = requestAnimationFrame(loop);
@@ -7817,7 +7823,7 @@ function startPretend(){
   };
   cam.raf = requestAnimationFrame(loop);
 }
-function stopPretend(){ cancelAnimationFrame(cam.raf); cam.raf = 0; drag = null; }
+function stopPretend(){ cancelAnimationFrame(cam.raf); cam.raf = 0; drag = null; motionOff(); }
 
 /* drag to pan (one finger steers; other fingers can tap animals) */
 let drag = null;
@@ -14355,7 +14361,7 @@ function renderAccess(){
 function applyAccess(){
   $$('.appicon').forEach(b => b.hidden = !appAllowed(b.dataset.app));
   if (!appAllowed('camera')){
-    stopCamera(); window.removeEventListener('deviceorientation', onOrient); AR.listening = false; AR.ok = false;
+    stopCamera(); motionOff(); AR.ok = false;
     READY.motion = READY.camera = false; $('#ready').hidden = true;
   }
   if (!appAllowed('phone') && call){ stopCallSounds(); closeCall(); }
@@ -14683,7 +14689,7 @@ $$('[data-camera]').forEach(b => tap(b, () => {
   renderSettings();
   if (current === 'camera') startCamera(); else if (settings.camera !== 'pretend') probeCamera();
 }));
-$$('[data-look]').forEach(b => tap(b, () => { settings.look = b.dataset.look; saveSettings(); FX.cheer(); renderSettings(); }));
+$$('[data-look]').forEach(b => tap(b, () => { settings.look = b.dataset.look; saveSettings(); if (settings.look === 'drag') motionOff(); FX.cheer(); renderSettings(); }));
 /* A parent's tap is what lets Safari ask about motion, and Safari only asks when the finger lifts (touchend or click):
    a finger going down (pointerdown, which every button here answers) gets a silent no. Choosing Move the phone asks;
    leaving settings with it on asks too, if motion is still off. */
@@ -14737,7 +14743,7 @@ document.addEventListener('touchmove', e => { if (!inScroll(e)) e.preventDefault
 let lastTouch = 0;
 document.addEventListener('touchend', e => { const now = Date.now(); if (now - lastTouch < 350 && !inScroll(e)) e.preventDefault(); lastTouch = now; }, {passive:false});
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible'){ keepAwake(); updateClock(); if (current === 'camera' && cam.mode !== 'safari') startReal(); if ((camMotion() && !AR.listening) || (tiltMotion() && AR.perm !== 'granted')) askMotion().then(() => { renderLookNote(); renderTiltNote(); }); }
+  if (document.visibilityState === 'visible'){ keepAwake(); updateClock(); if (current === 'camera' && cam.mode !== 'safari') startReal(); if ((camMotion() && AR.perm !== 'granted') || (tiltMotion() && AR.perm !== 'granted')) askMotion().then(() => { renderLookNote(); renderTiltNote(); }); }
   else { PLAY.cancelPreview(); clearHold(); closeSettings(); hush(); stopSong(); if (call){ stopCallSounds(); closeCall(); } closeStream(); stopFx(); parkAudio(); }   // the camera and narrator never run off screen
 });
 let resizeT = 0;
@@ -15275,7 +15281,7 @@ window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET
   schoolPics: names => names.map(n => schoolPic(n) || ART[n] || ''),   // (pictures by name, for checking them by eye)
   numbers: () => ({zoo:NumZoo.state(), snack:NumSnack.state()}),
   delivery: () => Delivery.state(), dinos: () => DinoPicnic.state(),
-  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv, awake: () => ({on:!!wake, asking:wakeAsking}), awakeIdle: ms => { WAKE_IDLE = ms; }, settingsIdle: ms => { const was = SETTINGS_IDLE; if (ms) SETTINGS_IDLE = ms; return was; },
+  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv, awake: () => ({on:!!wake, asking:wakeAsking}), motion: () => ({perm:AR.perm, listening:AR.listening, ok:AR.ok, looking:camLooking(), mode:cam.mode}), awakeIdle: ms => { WAKE_IDLE = ms; }, settingsIdle: ms => { const was = SETTINGS_IDLE; if (ms) SETTINGS_IDLE = ms; return was; },
   path: () => LetterPath.state(), pathPts: () => LetterPath.strokePts(), pathProgress: () => LetterPath.progress(),
   glyphSheet: () => { const k = 3, cw = 34, ch = 46, c = document.createElement('canvas'); c.width = 26*cw*k; c.height = 2*ch*k; const g = c.getContext('2d'); g.fillStyle = '#FFFDF6'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = false;
     LETTERS.forEach((L, i) => { g.drawImage(glyphCanvas(L), i*cw*k, 0, cw*k, ch*k); g.drawImage(glyphCanvas(L.toLowerCase()), i*cw*k, ch*k, cw*k, ch*k); });
