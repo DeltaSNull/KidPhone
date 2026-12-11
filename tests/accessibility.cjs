@@ -57,7 +57,8 @@ function auditDigits(){
     for (const viewport of [{width:390, height:844}, {width:844, height:390}, {width:320, height:568}]){
       const tag = `${viewport.width}x${viewport.height}`;
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true});
-      await context.route('https://fonts.googleapis.com/**', r => r.fulfill({contentType:'text/css', body:FONTS}));
+      // the page bundles its own fonts and asks Google for none; the digit reference font for the comparison is added here
+      await context.addInitScript(css => { const add = () => { const st = document.createElement('style'); st.textContent = css; document.documentElement.appendChild(st); }; if (document.documentElement) add(); else document.addEventListener('readystatechange', add, {once:true}); }, FONTS);
       await context.route('https://fonts.gstatic.com/**', r => r.abort());
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       // no recorded voice (these checks don't need it): WebKit reports every clip download a reload cuts off as an

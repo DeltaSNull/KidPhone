@@ -64,6 +64,8 @@
     "test:wake-lock:webkit": "node tests/wake-lock.cjs --webkit",
     "test:bad-saved-data": "node tests/bad-saved-data.cjs",
     "test:bad-saved-data:webkit": "node tests/bad-saved-data.cjs --webkit",
+    "test:fonts-local": "node tests/fonts-local.cjs",
+    "test:fonts-local:webkit": "node tests/fonts-local.cjs --webkit",
     "test:legibility": "node tests/text-legibility.cjs",
     "test:accessibility": "node tests/accessibility.cjs"
   },

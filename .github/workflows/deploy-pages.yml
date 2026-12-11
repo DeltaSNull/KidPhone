@@ -224,6 +224,10 @@ jobs:
         if: matrix.part == 2
         run: node tests/retry-crash.cjs tests/bad-saved-data.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Bundled fonts, no outside requests
+        if: matrix.part == 2
+        run: node tests/retry-crash.cjs tests/fonts-local.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Play Together
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/play-together.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

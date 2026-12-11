@@ -14,7 +14,8 @@ const server=http.createServer((req,res)=>{const p=path.join(ROOT,new URL(req.ur
       localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off'}));
       localStorage.setItem('toyphone.photos',JSON.stringify(Array.from({length:24},(_,i)=>({id:'legibility-'+i,t:i}))));
     });
-    await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:fonts}));
+    // the page bundles its own fonts and asks Google for none; the digit reference font for the comparison is added here
+    await context.addInitScript(css => { const add = () => { const st = document.createElement('style'); st.textContent = css; document.documentElement.appendChild(st); }; if (document.documentElement) add(); else document.addEventListener('readystatechange', add, {once:true}); }, fonts);
     await context.route('https://fonts.gstatic.com/**',r=>r.abort());
     await context.route('**/assets/family/family.json',r=>r.fulfill({json:{contacts:[]}}));
     await context.route('**/assets/voice/voice.json',r=>r.fulfill({status:404,body:''}));
