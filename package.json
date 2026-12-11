@@ -68,6 +68,8 @@
     "test:fonts-local:webkit": "node tests/fonts-local.cjs --webkit",
     "test:settings-relock": "node tests/settings-relock.cjs",
     "test:settings-relock:webkit": "node tests/settings-relock.cjs --webkit",
+    "test:motion-listener": "node tests/motion-listener.cjs",
+    "test:motion-listener:webkit": "node tests/motion-listener.cjs --webkit",
     "test:legibility": "node tests/text-legibility.cjs",
     "test:accessibility": "node tests/accessibility.cjs"
   },
