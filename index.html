@@ -6525,7 +6525,8 @@ const FX = {
 /* Real recordings win: list them in assets/sounds/sounds.json (see the README there), by sound ("roar") or by animal
    ("lion": that animal's sound), and the recording plays everywhere that sound is used: calls, Wild Tap, the camera,
    the games. A sound with no recording keeps its synthesized version. */
-const SOUND_FILES = {}, soundBufs = {}, REC = {}, REC_THEN = {};   // REC_THEN: a synthesized sound to play right after a recording
+const SOUND_FILES = {}, soundBufs = {}, REC = {}, REC_THEN = {}, REC_RETRY = {};   // REC_RETRY: recordings whose download failed, loaded again on next use
+const retryRec = k => { const again = REC_RETRY[k]; if (again){ delete REC_RETRY[k]; again(); } };   // REC_THEN: a synthesized sound to play right after a recording
 const FX_SYNTH = {...FX};
 function playRec(buf, at = 0){
   busy(at + buf.duration);
@@ -6548,6 +6549,7 @@ const softClip = () => softCurve || (softCurve = Float32Array.from({length: 2049
   const x = (i / 1024 - 1) * 2, a = Math.abs(x); return Math.sign(x) * (a < .7 ? a : .7 + .28 * Math.tanh((a - .7) / .28)); }));
 let fxDepth = 0;
 Object.keys(FX_SYNTH).forEach(k => { FX[k] = (at = 0) => {
+  if (!REC[k]) retryRec(k);   // (the synthesized sound plays this time; the recording, once loaded, the next)
   if (REC[k]){ const end = playRec(REC[k], at), then = REC_THEN[k]; return then && FX[then] && then !== k ? FX[then](end + .02) || end : end; }
   const db = fxDepth ? 0 : FX_TRIM[k] || 0, c = db && audio();
   if (!c) return FX_SYNTH[k](at);
@@ -6569,11 +6571,16 @@ async function loadSounds(){
       if (v.then) REC_THEN[FX_SYNTH[id] ? id : (ANIMALS.find(a => a.id === id) || {}).fx] = v.then;
       const url = /^(data:|blob:|https?:|\/)/.test(f) ? f : 'assets/sounds/' + f;
       const fx = FX_SYNTH[id] ? id : (ANIMALS.find(a => a.id === id) || {}).fx;
-      SOUND_FILES[id] = url; loadClip(url).then(buf => { if (!buf) return; soundBufs[id] = buf; if (fx) REC[fx] = buf; });
+      SOUND_FILES[id] = url;
+      const load = () => loadClip(url).then(buf => {
+        if (!buf){ REC_RETRY[id] = load; if (fx) REC_RETRY[fx] = load; return; }   // (tried again the next time this sound plays)
+        delete REC_RETRY[id]; if (fx) delete REC_RETRY[fx]; soundBufs[id] = buf; if (fx) REC[fx] = buf; });
+      load();
     });
   }catch(e){}
 }
 function animalSound(a, at=0){
+  if (a.id && !soundBufs[a.id]) retryRec(a.id);
   const buf = a.id && !FX_SYNTH[a.id] && soundBufs[a.id];   // a recording of this very animal ("lion": ...)
   if (buf) return playRec(buf, at);
   return (a.fx && FX[a.fx]) ? (FX[a.fx](at) || at + .8) : at;   // its sound: a recording of it if there is one (and what follows it)
@@ -6678,11 +6685,14 @@ function lineMs(text, who){
   const c = lineClips(text, who);
   return c ? c.list.reduce((t, x) => t + x[1], 0) + (c.list.length - 1)*VOICE_GAP*1000 : talkMs(normLine(text));
 }
+/* decode with callbacks (older Safari) and swallow the promise newer browsers also return, so a bad mp3 is one failed
+   load and not also an unhandled rejection */
+function decodeClip(buf){ return new Promise((res, rej) => { const c = audio(); if (!c) return rej(new Error('no audio')); try{ const p = c.decodeAudioData(buf, res, rej); if (p && typeof p.catch === 'function') p.catch(() => {}); }catch(e){ rej(e); } }); }
 function voiceBuf(file){
   const b = VB.bufs.get(file);
   if (b){ VB.bufs.delete(file); VB.bufs.set(file, b); return Promise.resolve(b); }   // most recently used stays
   if (!VB.loading.has(file)) VB.loading.set(file, fetch('assets/voice/' + file).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
-    .then(buf => new Promise((res, rej) => { const c = audio(); if (!c) return rej(); c.decodeAudioData(buf, res, rej); }))
+    .then(buf => decodeClip(buf))
     .then(buf => { VB.loading.delete(file); VB.bufs.set(file, buf); if (VB.bufs.size > 40) VB.bufs.delete(VB.bufs.keys().next().value); return buf; },
           e => { VB.loading.delete(file); throw e; }));
   return VB.loading.get(file);
@@ -7263,8 +7273,8 @@ function loadClip(url){
   if (!url) return Promise.resolve(null);
   if (!clipCache.has(url)){
     clipCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
-      .then(buf => new Promise((res, rej) => { const c = audio(); if (!c) return rej(); c.decodeAudioData(buf, res, rej); }))
-      .catch(() => null));
+      .then(buf => decodeClip(buf))
+      .catch(() => { clipCache.delete(url); return null; }));   // (a load that failed once, on a bad signal, is tried again next time)
   }
   return clipCache.get(url);
 }

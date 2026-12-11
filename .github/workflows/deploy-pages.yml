@@ -200,6 +200,10 @@ jobs:
         if: matrix.part == 2
         run: node tests/retry-crash.cjs tests/motion-listener.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Sounds retry after a failed download
+        if: matrix.part == 2
+        run: node tests/retry-crash.cjs tests/sound-retry.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Phone and photo lifecycle
         if: matrix.part == 2 && matrix.engine == 'chromium'
         run: node tests/retry-crash.cjs tests/photo-call-lifecycle.cjs
