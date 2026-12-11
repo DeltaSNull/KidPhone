@@ -48,7 +48,9 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
         await page.evaluate(() => { window.turn = {angle:0}; Object.defineProperty(screen, 'orientation', {configurable:true, get:() => window.turn}); });
         await page.clock.runFor(100);
       };
-      const go = async id => { await page.evaluate(id => window.__toyPhone.go(id), id); await page.clock.runFor(2300); };
+      // (the opening zoom is a CSS animation, which runs on real time, not the test clock: wait for it before measuring)
+      const go = async id => { await page.evaluate(id => window.__toyPhone.go(id), id); await page.clock.runFor(2300);
+        await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.animationName === 'appIn').map(a => a.finished.catch(() => {})))); };
       const state = () => page.evaluate(() => window.__toyPhone.motionGames());
       const run = ms => page.clock.runFor(ms);
       const sensor = (beta, gamma) => page.evaluate(([beta, gamma]) => { const e = new Event('deviceorientation'); Object.assign(e, {alpha:0, beta, gamma}); window.dispatchEvent(e); }, [beta, gamma]);
