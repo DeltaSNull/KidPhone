@@ -185,6 +185,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   photo-call-lifecycle (full storage; now in WebKit too), text-legibility and accessibility (reference font injected,
   not fetched). `npm run lint` (tools/lint.cjs, eslint.config.cjs) and a Lint job. story-narration's slow-clip check
   counted a sample of the page left just before (WebKit, once on main too); it now reads only the book's own samples.
+  In Playwright's WebKit on Linux the fake camera can't start (live captures stay Chromium-only) and the private
+  session's photo database refuses picture files, so photo-call-lifecycle swaps in an in-memory store there and bounds
+  each step. train-tracks waits for each tap to turn its piece (a slow runner dropped taps inside the mash guard).
   Local runs in Chromium; WebKit only in CI.
 
 - 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
