@@ -247,11 +247,14 @@ async function checkFullStorage(context, origin){
       const context = await browser.newContext({
         viewport:{width:390, height:844}, isMobile:true, hasTouch:true, ...(WEBKIT ? {} : {permissions:['camera']})
       });
-      await context.addInitScript(() => {
+      await context.addInitScript(webkit => {
         if (!localStorage.getItem('toyphone.settings')){
           localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'both', look:'drag', tilt:'off'}));
         }
-      });
+        // WebKit's camera permission stays "prompt" (Playwright can't grant it there), so the toy would show a grown-up
+        // the Getting ready card over everything; start as a phone whose camera has already worked this visit
+        if (webkit) sessionStorage.setItem('toyphone.camOK', '1');
+      }, WEBKIT);
       try { await run(context, origin); }
       catch (error){ outcomes.push(error); }
       finally { await context.close(); }
