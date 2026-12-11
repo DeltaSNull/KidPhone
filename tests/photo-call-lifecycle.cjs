@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const wk = process.argv.includes('--webkit');   // (WebKit is the iPhone's engine)
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(
@@ -80,6 +81,7 @@ async function checkCall(context, origin){
 async function checkPhotos(context, origin){
   // Use a synthetic video stream so capture and encoding run without a real camera.
   await context.addInitScript(() => {
+    if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', {value:{}, configurable:true});
     navigator.mediaDevices.getUserMedia = async () => {
       const frame = document.createElement('canvas');
       frame.width = 320;
@@ -246,11 +248,11 @@ async function checkFullStorage(context, origin){
   const origin = `http://127.0.0.1:${server.address().port}/`;
   let browser;
   try {
-    browser = await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+    browser = wk ? await webkit.launch() : await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
     const outcomes = [];
     for (const run of [checkCall, checkPhotos, checkFullStorage]){
       const context = await browser.newContext({
-        viewport:{width:390, height:844}, isMobile:true, hasTouch:true, permissions:['camera']
+        viewport:{width:390, height:844}, isMobile:true, hasTouch:true, ...(wk ? {} : {permissions:['camera']})   // (the camera is faked below; WebKit has no camera permission to grant)
       });
       await context.addInitScript(() => {
         if (!localStorage.getItem('toyphone.settings')){
@@ -262,7 +264,7 @@ async function checkFullStorage(context, origin){
       finally { await context.close(); }
     }
     if (outcomes.length) throw new AggregateError(outcomes, 'Phone and Camera/Photos regressions');
-    console.log('Phone audio and Camera/Photos lifecycle checks passed.');
+    console.log(`Phone audio and Camera/Photos lifecycle checks passed (${wk ? 'webkit' : 'chromium'}).`);
   } finally {
     await browser?.close();
     server.close();
