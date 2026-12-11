@@ -60,6 +60,10 @@ const ACTIVITIES = ['wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cooki
         if (await page.locator(`#${g} .who-btn:visible`).count()){ await touch(`#${g} .who-btn:visible`); await page.waitForTimeout(400); }   // (two-player games ask how many first)
         // WebKit can start appIn on the first layout read, after the time-based wait above.
         await page.waitForFunction(id => getComputedStyle(document.getElementById(id)).transform === 'none', g);
+        // ...and then the screen's own entrance: Animal Doctor's patient slides in from the left for half a second, under
+        // where the Games button is, and WebKit 27 can start that slide only after appIn (looping animations don't end)
+        await page.evaluate(id => Promise.race([new Promise(resolve => setTimeout(resolve, 3000)), Promise.all(document.getElementById(id).getAnimations({subtree:true})
+          .filter(a => isFinite(a.effect?.getComputedTiming().endTime)).map(a => a.finished.catch(() => {})))]), g);
         const [back] = await box(`#${g} .game-back`), plays = await box(`#${g} ${PLAY[g].split(', ').join(`, #${g} `)}`.replace(`#${g} #${g}`, `#${g}`));
         const others = (await page.locator(`#${g} :is(${CONTROLS})`).evaluateAll(els => els.filter(e => !e.classList.contains('game-back') && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => { const r = e.getBoundingClientRect(); return {l:r.left, t:r.top, r:r.right, b:r.bottom, id:e.id || e.className}; })));
         check(back && back.w >= 56 && back.h >= 56 && back.l >= 0 && back.t >= 0 && back.r <= viewport.width && back.b <= viewport.height && await page.locator(`#${g} .game-back`).getAttribute('aria-label') === 'Games',
