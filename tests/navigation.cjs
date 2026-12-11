@@ -65,8 +65,11 @@ const ACTIVITIES = ['wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cooki
         check(back && back.w >= 56 && back.h >= 56 && back.l >= 0 && back.t >= 0 && back.r <= viewport.width && back.b <= viewport.height && await page.locator(`#${g} .game-back`).getAttribute('aria-label') === 'Games',
           `${tag} ${g}: a Games button, ${back && Math.round(back.w)}px, on screen`);
         const covered = [...plays, ...others].filter(o => hit(back, o));
+        // (and then the screen's layout: its grid tracks as laid out, and where each of its parts went)
+        const layout = plays.length && !covered.length ? '' : await page.evaluate(g => { const screen = document.getElementById(g), cs = getComputedStyle(screen), r = screen.getBoundingClientRect();
+          return `screen ${[r.left, r.top, r.right, r.bottom].map(Math.round)} columns "${cs.gridTemplateColumns}" rows "${cs.gridTemplateRows}"; ` + [...screen.children].filter(e => e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return `${e.id || e.className} ${[b.left, b.top, b.right, b.bottom].map(Math.round)}`; }).join('; '); }, g);
         check(plays.length > 0 && !covered.length, `${tag} ${g}: it isn't on anything the children play with, or on another control`
-          + (plays.length && !covered.length ? '' : ` (Games ${back && where(back)}; ${plays.length ? 'on ' + covered.map(where).join('; ') : 'nothing to play with on screen'})`));
+          + (plays.length && !covered.length ? '' : ` (Games ${back && where(back)}; ${plays.length ? 'on ' + covered.map(where).join('; ') : 'nothing to play with on screen'}; ${layout})`));
         await touch(`#${g} .game-back`); await page.waitForTimeout(400);
         check(await page.locator('#games').isVisible(), `${tag} ${g}: it goes back to the Games menu`);
       }
