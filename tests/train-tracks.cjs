@@ -56,11 +56,20 @@ const YAY = ['You did it!', 'Great driving!', 'The train made it!', 'Toot toot! 
       const shot = async name => { if (SHOTS) await page.screenshot({path:path.join(SHOTS, `tracks-${viewport.width}x${viewport.height}-${name}.png`)}); };
       // solve by tapping the route's pieces in order; with the first k pieces right, at least k glow (a wrong piece can lead
       // the gold off along a decoy for a moment, so it isn't always longer than before, but it always covers what's right)
+      // one tap that has landed: the piece turned (or the train went). On a busy runner a tap can wait in the queue, and
+      // the next one then reached the piece inside its 90 ms mash guard and was dropped, leaving the puzzle unsolved.
+      const turn = async (r, c) => {
+        const angle = () => page.evaluate(([r, c]) => document.querySelector(`#ctBoard .ct-cell[data-r="${r}"][data-c="${c}"] .ct-piece`).style.transform, [r, c]);
+        const before = await angle(); await touch(r, c);
+        await page.waitForFunction(([r, c, before]) => document.querySelector(`#ctBoard .ct-cell[data-r="${r}"][data-c="${c}"] .ct-piece`).style.transform !== before
+          || !['play', 'intro'].includes(window.__toyPhone.tracks().mode), [r, c, before], {timeout:5000});
+        await page.waitForTimeout(120);
+      };
       const solve = async (strict = true) => {
         await page.waitForFunction(() => !document.querySelector('#ctBoard').getAnimations().length, null, {timeout:5000});   // (once the new board has zoomed in)
         const s = await st(); let covered = true;
         for (const [i, [r, c]] of s.route.entries()){
-          for (let k = 0; k < 4 && !(await st()).cells.find(x => x.r === r && x.c === c).ok; k++){ await touch(r, c); await page.waitForTimeout(120); }
+          for (let k = 0; k < 4 && !(await st()).cells.find(x => x.r === r && x.c === c).ok; k++) await turn(r, c);
           const now = await st();
           if (now.mode !== 'play' && now.mode !== 'intro') break;   // (the train has gone)
           if (now.lit < i + 1) covered = false;
@@ -68,7 +77,8 @@ const YAY = ['You did it!', 'Great driving!', 'The train made it!', 'Toot toot! 
         if (strict) check(covered, `${tag}: ${s.place} ${s.level + 1}: the gold covers every piece put right, from the engine on`);
       };
       const ride = async (s, n0) => {
-        await sayWait('All aboard! Choo choo!', n0);
+        await sayWait('All aboard! Choo choo!', n0).catch(async e => { const t = await st();
+          throw new Error(`no "All aboard!" after ${s.place} ${s.level + 1}: mode ${t.mode}, ${t.cells ? t.cells.filter(x => !x.ok).length : '?'} piece(s) not right`, {cause:e}); });
         await page.waitForFunction(() => ['arrive', 'travel', 'intro', 'play'].includes(window.__toyPhone.tracks().mode) && window.__toyPhone.tracks().mode !== 'ride', null, {timeout:30000});
         const after = await said(n0);
         check(after.some(l => YAY.includes(l)) || await page.waitForFunction(([n, y]) => window.__toyPhone.voice().log.slice(n).some(l => y.includes(typeof l === 'string' ? l : l.text)), [n0, YAY], {timeout:9000}).then(() => true),
