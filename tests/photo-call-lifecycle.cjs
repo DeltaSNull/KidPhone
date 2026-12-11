@@ -104,10 +104,19 @@ async function checkPhotos(context, origin){
   await page.goto(origin);
   await page.waitForFunction(() => window.lifecycleProbe.PhotoDB.ok() && window.__toyPhone.photos() > 0)
     .catch(error => { throw Error('Photo storage did not start', {cause:error}); });
-  // The live-camera captures need the fake camera above. Playwright's WebKit on Linux has no canvas captureStream to
-  // feed one (like parent-controls, the live camera is then checked in Chromium); the album checks run everywhere.
-  const live = await page.evaluate(() => !!HTMLCanvasElement.prototype.captureStream);
-  if (!live) console.log('--  live-camera captures not checked here (no canvas captureStream for a fake camera); Chromium checks them');
+  // The live-camera captures need the fake camera above to show frames in a video. Playwright's WebKit on Linux can't
+  // (like parent-controls, the live camera is then checked in Chromium); the album checks run everywhere.
+  const noCamera = await page.evaluate(async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({video:true}), video = document.createElement('video');
+      video.muted = true; video.playsInline = true; video.srcObject = stream; await video.play().catch(() => {});
+      for (let i = 0; i < 30 && !video.videoWidth; i++) await new Promise(resolve => setTimeout(resolve, 100));
+      const shown = video.videoWidth > 0; stream.getTracks().forEach(track => track.stop()); video.srcObject = null;
+      return shown ? '' : 'its stream shows no frames in a video';
+    } catch (error) { return `${error && error.name}: ${error && error.message}`; }
+  });
+  const live = !noCamera;
+  if (!live) console.log(`--  live-camera captures not checked here (the fake camera can't run: ${noCamera}); Chromium checks them`);
   let afterEncode = 0;
   if (live){
     await page.locator('[data-app="camera"]').tap();
