@@ -1,6 +1,8 @@
 /* Robustness (the Dec 11 review): things a grown-up never sees until they bite, each with real taps where it matters.
    - The screen may sleep: one wake-lock request however fast the taps come; let go after a while with nothing touched
      and on the break screen; asked for again on the next tap (not on the break screen).
+   - Saved data of the wrong shape (photos that aren't a list, half-written settings, odd saved games) never stops the
+     toy from starting: Settings still opens with the clock hold, and the games that read it still open.
    Portrait. Run in Chromium, or with --webkit. */
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
@@ -76,6 +78,24 @@ const BASE = {incoming:false, camera:'pretend', look:'drag', tilt:'off'};
       await tapOn(page, '#btOwl'); await page.touchscreen.tap(195, 200); await page.waitForTimeout(600);
       w = await wl();
       check(atBreak.releases === w.releases && w.held === 0 && !w.on && w.requests === atBreak.requests, `1: the break screen lets the screen sleep, and taps there don't wake it (${w.releases} releases, ${w.requests} requests)`);
+      await context.close();
+    }
+
+    /* ---------- 2. bad saved data never stops the toy ---------- */
+    {
+      const bad = {'toyphone.photos':'{}', 'toyphone.settings':'{', 'toyphone.access':'"school"', 'toyphone.abc':'{"stats":null}', 'toyphone.path':'{"stars":5}',
+        'toyphone.session':'[1,2]', 'toyphone.players':'7', 'toyphone.dinobuddies':'"x"', 'toyphone.paintpals':'null'};
+      const {context, page} = await open({store:bad, ready:false});
+      await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded, null, {timeout:20000});
+      check(await page.evaluate(() => !!window.__toyPhone && !document.getElementById('home').hidden), '2: saved photos that are not a list, broken settings and odd saved games: the toy still starts');
+      await page.touchscreen.tap(195, 300); await page.waitForTimeout(300); await page.evaluate(() => window.__toyPhone.go('home')); await page.waitForTimeout(300);
+      await page.locator('#clock').dispatchEvent('pointerdown', {pointerId:1}); await page.waitForTimeout(2900);
+      await page.waitForFunction(() => !document.getElementById('parentGate').hidden || !document.getElementById('settings').hidden, null, {timeout:10000});
+      await page.locator('#clock').dispatchEvent('pointerup', {pointerId:1});
+      check(await page.locator('#settings').isVisible(), '2: and the clock hold still opens Settings');
+      await page.locator('#doneBtn').click(); await page.waitForTimeout(300);
+      for (const app of ['abcsnack', 'letterpath', 'photos', 'dinobuddies', 'paintpals']){ await page.evaluate(a => window.__toyPhone.go(a), app); await page.waitForTimeout(700); }
+      check(!errors.length, `2: ABC Snack, Letter Path, Photos, Dino Buddies and Paint Pals open with that saved data (${errors.length} errors)`);
       await context.close();
     }
 

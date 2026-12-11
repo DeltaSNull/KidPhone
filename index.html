@@ -5946,8 +5946,12 @@ const sp = c => c.sp || c.n;
 /* ---------- Storage (every read and write may throw on iPhone: private mode, quota) ---------- */
 const store = {
   get(k, d){ try{ const v = localStorage.getItem('toyphone.' + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem('toyphone.' + k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  set(k, v){ try{ localStorage.setItem('toyphone.' + k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  /* saved data can be anything (an old version, a hand edit): these only ever give back the shape the code expects */
+  obj(k){ const v = store.get(k, null); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; },
+  list(k){ const v = store.get(k, null); return Array.isArray(v) ? v : []; }
 };
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 /* Where the voice talks. A parent picks in settings. It starts on only where the voice is the point: a phone call
    is the animal talking, and Find It is a spoken question a toddler can't read. Sounds and music always play. */
 const VOICE = [
@@ -5960,7 +5964,7 @@ const VOICE = [
   {k:'numbers', on:false, t:'Keypad numbers', d:'Says each number you press.'},
   {k:'music', on:false, t:'Music', d:'Names the instruments and songs.'}
 ];
-const settings = Object.assign({incoming:true, vol:2, silent:true, camera:'both', abc:'auto', path:'order', look:'move', tilt:'on', schoolFx:'on', play:0, count:'self', stages:'step'}, store.get('settings', {}));
+const settings = Object.assign({incoming:true, vol:2, silent:true, camera:'both', abc:'auto', path:'order', look:'move', tilt:'on', schoolFx:'on', play:0, count:'self', stages:'step'}, store.obj('settings'));
 if (settings.abc === 'sound') settings.abc = 'little';   // (letter sounds left ABC Snack: it asks by name only)
 if (!['auto','big','little'].includes(settings.abc)) settings.abc = settings.abc === 'case' ? 'little' : settings.abc === 'listen' ? 'big' : 'auto';
 if (!['pretend','real','both'].includes(settings.camera)) settings.camera = 'both';
@@ -5971,7 +5975,7 @@ if (!['on','quiet','off'].includes(settings.schoolFx)) settings.schoolFx = 'on';
 if (![0, 15, 30, 60].includes(settings.play)) settings.play = 0;
 if (!['self','help'].includes(settings.count)) settings.count = 'self';
 if (!['step','pick'].includes(settings.stages)) settings.stages = 'step';   // (the games' stage pickers: a grown-up turns them on)
-settings.voice = Object.assign(Object.fromEntries(VOICE.map(v => [v.k, v.on])), settings.voice || {});
+settings.voice = Object.assign(Object.fromEntries(VOICE.map(v => [v.k, v.on])), isObj(settings.voice) ? settings.voice : {});
 /* a listening question (School, Find It) can never go silent: those areas always speak */
 const VOICE_NEED = new Set(VOICE.filter(v => v.need).map(v => v.k));
 const voiceOn = area => !area || VOICE_NEED.has(area) || !!settings.voice[area];
@@ -5986,7 +5990,7 @@ renderStages();
 const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
 const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
   today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
-const savedAccess = store.get('access', {}) || {};
+const savedAccess = store.obj('access');
 let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? savedAccess.mode : 'full',
   apps:Object.fromEntries(ACCESS_APPS.map(k => [k, savedAccess.apps?.[k] !== false])),
   pin:savedAccess.pin?.salt && savedAccess.pin?.hash ? savedAccess.pin : null,
@@ -7791,7 +7795,7 @@ tap($('#lastShot'), () => { FX.pop(); if (!Photos.list.length) return say('Take 
 const MAX_PHOTOS = 60;
 const mem = new Map();   // fallback when the phone refuses storage
 const Photos = {
-  list: (store.get('photos', []) || []).filter(p => p && p.id),
+  list: store.list('photos').filter(p => isObj(p) && p.id),
   generation:0,
   src(id){ if (mem.has(id)) return mem.get(id); const u = PhotoDB.url(id); if (u) return u; try{ return localStorage.getItem('toyphone.photo.' + id); }catch(e){ return null; } },
   saveIndex(list = this.list){ return store.set('photos', list.filter(p => !mem.has(p.id))); },
@@ -9350,7 +9354,7 @@ const AbcSnack = (() => {
   const anL = L => (/^[AEFHILMNORSX]$/.test(L) ? 'an ' : 'a ') + L;   // "an S", "a B": by how the letter's name starts
   const WANT = (s, L, mode) => `${cap(s.n)} wants ${mode === 'little' ? 'a little ' + L.toLowerCase() : anL(L)}!`;   // "Puppy wants an S!"
   const root = $('#abcsnack'), scene = $('#asScene'), animalEl = $('#asAnimal'), think = $('#asThink'), wantEl = $('#asWant'), foodsEl = $('#asFoods'), fedEl = $('#asFed');
-  const prog = Object.assign({lv:0, open:6, streak:0, down:0, stats:{}}, store.get('abc', {}));
+  const prog = Object.assign({lv:0, open:6, streak:0, down:0, stats:{}}, store.obj('abc')); if (!isObj(prog.stats)) prog.stats = {};
   if (prog.v !== 2){ prog.lv = prog.lv >= 2 ? 1 : 0; prog.v = 2; }   // (the old match / listen / big-and-little stages)
   prog.lv = Math.min(prog.lv, 1);   // (the letter-sound stage is gone: those children stay on little letters)
   const save = () => store.set('abc', prog);
@@ -9466,7 +9470,7 @@ function renderAbcNote(){
 /* ----- the Letter Path itself (its words, sounds and lines are with the alphabet above) ----- */
 const LetterPath = (() => {
   const root = $('#letterpath'), map = $('#lpMap'), lesson = $('#lpLesson'), stage = $('#lpStage'), stepsEl = $('#lpSteps'), nextBtn = $('#lpNext');
-  const prog = Object.assign({stars:{}}, store.get('path', {}));
+  const prog = Object.assign({stars:{}}, store.obj('path')); if (!isObj(prog.stars)) prog.stars = {};
   const save = () => store.set('path', prog);
   const done = l => (prog.stars[l] || 0) > 0;
   const curIdx = () => PATH.findIndex(l => !done(l));   // the next letter to learn (-1 once all are done)
@@ -11680,13 +11684,13 @@ function whoPicker(root, title, key, onPick){
   el.querySelector('.who-title').textContent = title;
   root.appendChild(el);
   $$('.who-btn', el).forEach(b => tap(b, event => {
-    const n = +b.dataset.n, all = store.get('players', {}) || {};
+    const n = +b.dataset.n, all = store.obj('players');
     all[key] = n; store.set('players', all);
     FX.pop(); el.hidden = true; onPick(n);
     if (event.type === 'click') $('.game-back', root)?.focus({preventScroll:true});
   }, {bump:false}));
   return {
-    last: () => (store.get('players', {}) || {})[key] || 2,
+    last: () => store.obj('players')[key] || 2,
     show(){ const last = this.last(); $$('.who-btn', el).forEach(b => b.classList.toggle('last', +b.dataset.n === last)); el.hidden = false; },
     hide(){ el.hidden = true; }
   };
@@ -11700,7 +11704,7 @@ const DinoBuddies = (() => {
   const CHEER1 = ['Hooray!','You did it!','Yay!'], CHEER2 = ['Hooray! Teamwork!','You did it together!','Yay, buddies!'];   // treats to hatch an egg: fewer when one kid does all the tapping
   const root = $('#dinobuddies'), eggEl = $('#dbEgg'), babyEl = $('#dbBaby'), famEl = $('#dbFamily');
   const sides = $$('.db-side', root), dinoEls = sides.map(s => s.querySelector('.db-dino'));
-  const saved = store.get('dinobuddies', {}) || {};   // the hatched family is remembered between visits
+  const saved = store.obj('dinobuddies');   // the hatched family is remembered between visits
   let solo = false, fill = 0, hatching = false, hatchBaby = null, buddy = DINOS[clamp(saved.buddy | 0, 0, DINOS.length - 1)];
   let family = Array.isArray(saved.family) ? saved.family.filter(i => DINOS[i]).slice(0, 8) : [];
   const lastTap = [0, 0];
@@ -13935,7 +13939,7 @@ const PaintPals = (() => {
   const DONE = .86, R = 2.6;   // most of it painted: the rest fills itself in. R: how wide a finger paints, in picture pixels
   const PENTA = [262,294,330,392,440,523,587,659,784,880];
   const root = $('#paintpals'), galEl = $('#ppGallery');
-  const saved = store.get('paintpals', {}) || {};
+  const saved = store.obj('paintpals');
   let gallery = Array.isArray(saved.gallery) ? saved.gallery.filter(n => PIX[n]).slice(-8) : [];
   let pairNo = saved.next | 0, soloNo = saved.solo | 0, rounds = 0, party = false, players = 2, loaded = 0;
   const S = $$('.pp-side', root).map((el, i) => ({el, i, cv:el.querySelector('canvas'), easel:el.querySelector('.pp-easel'), hand:el.querySelector('.pp-hand'),
@@ -14281,7 +14285,7 @@ $('#parentPinToggle').addEventListener('keydown', e => { if(e.key==='Enter'||e.k
    Only time with the toy on screen counts (not settings, not the phone asleep), and each day starts fresh. ----- */
 const PLAY = (() => {
   const el = $('#breakTime'), owl = $('#btOwl'), today = () => new Date().toDateString();
-  const saved = store.get('session', {}) || {}, fresh = saved.day !== today();
+  const saved = store.obj('session'), fresh = saved.day !== today();
   let st = {day:today(), used:fresh ? 0 : Math.max(0, +saved.used || 0), ended:!fresh && !!saved.ended};
   let ending = 0, last = performance.now(), savedAt = 0, quietUntil = 0;
   let preview = null, previewTimer = 0;
@@ -15068,15 +15072,10 @@ const SchoolAdventures = (() => {
 })();
 
 /* ---------- Start after dynamic School sections exist ---------- */
-buildContacts();
-loadFamily();
-loadSounds();
-loadVoiceBank();
-applyAccess();
-readyCheck();
-seedPhotos();
+/* one part failing (bad saved data, a missing file) must not stop the rest: Settings and the toddler-proofing still load */
+[buildContacts, loadFamily, loadSounds, loadVoiceBank, applyAccess, readyCheck, seedPhotos].forEach(f => { try{ f(); }catch(e){ console.error(f.name, e); } });
 window.claude?.hot?.snapshot?.(() => ({ app: current, scene: cam.scene }));
-const start = (data) => { if (data && data.scene && SCENES[data.scene]) cam.scene = data.scene; go(data?.app || accessHome()); };
+const start = (data) => { try{ if (data && data.scene && SCENES[data.scene]) cam.scene = data.scene; go(data?.app || accessHome()); }catch(e){ console.error(e); } };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
 /* every narrator line, by the part of the toy that says it (Settings saves the parts that are switched on for offline
