@@ -23,6 +23,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The toy's script (index.html's inline <script> and sw.js) through ESLint: duplicate keys, unused variables and
+  # undefined names (eslint.config.cjs). No browser needed, so it answers in under a minute.
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
   chromium-smoke:
     name: Chromium smoke (${{ matrix.viewport }})
     runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
@@ -256,7 +274,7 @@ jobs:
   deploy:
     name: Deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [chromium-smoke, pages, webkit-smoke]
+    needs: [lint, chromium-smoke, pages, webkit-smoke]
     runs-on: ubuntu-latest
     permissions:
       contents: read
