@@ -27,7 +27,7 @@ jobs:
   # undefined names (eslint.config.cjs). No browser needed, so it answers in under a minute.
   lint:
     name: Lint
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
 
   chromium-smoke:
     name: Chromium smoke (${{ matrix.viewport }})
-    runs-on: ubuntu-26.04   # (Playwright 1.65.1 has browsers for 26.04: move the runner and Playwright up together)
+    runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -63,7 +63,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-26.04-chromium-${{ hashFiles('package-lock.json') }}
+          key: playwright-${{ runner.os }}-24.04-chromium-${{ hashFiles('package-lock.json') }}
 
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
@@ -90,7 +90,7 @@ jobs:
   # in a row (a minute in the WebKit smoke job beside it), which ran it out of time.
   pages:
     name: Pages/offline (${{ matrix.engine }} ${{ matrix.part }})
-    runs-on: ubuntu-26.04   # (Playwright 1.65.1 has browsers for 26.04: move the runner and Playwright up together)
+    runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -120,7 +120,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-26.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-${{ runner.os }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
 
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
@@ -255,7 +255,7 @@ jobs:
 
   webkit-smoke:
     name: WebKit iPhone smoke
-    runs-on: ubuntu-26.04   # (Playwright 1.65.1 has browsers for 26.04: move the runner and Playwright up together)
+    runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -271,7 +271,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-26.04-webkit-${{ hashFiles('package-lock.json') }}
+          key: playwright-${{ runner.os }}-24.04-webkit-${{ hashFiles('package-lock.json') }}
 
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing

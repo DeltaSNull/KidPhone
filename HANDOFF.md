@@ -14,8 +14,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   bad saved data no longer stops the toy; a slow server answers from the cache after 3 s; Pixelify Sans is bundled
   (no Google Fonts call); PIN cooldowns and easy PINs refused; Settings relocks after a minute; the motion listener only
   runs while the camera looks; a failed sound is fetched again; a full phone makes room for a new picture (or says a
-  plain "Click!"); the fox head's duplicate key; unused variables; ESLint in CI; this archive; Playwright 1.65.1 on
-  ubuntu-26.04. **Three items wait for the owner** (no change made): a PIN on by default (7), the commit email (17)
+  plain "Click!"); the fox head's duplicate key; unused variables; ESLint in CI; this archive; browsers cached in every CI
+  job. **Next: item 16's Playwright upgrade**, its own PR (see Tests and CI). **Three items wait for the owner** (no change made): a PIN on by default (7), the commit email (17)
   and the 29 MB voice download (18). Story-narration's slow-clip check had a timing race (fixed; see History).
 
 - **R-56 My Pet** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). Owner's request for their son: a pet to feed
@@ -149,10 +149,14 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   browser has been closed", "Browser has been closed", "browser has disconnected") and no check failed before it (no
   AssertionError, "FAIL" line or "check(s) failed"), the whole file runs once more. A failed check, any other error or
   a second crash still fails the step. Add new suites to the workflow the same way.
-- The jobs run on `ubuntu-26.04` with Playwright 1.65.1 (2026-12-11; before that `ubuntu-24.04` and 1.56.1, which has no
-  browsers for 26.04: when `ubuntu-latest` became 26.04 on 2026-11-21 every job failed in setup). The runner is named,
-  not `ubuntu-latest`, so a new image can't break CI unannounced: move the runner and Playwright up together. Every
-  browser job caches `~/.cache/ms-playwright` by OS, engine and package-lock.json.
+- The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
+  1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright. Every
+  browser job caches `~/.cache/ms-playwright` by OS, engine and package-lock.json (R-57).
+- Playwright 1.65.1 on `ubuntu-26.04` (review item 16) was tried in PR #51 and taken out again: Chromium 159 laid Ball
+  Trail's landscape field out smaller and 2 px off square (motion-games), and WebKit 27.2 failed audio-return's
+  "first interaction replaces the stale engine once" after the background (the check now prints the engine's
+  timeline). Both pass on 1.56.1. The upgrade is the next PR; Chromium 159 can be fetched from Chrome for Testing
+  (storage.googleapis.com) and run with `executablePath`, WebKit only in CI.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
   each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
   in the WebKit smoke job beside it) and ran the single 50-to-75-minute job out of time. A new suite goes in the lighter half.
@@ -175,7 +179,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 ## History (newest first)
 
 - 2026-12-11 R-57 review fixes (Claude; [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51)): items 1-6 and 8-16 of
-  the fix brief, one commit each. New tests/robustness.cjs (wake lock, bad saved data, Settings relock, motion
+  the fix brief, one commit each (16 only in part: the browser cache; the Playwright upgrade follows). New tests/robustness.cjs (wake lock, bad saved data, Settings relock, motion
   listener, a sound that fails once, the bundled font with every other site blocked; CI part 2, both engines);
   offline-ready (a 20 s server still opens in under 5 s), parent-controls (easy PINs, cooldowns),
   photo-call-lifecycle (full storage; now in WebKit too), text-legibility and accessibility (reference font injected,

@@ -72,6 +72,6 @@
     "@fontsource/press-start-2p": "5.3.0",
     "eslint": "10.15.0",
     "globals": "17.14.0",
-    "playwright": "1.65.1"
+    "playwright": "1.56.1"
   }
 }
