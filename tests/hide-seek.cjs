@@ -104,19 +104,22 @@ const SHOTS = process.env.SHOTS;
           check((await st()).got === r && (await st()).mode === 'seek', `${tag}: a wrong bush: "Try again!", and no star`);
           const n3 = await log(); await page.waitForTimeout(400); await touch(wrong[1]); await sayWait('Look closely!', n3);
           const g = await st(); check(g.glow[s.hider] && g.glow.filter(Boolean).length === 1, `${tag}: a second wrong one: "Look closely!", and the right bush glows`);
-          // The peek is a 1.4 s animation: up in the first 0.42 s, held there until 0.98 s, then down. Watch for it frame by
-          // frame (WebKit 27 can start an animation a while after the animal shows, so a fixed wait could catch it rising)
-          // (each change in what it sees is noted: [ms, opacity, animal's top, bush's top, the animations' state and time])
+          // The peek is a 1.4 s animation: up in the first 0.42 s, held there until 0.98 s, then down. Hold it at its middle
+          // and look there: headless WebKit 27 can go over a second without drawing a frame, so neither a fixed wait nor
+          // watching frame by frame reliably sees it up (it then plays on from there)
           await page.evaluate(() => { window.__peekLog = []; window.__peekT0 = performance.now(); });
           const up = await page.waitForFunction(i => {
-            const pal = document.querySelector('#hsPal'), p = pal.getBoundingClientRect(), b = document.querySelectorAll('#hideseek .hs-bush')[i].getBoundingClientRect();
-            const opacity = getComputedStyle(pal).opacity, now = [opacity, Math.round(p.top), Math.round(b.top), pal.getAnimations().map(a => `${a.playState} ${String(a.currentTime).slice(0, 7)}`).join('|')];
+            const pal = document.querySelector('#hsPal'), peek = pal.getAnimations().find(a => isFinite(Number(a.effect && a.effect.getComputedTiming().endTime)) && a.playState === 'running');
+            const opacity = getComputedStyle(pal).opacity, now = [opacity, pal.getAnimations().map(a => `${a.playState} ${String(a.currentTime).slice(0, 7)}`).join('|')];
             const last = window.__peekLog.at(-1); if (!last || last.slice(1).join() !== now.join()) window.__peekLog.push([Math.round(performance.now() - window.__peekT0), ...now]);
-            return opacity === '1' && p.top < b.top && p.left + p.width/2 > b.left && p.left + p.width/2 < b.right
-              && {pal:[p.left, p.top, p.right, p.bottom].map(Math.round), bush:[b.left, b.top, b.right, b.bottom].map(Math.round)};
-          }, s.hider, {timeout:4000, polling:'raf'}).then(h => h.jsonValue()).catch(error => ({error:String(error).slice(0, 160)}));
-          const seen = up && !up.error ? '' : await page.evaluate(() => JSON.stringify(window.__peekLog.slice(0, 40)));
-          check(up && !up.error, `${tag}: ...and the ${s.a} peeks out over its bush` + (up && !up.error ? '' : ` (not seen over it within 4 s; ${up && up.error}; ${seen})`));
+            if (opacity !== '1' || !peek) return false;
+            peek.pause(); peek.currentTime = Number(peek.effect.getComputedTiming().endTime) / 2;
+            const p = pal.getBoundingClientRect(), b = document.querySelectorAll('#hideseek .hs-bush')[i].getBoundingClientRect();
+            peek.play();
+            return {pal:{x:p.left, y:p.top, width:p.width}, bush:{x:b.left, y:b.top, width:b.width}};
+          }, s.hider, {timeout:4000, polling:50}).then(h => h.jsonValue()).catch(error => ({error:String(error).slice(0, 120)}));
+          const pb = up.pal, hb = up.bush, peeked = !up.error && pb.y < hb.y && pb.x + pb.width/2 > hb.x && pb.x + pb.width/2 < hb.x + hb.width;
+          check(peeked, `${tag}: ...and the ${s.a} peeks out over its bush` + (peeked ? '' : ` (${up.error ? up.error + '; ' + await page.evaluate(() => JSON.stringify(window.__peekLog.slice(0, 40))) : JSON.stringify(up)})`));
           await shot('peek');
         }
         if (r === 2 && viewport.height === 844){
