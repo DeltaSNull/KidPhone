@@ -4,6 +4,7 @@
   "description": "A pixel-art pretend phone for toddlers: Phone, Camera, Photos, Music and Games in one index.html.",
   "scripts": {
     "test": "node tests/smoke.cjs",
+    "lint": "node tools/lint.cjs",
     "icons": "node tools/make-icons.cjs",
     "artifact": "node tools/make-artifact.cjs",
     "sprites": "node tools/sprite-sheet.cjs",
@@ -46,6 +47,7 @@
     "test:phone-game-review": "node tests/phone-game-review.cjs",
     "test:phone-game-review:webkit": "node tests/phone-game-review.cjs --webkit",
     "test:photo-call-lifecycle": "node tests/photo-call-lifecycle.cjs",
+    "test:photo-call-lifecycle:webkit": "node tests/photo-call-lifecycle.cjs --webkit",
     "test:quiet-reminder": "node tests/quiet-reminder.cjs",
     "test:quiet-reminder:webkit": "node tests/quiet-reminder.cjs --webkit",
     "test:game-stages": "node tests/game-stages.cjs",
@@ -56,6 +58,8 @@
     "test:together:webkit": "node tests/play-together.cjs --webkit",
     "test:pet": "node tests/my-pet.cjs",
     "test:pet:webkit": "node tests/my-pet.cjs --webkit",
+    "test:robustness": "node tests/robustness.cjs",
+    "test:robustness:webkit": "node tests/robustness.cjs --webkit",
     "test:camera-peek": "node tests/camera-peek.cjs",
     "test:camera-peek:webkit": "node tests/camera-peek.cjs --webkit",
     "test:break-preview": "node tests/break-preview.cjs",
@@ -66,6 +70,8 @@
   "devDependencies": {
     "@fontsource/pixelify-sans": "5.3.0",
     "@fontsource/press-start-2p": "5.3.0",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
     "playwright": "1.56.1"
   }
 }

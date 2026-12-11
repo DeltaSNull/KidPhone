@@ -503,6 +503,8 @@ Every picture is pixel art placed one pixel at a time: no emoji, no vector drawi
   each screen painted to fit it and repainted when the screen changes size.
 - **Fonts**: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) for words and
   [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) for numbers (its 3, 5 and * are easy to tell apart).
+  Both are bundled into `index.html` (`tools/embed-display-font.cjs`, `tools/embed-number-font.cjs`, from the
+  `@fontsource` packages; licenses in `assets/fonts/`), so the toy asks no other site for anything.
 - **Photos** are saved at one pixel per art pixel and shown scaled up with hard edges, so they stay sharp and small.
 
 ## Put it on the phone
@@ -655,13 +657,16 @@ The automated test runs in Chromium, so these need a person and the phone:
 | --- | --- |
 | `index.html` | The whole toy (HTML, CSS and JS in one file) |
 | `manifest.webmanifest`, `icons/` | Add to Home Screen name and icons (PNGs made from the `appIcon` sprite) |
-| `sw.js` | Offline cache: network first, so updates show up on the next launch |
+| `sw.js` | Offline cache: network first, so updates show up on the next launch (the saved copy answers after 3 s on a slow connection) |
 | `assets/family/` | Private family contacts (see its README) |
 | `assets/sounds/` | Optional real animal recordings (see its README) |
 | `assets/voice/` | The recorded voice: one MP3 per line, and `voice.json` listing them |
 | `tools/voices/` | Records the voice (see its README) |
 | `tests/smoke.cjs` | Playwright smoke test |
 | `tests/pages.cjs` | GitHub Pages check: builds the site like the workflow, serves it under `/KidPhone/` and opens it as an iPhone and an Android phone |
+| `tools/lint.cjs`, `eslint.config.cjs` | `npm run lint`: ESLint on index.html's script and sw.js (duplicate keys, unused variables, undefined names) |
+| `tools/embed-display-font.cjs` | Rebuilds the embedded Pixelify Sans block from @fontsource |
+| `docs/archive/` | Finished roadmap items and older handoff entries |
 | `tests/retry-crash.cjs` | Runs a test file once more if the browser engine crashed before any check failed (CI runs every browser test through it) |
 | `.github/workflows/deploy-pages.yml` | Publishes the toy to GitHub Pages |
 | `tools/make-icons.cjs` | Makes the home-screen icon PNGs from the `appIcon` sprite |
@@ -671,7 +676,8 @@ The automated test runs in Chromium, so these need a person and the phone:
 ## Develop and test
 
 ```sh
-npm install        # Playwright + the two pixel fonts for offline test rendering
+npm install        # Playwright, ESLint and the two pixel fonts
+npm run lint       # ESLint: duplicate keys, unused variables, undefined names (CI runs it first)
 npm test           # iPhone portrait 390×844, landscape 844×390, and 390×664 (Safari with bars)
 npm run test:motion # Ball Trail and Star Flight: finger and tilt steering, hedges, star slots, rounds, motion permission, Touch only, three layouts
 npm run test:motion:webkit # the same motion checks in WebKit
@@ -695,6 +701,8 @@ node tests/offline-ready.cjs     # Settings' offline status: switched-on apps fi
 node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving all 34 activities stops timers/voice/sound/animation
 node tests/snack-time.cjs        # Snack Time journey: 54 animals with 54 unique snacks, offers without look-alikes, "two" rounds, the farm parade and bus to the forest, the map (and Reduce Motion)
 node tests/social-play.cjs       # call hello game, Dino turns, Paint Pals extras and interruptions
+node tests/robustness.cjs        # wake lock let go, bad saved data, Settings relock, motion listener, a sound that fails once, the bundled font with every other site blocked
+node tests/photo-call-lifecycle.cjs # late family audio after Hang Up, clearing Photos mid-capture, full storage
 # also: refinement, play-refinement, audio-return, phone-game-review, camera-peek, break-preview, delivery-expanded
 # (each takes --webkit; CI runs them all in Chromium and WebKit)
 npm run sprites    # draws every sprite on screenshots/sprites.png

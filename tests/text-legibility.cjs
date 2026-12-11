@@ -3,7 +3,8 @@ const assert=require('node:assert/strict'), fs=require('node:fs'), path=require(
 const {chromium,webkit}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'), useWebkit=process.argv.includes('--webkit');
 const face=(pkg,family,w)=>`@font-face{font-family:"${family}";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(path.dirname(require.resolve(`@fontsource/${pkg}/package.json`)),'files',`${pkg}-latin-${w}-normal.woff2`)).toString('base64')})}`;
-const fonts=[face('pixelify-sans','Pixelify Sans',500),face('pixelify-sans','Pixelify Sans',700),face('press-start-2p','Digit Reference',400)].join('\n');
+// the toy bundles its own fonts; the test adds only the reference digits to compare against
+const fonts=face('press-start-2p','Digit Reference',400);
 const server=http.createServer((req,res)=>{const p=path.join(ROOT,new URL(req.url,'http://local').pathname),f=p===ROOT+path.sep?path.join(p,'index.html'):p;if(!f.startsWith(ROOT+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}res.setHeader('content-type',f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':'application/octet-stream');fs.createReadStream(f).pipe(res);});
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -14,8 +15,7 @@ const server=http.createServer((req,res)=>{const p=path.join(ROOT,new URL(req.ur
       localStorage.setItem('toyphone.settings',JSON.stringify({incoming:false,camera:'pretend',look:'drag',tilt:'off'}));
       localStorage.setItem('toyphone.photos',JSON.stringify(Array.from({length:24},(_,i)=>({id:'legibility-'+i,t:i}))));
     });
-    await context.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:fonts}));
-    await context.route('https://fonts.gstatic.com/**',r=>r.abort());
+    await context.addInitScript(css=>{const add=()=>{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);};document.head?add():document.addEventListener('DOMContentLoaded',add);},fonts);
     await context.route('**/assets/family/family.json',r=>r.fulfill({json:{contacts:[]}}));
     await context.route('**/assets/voice/voice.json',r=>r.fulfill({status:404,body:''}));
     const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));

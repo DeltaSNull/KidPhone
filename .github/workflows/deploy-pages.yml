@@ -23,6 +23,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The toy's script (index.html's inline <script> and sw.js) through ESLint: duplicate keys, unused variables and
+  # undefined names (eslint.config.cjs). No browser needed, so it answers in under a minute.
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
   chromium-smoke:
     name: Chromium smoke (${{ matrix.viewport }})
     runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
@@ -40,6 +58,12 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Cache the Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-24.04-chromium-${{ hashFiles('package-lock.json') }}
 
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
@@ -193,8 +217,8 @@ jobs:
         run: node tests/retry-crash.cjs tests/camera-peek.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Phone and photo lifecycle
-        if: matrix.part == 2 && matrix.engine == 'chromium'
-        run: node tests/retry-crash.cjs tests/photo-call-lifecycle.cjs
+        if: matrix.part == 2
+        run: node tests/retry-crash.cjs tests/photo-call-lifecycle.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Animal Delivery
         if: matrix.part == 2
@@ -211,6 +235,10 @@ jobs:
       - name: Today's Adventure
         if: matrix.part == 2
         run: node tests/retry-crash.cjs tests/today-adventure.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
+      - name: Robustness (wake lock, bad saved data, Settings relock)
+        if: matrix.part == 2
+        run: node tests/retry-crash.cjs tests/robustness.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: My Pet
         if: matrix.part == 2
@@ -239,6 +267,12 @@ jobs:
 
       - run: npm ci
 
+      - name: Cache the WebKit browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-24.04-webkit-${{ hashFiles('package-lock.json') }}
+
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
         # WebKit's libraries took 51 minutes and longer, past the jobs' limits. 8 s per try moves on to the next mirror.)
@@ -252,7 +286,7 @@ jobs:
   deploy:
     name: Deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [chromium-smoke, pages, webkit-smoke]
+    needs: [lint, chromium-smoke, pages, webkit-smoke]
     runs-on: ubuntu-latest
     permissions:
       contents: read
