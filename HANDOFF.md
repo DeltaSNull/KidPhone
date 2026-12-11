@@ -160,10 +160,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   a second; `wakeAudio` now counts an engine as stuck only at a touch 400 ms or more after its resume was tried.
   audio-return prints the engine's timeline when that check fails. WebKit 27 also starts a screen's own entrance (Animal
   Doctor's patient sliding in from the left) only after appIn, so navigation now waits for a screen's finite
-  animations before checking that the Games button is clear, and names what it covers if it isn't; hide-seek watches for the
-  peek frame by frame (the animal over its bush) instead of a fixed wait after it shows. A test that measures something
-  moving should wait for the position itself, or for `finished`, not a fixed time; matching an animation by its
-  duration and `currentTime` didn't work in WebKit 27.2. Chromium 159 can be fetched from Chrome for Testing
+  animations before checking that the Games button is clear, and names what it covers if it isn't; headless WebKit 27 can go
+  over a second without drawing a frame (hide-seek's peek: one frame as it began, the next 1.4 s later, after it), so
+  its animations seem to start late and a moving thing is rarely seen mid-way. hide-seek now pauses the peek at its
+  middle, measures, and lets it play on. A test that measures something moving should seek or pause the animation, or
+  wait for `finished`; not a fixed wait, and not `polling:'raf'` in WebKit. Chromium 159 can be fetched from Chrome for Testing
   (storage.googleapis.com) and run with `executablePath`; WebKit only in CI.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
   each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
