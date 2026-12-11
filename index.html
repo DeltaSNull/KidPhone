@@ -7027,12 +7027,10 @@ FRIENDS.forEach(f => {
 });
 
 /* ======================= PHONE ======================= */
-let phoneTab = 'contacts';
 const ptabs = $$('[data-ptab]');
 ptabs[0].innerHTML = ICON.contacts; ptabs[1].innerHTML = ICON.keypad;
 ptabs.forEach(b => tap(b, () => { FX.pop(); showPhoneTab(b.dataset.ptab); }));
 function showPhoneTab(t, quiet){
-  phoneTab = t;
   ptabs.forEach(b => b.classList.toggle('on', b.dataset.ptab === t));
   $('#contacts').hidden = t !== 'contacts'; $('#keypad').hidden = t !== 'keypad';
   if (t === 'contacts') fitContacts();
@@ -9380,7 +9378,7 @@ const PlayTogether = (() => {
   const MATCH = {kind:'match', n:'the same', ask:'Find the same one!', idea:'Point to each picture and name it. Then find two things that are the same at home: two socks, two spoons.'};
   const IN = 'In!', OUT = 'Out!', MOREL = 'More apples!', MINE = 'My turn!', YOURS = 'Your turn!', OPENED = 'Open!', SHUT = 'Closed!', SAME = 'The same!';
   const SURPRISES = [[ART.duck, 'quack'], [ART.chick, 'peep'], [ART.frog, 'ribbit'], [schoolPic('bunny'), 'pop'], [ART.starBright, 'cheer'], [schoolPic('ball'), 'boing']];
-  const root = $('#playtogether'), stage = $('#ptStage'), pic = $('#ptPic'), idea = $('#ptIdea'), prevB = $('#ptPrev'), nextB = $('#ptNext'), replay = $('#ptReplay');
+  const root = $('#playtogether'), pic = $('#ptPic'), idea = $('#ptIdea'), prevB = $('#ptPrev'), nextB = $('#ptNext'), replay = $('#ptReplay');
   let deck = [], at = 0, inBox = false, apples = 1, turn = 0, open = false, surprise = 0, match = null, quietUntil = 0;
   /* a new order each time: a name, then something else, and so on */
   function shuffleDeck(){
@@ -9584,7 +9582,7 @@ function renderAbcNote(){
 
 /* ----- the Letter Path itself (its words, sounds and lines are with the alphabet above) ----- */
 const LetterPath = (() => {
-  const root = $('#letterpath'), map = $('#lpMap'), lesson = $('#lpLesson'), stage = $('#lpStage'), stepsEl = $('#lpSteps'), nextBtn = $('#lpNext');
+  const map = $('#lpMap'), lesson = $('#lpLesson'), stage = $('#lpStage'), stepsEl = $('#lpSteps'), nextBtn = $('#lpNext');
   const prog = Object.assign({stars:{}}, store.get('path', {}));
   const save = () => store.set('path', prog);
   const done = l => (prog.stars[l] || 0) > 0;
@@ -12002,7 +12000,7 @@ const SnackTime = (() => {
   const here = pl => SNACKS.filter(s => s.p === pl.k);
   const root = $('#snacktime'), scene = $('#stScene'), animalEl = $('#stAnimal'), think = $('#stThink'), wantEl = $('#stWant'), foodsEl = $('#stFoods'), fedEl = $('#stFed'), mapEl = $('#stMap');
   let cur = null, queue = [], fed = 0, misses = 0, eating = true, quietUntil = 0, asked = 1, need = 1;
-  let place = PLACES[0], visited = new Set(), started = false;   // (this visit only: nothing is saved)
+  let place = PLACES[0], visited = new Set();   // (this visit only: nothing is saved)
   const steps = () => [0,.16,.32,.48,.64].forEach(d => tone(190, 150, .07, 'sine', .14, d));   // pitter-patter feet
   const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };   // a soft "nuh-uh", never a buzzer
   const yum = at => { tone(523, 784, .14, 'triangle', .14, at); tone(659, 1047, .2, 'triangle', .13, at + .13); return at + .35; };
@@ -12769,7 +12767,7 @@ const CookieShop = (() => {
   const extra = o => o.candies && o.sprinkles ? `With ${candyWords(o.candies)} and sprinkles!` : o.candies ? `With ${candyWords(o.candies)}!` : o.sprinkles ? 'With sprinkles!' : '';
   const said = o => [first(o), extra(o)].filter(Boolean).join(' ');
   $('#cookies').style.setProperty('--ck-plate', ckPlate());
-  const root = $('#cookies'), palEl = $('#ckPal'), thinkEl = $('#ckThink'), orderEl = $('#ckOrder'), cookieEl = $('#ckCookie'), plateEl = $('#ckPlate'), rowEl = $('#ckRow'),
+  const root = $('#cookies'), palEl = $('#ckPal'), thinkEl = $('#ckThink'), orderEl = $('#ckOrder'), cookieEl = $('#ckCookie'), rowEl = $('#ckRow'),
     undoEl = $('#ckUndo'), serveEl = $('#ckServe'), trays = Object.fromEntries($$('.ck-tray', root).map(t => [t.dataset.kind, t])), mapEl = $('#ckMap');
   const shop = $('#ckShop'), mapButton = $('#ckLevels'), replay = $('#ckReplay');
   let chain = 0, stage = 0, inStage = 0, happy = 0, mode = 'off', order = null, cur = null, pal = null, misses = 0, seq = 0, started = false, welcomed = false, done = new Set(), peekT = 0, lastPals = [];
@@ -13615,8 +13613,8 @@ const Wardrobe = (() => {
   const pals = () => SnackTime.places().flatMap(pl => pl.animals);
   const who = a => pals().find(p => p.a === a) || {a, n:a, x:'pop'};
   const WANTS = a => `The ${who(a).n} wants to play outside!`;
-  const root = $('#wardrobe'), palEl = $('#wwPal'), picEl = $('.ww-pic', root), wearEl = $('.ww-wear', root), winEl = $('#wwWindow'), skyEl = $('#wwSky'), listEl = $('#wwList'),
-    trayEl = $('#wwTray'), rowEl = $('#wwRow'), mapEl = $('#wwMap'), outEl = $('#wwOut'), roomEl = $('#wwRoom');
+  const root = $('#wardrobe'), palEl = $('#wwPal'), wearEl = $('.ww-wear', root), winEl = $('#wwWindow'), skyEl = $('#wwSky'), listEl = $('#wwList'),
+    trayEl = $('#wwTray'), rowEl = $('#wwRow'), mapEl = $('#wwMap'), outEl = $('#wwOut');
   root.style.setProperty('--ww-wall', wwWall());
   let stage = 0, inStage = 0, happy = 0, mode = 'off', seq = 0, chain = 0, pal = null, weather = null, worn = [], misses = 0, nudgeT = 0, lastPals = [], lastW = null,
     started = false, welcomed = false, guided = false, done = new Set(), opening = -1;
@@ -13769,7 +13767,6 @@ const Wardrobe = (() => {
     outEl.insertAdjacentHTML('beforeend', Array.from({length:w === 'sunny' ? 0 : 16}, (_, i) => `<i style="left:${Math.round(sr(i*4.3 + 2)*98)}%; ${w === 'windy' ? `top:${Math.round(10 + sr(i*6.1)*80)}%;` : ''} animation-delay:-${(sr(i*1.9)*3).toFixed(2)}s"></i>`).join(''));
     const p = document.createElement('div'); p.className = 'ww-pal'; p.innerHTML = '<span class="ww-pic"></span><span class="ww-wear"></span>'; outEl.appendChild(p); draw(p);
     fly(p, [{transform:'translateX(-120%)'}, {transform:'none'}], {duration:600, easing:'ease-out'});
-    const S2 = WW_SPOT[pal];
     later(() => {
       if (my !== seq) return; retrigger(p, 'hop'); call(who(pal));
       if (w === 'rainy' || w === 'sunny'){ (FX.splash || FX.pop)(); const r = p.getBoundingClientRect(), q = outEl.getBoundingClientRect();
