@@ -9,6 +9,15 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 ## Active batch
 
+- **R-57 Fixes from the 2026-12-11 review** (Claude, 2026-12-11, `claude/admiring-mendel-ffweeh`, [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51)).
+  An outside review's fix brief, 18 items, one commit each: the wake lock lets go after 3 idle minutes and at the break;
+  bad saved data no longer stops the toy; a slow server answers from the cache after 3 s; Pixelify Sans is bundled
+  (no Google Fonts call); PIN cooldowns and easy PINs refused; Settings relocks after a minute; the motion listener only
+  runs while the camera looks; a failed sound is fetched again; a full phone makes room for a new picture (or says a
+  plain "Click!"); the fox head's duplicate key; unused variables; ESLint in CI; this archive; Playwright 1.65.1 on
+  ubuntu-26.04. **Three items wait for the owner** (no change made): a PIN on by default (7), the commit email (17)
+  and the 29 MB voice download (18). Story-narration's slow-clip check had a timing race (fixed; see History).
+
 - **R-56 My Pet** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). Owner's request for their son: a pet to feed
   and look after, maybe different animals, no stages. A Games card (after Weather Wardrobe): puppy, kitty, bunny or
   chick; it asks for food, a bath, the ball or bed, one at a time, and the four picture buttons answer. No meters,
@@ -99,7 +108,16 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   the grid picture top left (tool row in two-player games); an arrow steps back one level; the berry speaker
   (`.lesson-replay`) repeats a spoken goal.
 - **Offline:** `OFFLINE` saves into sw.js's cache by name (`toy-phone-v3`); renaming the cache in sw.js means renaming
-  it in index.html too (tests/offline-ready.cjs checks). New narrator lines belong in the right part of `areaLines()`.
+  it in index.html too (tests/offline-ready.cjs checks), and deletes every voice a family saved: don't, unless they must
+  go. New narrator lines belong in the right part of `areaLines()`. sw.js answers from the network, or from the cache
+  after `WAIT` (3 s) or on an error; voice clips come from the cache first; only complete same-site answers are kept.
+- **Saved data:** read objects and lists with `store.obj(k)` / `store.list(k)` (a wrong shape comes back empty) and
+  check each field; start-up runs each loader in its own try, so one bad value can't stop the toy (R-57).
+- **Display font:** Pixelify Sans 500/700 (latin) is embedded between `BEGIN/END BUNDLED DISPLAY FONT`;
+  `node tools/embed-display-font.cjs` rebuilds it from @fontsource. The toy fetches nothing from other sites.
+- **Grown-up timers:** the screen wake lock is taken on a touch and let go after `WAKE_IDLE` (3 min) without one and at
+  the break; Settings closes after `SETTINGS_IDLE` (1 min) without a touch, unless an offline save is running. A wrong
+  PIN three times closes the gate; every fifth miss waits 30 s, then 2 min, then 10 min (in `access`, capped on load).
 - **Motion:** only a grown-up's tap asks Safari (the getting-ready card, *Move the phone*, *Tilt and touch*, Done);
   games never call `requestPermission`.
 
@@ -155,6 +173,15 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   gradual extraction).
 
 ## History (newest first)
+
+- 2026-12-11 R-57 review fixes (Claude; [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51)): items 1-6 and 8-16 of
+  the fix brief, one commit each. New tests/robustness.cjs (wake lock, bad saved data, Settings relock, motion
+  listener, a sound that fails once, the bundled font with every other site blocked; CI part 2, both engines);
+  offline-ready (a 20 s server still opens in under 5 s), parent-controls (easy PINs, cooldowns),
+  photo-call-lifecycle (full storage; now in WebKit too), text-legibility and accessibility (reference font injected,
+  not fetched). `npm run lint` (tools/lint.cjs, eslint.config.cjs) and a Lint job. story-narration's slow-clip check
+  counted a sample of the page left just before (WebKit, once on main too); it now reads only the book's own samples.
+  Local runs in Chromium; WebKit only in CI.
 
 - 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
   34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (four runs), and a
