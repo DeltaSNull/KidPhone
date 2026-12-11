@@ -14613,7 +14613,16 @@ function renderSettings(){
 }
 function sizeSettings(){ $('#settings .sheet').style.scrollPaddingTop=($('#settings .shead').offsetHeight+8)+'px'; }
 let countAtOpen=settings.count;
-function openSettings(){ PLAY.cancelPreview(); countAtOpen=settings.count; renderAccess(); hush(); OFFLINE.render(); OFFLINE.check(); $('#confirmClear').hidden = true; $('#confirmPath').hidden = true; foldPath(false); renderSettings(); pickVoice(); showSound(); shield(true); $('#settings').hidden = false; sizeSettings(); showTab(settingsTab); $('#doneBtn').focus({preventScroll:true}); FX.cheer(); }
+/* Unlocked Settings lock again after a minute with no touch inside them, so a phone handed back with Settings open
+   (or put down) doesn't stay unlocked for the child. */
+let settingsIdle = 60000, settingsTouch = 0;
+['pointerdown', 'keydown', 'input', 'scroll'].forEach(type => $('#settings').addEventListener(type, () => { settingsTouch = performance.now(); }, {capture:true, passive:true}));
+setInterval(() => {
+  if ($('#settings').hidden) return;
+  if (OFFLINE.state().busy){ settingsTouch = performance.now(); return; }   // (a parent watching "Save for offline" isn't idle)
+  if (performance.now() - settingsTouch > settingsIdle) closeSettings();
+}, 1000);
+function openSettings(){ settingsTouch = performance.now(); PLAY.cancelPreview(); countAtOpen=settings.count; renderAccess(); hush(); OFFLINE.render(); OFFLINE.check(); $('#confirmClear').hidden = true; $('#confirmPath').hidden = true; foldPath(false); renderSettings(); pickVoice(); showSound(); shield(true); $('#settings').hidden = false; sizeSettings(); showTab(settingsTab); $('#doneBtn').focus({preventScroll:true}); FX.cheer(); }
 /* is the sound engine running? (the animals, drums and ringtones all come from it; the voice doesn't) */
 function showSound(){
   const n = $('#soundNote'); if (!n) return;
@@ -15241,7 +15250,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { awake: () => ({held:!!wake, asking:!!wakeAsk}), awakeIdle: ms => { wakeIdle = ms; }, motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { settingsIdle: ms => { settingsIdle = ms; }, awake: () => ({held:!!wake, asking:!!wakeAsk}), awakeIdle: ms => { wakeIdle = ms; }, motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

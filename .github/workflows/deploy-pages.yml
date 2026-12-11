@@ -120,6 +120,10 @@ jobs:
         if: matrix.part == 1 && matrix.engine == 'webkit'
         run: node tests/retry-crash.cjs tests/parent-controls.cjs --webkit
 
+      - name: Settings lock again when idle
+        if: matrix.part == 1
+        run: node tests/retry-crash.cjs tests/settings-relock.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Play-time preview
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/break-preview.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
