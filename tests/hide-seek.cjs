@@ -104,10 +104,17 @@ const SHOTS = process.env.SHOTS;
           check((await st()).got === r && (await st()).mode === 'seek', `${tag}: a wrong bush: "Try again!", and no star`);
           const n3 = await log(); await page.waitForTimeout(400); await touch(wrong[1]); await sayWait('Look closely!', n3);
           const g = await st(); check(g.glow[s.hider] && g.glow.filter(Boolean).length === 1, `${tag}: a second wrong one: "Look closely!", and the right bush glows`);
-          await page.waitForFunction(() => getComputedStyle(document.querySelector('#hsPal')).opacity === '1', null, {timeout:3000});
-          await page.waitForTimeout(550);   // (it rises for 0.4 s, stays up, then ducks)
-          const pb = await page.locator('#hsPal').boundingBox(), hb = await bush(s.hider).boundingBox();
-          check(pb.y < hb.y && pb.x + pb.width/2 > hb.x && pb.x + pb.width/2 < hb.x + hb.width, `${tag}: ...and the ${s.a} peeks out over its bush`);
+          // The peek is a 1.4 s animation: up in the first 0.42 s, held there until 0.98 s, then down. Measure it by its own
+          // clock (WebKit 27 can start an animation a while after the animal shows, so a fixed wait could catch it rising)
+          const up = await page.waitForFunction(i => {
+            const pal = document.querySelector('#hsPal'), peek = pal.getAnimations().find(a => a.effect && a.effect.getTiming().duration === 1400);
+            if (getComputedStyle(pal).opacity !== '1' || !peek || peek.currentTime == null || peek.currentTime < 500 || peek.currentTime > 900) return false;
+            const p = pal.getBoundingClientRect(), b = document.querySelectorAll('#hideseek .hs-bush')[i].getBoundingClientRect();
+            return {pal:{x:p.left, y:p.top, width:p.width}, bush:{x:b.left, y:b.top, width:b.width}, at:Math.round(peek.currentTime)};
+          }, s.hider, {timeout:4000, polling:'raf'}).then(h => h.jsonValue()).catch(() => null);
+          const pb = up && up.pal, hb = up && up.bush;
+          check(up && pb.y < hb.y && pb.x + pb.width/2 > hb.x && pb.x + pb.width/2 < hb.x + hb.width, `${tag}: ...and the ${s.a} peeks out over its bush`
+            + (up ? '' : ' (no peek held up within 4 s)'));
           await shot('peek');
         }
         if (r === 2 && viewport.height === 844){
