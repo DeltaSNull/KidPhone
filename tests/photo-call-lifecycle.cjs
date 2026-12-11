@@ -104,32 +104,39 @@ async function checkPhotos(context, origin){
   await page.goto(origin);
   await page.waitForFunction(() => window.lifecycleProbe.PhotoDB.ok() && window.__toyPhone.photos() > 0)
     .catch(error => { throw Error('Photo storage did not start', {cause:error}); });
-  await page.locator('[data-app="camera"]').tap();
-  await page.locator('[data-mode="photo"]').tap();
-  await page.waitForFunction(() => document.querySelector('#camVideo').videoWidth > 0)
-    .catch(async error => { throw Error('The fake camera did not start: ' + JSON.stringify(await page.evaluate(() => window.__toyPhone.cam())), {cause:error}); });
+  // The live-camera captures need the fake camera above. Playwright's WebKit on Linux has no canvas captureStream to
+  // feed one (like parent-controls, the live camera is then checked in Chromium); the album checks run everywhere.
+  const live = await page.evaluate(() => !!HTMLCanvasElement.prototype.captureStream);
+  if (!live) console.log('--  live-camera captures not checked here (no canvas captureStream for a fake camera); Chromium checks them');
+  let afterEncode = 0;
+  if (live){
+    await page.locator('[data-app="camera"]').tap();
+    await page.locator('[data-mode="photo"]').tap();
+    await page.waitForFunction(() => document.querySelector('#camVideo').videoWidth > 0)
+      .catch(async error => { throw Error('The fake camera did not start: ' + JSON.stringify(await page.evaluate(() => window.__toyPhone.cam())), {cause:error}); });
 
-  // Capture a real frame, but pause its encoding across the parent's clear.
-  await page.evaluate(() => {
-    const original = HTMLCanvasElement.prototype.toBlob;
-    window.restorePhotoEncoding = () => { HTMLCanvasElement.prototype.toBlob = original; };
-    HTMLCanvasElement.prototype.toBlob = function(callback, ...args){
-      original.call(this, blob => { window.encodedPhoto = () => callback(blob); }, ...args);
-    };
-  });
-  await page.locator('#shutter').tap();
-  await page.waitForFunction(() => window.encodedPhoto)
-    .catch(error => { throw Error('The real shutter did not encode a frame', {cause:error}); });
-  await page.evaluate(() => window.lifecycleProbe.openSettings());
-  await page.locator('[data-settings-jump="settingsTools"]').tap();   // (Photos is under More)
-  await page.locator('#clearBtn').tap();
-  await page.locator('#yesClear').tap();
-  await page.evaluate(() => {
-    window.encodedPhoto();
-    window.restorePhotoEncoding();
-  });
-  await page.waitForTimeout(300);
-  const afterEncode = await page.evaluate(() => window.__toyPhone.photos());
+    // Capture a real frame, but pause its encoding across the parent's clear.
+    await page.evaluate(() => {
+      const original = HTMLCanvasElement.prototype.toBlob;
+      window.restorePhotoEncoding = () => { HTMLCanvasElement.prototype.toBlob = original; };
+      HTMLCanvasElement.prototype.toBlob = function(callback, ...args){
+        original.call(this, blob => { window.encodedPhoto = () => callback(blob); }, ...args);
+      };
+    });
+    await page.locator('#shutter').tap();
+    await page.waitForFunction(() => window.encodedPhoto)
+      .catch(error => { throw Error('The real shutter did not encode a frame', {cause:error}); });
+    await page.evaluate(() => window.lifecycleProbe.openSettings());
+    await page.locator('[data-settings-jump="settingsTools"]').tap();   // (Photos is under More)
+    await page.locator('#clearBtn').tap();
+    await page.locator('#yesClear').tap();
+    await page.evaluate(() => {
+      window.encodedPhoto();
+      window.restorePhotoEncoding();
+    });
+    await page.waitForTimeout(300);
+    afterEncode = await page.evaluate(() => window.__toyPhone.photos());
+  }
 
   // Hold publication after the database accepts the blob, then clear before the write's caller resumes.
   const afterWrite = await page.evaluate(async () => {
@@ -157,14 +164,16 @@ async function checkPhotos(context, origin){
   });
 
   // A fresh capture after the clear can still fall back to browser storage.
-  await page.locator('#doneBtn').tap();
-  await page.evaluate(() => {
-    window.lifecycleProbe.PhotoDB.put = async () => { throw Error('Test quota failure'); };
-  });
-  await page.locator('#shutter').tap();
-  await page.waitForFunction(() => window.__toyPhone.photoInfo().some(photo => photo.real && !photo.db));
-  await page.reload();
-  await page.waitForFunction(() => window.__toyPhone.photoInfo().some(photo => photo.real && photo.src.startsWith('data:')));
+  if (live){
+    await page.locator('#doneBtn').tap();
+    await page.evaluate(() => {
+      window.lifecycleProbe.PhotoDB.put = async () => { throw Error('Test quota failure'); };
+    });
+    await page.locator('#shutter').tap();
+    await page.waitForFunction(() => window.__toyPhone.photoInfo().some(photo => photo.real && !photo.db));
+    await page.reload();
+    await page.waitForFunction(() => window.__toyPhone.photoInfo().some(photo => photo.real && photo.src.startsWith('data:')));
+  }
 
   const albums = await page.evaluate(async () => {
     const {Photos, PhotoDB, MAX_PHOTOS} = window.lifecycleProbe;
@@ -185,7 +194,9 @@ async function checkPhotos(context, origin){
     afterEncode, afterWrite, count:albums.cap, failedWriteKeptPhotos:albums.after.join() === albums.before.join()
   }, {
     afterEncode:0, afterWrite:0, count:albums.expected, failedWriteKeptPhotos:true
-  }, 'clear beats pending captures, overlapping writes respect the album limit, and a rejected write keeps existing photos');
+  }, (live ? 'clear beats pending captures, ' : 'clear beats a pending write, ') + 'overlapping writes respect the album limit, and a rejected write keeps existing photos');
+  console.log(live ? 'ok  clear beats pending captures, overlapping writes respect the album limit, a rejected write keeps existing photos'
+    : 'ok  clear beats a pending write, overlapping writes respect the album limit, a rejected write keeps existing photos');
   await page.close();
 }
 
