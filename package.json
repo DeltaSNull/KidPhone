@@ -4,6 +4,7 @@
   "description": "A pixel-art pretend phone for toddlers: Phone, Camera, Photos, Music and Games in one index.html.",
   "scripts": {
     "test": "node tests/smoke.cjs",
+    "lint": "node tests/lint-script.cjs",
     "icons": "node tools/make-icons.cjs",
     "artifact": "node tools/make-artifact.cjs",
     "sprites": "node tools/sprite-sheet.cjs",
@@ -79,6 +80,8 @@
   "devDependencies": {
     "@fontsource/pixelify-sans": "5.3.0",
     "@fontsource/press-start-2p": "5.3.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "playwright": "1.56.1"
   }
 }

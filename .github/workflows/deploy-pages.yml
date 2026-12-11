@@ -23,6 +23,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # ESLint on index.html's inline script (duplicate keys, unused variables, undefined names). No browser, about a minute.
+  lint:
+    name: Script lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: ESLint the inline script
+        run: node tests/lint-script.cjs
+
   chromium-smoke:
     name: Chromium smoke (${{ matrix.viewport }})
     runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
@@ -276,7 +294,7 @@ jobs:
   deploy:
     name: Deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [chromium-smoke, pages, webkit-smoke]
+    needs: [lint, chromium-smoke, pages, webkit-smoke]
     runs-on: ubuntu-latest
     permissions:
       contents: read
