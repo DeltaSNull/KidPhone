@@ -6172,15 +6172,19 @@ function hold(fn, keep = false){
   return true;
 }
 function playHeld(){ const now = performance.now(), list = held.filter(([t]) => now - t < 900); held = []; list.forEach(([, fn]) => { try{ fn(); }catch(e){} }); }
-/* every touch: the engine must be running; if the phone paused it and it won't come back, build a new one */
+/* every touch: the engine must be running; if the phone paused it and it won't come back, build a new one.
+   (stuck = when a resume was tried. One tap is a touchend and its click a few ms later, and a new engine takes a moment
+   to start: WebKit 27 still said "suspended" at the click and a second engine was built. Only a later touch counts.) */
+const RETRY_TOUCH = 400;
 function wakeAudio(){
   if (document.visibilityState !== 'visible') return;
   const c = audio(); if (!c) return;
-  if (c.state === 'running'){ playHeld(); return; }
-  if (c.state === 'interrupted' || stuck){
+  if (c.state === 'running'){ stuck = 0; playHeld(); return; }
+  const now = performance.now();
+  if (c.state === 'interrupted' || (stuck && now - stuck >= RETRY_TOUCH)){
     held = held.slice(-6);
     resetAudio(); audio();
-  } else stuck = 1;   // if this resume doesn't take, the next touch builds a new engine
+  } else if (!stuck) stuck = now || 1;   // if this resume doesn't take, a later touch builds a new engine
   const n = ctx; if (!n) return;
   try{ n.resume().then(() => { if (n === ctx && n.state === 'running'){ stuck = 0; playHeld(); } }).catch(() => {}); }catch(e){}
 }
