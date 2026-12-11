@@ -26,7 +26,7 @@ jobs:
   # ESLint on index.html's inline script (duplicate keys, unused variables, undefined names). No browser, about a minute.
   lint:
     name: Script lint
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +43,7 @@ jobs:
 
   chromium-smoke:
     name: Chromium smoke (${{ matrix.viewport }})
-    runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
+    runs-on: ubuntu-latest   # (Playwright has browsers for it; when ubuntu-latest moves on, check Playwright supports the new image)
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -58,6 +58,16 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Name the runner image
+        id: image
+        run: echo "os=${ImageOS:-unknown}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.image.outputs.os }}-chromium-${{ hashFiles('package-lock.json') }}
 
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
@@ -84,7 +94,7 @@ jobs:
   # in a row (a minute in the WebKit smoke job beside it), which ran it out of time.
   pages:
     name: Pages/offline (${{ matrix.engine }} ${{ matrix.part }})
-    runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
+    runs-on: ubuntu-latest   # (Playwright has browsers for it; when ubuntu-latest moves on, check Playwright supports the new image)
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -110,11 +120,15 @@ jobs:
 
       - run: npm ci
 
+      - name: Name the runner image
+        id: image
+        run: echo "os=${ImageOS:-unknown}" >> "$GITHUB_OUTPUT"
+
       - name: Cache the ${{ matrix.engine }} browser
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-24.04-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-${{ runner.os }}-${{ steps.image.outputs.os }}-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
 
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
@@ -269,7 +283,7 @@ jobs:
 
   webkit-smoke:
     name: WebKit iPhone smoke
-    runs-on: ubuntu-24.04   # (ubuntu-latest is 26.04 now, where Playwright 1.56.1 has no browsers; move up together with Playwright)
+    runs-on: ubuntu-latest   # (Playwright has browsers for it; when ubuntu-latest moves on, check Playwright supports the new image)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -280,6 +294,16 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Name the runner image
+        id: image
+        run: echo "os=${ImageOS:-unknown}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the WebKit browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.image.outputs.os }}-webkit-${{ hashFiles('package-lock.json') }}
 
       - name: Give up on a slow package mirror quickly
         # (2026-12-08: the runner's Ubuntu mirror timed out on every package; at apt's default 30 s per try, installing
