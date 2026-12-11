@@ -25,7 +25,8 @@ const server = http.createServer((req, res) => {
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
 // the real pixel fonts (from the npm packages), so an ambiguous fallback can't pass for a clear digit
 const face = (pkg, family, w) => `@font-face{font-family:"${family}";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(path.dirname(require.resolve(`@fontsource/${pkg}/package.json`)), 'files', `${pkg}-latin-${w}-normal.woff2`)).toString('base64')}) format("woff2")}`;
-const FONTS = [face('pixelify-sans', 'Pixelify Sans', 500), face('pixelify-sans', 'Pixelify Sans', 700), face('press-start-2p', 'Digit Reference', 400)].join('\n');
+// the toy bundles its own fonts; the test adds only the reference digits to compare against
+const FONTS = face('press-start-2p', 'Digit Reference', 400);
 const SETTINGS = {incoming:false, camera:'pretend', look:'drag', tilt:'off', play:30};
 
 /* every visible text with a digit on screen: its font must draw the digits like the reference 8-bit face (or be the
@@ -57,8 +58,7 @@ function auditDigits(){
     for (const viewport of [{width:390, height:844}, {width:844, height:390}, {width:320, height:568}]){
       const tag = `${viewport.width}x${viewport.height}`;
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true});
-      await context.route('https://fonts.googleapis.com/**', r => r.fulfill({contentType:'text/css', body:FONTS}));
-      await context.route('https://fonts.gstatic.com/**', r => r.abort());
+      await context.addInitScript(css=>{const add=()=>{const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);};document.head?add():document.addEventListener('DOMContentLoaded',add);},FONTS);
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       // no recorded voice (these checks don't need it): WebKit reports every clip download a reload cuts off as an
       // "access control checks" page error, as in tests/parent-controls.cjs
