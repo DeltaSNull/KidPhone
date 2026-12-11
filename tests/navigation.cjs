@@ -49,7 +49,8 @@ const ACTIVITIES = ['wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cooki
       page.on('pageerror', e => { if (!/assets\/voice\/\w+\.mp3 due to access control checks/.test(e.message)) errors.push(e.message); });
       await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
       const touch = async selector => { const box = await page.locator(selector).first().boundingBox(); await page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2); };
-      const box = sel => page.locator(sel).evaluateAll(els => els.filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => { const r = e.getBoundingClientRect(); return {l:r.left, t:r.top, r:r.right, b:r.bottom, w:r.width, h:r.height}; }));
+      const box = sel => page.locator(sel).evaluateAll(els => els.filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => { const r = e.getBoundingClientRect(); return {l:r.left, t:r.top, r:r.right, b:r.bottom, w:r.width, h:r.height, id:e.id || e.className}; }));
+      const where = r => `${r.id} ${[r.l, r.t, r.r, r.b].map(Math.round).join(',')}`;   // (named in a failure: which element, and its box)
       const hit = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
       await page.touchscreen.tap(viewport.width/2, viewport.height/2); await page.waitForTimeout(300);
 
@@ -60,10 +61,12 @@ const ACTIVITIES = ['wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cooki
         // WebKit can start appIn on the first layout read, after the time-based wait above.
         await page.waitForFunction(id => getComputedStyle(document.getElementById(id)).transform === 'none', g);
         const [back] = await box(`#${g} .game-back`), plays = await box(`#${g} ${PLAY[g].split(', ').join(`, #${g} `)}`.replace(`#${g} #${g}`, `#${g}`));
-        const others = (await page.locator(`#${g} :is(${CONTROLS})`).evaluateAll(els => els.filter(e => !e.classList.contains('game-back') && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => { const r = e.getBoundingClientRect(); return {l:r.left, t:r.top, r:r.right, b:r.bottom}; })));
+        const others = (await page.locator(`#${g} :is(${CONTROLS})`).evaluateAll(els => els.filter(e => !e.classList.contains('game-back') && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').map(e => { const r = e.getBoundingClientRect(); return {l:r.left, t:r.top, r:r.right, b:r.bottom, id:e.id || e.className}; })));
         check(back && back.w >= 56 && back.h >= 56 && back.l >= 0 && back.t >= 0 && back.r <= viewport.width && back.b <= viewport.height && await page.locator(`#${g} .game-back`).getAttribute('aria-label') === 'Games',
           `${tag} ${g}: a Games button, ${back && Math.round(back.w)}px, on screen`);
-        check(plays.length > 0 && !plays.some(p => hit(back, p)) && !others.some(o => hit(back, o)), `${tag} ${g}: it isn't on anything the children play with, or on another control`);
+        const covered = [...plays, ...others].filter(o => hit(back, o));
+        check(plays.length > 0 && !covered.length, `${tag} ${g}: it isn't on anything the children play with, or on another control`
+          + (plays.length && !covered.length ? '' : ` (Games ${back && where(back)}; ${plays.length ? 'on ' + covered.map(where).join('; ') : 'nothing to play with on screen'})`));
         await touch(`#${g} .game-back`); await page.waitForTimeout(400);
         check(await page.locator('#games').isVisible(), `${tag} ${g}: it goes back to the Games menu`);
       }
