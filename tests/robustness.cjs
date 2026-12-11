@@ -3,6 +3,7 @@
      and on the break screen; asked for again on the next tap (not on the break screen).
    - Unlocked Settings close by themselves after a minute with nothing touched inside.
    - The phone's motion is listened to only while the pretend camera is on screen (not after going home).
+   - A sound recording that failed to download once is fetched again when that sound is next wanted.
    - Nothing from other sites: with every other site blocked the words still use Pixelify Sans (it's bundled), and no
      request leaves the toy's own site.
    - Saved data of the wrong shape (photos that aren't a list, half-written settings, odd saved games) never stops the
@@ -136,6 +137,25 @@ const BASE = {incoming:false, camera:'pretend', look:'drag', tilt:'off'};
       await page.evaluate(() => window.__toyPhone.go('home')); await page.waitForTimeout(400);
       const after = await orient();
       check(atHome === 0 && inCamera === 1 && after === 0, `8: Move the phone listens only while the pretend camera is up (home ${atHome}, camera ${inCamera}, home again ${after})`);
+      await context.close();
+    }
+
+    /* ---------- 9. a sound that didn't download once is asked for again ---------- */
+    {
+      const context = await browser.newContext({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
+      await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
+      let woofs = 0;
+      await context.route('**/assets/sounds/woof.mp3', r => (++woofs === 1 ? r.fulfill({status:503, body:''}) : r.continue()));
+      await context.addInitScript(s => localStorage.setItem('toyphone.settings', s), JSON.stringify(BASE));
+      const page = await context.newPage();
+      page.on('pageerror', e => errors.push(e.message));
+      await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
+      await page.waitForFunction(() => window.__toyPhone.sounds().includes('moo'), null, {timeout:10000});
+      const first = await page.evaluate(() => window.__toyPhone.sounds().includes('woof'));
+      await page.touchscreen.tap(195, 300); await page.waitForTimeout(4300);
+      await page.evaluate(() => window.__toyPhone.playFx('woof'));   // (the synthesized woof this time; the recording is fetched again)
+      await page.waitForFunction(() => window.__toyPhone.sounds().includes('woof'), null, {timeout:10000});
+      check(!first && woofs === 2, `9: a recording that failed to download once comes in when it's next wanted (${woofs} requests)`);
       await context.close();
     }
 

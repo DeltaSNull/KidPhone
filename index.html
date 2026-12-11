@@ -6528,6 +6528,10 @@ const FX = {
    ("lion": that animal's sound), and the recording plays everywhere that sound is used: calls, Wild Tap, the camera,
    the games. A sound with no recording keeps its synthesized version. */
 const SOUND_FILES = {}, soundBufs = {}, REC = {}, REC_THEN = {};   // REC_THEN: a synthesized sound to play right after a recording
+const SOUND_FX = {}, soundTried = {};
+function loadSound(id){ soundTried[id] = performance.now(); return loadClip(SOUND_FILES[id]).then(buf => { if (!buf) return; soundBufs[id] = buf; if (SOUND_FX[id]) REC[SOUND_FX[id]] = buf; }); }
+/* a recording that didn't arrive is asked for again when its sound is next wanted (the synthesized one plays this time) */
+const retrySound = id => { if (SOUND_FILES[id] && !soundBufs[id] && performance.now() - (soundTried[id] || 0) > 4000) loadSound(id); };
 const FX_SYNTH = {...FX};
 function playRec(buf, at = 0){
   busy(at + buf.duration);
@@ -6551,6 +6555,7 @@ const softClip = () => softCurve || (softCurve = Float32Array.from({length: 2049
 let fxDepth = 0;
 Object.keys(FX_SYNTH).forEach(k => { FX[k] = (at = 0) => {
   if (REC[k]){ const end = playRec(REC[k], at), then = REC_THEN[k]; return then && FX[then] && then !== k ? FX[then](end + .02) || end : end; }
+  retrySound(k);
   const db = fxDepth ? 0 : FX_TRIM[k] || 0, c = db && audio();
   if (!c) return FX_SYNTH[k](at);
   const g = c.createGain(), ws = c.createWaveShaper(); g.gain.value = 10 ** (db / 20) / 2; ws.curve = softClip(); ws.oversample = '2x';
@@ -6571,13 +6576,14 @@ async function loadSounds(){
       if (v.then) REC_THEN[FX_SYNTH[id] ? id : (ANIMALS.find(a => a.id === id) || {}).fx] = v.then;
       const url = /^(data:|blob:|https?:|\/)/.test(f) ? f : 'assets/sounds/' + f;
       const fx = FX_SYNTH[id] ? id : (ANIMALS.find(a => a.id === id) || {}).fx;
-      SOUND_FILES[id] = url; loadClip(url).then(buf => { if (!buf) return; soundBufs[id] = buf; if (fx) REC[fx] = buf; });
+      SOUND_FILES[id] = url; SOUND_FX[id] = fx; loadSound(id);
     });
   }catch(e){}
 }
 function animalSound(a, at=0){
   const buf = a.id && !FX_SYNTH[a.id] && soundBufs[a.id];   // a recording of this very animal ("lion": ...)
   if (buf) return playRec(buf, at);
+  if (a.id && !FX_SYNTH[a.id]) retrySound(a.id);
   return (a.fx && FX[a.fx]) ? (FX[a.fx](at) || at + .8) : at;   // its sound: a recording of it if there is one (and what follows it)
 }
 
@@ -6680,11 +6686,14 @@ function lineMs(text, who){
   const c = lineClips(text, who);
   return c ? c.list.reduce((t, x) => t + x[1], 0) + (c.list.length - 1)*VOICE_GAP*1000 : talkMs(normLine(text));
 }
+/* decode a sound file: the callbacks work in every Safari, and the promise newer ones also return is quieted (a bad file
+   would otherwise be an unhandled rejection besides the error callback) */
+const decode = buf => new Promise((res, rej) => { const c = audio(); if (!c) return rej(new Error('no audio')); const p = c.decodeAudioData(buf, res, rej); if (p && p.catch) p.catch(() => {}); });
 function voiceBuf(file){
   const b = VB.bufs.get(file);
   if (b){ VB.bufs.delete(file); VB.bufs.set(file, b); return Promise.resolve(b); }   // most recently used stays
   if (!VB.loading.has(file)) VB.loading.set(file, fetch('assets/voice/' + file).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
-    .then(buf => new Promise((res, rej) => { const c = audio(); if (!c) return rej(); c.decodeAudioData(buf, res, rej); }))
+    .then(decode)
     .then(buf => { VB.loading.delete(file); VB.bufs.set(file, buf); if (VB.bufs.size > 40) VB.bufs.delete(VB.bufs.keys().next().value); return buf; },
           e => { VB.loading.delete(file); throw e; }));
   return VB.loading.get(file);
@@ -7269,9 +7278,10 @@ const clipCache = new Map();
 function loadClip(url){
   if (!url) return Promise.resolve(null);
   if (!clipCache.has(url)){
+    // (a failure isn't kept: the next ask tries again, so one dropped download doesn't silence a sound for the visit)
     clipCache.set(url, fetch(url).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
-      .then(buf => new Promise((res, rej) => { const c = audio(); if (!c) return rej(); c.decodeAudioData(buf, res, rej); }))
-      .catch(() => null));
+      .then(decode)
+      .catch(() => { clipCache.delete(url); return null; }));
   }
   return clipCache.get(url);
 }
@@ -15281,7 +15291,7 @@ window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET
   schoolPics: names => names.map(n => schoolPic(n) || ART[n] || ''),   // (pictures by name, for checking them by eye)
   numbers: () => ({zoo:NumZoo.state(), snack:NumSnack.state()}),
   delivery: () => Delivery.state(), dinos: () => DinoPicnic.state(),
-  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv, awake: () => ({on:!!wake, asking:wakeAsking}), motion: () => ({perm:AR.perm, listening:AR.listening, ok:AR.ok, looking:camLooking(), mode:cam.mode}), awakeIdle: ms => { WAKE_IDLE = ms; }, settingsIdle: ms => { const was = SETTINGS_IDLE; if (ms) SETTINGS_IDLE = ms; return was; },
+  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv, awake: () => ({on:!!wake, asking:wakeAsking}), sounds: () => Object.keys(soundBufs), playFx: k => FX[k] && FX[k](), motion: () => ({perm:AR.perm, listening:AR.listening, ok:AR.ok, looking:camLooking(), mode:cam.mode}), awakeIdle: ms => { WAKE_IDLE = ms; }, settingsIdle: ms => { const was = SETTINGS_IDLE; if (ms) SETTINGS_IDLE = ms; return was; },
   path: () => LetterPath.state(), pathPts: () => LetterPath.strokePts(), pathProgress: () => LetterPath.progress(),
   glyphSheet: () => { const k = 3, cw = 34, ch = 46, c = document.createElement('canvas'); c.width = 26*cw*k; c.height = 2*ch*k; const g = c.getContext('2d'); g.fillStyle = '#FFFDF6'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = false;
     LETTERS.forEach((L, i) => { g.drawImage(glyphCanvas(L), i*cw*k, 0, cw*k, ch*k); g.drawImage(glyphCanvas(L.toLowerCase()), i*cw*k, ch*k, cw*k, ch*k); });
