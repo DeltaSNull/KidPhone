@@ -8601,7 +8601,7 @@ const SCHOOL_PIX = {
     P.ell(16, 16, 10, 10, 'y'); P.shade('y', 'Y', 'l', 2); P.rect(12, 13, 2, 3, 'k').rect(19, 13, 2, 3, 'k').rect(10, 17, 2, 1, 'p').rect(21, 17, 2, 1, 'p');
     P.set(13, 19, 'k').rect(14, 20, 5, 1, 'k').set(19, 19, 'k'); P.outline('o'); },
     {y:'#FFC83D', Y:'#E8981E', l:'#FFE58A', r:'#FF9F43', k:'#5A3A1E', p:'#FF7F6A', o:'#8A4A12'}],
-  fox:[P => { P.poly([[4,3],[14,9],[7,16]], 'f').poly([[28,3],[18,9],[25,16]], 'f'); P.poly([[6,6],[11,9.5],[8,13]], 'e').poly([[26,6],[21,9.5],[24,13]], 'e');
+  foxFace:[P => { P.poly([[4,3],[14,9],[7,16]], 'f').poly([[28,3],[18,9],[25,16]], 'f'); P.poly([[6,6],[11,9.5],[8,13]], 'e').poly([[26,6],[21,9.5],[24,13]], 'e');
     P.ell(16, 17, 11.5, 9, 'f'); P.shade('f', 'F', 'l', 2); P.ell(10.5, 21, 6.5, 4.5, 'w').ell(21.5, 21, 6.5, 4.5, 'w').poly([[10,23],[16,30],[22,23]], 'w');
     P.rect(10, 15, 2, 3, 'k').rect(21, 15, 2, 3, 'k').ell(16, 23.5, 2.2, 1.6, 'k').set(15, 23, 'g'); P.outline('o'); },
     {f:'#FF8A2E', F:'#D2601A', l:'#FFB066', e:'#5A2A14', w:'#FFFDF6', k:'#2B1A12', g:'#8A7A70', o:'#4A200C'}],
@@ -8992,7 +8992,7 @@ const ABC = [
   ['F','frog','frog','ribbit'], ['G','gorilla','gorilla','thump'], ['H','hippo','hippo','hippo'], ['I','iguana','lizard','flick'], ['J','jellyfish','jellyfish','splash'],
   ['K','kangaroo','kangaroo','boing'], ['L','lion','lion','roar'], ['M','monkey','monkey','ooh'], ['N','note','note','note'], ['O','octopus','octopus','splash'],
   ['P','penguin','penguin','bray'], ['Q','queen','queen','cheer'], ['R','rhino','rhino','snort'], ['S','star','star','cheer'], ['T','tiger','tiger','growl'],
-  ['U','umbrella','umbrella','pop'], ['V','volcano','volcano','boom'], ['W','whale','whale','splash'], ['X','fox','fox',''], ['Y','yo-yo','yoyo','boing'], ['Z','zebra','zebra','neigh']
+  ['U','umbrella','umbrella','pop'], ['V','volcano','volcano','boom'], ['W','whale','whale','splash'], ['X','fox','foxFace',''], ['Y','yo-yo','yoyo','boing'], ['Z','zebra','zebra','neigh']
 ].map(([L, w, pic, fx]) => ({L, w, pic, fx}));
 const abcOf = L => ABC[LETTERS.indexOf(L.toUpperCase())];
 function abcSound(e, at = 0){
