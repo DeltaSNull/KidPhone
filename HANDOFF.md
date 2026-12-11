@@ -158,7 +158,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   on real time, not the test clock), so it now waits for `appIn` to finish. WebKit 27 starts a new AudioContext a
   moment after it's built, so a tap's click (a few ms after its touchend) read the engine just built as stuck and built
   a second; `wakeAudio` now counts an engine as stuck only at a touch 400 ms or more after its resume was tried.
-  audio-return prints the engine's timeline when that check fails. Chromium 159 can be fetched from Chrome for Testing
+  audio-return prints the engine's timeline when that check fails. WebKit 27 also starts a screen's own entrance (Animal
+  Doctor's patient sliding in from the left) only after appIn, so navigation now waits for a screen's finite
+  animations before checking that the Games button is clear, and names what it covers if it isn't. Chromium 159 can be fetched from Chrome for Testing
   (storage.googleapis.com) and run with `executablePath`; WebKit only in CI.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
   each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
@@ -193,7 +195,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   each step. train-tracks waits for each tap to turn its piece (a slow runner dropped taps inside the mash guard).
   Local runs in Chromium; WebKit only in CI. Item 16's upgrade then came in [PR #52](https://github.com/DeltaSNull/KidPhone/pull/52):
   Playwright 1.65.1 on ubuntu-26.04, motion-games waits for the opening zoom, and one sound engine per tap back from
-  the background (WebKit 27.2 built two; reproduced in Chromium with an engine that reads "suspended" for 30 ms).
+  the background (WebKit 27.2 built two; reproduced in Chromium with an engine that reads "suspended" for 30 ms), and
+  navigation waits for Animal Doctor's patient to finish sliding in before measuring (WebKit 27.2 caught it mid-slide).
 
 - 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
   34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (four runs), and a
