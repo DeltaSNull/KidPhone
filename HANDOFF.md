@@ -131,8 +131,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   browser has been closed", "Browser has been closed", "browser has disconnected") and no check failed before it (no
   AssertionError, "FAIL" line or "check(s) failed"), the whole file runs once more. A failed check, any other error or
   a second crash still fails the step. Add new suites to the workflow the same way.
-- The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
-  1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright.
+- The jobs run on `ubuntu-26.04` with Playwright 1.65.1 (2026-12-11; before that `ubuntu-24.04` and 1.56.1, which has no
+  browsers for 26.04: when `ubuntu-latest` became 26.04 on 2026-11-21 every job failed in setup). The runner is named,
+  not `ubuntu-latest`, so a new image can't break CI unannounced: move the runner and Playwright up together. Every
+  browser job caches `~/.cache/ms-playwright` by OS, engine and package-lock.json.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
   each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
   in the WebKit smoke job beside it) and ran the single 50-to-75-minute job out of time. A new suite goes in the lighter half.
