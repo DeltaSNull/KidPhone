@@ -62,6 +62,8 @@
     "test:break-preview:webkit": "node tests/break-preview.cjs --webkit",
     "test:wake-lock": "node tests/wake-lock.cjs",
     "test:wake-lock:webkit": "node tests/wake-lock.cjs --webkit",
+    "test:bad-saved-data": "node tests/bad-saved-data.cjs",
+    "test:bad-saved-data:webkit": "node tests/bad-saved-data.cjs --webkit",
     "test:legibility": "node tests/text-legibility.cjs",
     "test:accessibility": "node tests/accessibility.cjs"
   },

@@ -7786,7 +7786,7 @@ tap($('#lastShot'), () => { FX.pop(); if (!Photos.list.length) return say('Take 
 const MAX_PHOTOS = 60;
 const mem = new Map();   // fallback when the phone refuses storage
 const Photos = {
-  list: (store.get('photos', []) || []).filter(p => p && p.id),
+  list: (a => Array.isArray(a) ? a : [])(store.get('photos', [])).filter(p => p && p.id),   // (saved data that isn't a list must not stop the toy loading)
   generation:0,
   src(id){ if (mem.has(id)) return mem.get(id); const u = PhotoDB.url(id); if (u) return u; try{ return localStorage.getItem('toyphone.photo.' + id); }catch(e){ return null; } },
   saveIndex(list = this.list){ return store.set('photos', list.filter(p => !mem.has(p.id))); },
@@ -15063,13 +15063,10 @@ const SchoolAdventures = (() => {
 })();
 
 /* ---------- Start after dynamic School sections exist ---------- */
-buildContacts();
-loadFamily();
-loadSounds();
-loadVoiceBank();
-applyAccess();
-readyCheck();
-seedPhotos();
+/* each start-up step on its own, so one that fails (odd saved data, a missing file) doesn't stop the others */
+[buildContacts, loadFamily, loadSounds, loadVoiceBank, applyAccess, readyCheck, seedPhotos].forEach(step => {
+  try{ step(); }catch(e){ if (typeof reportError === 'function') reportError(e); else setTimeout(() => { throw e; }); }   // (still reported, never silent)
+});
 window.claude?.hot?.snapshot?.(() => ({ app: current, scene: cam.scene }));
 const start = (data) => { if (data && data.scene && SCENES[data.scene]) cam.scene = data.scene; go(data?.app || accessHome()); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
