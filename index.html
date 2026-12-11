@@ -14623,7 +14623,14 @@ function renderSettings(){
 }
 function sizeSettings(){ $('#settings .sheet').style.scrollPaddingTop=($('#settings .shead').offsetHeight+8)+'px'; }
 let countAtOpen=settings.count;
-function openSettings(){ PLAY.cancelPreview(); countAtOpen=settings.count; renderAccess(); hush(); OFFLINE.render(); OFFLINE.check(); $('#confirmClear').hidden = true; $('#confirmPath').hidden = true; foldPath(false); renderSettings(); pickVoice(); showSound(); shield(true); $('#settings').hidden = false; sizeSettings(); showTab(settingsTab); $('#doneBtn').focus({preventScroll:true}); FX.cheer(); }
+/* unlocked Settings lock again after a minute with no touch inside (a grown-up who walked away; the child finds the toy) */
+let settingsIdle = 0, SETTINGS_IDLE = 60000;
+function settingsAwake(){
+  clearTimeout(settingsIdle);
+  if (!$('#settings').hidden) settingsIdle = setTimeout(() => { if ($('#settings').hidden) return; if (OFFLINE.state().busy) settingsAwake(); else closeSettings(); }, SETTINGS_IDLE);   // (not in the middle of saving for offline: the grown-up is watching it)
+}
+['pointerdown', 'keydown', 'scroll'].forEach(t => $('#settings').addEventListener(t, settingsAwake, {capture:true, passive:true}));
+function openSettings(){ PLAY.cancelPreview(); countAtOpen=settings.count; renderAccess(); hush(); OFFLINE.render(); OFFLINE.check(); $('#confirmClear').hidden = true; $('#confirmPath').hidden = true; foldPath(false); renderSettings(); pickVoice(); showSound(); shield(true); $('#settings').hidden = false; sizeSettings(); showTab(settingsTab); $('#doneBtn').focus({preventScroll:true}); FX.cheer(); settingsAwake(); }
 /* is the sound engine running? (the animals, drums and ringtones all come from it; the voice doesn't) */
 function showSound(){
   const n = $('#soundNote'); if (!n) return;
@@ -14633,7 +14640,7 @@ function showSound(){
       : ' It follows the ring/silent switch: if it\'s quiet, flip the switch to ring.')
     + (rebuilds ? ` (Restarted ${rebuilds} time${rebuilds > 1 ? 's' : ''}.)` : '');
 }
-function closeSettings(){ const refreshCount=!$('#settings').hidden && countAtOpen!==settings.count && ['numsnack','dinopicnic'].includes(current); const opened=!$('#settings').hidden||!$('#parentGate').hidden;cancelGate(); $('#settings').hidden = true; shield(false); if(refreshCount)go(current); if (current === 'letterpath') LetterPath.refresh(); if(opened && document.visibilityState==='visible'){clock.focus({preventScroll:true}); if(!refreshCount)resumeHooks.forEach(f => f());} }
+function closeSettings(){ clearTimeout(settingsIdle); const refreshCount=!$('#settings').hidden && countAtOpen!==settings.count && ['numsnack','dinopicnic'].includes(current); const opened=!$('#settings').hidden||!$('#parentGate').hidden;cancelGate(); $('#settings').hidden = true; shield(false); if(refreshCount)go(current); if (current === 'letterpath') LetterPath.refresh(); if(opened && document.visibilityState==='visible'){clock.focus({preventScroll:true}); if(!refreshCount)resumeHooks.forEach(f => f());} }
 /* Settings in tabs: one section at a time (Access, Sound, Camera, Games, More); it opens on the last one used this visit */
 let settingsTab = 'settingsAccess';
 function showTab(id, focus){
@@ -15268,7 +15275,7 @@ window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET
   schoolPics: names => names.map(n => schoolPic(n) || ART[n] || ''),   // (pictures by name, for checking them by eye)
   numbers: () => ({zoo:NumZoo.state(), snack:NumSnack.state()}),
   delivery: () => Delivery.state(), dinos: () => DinoPicnic.state(),
-  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv, awake: () => ({on:!!wake, asking:wakeAsking}), awakeIdle: ms => { WAKE_IDLE = ms; },
+  session: () => PLAY.state(), playTime: ms => PLAY.add(ms), fxLevel: () => fxLv, awake: () => ({on:!!wake, asking:wakeAsking}), awakeIdle: ms => { WAKE_IDLE = ms; }, settingsIdle: ms => { const was = SETTINGS_IDLE; if (ms) SETTINGS_IDLE = ms; return was; },
   path: () => LetterPath.state(), pathPts: () => LetterPath.strokePts(), pathProgress: () => LetterPath.progress(),
   glyphSheet: () => { const k = 3, cw = 34, ch = 46, c = document.createElement('canvas'); c.width = 26*cw*k; c.height = 2*ch*k; const g = c.getContext('2d'); g.fillStyle = '#FFFDF6'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingEnabled = false;
     LETTERS.forEach((L, i) => { g.drawImage(glyphCanvas(L), i*cw*k, 0, cw*k, ch*k); g.drawImage(glyphCanvas(L.toLowerCase()), i*cw*k, ch*k, cw*k, ch*k); });

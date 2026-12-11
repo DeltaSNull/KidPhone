@@ -1,6 +1,7 @@
 /* Robustness (the Dec 11 review): things a grown-up never sees until they bite, each with real taps where it matters.
    - The screen may sleep: one wake-lock request however fast the taps come; let go after a while with nothing touched
      and on the break screen; asked for again on the next tap (not on the break screen).
+   - Unlocked Settings close by themselves after a minute with nothing touched inside.
    - Nothing from other sites: with every other site blocked the words still use Pixelify Sans (it's bundled), and no
      request leaves the toy's own site.
    - Saved data of the wrong shape (photos that aren't a list, half-written settings, odd saved games) never stops the
@@ -98,6 +99,22 @@ const BASE = {incoming:false, camera:'pretend', look:'drag', tilt:'off'};
       await page.locator('#doneBtn').click(); await page.waitForTimeout(300);
       for (const app of ['abcsnack', 'letterpath', 'photos', 'dinobuddies', 'paintpals']){ await page.evaluate(a => window.__toyPhone.go(a), app); await page.waitForTimeout(700); }
       check(!errors.length, `2: ABC Snack, Letter Path, Photos, Dino Buddies and Paint Pals open with that saved data (${errors.length} errors)`);
+      await context.close();
+    }
+
+    /* ---------- 6. Settings lock again when left open ---------- */
+    {
+      const {context, page} = await open();
+      const real = await page.evaluate(() => window.__toyPhone.settingsIdle());
+      check(real === 60000, `6: unlocked Settings close after a minute with nothing touched inside (${real/1000} s)`);
+      await page.evaluate(() => window.__toyPhone.settingsIdle(2500));   // (the same, shortened for the test)
+      await page.locator('#clock').dispatchEvent('pointerdown', {pointerId:1}); await page.waitForTimeout(2900);
+      await page.waitForFunction(() => !document.getElementById('settings').hidden, null, {timeout:10000});
+      await page.locator('#clock').dispatchEvent('pointerup', {pointerId:1});
+      await page.waitForTimeout(1500); await tapOn(page, '[data-settings-jump="settingsSound"]'); await page.waitForTimeout(1500);
+      check(await page.locator('#settings').isVisible(), '6: a touch inside keeps them open');
+      await page.waitForFunction(() => document.getElementById('settings').hidden, null, {timeout:4000});
+      check(await page.locator('#settings').isHidden() && await page.locator('#parentGate').isHidden(), '6: and with nothing touched they close by themselves');
       await context.close();
     }
 
