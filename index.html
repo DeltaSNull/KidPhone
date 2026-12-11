@@ -6089,7 +6089,7 @@ let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? 
   apps:Object.fromEntries(ACCESS_APPS.map(k => [k, savedAccess.apps?.[k] !== false])),
   pin:savedAccess.pin?.salt && savedAccess.pin?.hash ? savedAccess.pin : null,
   pinEnabled:savedAccess.pinEnabled === undefined ? !!(savedAccess.pin?.salt && savedAccess.pin?.hash) : !!savedAccess.pinEnabled,
-  attempts:Math.max(0, Number(savedAccess.attempts) || 0), until:Math.max(0, Number(savedAccess.until) || 0)};
+  attempts:Math.max(0, Number(savedAccess.attempts) || 0), until:Math.min(Math.max(0, Number(savedAccess.until) || 0), Date.now() + 600000)};   // (a stored wait is never longer than the longest cooldown)
 if (!ACCESS_APPS.some(k => access.apps[k])) access.apps.school = true;
 if (!access.pin) access.pinEnabled = false;
 const appAllowed = name => name === 'home' || (ACCESS_APPS.includes(ACCESS_GROUP[name] || name) &&
@@ -14257,8 +14257,15 @@ function paintPin(){ $('#pinDots').textContent = '*'.repeat(gateDigits.length) +
    button, like a phone's own, still closes it */
 function shield(on){ [...$('#screen').children].forEach(el => { if (el.id !== 'settings' && el.id !== 'parentGate') el.inert = on; }); }
 function cancelGate(){ gateEpoch++; gateBusy = false; gateDigits = gateFirst = ''; gateAfter = null; $('#parentGate').hidden = true; }
+/* Wrong PINs: the gate closes after 3 in a row (the 3-second hold is needed again), and every 5th wrong PIN since the last
+   right one makes a parent wait longer: 30 seconds, then 2 minutes, then 10 minutes. */
+let gateMisses = 0;
+const PIN_WAITS = [30000, 120000, 600000];
+const waitText = ms => { const s = Math.ceil(ms/1000); return s > 90 ? `Please wait <b class="n">${Math.ceil(s/60)}</b> minutes before trying again.` : `Please wait <b class="n">${s}</b> seconds before trying again.`; };
+/* a PIN a child could guess: one digit four times (1111) or a straight run (1234, 4321, 7890) */
+const weakPin = p => new Set(p).size === 1 || [1, -1].some(step => [...p].every((d, i) => i === 0 || (+d - +p[i-1] + 10) % 10 === (step + 10) % 10));
 function openGate(mode, after){
-  cancelGate(); gateMode = mode; gateAfter = after || null;
+  cancelGate(); gateMode = mode; gateAfter = after || null; gateMisses = 0;
   $('#settings').hidden = true; hush(); shield(true); $('#parentGate').hidden = false;
   $('#pinTitle').textContent = mode === 'unlock' ? 'Parent PIN' : 'Set parent PIN';
   $('#pinMessage').textContent = mode === 'unlock' ? 'Enter your four-digit PIN.' : 'Choose a four-digit PIN. You will enter it twice.';
@@ -14267,9 +14274,10 @@ function openGate(mode, after){
 function requestSettings(){ if (access.pinEnabled && access.pin) openGate('unlock'); else openSettings(); }
 async function enterPinDigit(d){
   if ($('#parentGate').hidden || gateBusy) return;
-  if (Date.now() < access.until){ $('#pinMessage').innerHTML = `Please wait <b class="n">${Math.ceil((access.until - Date.now())/1000)}</b> seconds before trying again.`; return; }
+  if (Date.now() < access.until){ $('#pinMessage').innerHTML = waitText(access.until - Date.now()); return; }
   gateDigits += d; paintPin(); if (gateDigits.length < 4) return;
   if (gateMode === 'create'){
+    if (weakPin(gateDigits)){ gateDigits = ''; paintPin(); $('#pinMessage').textContent = 'That PIN is easy to guess. Choose one without a repeated digit or a run like 1234.'; return; }
     gateFirst = gateDigits; gateDigits = ''; gateMode = 'confirm'; paintPin();
     $('#pinMessage').textContent = 'Enter the same PIN again to confirm.'; return;
   }
@@ -14278,10 +14286,13 @@ async function enterPinDigit(d){
     if (gateMode === 'unlock'){
       const hash = await pinHash(digits, access.pin.salt); if (epoch !== gateEpoch) return;
       if (hash !== access.pin.hash){
-        const attempts = access.attempts + 1, until = attempts >= 5 ? Date.now() + 30000 : 0;
-        // Keep the current session's cooldown even if browser storage is full.
-        const next = {...access, attempts:until ? 0 : attempts, until}; store.set('access', next); access = next;
-        $('#pinMessage').innerHTML = until ? 'Please wait <b class="n">30</b> seconds before trying again.' : 'That PIN did not match. Try again.'; return;
+        const attempts = access.attempts + 1, wait = attempts % 5 === 0 ? PIN_WAITS[Math.min(attempts/5, PIN_WAITS.length) - 1] : 0, until = wait ? Date.now() + wait : 0;
+        // Keep the current session's cooldown even if browser storage is full. (attempts is the running total since the last right PIN)
+        const next = {...access, attempts, until}; store.set('access', next); access = next;
+        gateMisses++;
+        if (until){ $('#pinMessage').innerHTML = waitText(wait); return; }
+        if (gateMisses >= 3){ closeSettings(); return; }   // (three wrong in a row: hold the clock again to retry)
+        $('#pinMessage').textContent = 'That PIN did not match. Try again.'; return;
       }
       const next = {...access, attempts:0, until:0}; store.set('access', next); access = next;
       cancelGate(); openSettings();

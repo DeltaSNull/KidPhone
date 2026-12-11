@@ -87,6 +87,10 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     check(await visible('#settings') && await page.locator('#parentPinToggle').getAttribute('aria-checked') === 'false', 'canceling PIN setup returns to settings with PIN off');
     await tap('#parentPinToggle'); await waitVisible('#parentGate');
     check(await page.locator('[data-pin="5"]').evaluate(el => /Press Start 2P/.test(getComputedStyle(el).fontFamily)) && await page.locator('[data-pin="Clear"]').evaluate(el => !/Press Start 2P/.test(getComputedStyle(el).fontFamily)), 'PIN digits use the 8-bit number font (5 never reads as S); Back and Clear stay in words');
+    await pin('1111');
+    check(/easy to guess/.test(await page.locator('#pinMessage').textContent()), 'creating the PIN 1111 is refused');
+    await pin('1234');
+    check(/easy to guess/.test(await page.locator('#pinMessage').textContent()) && await visible('#parentGate'), 'creating the PIN 1234 is refused too');
     await pin('2580'); await pin('2581');
     check(/did not match/.test(await page.locator('#pinMessage').textContent()), 'mismatched confirmation does not set PIN');
     check(await page.evaluate(() => !JSON.parse(localStorage.getItem('toyphone.access') || '{}').pin), 'mismatch leaves stored PIN unset');
@@ -172,10 +176,21 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     await tap('#homeBtn');
     await reload(); await page.waitForFunction(() => window.__toyPhone);
     await hold();
-    for (let i=0; i<5; i++) await pin('1111');
+    for (let i=0; i<3; i++) await pin('1111');
+    check(!(await visible('#parentGate')) && !(await visible('#settings')), 'three wrong PINs in a row close the gate, so the 3-second hold is needed again');
+    await hold(); await waitVisible('#parentGate');
+    for (let i=0; i<2; i++) await pin('1111');
     check(/wait 30/.test(await page.locator('#pinMessage').textContent()), 'five bad PINs trigger cooldown');
     await reload(); await page.waitForFunction(() => window.__toyPhone); await hold(); await pin('3690');
     check(!(await visible('#settings')) && /wait/.test(await page.locator('#pinMessage').textContent()), 'PIN cooldown survives reload');
+    // the 10th wrong PIN since the last right one waits longer than the 5th (the running total is stored)
+    await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('toyphone.access')); p.attempts = 9; p.until = 0; localStorage.setItem('toyphone.access', JSON.stringify(p)); });
+    await reload(); await page.waitForFunction(() => window.__toyPhone); await hold(); await waitVisible('#parentGate'); await pin('1111');
+    check(/wait 2 minutes/.test(await page.locator('#pinMessage').textContent()), `ten bad PINs wait longer than five ("${await page.locator('#pinMessage').textContent()}")`);
+    // a stored wait far in the future is clamped to the longest cooldown
+    await page.evaluate(() => { const p = JSON.parse(localStorage.getItem('toyphone.access')); p.until = Date.now() + 1e9; localStorage.setItem('toyphone.access', JSON.stringify(p)); });
+    await reload(); await page.waitForFunction(() => window.__toyPhone); await hold(); await waitVisible('#parentGate'); await pin('3');
+    check(/wait (9|10) minutes/.test(await page.locator('#pinMessage').textContent()), `a stored wait of now + 1e9 ms is clamped to 10 minutes ("${await page.locator('#pinMessage').textContent()}")`);
     // The service worker is intentionally HTTPS-only; exercise actual cached offline launch on the secure localhost origin.
     await page.evaluate(async () => { await navigator.serviceWorker.register('/KidPhone/sw.js', {scope:'/KidPhone/'}); await navigator.serviceWorker.ready; });
     await reload(); await page.waitForFunction(() => navigator.serviceWorker.controller && window.__toyPhone);
