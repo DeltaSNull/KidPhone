@@ -1,11 +1,12 @@
 /* Late family voice and real-camera saves must still belong to the action that started them. When the phone's storage
    is full, a pretend-camera picture makes room by letting the oldest go; if it still can't be kept, the narrator says
-   a plain "Click!" instead of "You got a picture of...". */
+   a plain "Click!" instead of "You got a picture of...". Run in Chromium, or with --webkit. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const WEBKIT = process.argv.includes('--webkit');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(
@@ -86,6 +87,7 @@ async function checkPhotos(context, origin){
       const frame = document.createElement('canvas');
       frame.width = 320;
       frame.height = 240;
+      if (!frame.captureStream) throw new DOMException('no canvas captureStream in this browser for the fake camera', 'NotSupportedError');
       const paint = frame.getContext('2d'), stream = frame.captureStream(15);
       const track = stream.getVideoTracks()[0];
       const draw = () => {
@@ -237,11 +239,13 @@ async function checkFullStorage(context, origin){
   const origin = `http://127.0.0.1:${server.address().port}/`;
   let browser;
   try {
-    browser = await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+    // (WebKit has no autoplay switch and no camera permission to grant: the fake camera above stands in for getUserMedia,
+    // and every sound here follows a real tap)
+    browser = WEBKIT ? await webkit.launch() : await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
     const outcomes = [];
     for (const run of [checkCall, checkPhotos, checkFullStorage]){
       const context = await browser.newContext({
-        viewport:{width:390, height:844}, isMobile:true, hasTouch:true, permissions:['camera']
+        viewport:{width:390, height:844}, isMobile:true, hasTouch:true, ...(WEBKIT ? {} : {permissions:['camera']})
       });
       await context.addInitScript(() => {
         if (!localStorage.getItem('toyphone.settings')){
@@ -253,7 +257,7 @@ async function checkFullStorage(context, origin){
       finally { await context.close(); }
     }
     if (outcomes.length) throw new AggregateError(outcomes, 'Phone and Camera/Photos regressions');
-    console.log('Phone audio and Camera/Photos lifecycle checks passed.');
+    console.log(`Phone audio and Camera/Photos lifecycle checks passed (${WEBKIT ? 'webkit' : 'chromium'}).`);
   } finally {
     await browser?.close();
     server.close();
