@@ -4,6 +4,8 @@
 
 Read SCHOOL_ROADMAP.md and HANDOFF.md before changing code. They are the agreed plan and current progress record. Claude: this is the plan going forward; check the progress files before anything else. Do not replace it with a new roadmap or assume an unchecked feature exists.
 
+Finished roadmap items and older handoff entries are in `docs/archive/`; read them only when a task needs the past. When a batch is released, move its finished items there and keep SCHOOL_ROADMAP.md and HANDOFF.md to what's open and true now.
+
 1. Fetch current main, inspect open PRs and the working tree, and read the active-work entry in HANDOFF.md.
 2. If another model is actively changing the same files, do not overwrite or duplicate that work. Use a separate branch and coordinate through the handoff.
 3. For "continue", resume the next unfinished task or blocker in HANDOFF.md, following roadmap dependencies. Complete a coherent, testable batch.
