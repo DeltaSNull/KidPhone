@@ -80,6 +80,13 @@ async function checkCall(context, origin){
   await page.close();
 }
 
+// A step that never settles fails with its name instead of holding the job until its time limit.
+function within(ms, what, promise){
+  let timer;
+  const late = new Promise((resolve, reject) => { timer = setTimeout(() => reject(Error(`No answer from ${what} in ${ms / 1000} s`)), ms); });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
 async function checkPhotos(context, origin){
   // Use a synthetic video stream so capture and encoding run without a real camera.
   await context.addInitScript(() => {
@@ -106,14 +113,19 @@ async function checkPhotos(context, origin){
     .catch(error => { throw Error('Photo storage did not start', {cause:error}); });
   // The live-camera captures need the fake camera above to show frames in a video. Playwright's WebKit on Linux can't
   // (like parent-controls, the live camera is then checked in Chromium); the album checks run everywhere.
+  // (bounded: in WebKit a video's play() can stay pending for good, which once held this step until the job's time limit)
   const noCamera = await page.evaluate(async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({video:true}), video = document.createElement('video');
-      video.muted = true; video.playsInline = true; video.srcObject = stream; await video.play().catch(() => {});
+    const video = document.createElement('video'); let stream = null;
+    const attempt = (async () => {
+      stream = await navigator.mediaDevices.getUserMedia({video:true});
+      video.muted = true; video.playsInline = true; video.srcObject = stream; video.play().catch(() => {});
       for (let i = 0; i < 30 && !video.videoWidth; i++) await new Promise(resolve => setTimeout(resolve, 100));
-      const shown = video.videoWidth > 0; stream.getTracks().forEach(track => track.stop()); video.srcObject = null;
-      return shown ? '' : 'its stream shows no frames in a video';
-    } catch (error) { return `${error && error.name}: ${error && error.message}`; }
+      return video.videoWidth > 0 ? '' : 'its stream shows no frames in a video';
+    })();
+    const late = new Promise(resolve => setTimeout(() => resolve('no answer from the fake camera in 5 s'), 5000));
+    try { return await Promise.race([attempt, late]); }
+    catch (error) { return `${error && error.name}: ${error && error.message}`; }
+    finally { if (stream) stream.getTracks().forEach(track => track.stop()); video.srcObject = null; }
   });
   const live = !noCamera;
   if (!live) console.log(`--  live-camera captures not checked here (the fake camera can't run: ${noCamera}); Chromium checks them`);
@@ -147,16 +159,32 @@ async function checkPhotos(context, origin){
     afterEncode = await page.evaluate(() => window.__toyPhone.photos());
   }
 
+  // The album checks below are about the toy's own bookkeeping, not the browser's database. Playwright's WebKit runs
+  // each test in a private (ephemeral) session, whose database can't keep a picture file ("Error preparing Blob/File
+  // data"); a real phone's can, and without that the toy falls back to browser storage. So where the database refuses
+  // a file, a stand-in that keeps files in memory takes its place for this page.
+  const noFiles = await within(15000, 'trying the photo database', page.evaluate(async () => {
+    const {PhotoDB} = window.lifecycleProbe;
+    try { await PhotoDB.put('test-probe', new Blob(['probe'])); PhotoDB.del('test-probe'); return ''; }
+    catch (error) {
+      const files = new Map();
+      PhotoDB.put = async (id, blob) => { await new Promise(resolve => setTimeout(resolve)); files.set(id, blob); };
+      return `${error && error.name}: ${error && error.message}`;
+    }
+  }));
+  if (noFiles) console.log(`--  the browser's photo database can't keep a picture file here (${noFiles}); a stand-in keeps them in memory`);
+
   // Hold publication after the database accepts the blob, then clear before the write's caller resumes.
-  const afterWrite = await page.evaluate(async () => {
+  const afterWrite = await within(20000, 'the pending-write check', page.evaluate(async () => {
     const {Photos, PhotoDB} = window.lifecycleProbe;
     Photos.clear();
     const actualPut = PhotoDB.put;
-    let release, saved;
-    const committed = new Promise(resolve => { saved = resolve; });
+    let release, saved, failed;
+    const committed = new Promise((resolve, reject) => { saved = resolve; failed = reject; });
     const pending = new Promise(resolve => { release = resolve; });
     PhotoDB.put = async (id, blob) => {
-      await actualPut(id, blob);
+      try { await actualPut(id, blob); }
+      catch (error) { failed(error); throw error; }
       saved();
       await pending;
     };
@@ -170,7 +198,7 @@ async function checkPhotos(context, origin){
     } finally {
       PhotoDB.put = actualPut;
     }
-  });
+  }));
 
   // A fresh capture after the clear can still fall back to browser storage.
   if (live){
@@ -184,7 +212,7 @@ async function checkPhotos(context, origin){
     await page.waitForFunction(() => window.__toyPhone.photoInfo().some(photo => photo.real && photo.src.startsWith('data:')));
   }
 
-  const albums = await page.evaluate(async () => {
+  const albums = await within(30000, 'the album-limit check', page.evaluate(async () => {
     const {Photos, PhotoDB, MAX_PHOTOS} = window.lifecycleProbe;
     Photos.clear();
     const blob = new Blob(['test photo']);
@@ -198,7 +226,7 @@ async function checkPhotos(context, origin){
     catch {}
     finally { PhotoDB.put = actualPut; }
     return {cap, expected:MAX_PHOTOS, before, after:Photos.list.map(photo => photo.id)};
-  });
+  }));
   assert.deepEqual({
     afterEncode, afterWrite, count:albums.cap, failedWriteKeptPhotos:albums.after.join() === albums.before.join()
   }, {
