@@ -6681,9 +6681,24 @@ function unlock(){
 document.addEventListener('touchend', unlock, {capture:true, passive:true});
 document.addEventListener('click', unlock, true);
 
-/* keep the screen awake while playing (ignored where not allowed) */
-let wake = null;
-async function keepAwake(){ try{ if (!wake && navigator.wakeLock){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } }catch(e){} }
+/* keep the screen awake while playing (ignored where not allowed). One request at a time (fast taps used to make two
+   locks and keep one); let go on the break screen and after a few minutes with no touch, so a phone left on the table
+   or showing "Time for a break!" can sleep; the next tap asks again. */
+let wake = null, wakeAsk = null, wakeTouch = 0, wakeGen = 0, wakeIdle = 180000;
+async function keepAwake(){
+  wakeTouch = performance.now();
+  if (wake || wakeAsk || !navigator.wakeLock || !$('#breakTime').hidden) return;
+  const gen = wakeGen;
+  try{
+    wakeAsk = navigator.wakeLock.request('screen');
+    const lock = await wakeAsk;
+    if (gen !== wakeGen){ lock.release().catch(() => {}); return; }   // (let go of while the request was pending)
+    wake = lock; lock.addEventListener('release', () => { if (wake === lock) wake = null; });
+  }catch(e){} finally { wakeAsk = null; }
+}
+function releaseAwake(){ wakeGen++; const lock = wake; wake = null; if (lock){ try{ lock.release().catch(() => {}); }catch(e){} } }
+document.addEventListener('pointerdown', () => { wakeTouch = performance.now(); }, true);
+setInterval(() => { if (wake && performance.now() - wakeTouch > wakeIdle && !speaking()) releaseAwake(); }, 5000);
 
 /* ---------- Tap helpers ---------- */
 /* Native buttons already produce a detail=0 click for keyboard/assistive activation. Pointer taps are handled
@@ -14276,7 +14291,7 @@ const PLAY = (() => {
     st.ended = true; ending = 0; save(); soon(false);
     hush(); stopSong(); if (call){ stopCallSounds(); closeCall(); }
     if (!leaving) go(accessHome());
-    show(true);
+    show(true); releaseAwake();
     setTimeout(() => { if (st.ended && !preview) say(SAY.done); }, 600);
   }
   function tick(){
@@ -15120,7 +15135,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { awake: () => ({held:!!wake, asking:!!wakeAsk}), awakeIdle: ms => { wakeIdle = ms; }, motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

@@ -216,6 +216,10 @@ jobs:
         if: matrix.part == 2
         run: node tests/retry-crash.cjs tests/my-pet.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Screen wake lock
+        if: matrix.part == 2
+        run: node tests/retry-crash.cjs tests/wake-lock.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Play Together
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/play-together.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
