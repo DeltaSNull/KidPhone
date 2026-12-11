@@ -185,6 +185,62 @@ async function checkPhotos(context, origin){
   await page.close();
 }
 
+// Browser storage full with the album at 60: the newest photo is kept, or the narrator doesn't say "You got a picture".
+async function checkFullStorage(context, origin){
+  const page = await context.newPage();
+  await page.goto(origin);
+  await page.waitForFunction(() => window.__toyPhone && window.lifecycleProbe);
+  const tiny = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const fill = () => page.evaluate(src => {
+    const {Photos, MAX_PHOTOS} = window.lifecycleProbe;
+    window.restoreSetItem?.();
+    Photos.clear();
+    for (let i = 0; i < MAX_PHOTOS; i++) Photos.add(src, {names:[], px:true});
+    return Photos.list.length;
+  }, tiny);
+  const breakStorage = name => page.evaluate(name => {
+    const original = Storage.prototype.setItem;
+    window.restoreSetItem = () => { Storage.prototype.setItem = original; };
+    Storage.prototype.setItem = function(key, value){
+      if (String(key).startsWith('toyphone.photo.')) throw new DOMException('Test: storage is full', name);
+      return original.call(this, key, value);
+    };
+  }, name);
+
+  // Quota error: the oldest photo makes room and the new one is kept.
+  assert.equal(await fill(), 60, 'the album fills to 60 photos');
+  await breakStorage('QuotaExceededError');
+  const quota = await page.evaluate(src => {
+    const {Photos, MAX_PHOTOS} = window.lifecycleProbe;
+    const before = new Set(Photos.list.map(p => p.id));
+    const ok = Photos.add(src, {names:[], px:true});
+    const top = Photos.list[0];
+    return {ok, newestKept: !!top && !before.has(top.id) && !!Photos.src(top.id), count:Photos.list.length, max:MAX_PHOTOS};
+  }, tiny);
+  assert.ok(quota.ok && quota.newestKept && quota.count <= quota.max, 'storage full: the newest photo is kept ' + JSON.stringify(quota));
+
+  // The pretend camera's shutter with storage that can't take the photo at all: no "You got a picture".
+  await fill();
+  await breakStorage('SecurityError');
+  await page.locator('[data-app="camera"]').tap();
+  await page.waitForFunction(() => window.__toyPhone.cam().mode === 'safari');
+  await page.waitForTimeout(600);
+  const before = await page.evaluate(() => ({log:window.__toyPhone.voice().log.length, ids:window.lifecycleProbe.Photos.list.map(p => p.id).join()}));
+  await page.locator('#shutter').tap();
+  await page.waitForTimeout(1500);
+  const shot = await page.evaluate(n => {
+    const {Photos} = window.lifecycleProbe;
+    const top = Photos.list[0];
+    return {said:window.__toyPhone.voice().log.slice(n).map(l => typeof l === 'string' ? l : l.text), ids:Photos.list.map(p => p.id).join(), topSrc:!!top && !!Photos.src(top.id)};
+  }, before.log);
+  const kept = shot.ids !== before.ids && shot.topSrc;
+  const celebrated = shot.said.some(line => /You got a picture/.test(line));
+  assert.ok(kept || !celebrated, 'a photo that could not be kept is not celebrated ' + JSON.stringify(shot.said));
+  if (!kept) assert.ok(shot.said.some(line => /Click!/.test(line)), 'the shutter still says a neutral line ' + JSON.stringify(shot.said));
+  await page.evaluate(() => window.restoreSetItem?.());
+  await page.close();
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}/`;
@@ -192,7 +248,7 @@ async function checkPhotos(context, origin){
   try {
     browser = await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
     const outcomes = [];
-    for (const run of [checkCall, checkPhotos]){
+    for (const run of [checkCall, checkPhotos, checkFullStorage]){
       const context = await browser.newContext({
         viewport:{width:390, height:844}, isMobile:true, hasTouch:true, permissions:['camera']
       });

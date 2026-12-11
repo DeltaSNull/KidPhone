@@ -7874,11 +7874,11 @@ tap($('#shutter'), () => {
   const animals = inShot(sc, cam.x, cam.y, vfW/s, vfH/s, t);
   let src = ''; try{ src = snapshot(sc, cam.x, cam.y, vfW/s, vfH/s, t); }catch(e){}
   const names = animals.map(a => a.n);
-  if (src) Photos.add(src, {names, scene:cam.scene, px:true});
-  showThumb(true);
+  const kept = !!src && Photos.add(src, {names, scene:cam.scene, px:true});
+  showThumb(kept);
   const hid = animals.find(a => a.hidden && !foundHidden.has(a.n));
   const uniq = [...new Set(names)];
-  let line = uniq.length === 1 ? 'You got a picture of ' + article(uniq[0]) + '!' : uniq.length ? 'You got a picture! ' + photoLine(uniq) : rnd(CLICKS);
+  let line = !kept ? 'Click!' : uniq.length === 1 ? 'You got a picture of ' + article(uniq[0]) + '!' : uniq.length ? 'You got a picture! ' + photoLine(uniq) : rnd(CLICKS);   // (a photo that couldn't be kept gets no "you got a picture")
   if (hid){ foundHidden.add(hid.n); line = 'Wow! You found the hiding ' + hid.n + '! ' + line; const [x, y] = rel(vf); confetti(x, y, 30); later(FX.cheer, 300); }
   later(() => say(line, 0, 'camera'), 420);
 }, {throttle:500});
@@ -7926,13 +7926,26 @@ const Photos = {
     PhotoDB.del(photo.id);
     throw new Error('Could not save the photo index');
   },
+  // Storage full: drop the oldest saved photo once and try again (at the cap it would be pushed out next anyway).
+  dropOldest(){
+    const old = this.list[this.list.length - 1];
+    if (!old) return false;
+    this.removeFile(old);
+    this.list = this.list.slice(0, -1);
+    this.saveIndex();
+    return true;
+  },
   add(src, meta){
     const photo = {id:this.newId(), t:Date.now(), ...meta};
-    try{
-      localStorage.setItem('toyphone.photo.' + photo.id, src);
-      if (this.remember(photo)) return true;
-      this.removeFile(photo);
-    }catch(e){}
+    const full = e => e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
+    for (let tries = 0; tries < 2; tries++){
+      try{
+        localStorage.setItem('toyphone.photo.' + photo.id, src);
+        if (this.remember(photo)) return true;
+        this.removeFile(photo);
+      }catch(e){ if (!full(e)) break; }
+      if (tries || !this.dropOldest()) break;
+    }
     if (this.list.length >= MAX_PHOTOS) return false;
     mem.set(photo.id, src);
     this.list.unshift(photo);
