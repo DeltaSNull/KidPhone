@@ -1,4 +1,6 @@
-/* Late family voice and real-camera saves must still belong to the action that started them. */
+/* Late family voice and real-camera saves must still belong to the action that started them. When the phone's storage
+   is full, a pretend-camera picture makes room by letting the oldest go; if it still can't be kept, the narrator says
+   a plain "Click!" instead of "You got a picture of...". */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -185,6 +187,51 @@ async function checkPhotos(context, origin){
   await page.close();
 }
 
+async function checkFullStorage(context, origin){
+  await context.addInitScript(() => localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', voice:{camera:true}})));
+  const page = await context.newPage();
+  await page.goto(origin);
+  await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
+  await page.touchscreen.tap(195, 300); await page.waitForTimeout(300);
+  // sixty pictures already saved, then the storage says it's full (a quota error) for every new picture file
+  const fill = mode => page.evaluate(mode => {
+    const {Photos, MAX_PHOTOS} = window.lifecycleProbe;
+    if (window.restoreSetItem) window.restoreSetItem();
+    Photos.clear();
+    for (let i = 0; i < MAX_PHOTOS; i++) Photos.add('data:image/png;base64,iVBORw0KGgo=', {names:[], px:true, t:i});
+    const original = Storage.prototype.setItem, stored = () => Object.keys(localStorage).filter(k => k.startsWith('toyphone.photo.')).length;
+    window.restoreSetItem = () => { Storage.prototype.setItem = original; };
+    Storage.prototype.setItem = function(k, v){
+      // 'full': no room for a sixty-first picture file; 'stuck': no room for any picture file at all
+      if (String(k).startsWith('toyphone.photo.') && (mode === 'stuck' || stored() >= MAX_PHOTOS)) throw new DOMException('full', 'QuotaExceededError');
+      return original.call(this, k, v);
+    };
+    return {count:Photos.list.length, oldest:Photos.list.at(-1).id};
+  }, mode);
+  const shoot = async () => {
+    const n = (await page.evaluate(() => window.__toyPhone.voice().log)).length;
+    const box = await page.locator('#shutter').boundingBox(); await page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2);
+    await page.waitForFunction(n => window.__toyPhone.voice().log.length > n, n, {timeout:8000});
+    return page.evaluate(n => ({said:window.__toyPhone.voice().log.slice(n), list:window.lifecycleProbe.Photos.list.map(p => p.id),
+      stored:Object.keys(localStorage).filter(k => k.startsWith('toyphone.photo.')).map(k => k.slice(15))}), n);
+  };
+  await page.evaluate(() => window.__toyPhone.go('camera')); await page.waitForTimeout(800);
+
+  let before = await fill('full'), after = await shoot();
+  const newest = after.list[0];
+  assert.ok(before.count === 60 && after.list.length === 60 && !after.list.includes(before.oldest) && after.stored.includes(newest) && !after.said.some(l => l === 'Click!'),
+    `storage full: the oldest picture makes room and the new one is saved ${JSON.stringify({count:after.list.length, said:after.said})}`);
+  console.log('ok  storage full: the oldest picture makes room, the new one is saved and celebrated');
+
+  await page.waitForTimeout(700);   // (the shutter ignores a second tap within half a second)
+  before = await fill('stuck'); after = await shoot();
+  assert.ok(after.said.some(l => l === 'Click!' || /^Wow! You found the hiding \w+!$/.test(l)) && !after.said.some(l => /You got a picture/.test(l)) && !after.stored.includes(after.list[0]),
+    `storage refusing every picture: no "You got a picture" ${JSON.stringify({said:after.said})}`);
+  console.log('ok  storage refusing every picture: a plain "Click!", no "You got a picture"');
+  await page.evaluate(() => window.restoreSetItem());
+  await page.close();
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}/`;
@@ -192,7 +239,7 @@ async function checkPhotos(context, origin){
   try {
     browser = await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
     const outcomes = [];
-    for (const run of [checkCall, checkPhotos]){
+    for (const run of [checkCall, checkPhotos, checkFullStorage]){
       const context = await browser.newContext({
         viewport:{width:390, height:844}, isMobile:true, hasTouch:true, permissions:['camera']
       });

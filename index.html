@@ -7884,12 +7884,13 @@ tap($('#shutter'), () => {
   const animals = inShot(sc, cam.x, cam.y, vfW/s, vfH/s, t);
   let src = ''; try{ src = snapshot(sc, cam.x, cam.y, vfW/s, vfH/s, t); }catch(e){}
   const names = animals.map(a => a.n);
-  if (src) Photos.add(src, {names, scene:cam.scene, px:true});
+  const kept = src ? Photos.add(src, {names, scene:cam.scene, px:true}) : false;
   showThumb(true);
   const hid = animals.find(a => a.hidden && !foundHidden.has(a.n));
   const uniq = [...new Set(names)];
-  let line = uniq.length === 1 ? 'You got a picture of ' + article(uniq[0]) + '!' : uniq.length ? 'You got a picture! ' + photoLine(uniq) : rnd(CLICKS);
-  if (hid){ foundHidden.add(hid.n); line = 'Wow! You found the hiding ' + hid.n + '! ' + line; const [x, y] = rel(vf); confetti(x, y, 30); later(FX.cheer, 300); }
+  // a picture the phone couldn't keep (storage full) gets a plain "Click!", not "You got a picture of..."
+  let line = kept !== true ? 'Click!' : uniq.length === 1 ? 'You got a picture of ' + article(uniq[0]) + '!' : uniq.length ? 'You got a picture! ' + photoLine(uniq) : rnd(CLICKS);
+  if (hid){ foundHidden.add(hid.n); line = 'Wow! You found the hiding ' + hid.n + '!' + (kept === true ? ' ' + line : ''); const [x, y] = rel(vf); confetti(x, y, 30); later(FX.cheer, 300); }
   later(() => say(line, 0, 'camera'), 420);
 }, {throttle:500});
 function showThumb(fresh){
@@ -7936,17 +7937,29 @@ const Photos = {
     PhotoDB.del(photo.id);
     throw new Error('Could not save the photo index');
   },
+  /* storage full: let the oldest pixel photo go to make room (a real camera photo lives in the database, not here) */
+  dropOldest(){
+    const old = [...this.list].reverse().find(p => !p.db && !mem.has(p.id));
+    if (!old) return false;
+    this.list = this.list.filter(p => p !== old); this.removeFile(old); this.saveIndex();
+    return true;
+  },
+  /* true: saved on the phone; 'memory': kept only until the toy closes (storage refused it); false: not kept */
   add(src, meta){
     const photo = {id:this.newId(), t:Date.now(), ...meta};
-    try{
-      localStorage.setItem('toyphone.photo.' + photo.id, src);
-      if (this.remember(photo)) return true;
-      this.removeFile(photo);
-    }catch(e){}
+    for (let room = 0; ; room++){
+      let full = false;
+      try{
+        localStorage.setItem('toyphone.photo.' + photo.id, src);
+        if (this.remember(photo)) return true;
+        this.removeFile(photo); full = true;   // (the index didn't fit)
+      }catch(e){ full = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014); }
+      if (!full || room >= 3 || !this.dropOldest()) break;   // only when it's full, and three at most
+    }
     if (this.list.length >= MAX_PHOTOS) return false;
     mem.set(photo.id, src);
     this.list.unshift(photo);
-    return true;
+    return 'memory';
   },
   clear(){
     this.generation++;
