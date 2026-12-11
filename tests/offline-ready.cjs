@@ -5,6 +5,7 @@
    - downloads that fail are retried, counted and offered again ("Try again"); once they come through, it's ready;
    - "Save everything" saves every app's voice, the animals' own voices included;
    - a file removed from the cache, or no service worker, means "not ready" again;
+   - with every answer 20 s slow (one bar of signal), a reload still opens the toy within 5 s from the saved copy;
    - with the network off (Chromium), a reload opens the toy and a story is read from the saved clips.
    The cache name in index.html must match sw.js. Run in Chromium, or with --webkit. */
 const assert = require('node:assert/strict');
@@ -16,8 +17,13 @@ const ROOT = path.resolve(__dirname, '..');
 const WEBKIT = process.argv.includes('--webkit');
 const types = {'.html':'text/html', '.js':'text/javascript', '.json':'application/json', '.mp3':'audio/mpeg', '.png':'image/png', '.webmanifest':'application/manifest+json'};
 let partialVoice = false;
+let slow = false;   // one bar of signal: every answer takes 20 s
 let blocked = new Set();   // voice clips the "network" refuses for now (refused by the server: the service worker's own requests don't pass through the test's routes)
 const server = http.createServer((req, res) => {
+  if (slow){ setTimeout(() => answer(req, res), 20000).unref(); return; }
+  answer(req, res);
+});
+function answer(req, res){
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if (blocked.has(path.basename(pathname))){ res.writeHead(503); res.end(); return; }
   if (partialVoice && pathname === '/assets/voice/voice.json'){
@@ -30,7 +36,7 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()){ res.writeHead(404); res.end(); return; }
   res.writeHead(200, {'content-type':types[path.extname(file)] || 'application/octet-stream'});
   fs.createReadStream(file).pipe(res);
-});
+}
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
 
 (async () => {
@@ -136,6 +142,16 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     check(/offline helper isn't installed/.test(await note()), `without the service worker: "${await note()}"`);
     await page.evaluate(async () => { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; });
     await closeSettings();
+
+    // one bar of signal: every answer takes 20 s, and the saved copy opens the toy within a few seconds anyway
+    await page.reload(); await page.waitForFunction(() => window.__toyPhone && navigator.serviceWorker.controller);
+    slow = true;
+    const t0 = Date.now();
+    await page.reload({waitUntil:'commit', timeout:15000});
+    await page.waitForFunction(() => window.__toyPhone, null, {timeout:15000, polling:100});
+    const took = Date.now() - t0;
+    slow = false;
+    check(took < 5000, `with every answer 20 s slow, the saved copy opens the toy in ${(took/1000).toFixed(1)} s`);
 
     // the network off: a reload still opens the toy, and a story is read from the saved clips (Chromium; WebKit crashes on a forced-offline reload)
     if (!WEBKIT){
