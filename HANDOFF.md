@@ -15,7 +15,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   (no Google Fonts call); PIN cooldowns and easy PINs refused; Settings relocks after a minute; the motion listener only
   runs while the camera looks; a failed sound is fetched again; a full phone makes room for a new picture (or says a
   plain "Click!"); the fox head's duplicate key; unused variables; ESLint in CI; this archive; browsers cached in every CI
-  job. **Next: item 16's Playwright upgrade**, its own PR (see Tests and CI). **Three items wait for the owner** (no change made): a PIN on by default (7), the commit email (17)
+  job. Item 16's Playwright upgrade (1.65.1 on ubuntu-26.04) followed in [PR #52](https://github.com/DeltaSNull/KidPhone/pull/52), with a
+  sound fix it found (see Tests and CI). **Three items wait for the owner** (no change made): a PIN on by default (7), the commit email (17)
   and the 29 MB voice download (18). Story-narration's slow-clip check had a timing race (fixed; see History).
 
 - **R-56 My Pet** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). Owner's request for their son: a pet to feed
@@ -149,14 +150,16 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   browser has been closed", "Browser has been closed", "browser has disconnected") and no check failed before it (no
   AssertionError, "FAIL" line or "check(s) failed"), the whole file runs once more. A failed check, any other error or
   a second crash still fails the step. Add new suites to the workflow the same way.
-- The browser jobs run on `ubuntu-24.04`, not `ubuntu-latest` (2026-11-21: `ubuntu-latest` became 26.04, where Playwright
-  1.56.1 can't install its browsers, so every job failed in setup). Move the runner up together with Playwright. Every
-  browser job caches `~/.cache/ms-playwright` by OS, engine and package-lock.json (R-57).
-- Playwright 1.65.1 on `ubuntu-26.04` (review item 16) was tried in PR #51 and taken out again: Chromium 159 laid Ball
-  Trail's landscape field out smaller and 2 px off square (motion-games), and WebKit 27.2 failed audio-return's
-  "first interaction replaces the stale engine once" after the background (the check now prints the engine's
-  timeline). Both pass on 1.56.1. The upgrade is the next PR; Chromium 159 can be fetched from Chrome for Testing
-  (storage.googleapis.com) and run with `executablePath`, WebKit only in CI.
+- The jobs run on `ubuntu-26.04` with Playwright 1.65.1 (Chromium 159, WebKit 27.2; PR #52, 2026-12-11). Before that,
+  `ubuntu-24.04` and 1.56.1, which has no browsers for 26.04: when `ubuntu-latest` became 26.04 on 2026-11-21 every job
+  failed in setup. The runner is named, not `ubuntu-latest`, so a new image can't break CI unannounced: move the runner
+  and Playwright up together. Every browser job caches `~/.cache/ms-playwright` by OS, engine and package-lock.json.
+- What the upgrade showed: motion-games measured Ball Trail's field during the screen's opening zoom (a CSS animation,
+  on real time, not the test clock), so it now waits for `appIn` to finish. WebKit 27 starts a new AudioContext a
+  moment after it's built, so a tap's click (a few ms after its touchend) read the engine just built as stuck and built
+  a second; `wakeAudio` now counts an engine as stuck only at a touch 400 ms or more after its resume was tried.
+  audio-return prints the engine's timeline when that check fails. Chromium 159 can be fetched from Chrome for Testing
+  (storage.googleapis.com) and run with `executablePath`; WebKit only in CI.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
   each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
   in the WebKit smoke job beside it) and ran the single 50-to-75-minute job out of time. A new suite goes in the lighter half.
@@ -188,7 +191,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   In Playwright's WebKit on Linux the fake camera can't start (live captures stay Chromium-only) and the private
   session's photo database refuses picture files, so photo-call-lifecycle swaps in an in-memory store there and bounds
   each step. train-tracks waits for each tap to turn its piece (a slow runner dropped taps inside the mash guard).
-  Local runs in Chromium; WebKit only in CI.
+  Local runs in Chromium; WebKit only in CI. Item 16's upgrade then came in [PR #52](https://github.com/DeltaSNull/KidPhone/pull/52):
+  Playwright 1.65.1 on ubuntu-26.04, motion-games waits for the opening zoom, and one sound engine per tap back from
+  the background (WebKit 27.2 built two; reproduced in Chromium with an engine that reads "suspended" for 30 ms).
 
 - 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
   34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (four runs), and a
