@@ -1,6 +1,8 @@
 /* Robustness (the Dec 11 review): things a grown-up never sees until they bite, each with real taps where it matters.
    - The screen may sleep: one wake-lock request however fast the taps come; let go after a while with nothing touched
      and on the break screen; asked for again on the next tap (not on the break screen).
+   - Nothing from other sites: with every other site blocked the words still use Pixelify Sans (it's bundled), and no
+     request leaves the toy's own site.
    - Saved data of the wrong shape (photos that aren't a list, half-written settings, odd saved games) never stops the
      toy from starting: Settings still opens with the clock hold, and the games that read it still open.
    Portrait. Run in Chromium, or with --webkit. */
@@ -96,6 +98,24 @@ const BASE = {incoming:false, camera:'pretend', look:'drag', tilt:'off'};
       await page.locator('#doneBtn').click(); await page.waitForTimeout(300);
       for (const app of ['abcsnack', 'letterpath', 'photos', 'dinobuddies', 'paintpals']){ await page.evaluate(a => window.__toyPhone.go(a), app); await page.waitForTimeout(700); }
       check(!errors.length, `2: ABC Snack, Letter Path, Photos, Dino Buddies and Paint Pals open with that saved data (${errors.length} errors)`);
+      await context.close();
+    }
+
+    /* ---------- 4. no other site: the display font is part of the toy ---------- */
+    {
+      const context = await browser.newContext({viewport:{width:390, height:844}, hasTouch:true, isMobile:true});
+      const elsewhere = [];
+      await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => { elsewhere.push(r.request().url()); r.abort(); });
+      await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
+      await context.addInitScript(s => localStorage.setItem('toyphone.settings', s), JSON.stringify(BASE));
+      const page = await context.newPage();
+      page.on('pageerror', e => errors.push(e.message));
+      await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
+      await page.evaluate(() => Promise.all([document.fonts.load('500 20px "Pixelify Sans"'), document.fonts.load('700 20px "Pixelify Sans"')]));
+      const font = await page.evaluate(() => ({ok500:document.fonts.check('500 20px "Pixelify Sans"'), ok700:document.fonts.check('700 20px "Pixelify Sans"'),
+        loaded:[...document.fonts].filter(f => /Pixelify/.test(f.family) && f.status === 'loaded').map(f => f.weight)}));
+      check(font.ok500 && font.ok700 && font.loaded.length >= 1, `4: with every other site blocked, the words still use Pixelify Sans (weights loaded: ${font.loaded.join(', ')})`);
+      check(elsewhere.length === 0, `4: the toy asks no other site for anything ${JSON.stringify(elsewhere)}`);
       await context.close();
     }
 

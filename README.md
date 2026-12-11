@@ -503,6 +503,8 @@ Every picture is pixel art placed one pixel at a time: no emoji, no vector drawi
   each screen painted to fit it and repainted when the screen changes size.
 - **Fonts**: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) for words and
   [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) for numbers (its 3, 5 and * are easy to tell apart).
+  Both are bundled into `index.html` (`tools/embed-display-font.cjs`, `tools/embed-number-font.cjs`, from the
+  `@fontsource` packages; licenses in `assets/fonts/`), so the toy asks no other site for anything.
 - **Photos** are saved at one pixel per art pixel and shown scaled up with hard edges, so they stay sharp and small.
 
 ## Put it on the phone
