@@ -63,10 +63,15 @@ const server=http.createServer((req,res)=>{
    }
    window.__toyPhone.go('music');
   },kind);
+  await page.evaluate(()=>{const t0=performance.now(),log=window.__engineLog=[],note=e=>{const s=window.__toyPhone.sound();log.push([Math.round(performance.now()-t0),e,s.state,s.rebuilds]);};
+   ['pointerdown','touchend','click'].forEach(e=>document.addEventListener(e,()=>note(e),true));
+   let last='';window.__engineWatch=setInterval(()=>{const s=window.__toyPhone.sound(),k=s.state+s.rebuilds;if(k!==last){last=k;note('now');}},10);});
   await tap('[data-mtab="piano"]');await tap('.pkey[data-i="5"]');
   const recovered=await page.evaluate(()=>({different:__audioContexts.at(-1)!==__oldAudio,state:window.__toyPhone.sound().state,rebuilds:window.__toyPhone.sound().rebuilds,time:__audioContexts.at(-1).currentTime}));
   await page.waitForTimeout(120);
-  check(recovered.different&&recovered.state==='running'&&recovered.rebuilds===before+1,kind+': first interaction replaces the stale engine once');
+  const engineLog=await page.evaluate(()=>{clearInterval(window.__engineWatch);return JSON.stringify(window.__engineLog);});
+  check(recovered.different&&recovered.state==='running'&&recovered.rebuilds===before+1,kind+': first interaction replaces the stale engine once'
+   +(recovered.different&&recovered.state==='running'&&recovered.rebuilds===before+1?'':` (new engine ${recovered.different}, ${recovered.state}, rebuilds ${before} then ${recovered.rebuilds}; [ms, event, state, rebuilds]: ${engineLog})`));
   check(await page.evaluate(t=>__audioContexts.at(-1).currentTime>t,recovered.time),kind+': recovered render clock advances');
   await tap('.pkey[data-i="5"]');check(await page.evaluate(()=>window.__toyPhone.sound().rebuilds)===recovered.rebuilds,kind+': normal taps do not rebuild again');
   check(await page.evaluate(()=>window.__toyPhone.recorded().slice().sort().join(','))===recorded,kind+': decoded recordings survive recovery');
