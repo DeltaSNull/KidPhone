@@ -114,7 +114,12 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     check(await page.locator('[data-tilt="on"]').isDisabled(), 'Tilt games controls disabled while Games is unavailable');
     await tap('#doneBtn');
     check(await page.evaluate(() => permissionCalls.motion + permissionCalls.camera) === 0, 'Done does not trigger disabled motion permission');
-    await unlock('2580'); await tap('#parentPinBtn'); await pin('3690'); await pin('3690'); await waitVisible('#settings');
+    await unlock('2580'); await tap('#parentPinBtn');
+    for (const easy of ['1111', '1234', '9876']){
+      await pin(easy);
+      check(/too easy/.test(await page.locator('#pinMessage').textContent()) && await visible('#parentGate'), `a new PIN can't be ${easy} (too easy to guess)`);
+    }
+    await pin('3690'); await pin('3690'); await waitVisible('#settings');
     await tap('#doneBtn'); await hold(); await pin('2580');
     check(!(await visible('#settings')), 'old PIN rejected after changing PIN');
     await pin('3690'); await waitVisible('#settings');
@@ -172,10 +177,23 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     await tap('#homeBtn');
     await reload(); await page.waitForFunction(() => window.__toyPhone);
     await hold();
-    for (let i=0; i<5; i++) await pin('1111');
-    check(/wait 30/.test(await page.locator('#pinMessage').textContent()), 'five bad PINs trigger cooldown');
+    for (let i=0; i<3; i++) await pin('1111');
+    await page.locator('#parentGate').waitFor({state:'hidden', timeout:5000});
+    check(!(await visible('#settings')), 'three wrong PINs in a row close the gate: the 3-second hold is needed again');
+    await hold(); await pin('1111'); await pin('1111');
+    check(/wait 30 seconds/.test(await page.locator('#pinMessage').textContent()), 'five bad PINs in all trigger a 30-second cooldown');
     await reload(); await page.waitForFunction(() => window.__toyPhone); await hold(); await pin('3690');
     check(!(await visible('#settings')) && /wait/.test(await page.locator('#pinMessage').textContent()), 'PIN cooldown survives reload');
+    // more misses wait longer: ten in all, two minutes
+    const setAccess = patch => page.evaluate(patch => { const p = JSON.parse(localStorage.getItem('toyphone.access')); Object.assign(p, typeof patch === 'object' ? patch : {}); if (patch === 'far') p.until = Date.now() + 1e9; localStorage.setItem('toyphone.access', JSON.stringify(p)); }, patch);
+    await setAccess({attempts:9, until:0}); await reload(); await page.waitForFunction(() => window.__toyPhone); await hold(); await pin('1111');
+    const waited = await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.access')).until - Date.now());
+    check(waited > 100000 && waited <= 120000 && /wait 2 minutes/.test(await page.locator('#pinMessage').textContent()), `ten bad PINs in all wait longer than five: ${Math.round(waited/1000)} s`);
+    // a saved wait far in the future is cut to the longest (ten minutes), shown as soon as the gate opens
+    await setAccess('far'); await reload(); await page.waitForFunction(() => window.__toyPhone); await hold();
+    const far = await page.locator('#pinMessage').textContent();
+    check(/wait (10|9) minutes/.test(far), `a saved wait of years is cut to ten minutes ("${far}")`);
+    await setAccess({attempts:0, until:0}); await tap('#homeBtn');
     // The service worker is intentionally HTTPS-only; exercise actual cached offline launch on the secure localhost origin.
     await page.evaluate(async () => { await navigator.serviceWorker.register('/KidPhone/sw.js', {scope:'/KidPhone/'}); await navigator.serviceWorker.ready; });
     await reload(); await page.waitForFunction(() => navigator.serviceWorker.controller && window.__toyPhone);

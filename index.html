@@ -6091,7 +6091,7 @@ let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? 
   apps:Object.fromEntries(ACCESS_APPS.map(k => [k, savedAccess.apps?.[k] !== false])),
   pin:savedAccess.pin?.salt && savedAccess.pin?.hash ? savedAccess.pin : null,
   pinEnabled:savedAccess.pinEnabled === undefined ? !!(savedAccess.pin?.salt && savedAccess.pin?.hash) : !!savedAccess.pinEnabled,
-  attempts:Math.max(0, Number(savedAccess.attempts) || 0), until:Math.max(0, Number(savedAccess.until) || 0)};
+  attempts:Math.max(0, Number(savedAccess.attempts) || 0), until:Math.min(Math.max(0, Number(savedAccess.until) || 0), Date.now() + 600000)};   // (never longer than the longest wait)
 if (!ACCESS_APPS.some(k => access.apps[k])) access.apps.school = true;
 if (!access.pin) access.pinEnabled = false;
 const appAllowed = name => name === 'home' || (ACCESS_APPS.includes(ACCESS_GROUP[name] || name) &&
@@ -14253,7 +14253,14 @@ clock.addEventListener('keydown',e=>{if(!e.repeat && (e.key==='Enter'||e.key==='
 clock.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')clearHold();});
 clock.addEventListener('blur',clearHold);
 ['pointerup','pointercancel','pointerleave'].forEach(t => clock.addEventListener(t, clearHold));
-let gateMode = 'unlock', gateDigits = '', gateFirst = '', gateBusy = false, gateEpoch = 0, gateAfter = null;
+let gateMode = 'unlock', gateDigits = '', gateFirst = '', gateBusy = false, gateEpoch = 0, gateAfter = null, gateMisses = 0;
+/* A wrong PIN: after three in a row the gate closes (the 3-second hold is needed again), and the misses add up to longer
+   and longer waits: 5 in all, 30 seconds; 10, 2 minutes; 15 and every 5 after, 10 minutes. A right PIN starts again. */
+const pinWait = misses => misses < 5 || misses % 5 ? 0 : misses >= 15 ? 600000 : misses >= 10 ? 120000 : 30000;
+const waitText = ms => { const s = Math.ceil(ms/1000); return s <= 90 ? `<b class="n">${s}</b> seconds` : `<b class="n">${Math.ceil(s/60)}</b> minutes`; };
+const pleaseWait = () => { $('#pinMessage').innerHTML = `Please wait ${waitText(access.until - Date.now())} before trying again.`; };
+/* a new PIN mustn't be one a child (or anyone) would try first: all the same digit, or a straight run (1234, 9876) */
+const easyPin = d => new Set(d).size === 1 || [1, -1].some(step => [...d].every((c, i) => !i || +c - +d[i - 1] === step));
 async function pinHash(pin, salt){
   if (!globalThis.crypto?.subtle) throw new Error('PIN setup requires HTTPS or localhost.');
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin));
@@ -14263,20 +14270,22 @@ function paintPin(){ $('#pinDots').textContent = '*'.repeat(gateDigits.length) +
 /* while a parent dialog is open, nothing else on the screen can be reached (keyboard, VoiceOver, a stray tap); the Home
    button, like a phone's own, still closes it */
 function shield(on){ [...$('#screen').children].forEach(el => { if (el.id !== 'settings' && el.id !== 'parentGate') el.inert = on; }); }
-function cancelGate(){ gateEpoch++; gateBusy = false; gateDigits = gateFirst = ''; gateAfter = null; $('#parentGate').hidden = true; }
+function cancelGate(){ gateEpoch++; gateBusy = false; gateDigits = gateFirst = ''; gateAfter = null; gateMisses = 0; $('#parentGate').hidden = true; }
 function openGate(mode, after){
   cancelGate(); gateMode = mode; gateAfter = after || null;
   $('#settings').hidden = true; hush(); shield(true); $('#parentGate').hidden = false;
   $('#pinTitle').textContent = mode === 'unlock' ? 'Parent PIN' : 'Set parent PIN';
   $('#pinMessage').textContent = mode === 'unlock' ? 'Enter your four-digit PIN.' : 'Choose a four-digit PIN. You will enter it twice.';
+  if (mode === 'unlock' && Date.now() < access.until) pleaseWait();
   paintPin(); $('#pinCancel').focus();
 }
 function requestSettings(){ if (access.pinEnabled && access.pin) openGate('unlock'); else openSettings(); }
 async function enterPinDigit(d){
   if ($('#parentGate').hidden || gateBusy) return;
-  if (Date.now() < access.until){ $('#pinMessage').innerHTML = `Please wait <b class="n">${Math.ceil((access.until - Date.now())/1000)}</b> seconds before trying again.`; return; }
+  if (gateMode === 'unlock' && Date.now() < access.until){ pleaseWait(); return; }
   gateDigits += d; paintPin(); if (gateDigits.length < 4) return;
   if (gateMode === 'create'){
+    if (easyPin(gateDigits)){ gateDigits = ''; paintPin(); $('#pinMessage').textContent = 'That PIN is too easy to guess. Choose another.'; return; }
     gateFirst = gateDigits; gateDigits = ''; gateMode = 'confirm'; paintPin();
     $('#pinMessage').textContent = 'Enter the same PIN again to confirm.'; return;
   }
@@ -14285,10 +14294,15 @@ async function enterPinDigit(d){
     if (gateMode === 'unlock'){
       const hash = await pinHash(digits, access.pin.salt); if (epoch !== gateEpoch) return;
       if (hash !== access.pin.hash){
-        const attempts = access.attempts + 1, until = attempts >= 5 ? Date.now() + 30000 : 0;
+        const attempts = access.attempts + 1, wait = pinWait(attempts), until = wait ? Date.now() + wait : 0;
         // Keep the current session's cooldown even if browser storage is full.
-        const next = {...access, attempts:until ? 0 : attempts, until}; store.set('access', next); access = next;
-        $('#pinMessage').innerHTML = until ? 'Please wait <b class="n">30</b> seconds before trying again.' : 'That PIN did not match. Try again.'; return;
+        const next = {...access, attempts, until}; store.set('access', next); access = next;
+        if (until){ pleaseWait(); return; }
+        if (++gateMisses < 3){ $('#pinMessage').textContent = 'That PIN did not match. Try again.'; return; }
+        // three in a row: say so, then close; the hold opens it again
+        $('#pinMessage').textContent = 'That PIN did not match.'; gateBusy = true;
+        setTimeout(() => { if (epoch === gateEpoch) dismissGate(); }, 1200);
+        return;
       }
       const next = {...access, attempts:0, until:0}; store.set('access', next); access = next;
       cancelGate(); openSettings();
@@ -14300,7 +14314,7 @@ async function enterPinDigit(d){
       const after = gateAfter; cancelGate(); openSettings(); if (after) after();
     }
   } catch(e){ if (epoch === gateEpoch) $('#pinMessage').textContent = 'Could not save or check the PIN. Open ToyPhone over HTTPS and try again.'; }
-  finally{ if (epoch === gateEpoch){ gateBusy = false; paintPin(); } }
+  finally{ if (epoch === gateEpoch && gateMisses < 3){ gateBusy = false; paintPin(); } }
 }
 ['1','2','3','4','5','6','7','8','9','Back','0','Clear'].forEach(key => {
   const b = document.createElement('button'); b.className = /\d/.test(key) ? 'sbtn pin-num' : 'sbtn'; b.dataset.pin = key; b.textContent = key;
