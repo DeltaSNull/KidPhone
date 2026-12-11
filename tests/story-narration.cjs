@@ -133,7 +133,8 @@ const WEBKIT = process.argv.includes('--webkit');
         check(st.step === 0 && held.length > 0, `${tag}: while the first page's clip is still loading, the page stays (${held.length} request(s) waiting)`);
         slow = null; held.splice(0).forEach(go => go());
         await turned(0);
-        samples = await rec(t0); quiet = quietBeforeTurn(samples, 0);
+        // (only this book's record: a sample of the Feelings page left a moment before it opened has a step that isn't 0)
+        samples = await rec(t0); quiet = quietBeforeTurn(samples.filter(r => r.book === 'rain'), 0);
         const v5 = await voice(), why = `talking in ${samples.filter(r => r.speaking).length} samples, ${samples.at(-1).played - samples[0].played} played, phone voice for ${JSON.stringify(v5.fallbacks.slice(-2))}, errors ${JSON.stringify(errors)}`;
         check(quiet !== null && quiet >= 650 && samples.some(r => r.played > samples[0].played), `${tag}: once it arrives the line plays, then the page turns (${quiet && Math.round(quiet)} ms of quiet; ${why})`);
       }
