@@ -167,7 +167,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   wait for `finished`; not a fixed wait, and not `polling:'raf'` in WebKit. The same goes for a tap: today-adventure's
   `touch` now waits for `appIn` before measuring, because its delivery taps came 17-50 ms into Animal Delivery's zoom, and
   on main's first 1.65.1 run (Chromium) a spot measured that early was bare ground when the finger landed, so nothing
-  was delivered and the test timed out (it also prints Delivery's state if a delivery never comes). Chromium 159 can be fetched from Chrome for Testing
+  was delivered and the test timed out (it also prints Delivery's state if a delivery never comes). delivery-expanded
+  checked button sizes right after opening the screen, and WebKit was still mid-zoom (28-36 px, not 44): it waits too.
+  To try a test against a late zoom in Chromium, pause each `appIn` at its `animationstart` and play it 0.5 s later
+  (an init script); that reproduced delivery-expanded's failure, and the size-checking tests otherwise passed. Chromium 159 can be fetched from Chrome for Testing
   (storage.googleapis.com) and run with `executablePath`; WebKit only in CI.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
   each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
@@ -205,7 +208,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   the background (WebKit 27.2 built two; reproduced in Chromium with an engine that reads "suspended" for 30 ms), and
   navigation waits for Animal Doctor's patient to finish sliding in before measuring (WebKit 27.2 caught it mid-slide).
   Main's first run after it failed once in today-adventure (Chromium part 2), so Pages kept PR #51's build: the test
-  tapped Animal Delivery's spot during the screen's zoom and missed. Its `touch` now waits for the zoom (a follow-up PR).
+  tapped Animal Delivery's spot during the screen's zoom and missed. Its `touch` now waits for the zoom ([PR #53](https://github.com/DeltaSNull/KidPhone/pull/53)).
+  Main's run for that then failed once in delivery-expanded (WebKit part 1: sizes measured mid-zoom); it waits for the zoom now.
 
 - 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
   34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (four runs), and a
