@@ -141,7 +141,8 @@ const START = "Today's adventure! Three stops. Let's go!", STAR = 'Hooray! A sta
       if (plan[2] === 'delivery'){
         check(!(await page.locator('#adChallenge').isVisible()) && await page.locator('#adRoute span').count() === 3, `${tag}: Animal Delivery as a stop: three deliveries on its route, no shortcut to the harder ones`);
         for (let i = 0; i < 3; i++){
-          const d = await until(async () => { const s = await page.evaluate(() => window.__toyPhone.delivery()); return !s.busy && s.itemKey && s.rights === i && s; }, 15000, 'a delivery');
+          const d = await until(async () => { const s = await page.evaluate(() => window.__toyPhone.delivery()); return !s.busy && s.itemKey && s.rights === i && s; }, 15000, 'a delivery')
+            .catch(async error => { const s = await page.evaluate(() => window.__toyPhone.delivery()); throw Error(`${error.message} (delivery: busy ${s.busy}, item ${s.itemKey}, rights ${s.rights}, done ${s.done}, advanced ${s.advanced})`); });
           await touch(`.ad-parcel[data-item="${d.itemKey}"]`); await touch(`.ad-spot[data-spot="${d.target}"]`); await wait(300);
         }
       } else {
