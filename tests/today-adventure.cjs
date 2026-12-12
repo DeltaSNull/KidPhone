@@ -45,7 +45,12 @@ const START = "Today's adventure! Three stops. Let's go!", STAR = 'Hooray! A sta
       const page = await context.newPage(), errors = [];
       page.on('pageerror', e => { if (!/assets\/voice\/\w+\.mp3 due to access control checks/.test(e.message)) errors.push(e.message); });
       await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
-      const touch = async selector => { const box = await page.locator(selector).first().boundingBox(); await page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2); };
+      // (after a screen's zoom-in: a box measured mid-zoom is not where things are when the finger lands; a delivery spot
+      // measured 50 ms in is bare ground by then, so a slow runner's tap delivered nothing)
+      const touch = async selector => {
+        await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.animationName === 'appIn').map(a => a.finished.catch(() => {}))));
+        const box = await page.locator(selector).first().boundingBox(); await page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2);
+      };
       const wait = ms => page.waitForTimeout(ms);
       const today = () => page.evaluate(() => window.__toyPhone.today());
       const current = () => page.evaluate(() => document.querySelector('#apps > section:not([hidden])').id);

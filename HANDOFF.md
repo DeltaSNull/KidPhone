@@ -164,7 +164,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   over a second without drawing a frame (hide-seek's peek: one frame as it began, the next 1.4 s later, after it), so
   its animations seem to start late and a moving thing is rarely seen mid-way. hide-seek now pauses the peek at its
   middle, measures, and lets it play on. A test that measures something moving should seek or pause the animation, or
-  wait for `finished`; not a fixed wait, and not `polling:'raf'` in WebKit. Chromium 159 can be fetched from Chrome for Testing
+  wait for `finished`; not a fixed wait, and not `polling:'raf'` in WebKit. The same goes for a tap: today-adventure's
+  `touch` now waits for `appIn` before measuring, because its delivery taps came 17-50 ms into Animal Delivery's zoom, and
+  on main's first 1.65.1 run (Chromium) a spot measured that early was bare ground when the finger landed, so nothing
+  was delivered and the test timed out (it also prints Delivery's state if a delivery never comes). Chromium 159 can be fetched from Chrome for Testing
   (storage.googleapis.com) and run with `executablePath`; WebKit only in CI.
 - The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
   each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
@@ -201,6 +204,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   Playwright 1.65.1 on ubuntu-26.04, motion-games waits for the opening zoom, and one sound engine per tap back from
   the background (WebKit 27.2 built two; reproduced in Chromium with an engine that reads "suspended" for 30 ms), and
   navigation waits for Animal Doctor's patient to finish sliding in before measuring (WebKit 27.2 caught it mid-slide).
+  Main's first run after it failed once in today-adventure (Chromium part 2), so Pages kept PR #51's build: the test
+  tapped Animal Delivery's spot during the screen's zoom and missed. Its `touch` now waits for the zoom (a follow-up PR).
 
 - 2026-12-10 R-56 My Pet (Claude; owner request): `MyPet` module after `Wardrobe`, `#mypet` screen, `g-pet` card;
   34 narrator lines recorded. tests/my-pet.cjs (new; CI part 2) passes in Chromium in both layouts (four runs), and a
