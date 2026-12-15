@@ -10636,7 +10636,7 @@ playField($('#drums'), '.pad', b => { const d = DRUMS[+b.dataset.i]; d.s(); retr
    can't play, so the cow, lion, elephant, dog and frog keys were about 12 dB quieter than the xylophone. */
 const PFX = {
   moo(f){ synth({f:f*.75, f1:f*.68, dur:.75, type:'sawtooth', vol:.36, lp:1500, vib:5, atk:.1}); },
-  rawr(f){ noise(.35,'lowpass',f*5,f*2,.8); synth({f:f*.75, f1:f*.6, dur:.38, type:'sawtooth', vol:.26, vib:22, lp:2200}); },
+  rawr(f){ noise(.35,'lowpass',f*5,f*2,.95); synth({f:f*.75, f1:f*.6, dur:.38, type:'sawtooth', vol:.31, vib:22, lp:2200}); },   // (1.5 dB up: its random noise made it the quietest key, at times past smoke's 5.5 dB spread)
   toot(f){ synth({f, f1:f*1.2, dur:.45, type:'sawtooth', vol:.36, vib:6, lp:3000}); },
   woof(f){ [0,.2].forEach(d => { synth({f, f1:f*.65, dur:.13, type:'square', vol:.28, lp:2000, at:d}); noise(.08,'lowpass',1600,700,.55,d); }); },
   ribbit(f){ [0,.06,.12].forEach(d => synth({f, f1:f*.85, dur:.05, type:'square', vol:.3, lp:2200, at:d})); },
