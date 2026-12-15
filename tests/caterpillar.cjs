@@ -193,6 +193,30 @@ const ENTER = 'ABC Caterpillar! Feed it the next letter!', FLY = 'A butterfly!',
       check(!errors.length, `${tag}: no page errors ${errors.join('; ')}`);
       await context.close();
     }
+
+    // the letter screens on a small phone turned sideways (667x375, the iPhone SE): ABC Zoo's big/little button once sat
+    // under the School button, because its tiles took their size from the height alone
+    {
+      const viewport = {width:667, height:375}, context = await browser.newContext({viewport, hasTouch:true, isMobile:true});
+      await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
+      await context.addInitScript(() => localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick'})));
+      const page = await context.newPage();
+      await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
+      for (const [app, sel] of [['abczoo', '#abczoo button'], ['abcsnack', '#abcsnack button'], ['caterpillar', '#caterpillar button:not(.cp-seg):not(.cp-head)']]){
+        await page.evaluate(a => window.__toyPhone.go(a), app); await page.waitForTimeout(1500);
+        await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.animationName === 'appIn').map(a => a.finished.catch(() => {}))));
+        const boxes = await page.locator(sel).evaluateAll(bs => bs.filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height && getComputedStyle(b).visibility !== 'hidden'; })
+          .map(b => { const r = b.getBoundingClientRect(); return {id:b.id || b.getAttribute('aria-label') || b.className, x:r.left, y:r.top, r:r.right, b:r.bottom}; }));
+        const bad = boxes.filter(c => c.r - c.x < 44 || c.b - c.y < 44 || c.x < 0 || c.y < 0 || c.r > viewport.width || c.b > viewport.height).map(c => c.id), hits = [];
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++){
+          const a = boxes[i], b = boxes[j];
+          if (Math.min(a.r, b.r) - Math.max(a.x, b.x) > 1 && Math.min(a.b, b.b) - Math.max(a.y, b.y) > 1) hits.push(`${a.id}/${b.id}`);
+        }
+        check(boxes.length > 2 && !bad.length && !hits.length, `667x375: ${app}'s ${boxes.length} buttons are on screen, big enough and apart ${JSON.stringify({bad, hits})}`);
+        await page.evaluate(() => window.__toyPhone.go('home')); await page.waitForTimeout(300);
+      }
+      await context.close();
+    }
   } finally {
     await browser.close(); server.close();
   }

@@ -1511,7 +1511,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .az-tile.sing{animation:hop .4s cubic-bezier(.3,1.6,.5,1)}
 @media (orientation:landscape){
   #abczoo{grid-template-rows:none; grid-template-columns:minmax(0,1fr) auto}
-  .az-grid{--t:min(62px, calc((100dvh - 110px) / 5.4)); grid-template-columns:repeat(6,var(--t)); grid-auto-rows:var(--t); align-content:center; padding:0}
+  .az-grid{--t:max(44px, min(62px, calc((100dvh - 110px) / 5.4), calc((100vw - 404px) / 6))); grid-template-columns:repeat(6,var(--t)); grid-auto-rows:var(--t); align-content:center; padding:0}
   .az-tile{aspect-ratio:auto}
   .az-show{margin-top:0}
 }
