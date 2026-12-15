@@ -199,7 +199,6 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - Physical checks: real iPhone (Safari and home screen, Guided Access, sound after sleep, tilt grip) and a family
   playtest of the newer games (R-04, G-04, T-09). Nothing in the browser tests proves a child can use it.
-- Letter Path at 667x375 landscape: neighbouring stones touch and overlap a little (seen 2026-12-15; taps still land).
 - Much of the newer code is packed into long single lines; reformat a module when you next change it (T-01 also wants
   gradual extraction).
 
@@ -219,7 +218,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   covers the caterpillar ("What comes after A?" again after a quiet while). Little letters checked by eye in both layouts.
   ABC Zoo on a small phone turned sideways (667x375): its big/little button sat under the School button (the tiles took
   their size from the height alone); the tiles now also shrink with the width, never under 44px. caterpillar.cjs checks
-  ABC Zoo, ABC Snack and the caterpillar at that size. Letter Path's stones touch there (not fixed; see Open).
+  ABC Zoo, ABC Snack and the caterpillar at that size. (Letter Path there: 55px stones, 9px apart; fine.)
 - 2026-12-11 R-57 review fixes (Claude; [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51)): items 1-6 and 8-16 of
   the fix brief, one commit each (16 only in part: the browser cache; the Playwright upgrade follows). New tests/robustness.cjs (wake lock, bad saved data, Settings relock, motion
   listener, a sound that fails once, the bundled font with every other site blocked; CI part 2, both engines);
