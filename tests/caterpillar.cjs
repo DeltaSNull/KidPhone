@@ -11,8 +11,8 @@
    - leaving while a leaf flies stops it (nothing grows behind the Home screen); coming back starts that line again;
    - everything is on screen and big enough to tap, and the leaves, the caterpillar and the buttons don't overlap;
    - nothing is stored; every line is recorded; no page errors.
-   Portrait (the whole alphabet), landscape with Reduce Motion (the whole alphabet, step by step), and a short phone.
-   Run in Chromium, or with --webkit. */
+   The whole alphabet in portrait, in landscape with Reduce Motion (step by step), and on a short phone (where the end's
+   parade once slid under the line buttons). Run in Chromium, or with --webkit. */
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const fs = require('node:fs');
@@ -37,7 +37,7 @@ const ENTER = 'ABC Caterpillar! Feed it the next letter!', FLY = 'A butterfly!',
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const browser = await (process.argv.includes('--webkit') ? webkit : chromium).launch();
   try {
-    for (const [viewport, reducedMotion, stages, whole] of [[{width:390, height:844}, 'no-preference', 'pick', true], [{width:844, height:390}, 'reduce', 'step', true], [{width:375, height:667}, 'no-preference', 'pick', false]]){
+    for (const [viewport, reducedMotion, stages, whole] of [[{width:390, height:844}, 'no-preference', 'pick', true], [{width:844, height:390}, 'reduce', 'step', true], [{width:375, height:667}, 'no-preference', 'pick', true]]){
       const tag = `${viewport.width}x${viewport.height}${reducedMotion === 'reduce' ? ' (reduced motion)' : ''}`;
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));

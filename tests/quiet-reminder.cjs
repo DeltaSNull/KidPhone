@@ -1,6 +1,6 @@
 /* The quiet reminder, with real taps: every activity that waits for an answer asks its question again after fifteen
    quiet seconds (no touch, no voice), as the newer games already did:
-   - School: ABC Snack, 123 Snack, Dino Picnic, Letter Path (Hear), Animal Delivery, Sorting Station, Pattern Train,
+   - School: ABC Snack, ABC Caterpillar, 123 Snack, Dino Picnic, Letter Path (Hear), Animal Delivery, Sorting Station, Pattern Train,
      More Snacks, Story Time's questions, Feelings Friends; Games: Snack Time, Wild Tap's Find It, Cookie Shop, Train Tracks;
    - the real wait is fifteen seconds after the voice stops; at most two reminders until the next touch, and a touch
      starts the count again; nothing behind Settings or after leaving; Snack Time with "Animal names" off (the default)
@@ -86,7 +86,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     check((await said()).length === n, 'not after leaving for Home');
 
     // 3. every activity that waits for an answer
-    for (const g of ['numsnack', 'dinopicnic', 'delivery', 'sorting', 'patterntrain', 'moresnacks', 'feelings', 'cookies', 'tracks']){
+    for (const g of ['numsnack', 'caterpillar', 'dinopicnic', 'delivery', 'sorting', 'patterntrain', 'moresnacks', 'feelings', 'cookies', 'tracks']){
       const spoken = (await said()).length;
       await page.evaluate(g => window.__toyPhone.go(g), g);
       await again(g, spoken);

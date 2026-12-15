@@ -213,6 +213,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   hello being cut off unheard (fixed above). snack-time and smoke count the snake and its hiss.
   Main's run then failed smoke's piano spread check, unrelated to R-58: the lion key (ROAR!) is random noise, -25.7 to
   -26.8 dB from run to run against a 5.5 dB limit; it is now 1.5 dB louder ([PR #56](https://github.com/DeltaSNull/KidPhone/pull/56)).
+  Then (PR #57): on a short phone (375x667) the end's parade slid under the line buttons (the end panel centered its
+  content with only 84px kept clear); it keeps 144px now, and the test plays the whole alphabet there too. quiet-reminder
+  covers the caterpillar ("What comes after A?" again after a quiet while). Little letters checked by eye in both layouts.
 - 2026-12-11 R-57 review fixes (Claude; [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51)): items 1-6 and 8-16 of
   the fix brief, one commit each (16 only in part: the browser cache; the Playwright upgrade follows). New tests/robustness.cjs (wake lock, bad saved data, Settings relock, motion
   listener, a sound that fails once, the bundled font with every other site blocked; CI part 2, both engines);
