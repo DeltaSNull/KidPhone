@@ -1519,6 +1519,45 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .as .st-want .px:not(.glyph){width:1em; height:1em}
 .as-cookie{width:86%; aspect-ratio:1; display:grid; place-items:center; background:var(--d-cookie) center/100% 100% no-repeat; pointer-events:none}
 .as-cookie .glyph{height:66%; width:auto; margin-top:-6%}
+/* ---------- School: ABC Caterpillar ----------
+   Snack Time's garden with the caterpillar on the grass: its letters in a row, an empty ring for the next one, its head
+   at the right (the way it grows). The leaves to feed it along the bottom; a butterfly for each line of the song at the top. */
+.g-cat{background:#D8F2C4}
+.app.cp{display:grid; grid-template-rows:minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); gap:0; padding:0; overflow:hidden}
+.cp-scene{position:relative; min-height:0; overflow:hidden}
+.cp-flies{position:absolute; top:12px; left:80px; right:80px; display:flex; justify-content:center; gap:2px; pointer-events:none}
+.cp-flies span{flex:0 1 40px; aspect-ratio:1; max-width:40px} .cp-flies .px{width:100%; height:100%; display:block; filter:grayscale(1) brightness(.9); opacity:.45}
+.cp-flies .on .px{filter:none; opacity:1} .cp-flies .on.new{animation:wt-bounce .6s}
+.cp-levels{position:absolute; top:82px; left:0; right:0; display:flex; justify-content:center; gap:8px; z-index:4}
+.cp-level{width:52px; height:52px; --disc:var(--d-paper)} .cp-level .px{width:56%; height:56%; margin-top:-8%} .cp-level.on{--disc:var(--d-lit)}
+.cp-body{position:absolute; left:0; right:0; bottom:9%; display:flex; justify-content:center; align-items:flex-end; --seg:64px; pointer-events:none}
+.cp-seg,.cp-head{position:relative; flex:none; padding:0; background:none; border:0; pointer-events:auto}
+.cp-seg{width:var(--seg); height:var(--seg); margin-left:calc(var(--seg) * -.16)} .cp-seg:first-child{margin-left:0}
+.cp-seg:nth-child(even){translate:0 -7%}
+.cp-seg > .px,.cp-head > .px{width:100%; height:100%; display:block}
+.cp-l{position:absolute; inset:18% 20% 24%; display:grid; place-items:center; pointer-events:none}
+.cp-l .glyph{height:100%; width:auto; max-width:100%; object-fit:contain}
+.cp-seg.new{animation:wt-bounce .5s} .cp-seg.sing{animation:cp-sing .45s} .cp-seg.hop{animation:hop .45s}
+.cp-ring{flex:none; width:calc(var(--seg) * .84); height:calc(var(--seg) * .84); margin:0 calc(var(--seg) * .05) calc(var(--seg) * .08); border-radius:50%; border:3px dashed rgba(59,43,32,.55); background:rgba(255,255,255,.6); animation:ad-glow 1.6s ease-in-out infinite}
+.cp-head{width:calc(var(--seg) * 1.3); height:calc(var(--seg) * 1.3); margin-left:calc(var(--seg) * -.12)}
+.cp-head.chomp{animation:st-chomp .2s 3} .cp-head.nope{animation:st-nope .4s} .cp-head.hop{animation:hop .45s}
+.cp-body.in{animation:cp-in 1s ease-out} .cp-body.curl > *{animation:cp-curl .7s ease-in forwards}
+@keyframes cp-in{from{transform:translateX(-70%)}}
+@keyframes cp-sing{40%{transform:translateY(-24%) scale(1.12)}}
+@keyframes cp-curl{to{transform:scale(0); opacity:0}}
+.cp-leaves{--fs:clamp(96px,16vh,140px); display:flex; justify-content:center; align-items:center; gap:12px; padding:10px 12px 14px; min-height:calc(var(--fs) + 24px)}
+.cp-leaf{position:relative; flex:0 1 var(--fs); height:var(--fs); padding:0; background:none; border:0; animation:st-deal .45s cubic-bezier(.3,1.6,.5,1) backwards}
+.cp-leaf > .px{width:100%; height:100%; display:block; object-fit:contain}
+.cp-leaf .cp-l,.cp-bite .cp-l{inset:24% 24% 22% 22%}
+.cp-leaf.yes{animation:wt-bounce .6s} .cp-leaf.no{animation:wt-wiggle .45s} .cp-leaf.off{opacity:.4}
+.cp-leaf.hint{animation:st-hint 1.1s ease-in-out infinite; filter:drop-shadow(0 0 6px #FFE45C) drop-shadow(0 0 3px #FFE45C)}
+.cp-bite,.cp-fly{position:absolute; left:0; top:0; z-index:6; pointer-events:none} .cp-bite > .px,.cp-fly .px{width:100%; height:100%; display:block}
+.cp-end{position:absolute; inset:0; display:grid; justify-items:center; align-content:center; gap:14px; text-align:center; padding:84px 16px 16px; z-index:3}
+.cp-end .sa-together{background:#FFFDF6E6; border-radius:10px; padding:6px 10px}
+.cp-again .px{width:46%; height:46%}
+.cp-parade{display:flex; justify-content:center; gap:4px} .cp-parade span{width:min(15vw, 64px); aspect-ratio:1} .cp-parade .px{width:100%; height:100%; display:block}
+.cp-parade span:nth-child(odd){translate:0 -18%} .cp-parade .new{animation:wt-bounce .6s}
+@media (orientation:landscape){ .cp-leaves{--fs:clamp(80px,24vh,118px); padding:6px 12px 10px; min-height:calc(var(--fs) + 16px)} .cp-end{padding-top:144px; gap:8px 14px; grid-template-columns:auto auto minmax(0, 240px); align-content:start; justify-content:center; align-items:center} .cp-end .sa-together{text-align:left} .cp-parade span{width:min(10vh, 44px)} }
 
 /* ---------- School: numbers. A ten-frame: two rows of five boxes ---------- */
 .g-num{background:#C9F2E4} .g-numsnack{background:#FFE1C9}
@@ -1802,7 +1841,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sbtn:disabled{opacity:.45}
 /* Game stages: step by step hides the maps and stage pickers (and Delivery's shortcut to its harder rounds, still offered
    after a finished route; Firefly Festival's Lanterns/Switches choice) */
-.step-only #stMapBtn,.step-only #ctMapBtn,.step-only #ckLevels,.step-only #akDishes,.step-only #drStages,.step-only #wwDays,.step-only #adChallenge,.step-only #ffLevels{display:none!important}
+.step-only #stMapBtn,.step-only #ctMapBtn,.step-only #ckLevels,.step-only #akDishes,.step-only #drStages,.step-only #wwDays,.step-only #adChallenge,.step-only #ffLevels,.step-only #cpLevels{display:none!important}
 .vhint{flex-basis:100%; font-weight:500; font-size:14px; color:#6A5848; line-height:1.3}
 .vlist{display:grid; gap:4px; padding:0 0 8px}
 .vopt{display:flex; align-items:center; gap:10px; min-height:58px; padding:0 4px; text-align:left; --fr:var(--f-cream)}
@@ -2147,6 +2186,23 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
           </div></div>
         </div>
         <div class="st-foods" id="asFoods" aria-label="Letter cookies"></div>
+      </section>
+
+      <!-- SCHOOL: ABC Caterpillar (the letters in order: feed it the leaf with the next letter and it grows; each line of the ABC song becomes a butterfly) -->
+      <section class="app cp" id="caterpillar" hidden aria-label="ABC Caterpillar">
+        <div class="cp-scene" id="cpScene">
+          <button class="sc-back" aria-label="School"></button>
+          <div class="cp-flies" id="cpFlies" aria-label="Butterflies"></div>
+          <button class="round lesson-replay" id="cpReplay" aria-label="Say it again"></button>
+          <div class="cp-levels" id="cpLevels" role="group" aria-label="Start from a letter"></div>
+          <div class="cp-body" id="cpBody"></div>
+          <div class="cp-end" id="cpEnd" hidden>
+            <div class="cp-parade" id="cpParade" role="img" aria-label="Five butterflies"></div>
+            <button class="round go cp-again" id="cpAgain" aria-label="Again"></button>
+            <p class="sa-together" id="cpTogether">Together: sing the ABC song slowly and stop at a letter. What comes next?</p>
+          </div>
+        </div>
+        <div class="cp-leaves" id="cpLeaves" aria-label="Letter leaves"></div>
       </section>
 
       <!-- SCHOOL: 123 Zoo (tap a number: that many animals hop into a ten-frame, counted out loud) -->
@@ -2533,7 +2589,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         <div class="spane" id="settingsSchool" role="tabpanel" aria-labelledby="tabSchool" hidden>
           <div class="srow"><span>Game stages</span>
             <div class="seg"><button class="sbtn" data-stages="step">Step by step</button><button class="sbtn" data-stages="pick">Pick any stage</button></div>
-            <span class="vhint">Step by step: Train Tracks, Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival and Animal Delivery start easy and move on by themselves, with no button to skip ahead. Pick any stage: a map or stage button lets the child jump to any place or level.</span></div>
+            <span class="vhint">Step by step: Train Tracks, Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival, Animal Delivery and ABC Caterpillar start easy and move on by themselves, with no button to skip ahead. Pick any stage: a map or stage button lets the child jump to any place or level.</span></div>
           <div class="srow"><span>Tilt games</span>
             <div class="seg"><button class="sbtn" data-tilt="on">Tilt and touch</button><button class="sbtn" data-tilt="off">Touch only</button></div>
             <span class="vhint">Ball Trail and Star Flight: tip the phone to steer, or hold a finger where to go. Tap Tilt and touch to answer Safari's motion question now, so it never pops up during play.</span>
@@ -2541,7 +2597,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
           <h3 class="ssub">School</h3>
           <div class="srow"><span>ABC Snack</span>
             <div class="seg"><button class="sbtn" data-abc="auto">Grows</button><button class="sbtn" data-abc="big">Big letters</button><button class="sbtn" data-abc="little">Little letters</button></div>
-            <span class="vhint">An animal asks for a letter out loud, always by its name ("Puppy wants an S!", "Frog wants a little b!"), and the child finds it; the letter is never shown first. Grows: big letters until eight in a row, then mostly little ones. Letters come a few at a time, A to Z.</span>
+            <span class="vhint">An animal asks for a letter out loud, always by its name ("Puppy wants an S!", "Frog wants a little b!"), and the child finds it; the letter is never shown first. Grows: big letters until eight in a row, then mostly little ones. Letters come a few at a time, A to Z. ABC Caterpillar follows Big letters or Little letters; with Grows it starts with big letters and uses little ones the next time through.</span>
             <span class="vhint" id="abcNote"></span></div>
           <div class="srow"><span>123 Snack</span>
             <div class="seg"><button class="sbtn" data-count="self">Count myself</button><button class="sbtn" data-count="help">Help count</button></div>
@@ -5934,7 +5990,8 @@ const BGS = [
   ['#fireflies', BG.fireflies], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])],
   ['.db-a', BG.dbSide('#A6E39A', '#6CC46A', '#3E9447')], ['.db-b', BG.dbSide('#A9DDF7', '#5BB8E8', '#2F86C4')], ['.db-mid', BG.sand],
   ['#stScene', BG.snack], ['#asScene', BG.snack], ['.st-foods', BG.picnic],
-  ['#school', BG.stripey(['#FFF0B8', '#FFE28A', '#FFD466', '#FFC746'], '#FFF6D2')], ['.g-abc', BG.grad(['#FFF6D2', '#FFE8A3', '#FFDB7A'])], ['.g-abcsnack', BG.grad(['#E4F6FF', '#C9ECFF', '#ADE0FF'])],
+  ['#school', BG.stripey(['#FFF0B8', '#FFE28A', '#FFD466', '#FFC746'], '#FFF6D2')], ['.g-abc', BG.grad(['#FFF6D2', '#FFE8A3', '#FFDB7A'])], ['.g-abcsnack', BG.grad(['#E4F6FF', '#C9ECFF', '#ADE0FF'])], ['.g-cat', BG.grad(['#EAF9DD', '#D8F2C4', '#C6EAAE'])],
+  ['#cpScene', BG.place('garden')], ['.cp-leaves', BG.grad(['#F6FBEA', '#EAF5D6', '#DDEFC4'])],
   ['#abczoo', BG.grad(['#FFF8DC', '#FFF0BE', '#FFE7A0', '#FFDE85'])], ['#letterpath', BG.grad(['#EAF9DD', '#D8F2C4', '#C6EAAE', '#B4E09A'])], ['#numzoo', BG.grad(['#E4FBF3', '#CDF3E6', '#B6EAD8', '#A0E0CB'])], ['.ad-ground', BG.grad(['#8FD16A', '#83C962', '#79C25A'])], ['#adStage', BG.grad(['#A9DDFF', '#B9E4FF', '#C9EBFF', '#D9F2FF', '#E6F7FF'])], ['.ad-tray', BG.grad(['#79C25A', '#6FB851', '#66AE49'])], ['#dpScene', BG.snack], ['.g-deliv', BG.grad(['#EAF7FF', '#D8F2FF', '#C2E8FF'])], ['.g-picnic', BG.grad(['#FFF4E0', '#FFE9C4', '#FFDCA4'])], ['#breakTime', BG.grad(['#33427F', '#2A386F', '#212D5E', '#18224C'])], ['#nsScene', BG.snack], ['.g-num', BG.grad(['#E4FBF3', '#C9F2E4', '#A8E6D2'])], ['.g-numsnack', BG.grad(['#FFF1E4', '#FFE1C9', '#FFD0AA'])], ['.lp-lesson', BG.grad(['#FFF8DC', '#FFF0BE', '#FFE7A0', '#FFDE85'])], ['.g-path', BG.grad(['#EAF9DD', '#D2F0BE', '#B4E09A'])],
   ['.pp-a', BG.ppSide('#FFE4CC', '#FFC99E', ['#FF9F43', '#E8506E', '#FFC83D'], 3)], ['.pp-b', BG.ppSide('#E6DFFC', '#C9BCF5', ['#8A6FD1', '#3D8FE0', '#5CC9B5'], 9)], ['.pp-mid', BG.wood],
   ['#dinobuddies .who', BG.split], ['#paintpals .who', BG.paint],
@@ -6085,7 +6142,7 @@ renderStages();
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
 const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
-  today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
+  today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
 const savedAccess = store.obj('access');
 let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? savedAccess.mode : 'full',
   apps:Object.fromEntries(ACCESS_APPS.map(k => [k, savedAccess.apps?.[k] !== false])),
@@ -6401,6 +6458,10 @@ const FX = {
   tweet(at=0){ tone(2000,2700,.08,'sine',.16,at); tone(2200,2900,.08,'sine',.16,at+.12); tone(2000,2800,.1,'sine',.14,at+.26); return at + .36; },
   flutter(at=0){ [0,.07,.14,.21].forEach(d => noise(.05,'bandpass',1800,1400,.16,at+d)); return at + .26; },
   flick(at=0){ tone(1400,2400,.05,'sine',.15,at); tone(1400,2400,.05,'sine',.15,at+.1); return at + .15; },
+  hiss(at=0){   // red snake: a soft sss-sss and two flicks of its tongue (playful, never a warning rattle)
+    [0,.1,.2,.3].forEach(d => noise(.18,'bandpass',4600,3800,.5,at+d)); [.62,.72,.82].forEach(d => noise(.16,'bandpass',4200,3600,.42,at+d));
+    tone(1800,2600,.04,'sine',.1,at+1.06); tone(1800,2600,.04,'sine',.1,at+1.14); return at + 1.2;
+  },
   snap(at=0){ noise(.08,'highpass',2500,1800,.36,at); noise(.08,'highpass',2500,1800,.36,at+.17); return at + .25; },   // two jaw snaps
   peep(at=0){ [0,.15,.3].forEach(d => tone(2600,3300,.09,'sine',.16,at+d)); return at + .4; },
   /* Snack Time's newer friends */
@@ -6550,7 +6611,7 @@ function playRec(buf, at = 0){
 const FX_TRIM = {roar:2.2, bigroar:2.3, trumpet:-2.1, munch:7.1, neigh:-2, bray:.4, hippo:6, bellow:3.6, stomp:8.2, huff:9.4, stego:6.3,
   screech:-2, splash:7, snort:11.3, growl:6.8, squawk:1.8, honk:2.7, thump:8.2, ribbit:8.2, hoot:1.5, yawn:-3, moo:4.2, meow:-1.5, quack:-.7,
   tweet:7.4, snap:3.7, peep:6.3, boing:1, boom:7.5, crunch:8, flick:8, flutter:8,
-  zebra:2.3, rasp:3.9, slap:6.2, bloop:4.4, clack:6.5, snore:4.7, hop:10.4, slurp:6, knock:9.2, bamboo:8.3};
+  zebra:2.3, rasp:3.9, slap:6.2, bloop:4.4, clack:6.5, snore:4.7, hop:10.4, slurp:6, knock:9.2, bamboo:8.3, hiss:2.4};
 /* after the trim, a soft limiter: untouched up to 0.7, then rounding off below 1, so a boosted thud or snort never clips.
    The curve covers -2..2 (the trim feeds it at half level), so even a peak at twice full scale is rounded, not cut off. */
 let softCurve = null;
@@ -6911,7 +6972,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','today','playtogether','letterpath','abczoo','abcsnack','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','dinobuddies','snacktime','paintpals','balltrail','starflight','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -6976,6 +7037,7 @@ function enterApp(name){
   if (name === 'playtogether') PlayTogether.enter();
   if (name === 'abczoo') AbcZoo.enter();
   if (name === 'abcsnack') AbcSnack.enter();
+  if (name === 'caterpillar') Caterpillar.enter();
   if (name === 'letterpath') LetterPath.enter();
   if (name === 'numzoo') NumZoo.enter();
   if (name === 'numsnack') NumSnack.enter();
@@ -7006,6 +7068,7 @@ function leaveApp(name){
   if (name === 'paintpals') PaintPals.leave();
   if (name === 'abczoo') AbcZoo.leave();
   if (name === 'abcsnack') AbcSnack.leave();
+  if (name === 'caterpillar') Caterpillar.leave();
   if (name === 'letterpath') LetterPath.leave();
   if (name === 'numzoo') NumZoo.leave();
   if (name === 'numsnack') NumSnack.leave();
@@ -8939,7 +9002,33 @@ const SCHOOL_PIX = {
     P.poly([[8, 9], [10, 4], [11, 9]], 'h').poly([[11, 10], [14, 6], [14, 11]], 'h'); P.shade('g', 'G', 'l', 2);
     P.ell(16, 22, 5.5, 4, 'y'); P.shade('y', 'Y', null, 1); [[19, 13], [22, 14], [25, 16]].forEach(([x, y]) => P.poly([[x - 1.5, y + 1], [x, y - 2], [x + 1.5, y + 1]], 'v'));
     P.set(1.5, 13.5, 'k'); P.rect(7, 11, 2, 2, 'k').set(7, 11, 'w'); P.set(8, 15, 'p').set(9, 15, 'p'); P.outline('o'); },
-    {g:'#5CC05A', G:'#3A8A3A', l:'#9BE08A', y:'#FFE48A', Y:'#E8C04A', v:'#A86AD8', V:'#7A44A8', h:'#FFF2C8', k:'#1E1410', w:'#FFFFFF', p:'#FF8A8A', o:'#1E3A1E'}]
+    {g:'#5CC05A', G:'#3A8A3A', l:'#9BE08A', y:'#FFE48A', Y:'#E8C04A', v:'#A86AD8', V:'#7A44A8', h:'#FFF2C8', k:'#1E1410', w:'#FFFFFF', p:'#FF8A8A', o:'#1E3A1E'}],
+  /* ABC Caterpillar: its head (facing right, the way it grows), one round body part, an upright leaf to carry a letter, and its card picture */
+  cphead:[P => { P.tube(14, 9, 13, 3, 9, 1.5, .8, .8, 'a').tube(19, 9, 21, 3, 25, 2, .8, .8, 'a'); P.ell(9, 2, 2, 2, 'y').ell(25, 2.5, 2, 2, 'y');
+    P.ell(16, 19, 12.5, 11.5, 'b'); P.shade('b', 'd', 'l', 2); P.ell(13.5, 16, 4, 4.5, 'w').ell(22.5, 16, 4, 4.5, 'w');
+    P.rect(14, 15, 3, 4, 'k').set(14, 15, 'g').rect(23, 15, 3, 4, 'k').set(23, 15, 'g'); P.ell(9, 23, 2.4, 1.6, 'p').ell(26.5, 23, 2.2, 1.6, 'p');
+    P.line(15, 25, 17, 26, 'm').line(18, 26, 21, 26, 'm').line(22, 25, 22, 25, 'm'); P.outline('o'); },
+    {b:'#7CC96B', d:'#4E9E45', l:'#A9E58F', w:'#FFFFFF', k:'#1E1410', g:'#FFFFFF', p:'#FF9EAE', m:'#24561F', a:'#24561F', y:'#FFC83D', o:'#1C3A16'}],
+  cpseg:[P => { P.rect(10, 26, 3, 5, 'f').rect(19, 26, 3, 5, 'f'); P.ell(16, 16, 14, 13, 'b'); P.shade('b', 'd', 'l', 2); P.ell(16, 15, 10, 9.5, 'c'); P.outline('o'); },
+    {b:'#7CC96B', d:'#4E9E45', l:'#A9E58F', c:'#D8F5C4', f:'#24561F', o:'#1C3A16'}],
+  cpseg2:[P => { P.rect(10, 26, 3, 5, 'f').rect(19, 26, 3, 5, 'f'); P.ell(16, 16, 14, 13, 'b'); P.shade('b', 'd', 'l', 2); P.ell(16, 15, 10, 9.5, 'c'); P.outline('o'); },
+    {b:'#5DB85A', d:'#3A8A3A', l:'#8FD87A', c:'#D8F5C4', f:'#24561F', o:'#1C3A16'}],
+  cpleaf:[P => { P.tube(1, 25, 3, 22, 5.5, 20.5, 1.1, 1.1, 's'); P.shape(15.5, 16, -.32, 17, (u, v) => (u/11.8)**2 + (v/11)**2 <= 1 || (u > 5 && Math.abs(v) <= (14.8 - u)*.72), 'b');
+    P.shade('b', 'd', 'l', 2); P.shape(15.5, 16, -.32, 17, (u, v) => (u/9.4)**2 + (v/8.7)**2 <= 1, 'c');
+    P.shape(15.5, 16, -.32, 17, (u, v) => Math.abs(v) < .5 && u > -11.5 && u < 14.2, 'v'); P.outline('o'); },
+    {b:'#6CCB5F', d:'#3F9E44', l:'#AEE89A', c:'#E2F7D2', v:'#B8E6A4', s:'#2E7A33', o:'#173A16'}],
+  caterpillar:[P => { for (let i=0;i<4;i++){ const x = 6 + i*5.2, y = 22 - (i % 2)*2.5; P.rect(x - 1, y + 4, 2, 3, 'f').rect(x + 2, y + 4, 2, 3, 'f'); P.ell(x, y, 4.5, 4.5, i % 2 ? 'B' : 'b'); }
+    P.tube(24, 12, 24, 7.5, 22, 5, .7, .7, 'a').tube(27, 12, 28.5, 8.5, 28.5, 6, .7, .7, 'a'); P.ell(22, 5, 1.5, 1.5, 'y').ell(28.5, 6, 1.5, 1.5, 'y');
+    P.ell(25.5, 16.5, 5, 5, 'h'); P.shade('b', 'd', 'l', 1); P.shade('B', 'd', 'l', 1); P.shade('h', 'd', 'l', 1);
+    P.rect(26, 14, 2, 2, 'k').set(26, 14, 'g'); P.set(28, 19, 'm').set(27, 20, 'm'); P.outline('o'); },
+    {b:'#7CC96B', B:'#5DB85A', h:'#7CC96B', d:'#3A8A3A', l:'#A9E58F', f:'#24561F', a:'#24561F', y:'#FFC83D', k:'#1E1410', g:'#FFFFFF', m:'#24561F', o:'#1C3A16'}],
+  /* the red snake (the owner's son asked for one): lying in waves on the ground, head up, tongue out */
+  snake:[P => { P.tube(11, 14, 15, 19, 11, 23, 2.6, 2.9, 'b').tube(11, 23, 9, 29, 16, 28, 2.9, 2.9, 'b').tube(16, 28, 21, 19, 25, 27, 2.9, 2.6, 'b').tube(25, 27, 29, 30.5, 30.5, 22, 2.6, .6, 'b');
+    P.ell(9.5, 10.5, 6.5, 4.2, 'b'); P.shade('b', 'd', 'l', 2);
+    for (const [x, y] of [[13.5, 18], [12, 26], [19, 22], [22, 25], [27, 26]]) P.ell(x, y, 1.2, 1.2, 'y');
+    P.line(4, 13, 9, 13.5, 'm'); P.rect(9, 8, 2, 2, 'k').set(9, 8, 'g'); P.set(4, 9, 'd');
+    P.line(0, 11, 2.5, 11, 't').set(0, 10, 't').set(0, 12, 't'); P.outline('o'); },
+    {b:'#E23A34', d:'#A82422', l:'#FF8070', y:'#FFD34A', m:'#7A1414', t:'#FF6FA8', k:'#1E1410', g:'#FFFFFF', o:'#561010'}]
 };
 const animalPic = a => ART[a] || schoolPic(a);   // (the first animals are sprites; Snack Time's newer friends are drawn like the School pictures)
 const schoolPic = name => SCHOOL_PIX[name] ? once('sp' + name, () => { const P = new Pix(32, 32), [draw, pal] = SCHOOL_PIX[name]; draw(P); return `<img class="px" src="${pxURL(P.canvas(pal), 4).slice(5, -2)}" alt="" draggable="false">`; }) : ART[name];
@@ -9010,6 +9099,7 @@ const SCHOOL = [
   {id:'numzoo', n:'123 Zoo', note:'Count to ten', cls:'g-num', art:() => `<span class="art">${glyphImg('1')}</span><span class="art big">${glyphImg('2')}</span><span class="art">${glyphImg('3')}</span>`},
   {id:'letterpath', n:'Letter Path', note:'One letter at a time', cls:'g-path', art:() => `<span class="art">${glyphImg('a')}</span><span class="art big">${ART.owl}</span><span class="art">${glyphImg('b')}</span>`},
   {id:'abcsnack', n:'ABC Snack', note:'Feed the letter', cls:'g-abcsnack', art:() => `<span class="art big">${ART.monkey}</span><span class="art">${glyphImg('a')}</span>`},
+  {id:'caterpillar', n:'ABC Caterpillar', note:'Letters in order', cls:'g-cat', art:() => `<span class="art big">${schoolPic('caterpillar')}</span><span class="art">${ART.butterfly}</span>`},
 
   {id:'numsnack', n:'123 Snack', note:'Count the snacks', cls:'g-numsnack', art:() => `<span class="art big">${ART.dog}</span><span class="art">${glyphImg('3')}</span>`},
   {id:'dinopicnic', n:'Dino Picnic', note:'Give the snacks', cls:'g-picnic', art:() => `<span class="art big">${ART.trex}</span><span class="art">${schoolPic('meat')}</span>`},
@@ -9080,6 +9170,10 @@ const pathWord = (w, l) => { const i = l === 'x' ? w.lastIndexOf('x') : 0; retur
 /* ----- ABC Zoo: tap a letter to see it little and big, its word and picture; the picture makes its sound, then the
    voice says "L is for lion!". Little letters first (the ones in books); the case button shows capitals. The song
    button plays the ABC song (the Twinkle Twinkle tune) and lights each letter. ----- */
+/* the ABC song: a note for each letter (l, m, n, o share a beat; "and" before Z), then "now I know my ABCs" (ABC Zoo and ABC Caterpillar) */
+const ABC_SONG = [['A',0,1],['B',0,1],['C',7,1],['D',7,1],['E',9,1],['F',9,1],['G',7,2],['H',5,1],['I',5,1],['J',4,1],['K',4,1],['L',2,.5],['M',2,.5],['N',2,.5],['O',2,.5],['P',0,2],
+  ['Q',7,1],['R',7,1],['S',5,2],['T',4,1],['U',4,1],['V',2,2],['W',7,1.5],['X',5,.5],['Y',4,1],['and',4,1],['Z',2,2],
+  ['',0,1],['',0,1],['',7,1],['',7,1],['',9,1],['',9,1],['',7,2],['',5,1],['',5,1],['',4,1],['',4,1],['',2,1],['',2,1],['',0,2]];
 const AbcZoo = (() => {
   const grid = $('#azGrid'), show = $('#azShow'), lettersEl = $('#azLetters'), picEl = $('#azPic'), wordEl = $('#azWord');
   let cur = ABC[0], small = true, singing = 0, quietUntil = 0;
@@ -9112,10 +9206,8 @@ const AbcZoo = (() => {
   $('#azCase').innerHTML = glyphImg(small ? 'A' : 'a', '#3B2B20');
   tap($('#azCase'), () => { FX.pop(); small = !small; $('#azCase').innerHTML = glyphImg(small ? 'A' : 'a', '#3B2B20'); paintTiles(); say(small ? 'Little letters!' : 'Big letters!', 0, 'school'); });
   $('#azSong').innerHTML = ART.note;
-  /* the ABC song: one note per letter (l, m, n, o share a beat), then "now I know my ABCs" with every letter lit */
-  const SONG = [['A',0,1],['B',0,1],['C',7,1],['D',7,1],['E',9,1],['F',9,1],['G',7,2],['H',5,1],['I',5,1],['J',4,1],['K',4,1],['L',2,.5],['M',2,.5],['N',2,.5],['O',2,.5],['P',0,2],
-    ['Q',7,1],['R',7,1],['S',5,2],['T',4,1],['U',4,1],['V',2,2],['W',7,1.5],['X',5,.5],['Y',4,1],['and',4,1],['Z',2,2],
-    ['',0,1],['',0,1],['',7,1],['',7,1],['',9,1],['',9,1],['',7,2],['',5,1],['',5,1],['',4,1],['',4,1],['',2,1],['',2,1],['',0,2]];
+  /* the ABC song (ABC_SONG), then "now I know my ABCs" with every letter lit */
+  const SONG = ABC_SONG;
   function stopSong(){ if (!singing) return; singing = 0; clearLater(); $('#azSong').classList.remove('on'); tiles.forEach(b => b.classList.remove('sing')); }
   function sing(){
     if (singing){ stopSong(); return; }
@@ -9939,6 +10031,156 @@ const NumZoo = (() => {
     leave(){ stop(); },
     state: () => ({n:cur, shown, counting}),
     lines: () => ['123 Zoo! Tap a number!', 'Count to ten!', 'You counted to ten!', ...NUMW.slice(1).map((_, i) => countWord(i + 1)), ...NUM_ZOO.slice(1).map((_, i) => zooCount(i + 1))]
+  };
+})();
+
+/* ----- ABC Caterpillar (R-58): the letters in order. A caterpillar on the grass carries its first letter: "What comes
+   after A?" Feed it the leaf with the next letter and it grows a new part with that letter on it, said out loud ("B!").
+   Each caterpillar is one line of the ABC song (A to G, H to K, L to P, Q to V, W to Z): when its line is done its letters
+   light up to the song's tune and it turns into a butterfly. Letter names only (the sounds wait for T-04). A wrong leaf
+   gets a gentle uh-uh and its name ("That's N!"); after two tries the right leaf glows. Tap a part of the caterpillar to
+   hear its letter. Big letters first, little letters the next time through (or as Settings' letters say). Two leaves
+   for the first line the first time, then three. Nothing is stored: the journey picks up where it was this visit. ----- */
+const Caterpillar = (() => {
+  const LINES = [['A','G'], ['H','K'], ['L','P'], ['Q','V'], ['W','Z']];   // the song's lines: a caterpillar each
+  const ENTER = 'ABC Caterpillar! Feed it the next letter!', AFTER = L => `What comes after ${L}?`, THATS = L => `That's ${L}!`;
+  const FLY = 'A butterfly!', DONE = 'Now I know my ABCs!';
+  const MIRROR = ['bd', 'pq', 'mw', 'nu', 'MW', 'NZ'];   // (as in ABC Snack: a look-alike is never beside the letter it's asking for)
+  const root = $('#caterpillar'), scene = $('#cpScene'), body = $('#cpBody'), leavesEl = $('#cpLeaves'), fliesEl = $('#cpFlies'), levelsEl = $('#cpLevels'), endEl = $('#cpEnd');
+  const head = document.createElement('button'); head.className = 'cp-head'; head.setAttribute('aria-label', 'Caterpillar'); head.innerHTML = schoolPic('cphead');
+  let line = 0, have = [], want = null, misses = 0, busy = true, round = 0, epoch = 0, intro = false;
+  const flown = new Set();   // (this visit only)
+  const at = L => LETTERS.indexOf(L), lineOf = i => LETTERS.slice(at(LINES[i][0]), at(LINES[i][1]) + 1);
+  const little = () => settings.abc === 'little' || (settings.abc !== 'big' && round % 2 === 1);
+  const shown = L => little() ? L.toLowerCase() : L;
+  const letter = L => `<span class="cp-l">${glyphImg(shown(L))}</span>`;
+  const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };
+  const steps = () => [0, .16, .32, .48, .64, .8].forEach(d => tone(220, 180, .06, 'sine', .12, d));   // little feet
+  /* as big as fits: the whole caterpillar across the grass, below the buttons at the top */
+  function fit(){
+    const w = scene.clientWidth, h = scene.clientHeight; if (!w) return;   // (layout sizes: the screen's zoom-in doesn't change them)
+    const units = 1 + Math.max(0, have.length - 1)*.84 + (want ? .94 : 0) + 1.18, top = levelsEl.offsetParent ? levelsEl.offsetTop + levelsEl.offsetHeight + 10 : 84;
+    body.style.setProperty('--seg', Math.max(24, Math.floor(Math.min(100, (w - 24)/units, (h*.91 - top)/1.36))) + 'px');
+  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(scene);
+  function part(L, i){
+    const b = document.createElement('button'); b.className = 'cp-seg'; b.dataset.l = L; b.setAttribute('aria-label', L);
+    b.innerHTML = schoolPic(i % 2 ? 'cpseg2' : 'cpseg') + letter(L);
+    tap(b, () => { if (busy) return; FX.pop(); retrigger(b, 'hop'); hush(); say(L + '!', 0, 'school'); }, {bump:false});
+    return b;
+  }
+  function draw(){
+    body.classList.remove('curl'); body.innerHTML = ''; have.forEach((L, i) => body.appendChild(part(L, i)));
+    if (want){ const r = document.createElement('span'); r.className = 'cp-ring'; body.appendChild(r); }
+    body.appendChild(head); fit();
+  }
+  function flies(){ fliesEl.innerHTML = LINES.map((_, i) => `<span class="${flown.has(i) ? 'on' : ''}">${ART.butterfly}</span>`).join(''); fliesEl.setAttribute('aria-label', `${flown.size} of ${LINES.length} butterflies`); }
+  function levels(){ $$('.cp-level', levelsEl).forEach((b, i) => { b.classList.toggle('on', i === line); b.innerHTML = glyphImg(shown(LINES[i][0]), '#3B2B20'); }); }
+  const ask = (tries = 0) => { if (!want || busy) return; if (speaking() && tries < 15){ later(() => ask(tries + 1), 300); return; } say(AFTER(have.at(-1)), 0, 'school'); };
+  /* fn once the line has been heard, or after a backstop (opening Settings hushes the voice, and its wait with it) */
+  function after(text, ms, fn){ const turn = epoch; let once = false; const on = () => { if (once || turn !== epoch) return; once = true; fn(); }; say(text, 0, 'school', on); later(on, ms); }
+  /* a caterpillar for line i, crawling in with its first letter */
+  /* (with hello, the first question waits for "ABC Caterpillar!": that line itself waits for the little feet, so asking
+     at once would cut it off before it was heard) */
+  function start(i, hello){
+    epoch++; line = i; have = [LINES[i][0]]; want = null; misses = 0; busy = true; endEl.hidden = true; leavesEl.innerHTML = ''; intro = !!hello;
+    tidy(); flies(); levels(); draw(); retrigger(body, 'in'); steps();
+    if (hello) after(ENTER, 7000, () => { if (intro){ intro = false; ask(); } });
+    later(next, hello ? 900 : 1000);
+  }
+  function next(){
+    want = LETTERS[at(have.at(-1)) + 1]; misses = 0; draw(); deal(); busy = false; if (!intro) ask();
+  }
+  /* the right leaf and one or two others: never a letter already on the caterpillar or a look-alike of the right one;
+     with three, one is the letter just after the right one (after C: D, and F) */
+  function deal(){
+    const n = line === 0 && round === 0 ? 2 : 3, picks = [want];
+    const ok = L => L !== want && !have.includes(L) && !MIRROR.some(m => m.includes(shown(L)) && m.includes(shown(want)));
+    const near = LETTERS[at(want) + 2]; if (n === 3 && near && ok(near)) picks.push(near);
+    for (const L of shuffle(LETTERS.filter(ok))) if (picks.length < n && !picks.includes(L)) picks.push(L);
+    leavesEl.innerHTML = ''; leavesEl.classList.toggle('n2', n === 2);
+    shuffle(picks).forEach((L, i) => {
+      const b = document.createElement('button'); b.className = 'cp-leaf'; b.dataset.l = L; b.setAttribute('aria-label', L);
+      b.style.animationDelay = i*.07 + 's'; b.innerHTML = schoolPic('cpleaf') + letter(L);
+      tap(b, () => pick(b, L), {bump:false}); leavesEl.appendChild(b);
+    });
+  }
+  function pick(b, L){
+    if (busy || !want) return;
+    intro = false;   // (a leaf tapped while it says hello: no question after it)
+    if (L !== want){
+      misses++; uhuh(); retrigger(b, 'no'); retrigger(head, 'nope'); hush(); say(THATS(L), 0, 'school');
+      if (misses >= 2) leavesEl.querySelector(`[data-l="${want}"]`)?.classList.add('hint');
+      return;
+    }
+    busy = true; b.classList.remove('hint'); retrigger(b, 'yes'); FX.swoosh(); hush();
+    $$('.cp-leaf', leavesEl).forEach(o => { if (o !== b) o.classList.add('off'); });
+    const turn = epoch, a = root.getBoundingClientRect(), fr = b.getBoundingClientRect(), hr = head.getBoundingClientRect(), w = Math.min(fr.width, fr.height);
+    const x0 = fr.left - a.left + (fr.width - w)/2, y0 = fr.top - a.top + (fr.height - w)/2, x1 = hr.left - a.left + hr.width*.62 - w/2, y1 = hr.top - a.top + hr.height*.72 - w/2;
+    const t = document.createElement('div'); t.className = 'cp-bite'; t.style.width = t.style.height = w + 'px'; t.innerHTML = b.innerHTML; root.appendChild(t);
+    fly(t, [{transform:`translate(${x0}px,${y0}px) scale(1)`}, {transform:`translate(${x1}px,${y1}px) scale(.3)`}], {duration:600, easing:'ease-in', fill:'forwards'}).onfinish = () => {
+      t.remove(); if (turn === epoch && current === 'caterpillar') grow(L);
+    };
+  }
+  /* munch: the letter becomes a new part, said out loud; the end of a line goes to the song, the rest to the next letter */
+  function grow(L){
+    want = null; have.push(L); leavesEl.innerHTML = ''; draw(); retrigger(head, 'chomp'); FX.crunch(0);
+    retrigger(body.querySelector(`.cp-seg[data-l="${L}"]`), 'new');
+    after(L + '!', 3500, () => later(L === LINES[line][1] ? song : next, 250));
+  }
+  /* the song's tune for this line, each letter lighting up on its note */
+  function song(){
+    const turn = epoch, beat = .42, mine = lineOf(line), last = line === LINES.length - 1; let t = .15;
+    ABC_SONG.filter(([L]) => mine.includes(L) || (last && L === 'and')).forEach(([L, semi, len]) => {
+      const f = 261.63 * 2 ** (semi/12), when = t; tone(f, f, len*beat*.95, 'triangle', .2, when); tone(f*2, f*2, len*beat*.6, 'sine', .06, when);
+      const p = body.querySelector(`.cp-seg[data-l="${L}"]`); if (p) later(() => retrigger(p, 'sing'), when*1000);
+      t += len*beat;
+    });
+    later(() => { if (turn === epoch) butterfly(); }, (t + .3)*1000);
+  }
+  /* it curls up, and a butterfly flies to its place at the top */
+  function butterfly(){
+    const turn = epoch, a = root.getBoundingClientRect(), hr = head.getBoundingClientRect(), slot = fliesEl.children[line].getBoundingClientRect();
+    FX.cheer(); const [x, y] = rel(body); confetti(x, y, 36); body.classList.add('curl');
+    const size = Math.min(150, hr.width*1.4), x0 = hr.left - a.left + hr.width/2 - size/2, y0 = hr.top - a.top + hr.height/2 - size/2 - hr.height*.4;
+    const bf = document.createElement('div'); bf.className = 'cp-fly'; bf.style.width = bf.style.height = size + 'px'; bf.innerHTML = ART.butterfly; root.appendChild(bf);
+    fly(bf, [{transform:`translate(${x0}px,${y0}px) scale(.2)`}, {transform:`translate(${x0}px,${y0}px) scale(1.1)`, offset:.7}, {transform:`translate(${x0}px,${y0}px) scale(1)`}], {duration:700, fill:'forwards'});
+    flown.add(line);
+    after(FLY, 4000, () => {
+      const k = slot.width/size, x1 = slot.left - a.left + slot.width/2 - size/2, y1 = slot.top - a.top + slot.height/2 - size/2;
+      fly(bf, [{transform:`translate(${x0}px,${y0}px) scale(1)`}, {transform:`translate(${(x0 + x1)/2}px,${Math.min(y0, y1) - 30}px) scale(${(1 + k)/2}) rotate(-8deg)`}, {transform:`translate(${x1}px,${y1}px) scale(${k})`}],
+        {duration:1100, easing:'ease-in-out', fill:'forwards'}).onfinish = () => {
+        bf.remove(); if (turn !== epoch || current !== 'caterpillar') return;
+        flies(); fliesEl.children[line].classList.add('new');
+        // on to the next line still to fly (after a jump ahead, back to the first one missed); all five: the end
+        const to = [...LINES.keys()].find(i => i > line && !flown.has(i)) ?? [...LINES.keys()].find(i => !flown.has(i));
+        if (to !== undefined) later(() => start(to), 400); else finish();
+      };
+    });
+  }
+  /* every line flown: the five butterflies, the song's last words, and the button for another go */
+  function finish(){
+    busy = true; want = null; body.innerHTML = ''; leavesEl.innerHTML = ''; endEl.hidden = false; levels();
+    $('#cpParade').innerHTML = LINES.map(() => `<span>${ART.butterfly}</span>`).join('');
+    FX.cheer(); const [x, y] = rel(fliesEl); confetti(x, y, 44); [...fliesEl.children, ...$('#cpParade').children].forEach((f, i) => later(() => retrigger(f, 'new'), (i % LINES.length)*120));
+    say(DONE, 0, 'school');
+  }
+  function tidy(){ $$('.cp-bite, .cp-fly', root).forEach(t => { t.getAnimations().forEach(a => { a.onfinish = null; a.cancel(); }); t.remove(); }); }
+  LINES.forEach(([L], i) => {
+    const b = document.createElement('button'); b.className = 'round cp-level'; b.setAttribute('aria-label', 'From ' + L); levelsEl.appendChild(b);
+    tap(b, () => { FX.boop(); clearLater(); hush(); start(i); }, {throttle:600, bump:false});
+  });
+  put($('#cpAgain'), ART.play); tap($('#cpAgain'), () => { FX.pop(); round++; flown.clear(); start(0); });
+  put($('#cpReplay'), ART.ear); tap($('#cpReplay'), () => { if (busy || !want) return; intro = false; retrigger(head, 'hop'); hush(); ask(); }, {throttle:1200});
+  tap(head, () => { if (busy || !want) return; intro = false; retrigger(head, 'hop'); hush(); ask(); }, {bump:false});
+  QUIET.when('caterpillar', () => !busy && !!want, $('#cpReplay'));
+  return {
+    enter(){ if (!endEl.hidden){ flown.clear(); line = 0; } start(line, true); },   // (back where it was this visit; after the end, from A again)
+    leave(){ epoch++; busy = true; tidy(); },
+    jump: i => { clearLater(); hush(); start(i); },
+    state: () => ({line, have:[...have], want, busy, misses, round, little:little(), flown:[...flown].sort(), ended:!endEl.hidden,
+      leaves:$$('.cp-leaf', leavesEl).map(b => b.dataset.l), hint:$$('.cp-leaf.hint', leavesEl).map(b => b.dataset.l), parts:$$('.cp-seg', body).map(b => b.dataset.l), seg:parseFloat(body.style.getPropertyValue('--seg'))}),
+    lines: () => [ENTER, FLY, DONE, ...LETTERS.slice(0, -1).map(AFTER), ...LETTERS.map(L => L + '!'), ...LETTERS.map(THATS)]
   };
 })();
 
@@ -11965,6 +12207,7 @@ const SnackTime = (() => {
     {p:'forest', a:'beaver', n:'beaver', food:'stick', w:'a stick', fp:'sticks', x:'slap', m:[.13,.6]},
     {p:'forest', a:'raccoon', n:'raccoon', food:'cherries', w:'some cherries', fp:'cherries', x:'trill', m:[.08,.6]},
     {p:'forest', a:'koala', n:'koala', food:'eucalyptus', w:'some eucalyptus', fp:'eucalyptus', x:'snore', m:[.25,.56]},
+    {p:'garden', a:'snake', n:'red snake', food:'egg', w:'an egg', fp:'eggs', x:'hiss', m:[.05,.36]},   // (the owner's son asked for a red snake)
     {p:'garden', a:'bee', n:'bee', food:'sunflower', w:'a sunflower', fp:'sunflowers', x:'buzz', m:[.1,.62]},
     {p:'garden', a:'butterfly', n:'butterfly', food:'flower', w:'a flower', fp:'flowers', x:'flutter', m:[.5,.35]},
     {p:'garden', a:'snail', n:'snail', food:'cucumber', w:'a cucumber', fp:'cucumbers', x:'slurp', m:[.13,.72]},
@@ -15239,7 +15482,7 @@ function areaLines(){
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
     games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...FireflyFestival.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
-    school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()]
+    school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()]
   };
 }
 function voiceLines(){
@@ -15286,7 +15529,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,
