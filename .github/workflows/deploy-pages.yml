@@ -169,6 +169,10 @@ jobs:
           node tests/retry-crash.cjs tests/learning-rounds.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
           node tests/retry-crash.cjs tests/cookie-shop.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: ABC Caterpillar
+        if: matrix.part == 1
+        run: node tests/retry-crash.cjs tests/caterpillar.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Animal Doctor
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/animal-doctor.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

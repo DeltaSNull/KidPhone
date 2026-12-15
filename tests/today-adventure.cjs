@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
-const GAMES = 'ABC Zoo,123 Zoo,Letter Path,ABC Snack,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends,Play Together';
+const GAMES = 'ABC Zoo,123 Zoo,Letter Path,ABC Snack,ABC Caterpillar,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends,Play Together';
 const START = "Today's adventure! Three stops. Let's go!", STAR = 'Hooray! A star!', END = "That's today's adventure!";
 
 (async () => {

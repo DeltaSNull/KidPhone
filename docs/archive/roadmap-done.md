@@ -4,7 +4,7 @@ Archived from SCHOOL_ROADMAP.md on 2026-12-11 so each session has less to read b
 Nothing here is open: the plan, the open items and the recent change log are in [SCHOOL_ROADMAP.md](../../SCHOOL_ROADMAP.md),
 and what's true now is in [HANDOFF.md](../../HANDOFF.md).
 
-## Owner-directed refinements, finished (R-01 to R-56)
+## Owner-directed refinements, finished (R-01 to R-57)
 
 R-19, 2026-10-08: owner reports the 24-photo counter resembling 84 and requests a full legibility review. Replace per-counter fixes with automatic clear numerals throughout shared typography, preserve pixel lettering/art, improve small supporting copy, inspect rendered portrait/landscape/short-phone screens and verify offline font availability. Regression/visual evidence and browser CI are recorded in HANDOFF.md and the branch PR.
 
@@ -272,6 +272,8 @@ PR #14's expansion (Delivery quantity/color/size, Ball Trail mazes, Star Flight 
   "Puppy loves you!"; stroking always makes hearts. Deliberately no hunger meters, no sad or sick pet, nothing that
   runs down while away, no score and no stages. Stores only which pet was picked (`toyphone.pet`). 34 narrator lines;
   tests/my-pet.cjs.
+
+- [x] **R-57 — Fixes from the 2026-12-11 review (Claude, 2026-12-11):** an outside review's 18-item fix brief, one commit each in [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51): wake lock released after 3 idle minutes and at the break; bad saved data can't stop the toy; a slow server answers from the cache after 3 s; Pixelify Sans bundled (no Google Fonts call); PIN cooldowns, easy PINs refused, the gate closes after three misses; Settings relocks after a minute; the motion listener only while the camera looks; a failed sound is fetched again; a full phone lets the oldest picture go or says a plain "Click!"; the fox head's duplicate key; unused variables; ESLint in CI; finished items moved to docs/archive; browsers cached in every CI job; then Playwright 1.65.1 on ubuntu-26.04 in [PR #52](https://github.com/DeltaSNull/KidPhone/pull/52), with the sound fix it found (one new engine per tap back from the background, not two), and follow-ups so today-adventure's taps and delivery-expanded's size check wait for a screen's zoom-in ([PR #53](https://github.com/DeltaSNull/KidPhone/pull/53) and after; main's runs on 1.65.1 caught each mid-zoom once). **Waiting for the owner, nothing changed:** a PIN on by default (item 7), the commit email (17), the 29 MB voice download (18). New tests/robustness.cjs; offline-ready, parent-controls, photo-call-lifecycle (now WebKit too), text-legibility and accessibility extended. Family check stays R-04.
 
 ## Change log, older entries
 

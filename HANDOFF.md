@@ -19,10 +19,12 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   sound fix it found (see Tests and CI). **Three items wait for the owner** (no change made): a PIN on by default (7), the commit email (17)
   and the 29 MB voice download (18). Story-narration's slow-clip check had a timing race (fixed; see History).
 
-- **R-56 My Pet** (Claude, 2026-12-10, `claude/admiring-mendel-ffweeh`). Owner's request for their son: a pet to feed
-  and look after, maybe different animals, no stages. A Games card (after Weather Wardrobe): puppy, kitty, bunny or
-  chick; it asks for food, a bath, the ball or bed, one at a time, and the four picture buttons answer. No meters,
-  nothing runs down, no score; only the chosen pet is stored. Family check stays R-04.
+- **R-58 ABC Caterpillar and a red snake** (Claude, 2026-12-15, `claude/admiring-mendel-ffweeh`, [PR #55](https://github.com/DeltaSNull/KidPhone/pull/55)).
+  Owner: "create a new app centered around the abcs. Also, add a red snake to the app where the animals request simple
+  foods". A School card after ABC Snack for the alphabet's order (the one letters skill nothing practised): feed the
+  caterpillar the next letter's leaf; each ABC-song line (A-G, H-K, L-P, Q-V, W-Z) ends in its tune and a butterfly.
+  Snack Time's garden has a red snake that wants an egg (and hisses). Family check stays R-04.
+
 
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
@@ -54,7 +56,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
   Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
-  `NumZoo`, `LetterPath`, `AbcSnack`, `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
+  `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
   `motionGames()`, `delivery()`, `dinos()`, `voiceMissing()`).
@@ -84,6 +86,14 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   doesn't block it (a toddler chaos run found the pet going quiet for good otherwise); `stop()` tidies everything and bumps `round` so a bite still flying from before doesn't count. It stores
   only `toyphone.pet` = `{a}`; there is deliberately no decay, sadness or score (the owner asked for a pet to care for,
   not a test). Registered with `QUIET` (a wish waits). Hooks `__toyPhone.pet()`, `petWish(k)`.
+- **ABC Caterpillar:** `Caterpillar` (before `NumSnack`), screen `#caterpillar`, card `g-cat` after ABC Snack. `LINES`
+  are the song's five lines; `start(i, hello)` → `next()` (the leaves from `deal()`) → `pick()` → `grow()` → at the
+  line's end `song()` (notes from `ABC_SONG`, shared with ABC Zoo) → `butterfly()` → the next line not yet flown, or
+  `finish()`. Each step that follows a line goes through `after(text, ms, fn)` (the voice's callback plus a backstop),
+  and `epoch` cancels anything left over from a line that was left or jumped from. The first question waits for the
+  hello (`intro`): `say` holds a line until the footsteps end, so asking at once cut the hello off unheard. `fit()`
+  sizes the parts from layout sizes (the screen's zoom-in doesn't change them). Stores nothing. Registered with
+  `QUIET`. Hooks `__toyPhone.caterpillar()`, `caterpillarJump(i)`.
 - **Today's Adventure:** `Today` (before `AbcSnack`), screen `#today`, first in `SCHOOL`. A stop's game counts only
   when the path opened it (`Today.on(app)`); its win point calls `Today.done(app, ms)`, which goes back to the path
   (ABC Snack, 123 Snack, Dino Picnic after three fed; Delivery's `total()` is 3; Sorting/Pattern Train's rounds go
@@ -92,7 +102,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   those two calls and a line in `KINDS`/`NAME`/`DO`. Test hooks `today()`, `todayPlan(plan, doFor)`, `todayDone(app)`.
 - **Game stages:** `settings.stages` is `'step'` (default) or `'pick'`; `renderStages()` puts `step-only` on `<html>`,
   and one CSS rule hides every jump control (`#stMapBtn, #ctMapBtn, #ckLevels, #akDishes, #drStages, #wwDays,
-  #adChallenge, #ffLevels`). A new game with a map or stage picker adds its button to that rule and makes sure step by
+  #adChallenge, #ffLevels, #cpLevels`). A new game with a map or stage picker adds its button to that rule and makes sure step by
   step still reaches every stage by itself (Firefly's `last()` does this for its switch puzzles).
 - **Settings tabs:** five `.spane` panels (`settingsAccess`, `settingsSound`, `settingsCamera`, `settingsSchool` for the
   Games tab, `settingsTools` for More), shown by `showTab(id)` from the `[data-settings-jump]` tabs; it reopens on
@@ -128,7 +138,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   WebKit iPhone smoke, and two Pages/offline jobs (Chromium and WebKit) that also run: text-legibility,
   parent-controls, break-preview, motion-games, school-activities, delivery-expanded, social-play, social-lifecycle,
   refinement, play-refinement, audio-return, phone-game-review, camera-peek and delivery, plus (R-24 to R-29)
-  story-narration, accessibility, learning-rounds, audio-mix, stories-together, offline-ready and navigation. Main
+  story-narration, accessibility, learning-rounds, audio-mix, stories-together, offline-ready and navigation (and
+  later suites such as robustness, my-pet and caterpillar: the workflow file is the list). Main
   deploys only when all pass. audio-mix is a model of a phone speaker, not a listening test.
 - 2026-12-08: the runner's Ubuntu package mirror timed out on every package, so `playwright install --with-deps webkit`
   took 51 minutes and longer and the WebKit jobs hit their limits before any test ran. Each job now sets apt's timeout to
@@ -193,6 +204,13 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 ## History (newest first)
 
+- 2026-12-15 R-58 ABC Caterpillar and a red snake (Claude; owner request; [PR #55](https://github.com/DeltaSNull/KidPhone/pull/55)):
+  `Caterpillar` module, `#caterpillar` screen, `g-cat` card, the `cphead`/`cpseg`/`cpleaf`/`caterpillar` pictures;
+  ABC Zoo's song notes moved to a shared `ABC_SONG`. Snack Time's garden gains `snake` (egg, `FX.hiss`, trimmed to the
+  other calls' loudness), so 55 animals; it also reaches Train Tracks, Cookie Shop and More Snacks. 36 narrator lines
+  recorded. New tests/caterpillar.cjs (CI part 1, both engines): the whole alphabet in portrait and in landscape step by
+  step, a short phone, wrong leaves and the glow, jumps, leaving mid-bite, layout, nothing stored. It found the
+  hello being cut off unheard (fixed above). snack-time and smoke count the snake and its hiss.
 - 2026-12-11 R-57 review fixes (Claude; [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51)): items 1-6 and 8-16 of
   the fix brief, one commit each (16 only in part: the browser cache; the Playwright upgrade follows). New tests/robustness.cjs (wake lock, bad saved data, Settings relock, motion
   listener, a sound that fails once, the bundled font with every other site blocked; CI part 2, both engines);

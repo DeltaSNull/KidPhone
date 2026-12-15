@@ -217,7 +217,7 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   let before = await osc();
   if (await visible('.friend')) { await tapAll('.friend'); check(await osc() > before, 'home friends make sounds'); }
   if (name === 'portrait') {
-    const calls = ['roar','bigroar','trumpet','munch','neigh','ooh','bray','hippo','bellow','huff','stego','screech','snort','growl','squawk','honk','thump','ribbit','hoot','yawn','moo','woof','meow','quack','squeak','chitter','oink','sniff','baa','maa','yip','buzz','trill','grumble','fire','zebra','grunt','rasp','slap','song','bloop','clack','pinch','caw','snore','hop','slurp','knock','bamboo'];
+    const calls = ['roar','bigroar','trumpet','munch','neigh','ooh','bray','hippo','bellow','huff','stego','screech','snort','growl','squawk','honk','thump','ribbit','hoot','yawn','moo','woof','meow','quack','squeak','chitter','oink','sniff','baa','maa','yip','buzz','trill','grumble','fire','zebra','grunt','rasp','slap','song','bloop','clack','pinch','caw','snore','hop','slurp','knock','bamboo','hiss'];
     const bad = [];
     for (const n of calls) {
       const r = await page.evaluate(n => window.__toyPhone.renderFx(n, 3, true).then(r => { let p = 0; for (const v of r.data) p = Math.max(p, Math.abs(v)); return { p, len: r.len }; }), n);
@@ -695,8 +695,8 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   // --- SCHOOL: the Letter Path, ABC Zoo, ABC Snack
   const school = () => page.evaluate(() => window.__toyPhone.school());
   await tap('[data-app="school"]'); await sleep(600);
-  check(await page.locator('#schoolList .gamecard').count() === 14, 'School shows Today\'s Adventure, its learning games and Play Together');
-  check((await page.$$eval('#schoolList .gamecard', bs => bs.map(b => b.getAttribute('aria-label')))).join() === 'Today\'s Adventure,ABC Zoo,123 Zoo,Letter Path,ABC Snack,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends,Play Together', 'School preserves the original order and adds the four new activities');
+  check(await page.locator('#schoolList .gamecard').count() === 15, 'School shows Today\'s Adventure, its learning games and Play Together');
+  check((await page.$$eval('#schoolList .gamecard', bs => bs.map(b => b.getAttribute('aria-label')))).join() === 'Today\'s Adventure,ABC Zoo,123 Zoo,Letter Path,ABC Snack,ABC Caterpillar,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends,Play Together', 'School preserves the original order and adds the four new activities');
   for (const card of await page.locator('#schoolList .gamecard').all()) {
     await card.evaluate(b => b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'}));
     check(await card.evaluate(b => { const r=b.getBoundingClientRect(), p=b.closest('#schoolList').getBoundingClientRect(); return r.top>=p.top-1&&r.bottom<=p.bottom+1&&r.left>=p.left-1&&r.right<=p.right+1; }), `School menu: ${await card.getAttribute('aria-label')} is reachable by scrolling`);
