@@ -160,7 +160,7 @@ const ENTER = 'ABC Caterpillar! Feed it the next letter!', FLY = 'A butterfly!',
         const levels = levelsShown ? await page.locator('#cpLevels').boundingBox() : null, flies = await page.locator('#cpFlies').boundingBox();
         const apart = (a, b) => !b || a.x + a.width <= b.x + 1 || b.x + b.width <= a.x + 1 || a.y + a.height <= b.y + 1 || b.y + b.height <= a.y + 1;
         check([together, again, parade].every(a => apart(a, levels) && apart(a, flies)) && apart(together, again) && apart(parade, again) && apart(parade, together) && together.y + together.height <= viewport.height,
-          `${tag}: the end: the parade, Again and the grown-ups' line sit apart, clear of the buttons at the top`);
+          `${tag}: the end: the parade, Again and the grown-ups' line sit apart, clear of the buttons at the top ${JSON.stringify({together, again, parade, levels, flies})}`);
         // 6. again: little letters this time (Grows), three leaves from the start
         await touch('#cpAgain'); s = await ready(); note(s);
         check(!s.ended && s.round === 1 && s.little && s.line === 0 && s.have.join() === 'A' && s.leaves.length === 3 && !s.flown.length, `${tag}: Again: from A, now with little letters and three leaves`);
