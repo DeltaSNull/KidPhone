@@ -11,8 +11,8 @@
    - leaving while a leaf flies stops it (nothing grows behind the Home screen); coming back starts that line again;
    - everything is on screen and big enough to tap, and the leaves, the caterpillar and the buttons don't overlap;
    - nothing is stored; every line is recorded; no page errors.
-   Portrait (the whole alphabet), landscape with Reduce Motion (the whole alphabet, step by step), and a short phone.
-   Run in Chromium, or with --webkit. */
+   The whole alphabet in portrait, in landscape with Reduce Motion (step by step), and on a short phone (where the end's
+   parade once slid under the line buttons). Run in Chromium, or with --webkit. */
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const fs = require('node:fs');
@@ -37,7 +37,7 @@ const ENTER = 'ABC Caterpillar! Feed it the next letter!', FLY = 'A butterfly!',
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const browser = await (process.argv.includes('--webkit') ? webkit : chromium).launch();
   try {
-    for (const [viewport, reducedMotion, stages, whole] of [[{width:390, height:844}, 'no-preference', 'pick', true], [{width:844, height:390}, 'reduce', 'step', true], [{width:375, height:667}, 'no-preference', 'pick', false]]){
+    for (const [viewport, reducedMotion, stages, whole] of [[{width:390, height:844}, 'no-preference', 'pick', true], [{width:844, height:390}, 'reduce', 'step', true], [{width:375, height:667}, 'no-preference', 'pick', true]]){
       const tag = `${viewport.width}x${viewport.height}${reducedMotion === 'reduce' ? ' (reduced motion)' : ''}`;
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
@@ -160,7 +160,7 @@ const ENTER = 'ABC Caterpillar! Feed it the next letter!', FLY = 'A butterfly!',
         const levels = levelsShown ? await page.locator('#cpLevels').boundingBox() : null, flies = await page.locator('#cpFlies').boundingBox();
         const apart = (a, b) => !b || a.x + a.width <= b.x + 1 || b.x + b.width <= a.x + 1 || a.y + a.height <= b.y + 1 || b.y + b.height <= a.y + 1;
         check([together, again, parade].every(a => apart(a, levels) && apart(a, flies)) && apart(together, again) && apart(parade, again) && apart(parade, together) && together.y + together.height <= viewport.height,
-          `${tag}: the end: the parade, Again and the grown-ups' line sit apart, clear of the buttons at the top`);
+          `${tag}: the end: the parade, Again and the grown-ups' line sit apart, clear of the buttons at the top ${JSON.stringify({together, again, parade, levels, flies})}`);
         // 6. again: little letters this time (Grows), three leaves from the start
         await touch('#cpAgain'); s = await ready(); note(s);
         check(!s.ended && s.round === 1 && s.little && s.line === 0 && s.have.join() === 'A' && s.leaves.length === 3 && !s.flown.length, `${tag}: Again: from A, now with little letters and three leaves`);
@@ -191,6 +191,30 @@ const ENTER = 'ABC Caterpillar! Feed it the next letter!', FLY = 'A butterfly!',
         check(missing.length === 0, `every line is recorded ${missing.slice(0, 4).join(', ')}`);
       }
       check(!errors.length, `${tag}: no page errors ${errors.join('; ')}`);
+      await context.close();
+    }
+
+    // the letter screens on a small phone turned sideways (667x375, the iPhone SE): ABC Zoo's big/little button once sat
+    // under the School button, because its tiles took their size from the height alone
+    {
+      const viewport = {width:667, height:375}, context = await browser.newContext({viewport, hasTouch:true, isMobile:true});
+      await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
+      await context.addInitScript(() => localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick'})));
+      const page = await context.newPage();
+      await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
+      for (const [app, sel] of [['abczoo', '#abczoo button'], ['abcsnack', '#abcsnack button'], ['caterpillar', '#caterpillar button:not(.cp-seg):not(.cp-head)']]){
+        await page.evaluate(a => window.__toyPhone.go(a), app); await page.waitForTimeout(1500);
+        await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.animationName === 'appIn').map(a => a.finished.catch(() => {}))));
+        const boxes = await page.locator(sel).evaluateAll(bs => bs.filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height && getComputedStyle(b).visibility !== 'hidden'; })
+          .map(b => { const r = b.getBoundingClientRect(); return {id:b.id || b.getAttribute('aria-label') || b.className, x:r.left, y:r.top, r:r.right, b:r.bottom}; }));
+        const bad = boxes.filter(c => c.r - c.x < 44 || c.b - c.y < 44 || c.x < 0 || c.y < 0 || c.r > viewport.width || c.b > viewport.height).map(c => c.id), hits = [];
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++){
+          const a = boxes[i], b = boxes[j];
+          if (Math.min(a.r, b.r) - Math.max(a.x, b.x) > 1 && Math.min(a.b, b.b) - Math.max(a.y, b.y) > 1) hits.push(`${a.id}/${b.id}`);
+        }
+        check(boxes.length > 2 && !bad.length && !hits.length, `667x375: ${app}'s ${boxes.length} buttons are on screen, big enough and apart ${JSON.stringify({bad, hits})}`);
+        await page.evaluate(() => window.__toyPhone.go('home')); await page.waitForTimeout(300);
+      }
       await context.close();
     }
   } finally {
