@@ -25,6 +25,15 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   caterpillar the next letter's leaf; each ABC-song line (A-G, H-K, L-P, Q-V, W-Z) ends in its tune and a butterfly.
   Snack Time's garden has a red snake that wants an egg (and hisses). Family check stays R-04.
 
+- **R-59 Goodnight Barn** (Claude, 2026-12-17, `claude/admiring-mendel-ffweeh`). Owner: "Create a unique new game and
+  publish fully". A Games card after Firefly Festival: four friends in a red barn's windows; the narrator asks "Put the
+  cow to bed!", the right window gets a yawn, a blanket and the light out ("Goodnight, cow!"); a wrong one a soft
+  uh-uh and the ask again, a glow after two; a sleeping friend only says shh. All asleep: stars, a lullaby, then the
+  sun ("Tap the sun to wake up!") brings "Good morning, everyone!" and the next night's friends (farm, pets, forest).
+  `GoodnightBarn` (before `CookieShop`), screen `#goodnight`, card `g-night`, BG `goodnight`; `epoch` cancels anything
+  from a night that was left; registered with `QUIET`; stores nothing. Hook `__toyPhone.goodnight()`. Test
+  tests/goodnight-barn.cjs (portrait, landscape with Reduce Motion, short phone), 32 new narrator clips. Family check
+  pending (does a toddler get the name-to-window ask; is the night long enough?).
 
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.

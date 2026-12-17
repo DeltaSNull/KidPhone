@@ -129,6 +129,8 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     goal again wherever there is a spoken goal (Snack Time's appears when *Animal names* is on, since that's when it
     talks); Home is always Home. Leaving a game stops it: its timers, voice and animations, and its sounds fade out
     instead of ringing on into the next screen.
+  - *Goodnight Barn* (1 player): put the barn's four friends to bed by name ("Put the cow to bed!"); each one yawns,
+    pulls up its blanket and its light goes out; then the stars, a lullaby, and the sun wakes everyone for a new night.
   - *Firefly Festival* (1 player): tap the dark lanterns to light them and make the fireflies dance. A firefly shows
     the first tap. Six short rounds grow from one dark lantern to four. Older players can choose *Switches* for
     linked puzzles. The little lanterns on each switch show which lights it will turn on or off. The hand gives

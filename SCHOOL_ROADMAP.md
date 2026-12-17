@@ -170,6 +170,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-17 | R-59 owner request: Goodnight Barn, a new Games card (put four barn friends to bed by name; stars, a lullaby, the sun wakes them for the next night). Family check pending. | tests/goodnight-barn.cjs (3 layouts, Chromium); navigation, motion-games, offline-ready pass locally; CI runs the rest |
 | 2026-12-15 | R-58 owner request: ABC Caterpillar (a new School card for the alphabet's order, one ABC-song line per caterpillar, a butterfly each) and a red snake in Snack Time's garden (an egg, a hiss). 36 new lines. | [PR #55](https://github.com/DeltaSNull/KidPhone/pull/55); tests/caterpillar.cjs |
 | 2026-12-11 | R-57 review fixes: wake lock, saved-data checks, slow-network start, bundled font, PIN cooldowns, Settings relock, motion listener, sound retry, full storage, fox key, unused variables, ESLint, docs archive, browser cache, Playwright 1.65.1 (and one sound engine per tap back from the background). Items 7, 17 and 18 wait for the owner. | [PR #51](https://github.com/DeltaSNull/KidPhone/pull/51), [PR #52](https://github.com/DeltaSNull/KidPhone/pull/52); tests/robustness.cjs |
 | 2026-12-10 | R-56 My Pet (owner request): pick a puppy, kitty, bunny or chick and look after it when it asks (food, bath, ball, bed); hearts and "loves you" for what it wanted; nothing runs down, no score or stages; only the chosen pet is kept. | `claude/admiring-mendel-ffweeh`; tests/my-pet.cjs |
