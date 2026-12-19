@@ -1,5 +1,5 @@
 /* Goodnight Barn, with real taps:
-   - it's on the Games list after Firefly Festival; it opens with "Goodnight Barn! It's bedtime." and then asks
+   - it's on the Games list after Bath Time (the bath comes before bed); it opens with "Goodnight Barn! It's bedtime." and then asks
      for one of the four friends in the barn's windows ("Put the cow to bed!");
    - a wrong window: the ask again and nothing sleeps; after two tries the right window glows; an asleep friend
      only says shh; the right window: the blanket, the light out, "Goodnight, cow!", and the next ask;
@@ -70,11 +70,11 @@ const NAME = {cow:'cow', pig:'pig', sheep:'sheep', horse:'horse', duck:'duck', c
         check(!bad.length, `${tag}: ${label}: everything on screen, big enough and apart ${JSON.stringify(bad)}`);
       };
 
-      // the card, after Firefly Festival
+      // the card, after Bath Time
       await touch('.dock-app[data-app="games"], [data-app="games"]').catch(async () => { await page.evaluate(() => window.__toyPhone.go('games')); });
       await until(() => !document.querySelector('#games').hidden);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[names.indexOf('Firefly Festival') + 1] === 'Goodnight Barn', `${tag}: Goodnight Barn comes after Firefly Festival ${JSON.stringify(names)}`);
+      check(names[names.indexOf('Bath Time') + 1] === 'Goodnight Barn', `${tag}: Goodnight Barn comes after Bath Time ${JSON.stringify(names)}`);
       let n = await logLen();
       await page.locator('#gameList .gamecard.g-night').scrollIntoViewIfNeeded(); await touch('#gameList .gamecard.g-night');
       await sayWait(HELLO, n);

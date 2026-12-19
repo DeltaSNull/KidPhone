@@ -185,6 +185,10 @@ jobs:
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/firefly-festival.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Bath Time
+        if: matrix.part == 1
+        run: node tests/retry-crash.cjs tests/bath-time.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Goodnight Barn
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/goodnight-barn.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
