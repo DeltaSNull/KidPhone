@@ -34,6 +34,18 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   from a night that was left; registered with `QUIET`; stores nothing. Hook `__toyPhone.goodnight()`. Test
   tests/goodnight-barn.cjs (portrait, landscape with Reduce Motion, short phone), 32 new narrator clips. Family check
   pending (does a toddler get the name-to-window ask; is the night long enough?).
+- **R-60 Bath Time** (Claude, 2026-12-19, `claude/admiring-mendel-ffweeh`). Owner: "My oldest son requested a bath time
+  specific app". A Games card after Firefly Festival (before Goodnight Barn: the bath comes before bed). The whole bath,
+  one step at a time, the next thing to use glowing: three turns of the faucet fill the tub, three squirts of bubbles,
+  "In you go, Bear!", then four of "Wash the ears/nose/hands/tummy/toes!" (a wrong part: "That's the nose!" and the ask
+  again, a glow after two; the right one gets suds), toy time (duck, boat, whale), two pours from the cup rinse, the
+  plug drains, the towel, "All clean! Bath time is done!", and the next friend (bear, panda, koala). `BathTime` (before
+  `GoodnightBarn`), screen `#bathtime`, card `g-bath`, BG `bath`; the room is one box (`--rw`) with everything placed in
+  % of it, so a % padding there is of the room's width (the next-friend disc once drew empty). The body-part zones are
+  transparent buttons over the friend (only live while washing; a hinted one shows a glow spot). `epoch` cancels a bath
+  that was left; coming back starts that friend's bath over. Registered with `QUIET`; stores nothing. Hook
+  `__toyPhone.bath()`. Test tests/bath-time.cjs (portrait, landscape with Reduce Motion, short phone), 24 new narrator
+  clips. Family check pending (can the youngest find hands vs tummy; is the routine too long?).
 
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.

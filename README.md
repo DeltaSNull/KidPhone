@@ -129,6 +129,9 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     goal again wherever there is a spoken goal (Snack Time's appears when *Animal names* is on, since that's when it
     talks); Home is always Home. Leaving a game stops it: its timers, voice and animations, and its sounds fade out
     instead of ringing on into the next screen.
+  - *Bath Time* (1 player): the whole bath, step by step: fill the tub, add bubbles, "In you go, Bear!", wash the part
+    the narrator names ("Wash the toes!"), toy time with a duck, a boat and a whale, rinse with the cup, pull the plug,
+    and the towel. Then a panda's bath, then a koala's.
   - *Goodnight Barn* (1 player): put the barn's four friends to bed by name ("Put the cow to bed!"); each one yawns,
     pulls up its blanket and its light goes out; then the stars, a lullaby, and the sun wakes everyone for a new night.
   - *Firefly Festival* (1 player): tap the dark lanterns to light them and make the fireflies dance. A firefly shows
