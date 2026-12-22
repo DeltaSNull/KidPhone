@@ -24,5 +24,10 @@ and the dinosaur sounds layer several of them. Files made from a CC BY-SA record
 | [মুরগির বাচ্চার ডাক.oga](https://commons.wikimedia.org/wiki/File%3A%E0%A6%AE%E0%A7%81%E0%A6%B0%E0%A6%97%E0%A6%BF%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9A%E0%A6%BE%E0%A6%B0_%E0%A6%A1%E0%A6%BE%E0%A6%95.oga) | Md. Tahmid Hossain | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | peep |
 
 | [Anas platyrhynchos - Mallard - XC62258.ogg](https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg) | Jonathon Jongsma | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | quack |
+| [MalePeacockCall.ogg](https://commons.wikimedia.org/wiki/File%3AMalePeacockCall.ogg) | Perlscrypt | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | peacock |
+| [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File%3AWolf_howls.ogg) | unknown | Public domain | wolf |
+| [Rooster crowing.ogg](https://commons.wikimedia.org/wiki/File%3ARooster_crowing.ogg) | Filo gèn' | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | rooster |
+| [Great Spotted Woodpecker drum.ogg](https://commons.wikimedia.org/wiki/File%3AGreat_Spotted_Woodpecker_drum.ogg) | T.Voekler | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | woodpecker |
+| [Rattlesnake.ogg](https://commons.wikimedia.org/wiki/File%3ARattlesnake.ogg) | unknown | Public domain | rattlesnake |
 
 Duck revision: `quack-v2.mp3` uses seconds 1.08–2.68 at natural pitch, high-passed, faded and levelled. The adapted clip is shared under CC BY-SA 3.0.

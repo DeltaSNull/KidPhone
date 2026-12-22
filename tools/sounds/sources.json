@@ -177,5 +177,10 @@
   "note": "a splash of water",
   "shelf": -8,
   "presence": 4
- }
+ },
+  "peacock": {"file": "File:MalePeacockCall.ogg", "start": 0.1, "end": 2.75, "note": "a peacock calling twice (Ta-Da Safari)"},
+  "wolf": {"file": "File:Wolf howls.ogg", "start": 6.4, "end": 9.2, "note": "a pack of wolves howling (Ta-Da Safari)"},
+  "rooster": {"file": "File:Rooster crowing.ogg", "start": 0.9, "end": 2.75, "note": "a rooster crowing (Ta-Da Safari)"},
+  "woodpecker": {"layers": [{"file": "File:Great Spotted Woodpecker drum.ogg", "start": 0.6, "end": 1.4}, {"file": "File:Great Spotted Woodpecker drum.ogg", "start": 4.35, "end": 5.1, "at": 0.95}], "note": "a great spotted woodpecker drumming, twice (Ta-Da Safari)"},
+  "rattlesnake": {"file": "File:Rattlesnake.ogg", "end": 1.9, "note": "a rattlesnake's rattle (Ta-Da Safari)"}
 }

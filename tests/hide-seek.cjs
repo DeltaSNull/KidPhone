@@ -1,5 +1,5 @@
 /* Hide and Seek, with real taps:
-   - it's in the Games menu, fourth, for one player, and its card opens it;
+   - it's in the Games menu, fifth, for one player, and its card opens it;
    - "Here comes the zebra!": an animal walks in, makes its call, "Watch!", and hides behind one of three bushes
      (out of sight while you look for it); every animal in a row of ten is different, with its own call;
    - the first two rounds the bushes stay put; from the third they swap places (one swap, then more), and the animal is
@@ -53,7 +53,7 @@ const SHOTS = process.env.SHOTS;
 
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[3] === 'Hide and Seek', `${tag}: Hide and Seek is fourth in the Games menu ${JSON.stringify(names)}`);
+      check(names[4] === 'Hide and Seek', `${tag}: Hide and Seek is fifth in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Hide and Seek"]');
       check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();

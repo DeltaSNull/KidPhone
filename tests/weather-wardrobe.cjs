@@ -1,5 +1,5 @@
 /* Weather Wardrobe, with real taps:
-   - it's in the Games menu, ninth, for one player; it opens with "Welcome to the weather wardrobe!", the friend ("The ... wants to play outside!"), "Look outside!", the weather, "Put on the things in
+   - it's in the Games menu, tenth, for one player; it opens with "Welcome to the weather wardrobe!", the friend ("The ... wants to play outside!"), "Look outside!", the weather, "Put on the things in
      the pictures!"; the first friend shows where to tap (the first thing glows: "Tap the glowing one!");
    - something that doesn't fit the weather jumps on and falls off ("A raincoat? Silly!" "It's sunny!"); after two, the
      next thing glows and is named ("Try the sun hat!"); the right thing goes on and is named ("A sun hat!"), its picture
@@ -91,7 +91,7 @@ const PLAY = {sunny:'Splash! A swim in the sea!', rainy:'Splash! Puddle jumping!
       // 1. the card and the first friend
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[8] === 'Weather Wardrobe', `${tag}: Weather Wardrobe is ninth in the Games menu ${JSON.stringify(names)}`);
+      check(names[9] === 'Weather Wardrobe', `${tag}: Weather Wardrobe is tenth in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Weather Wardrobe"]');
       check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();

@@ -46,6 +46,15 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     starts, and again whenever a finger lets go, so any comfortable grip works, and it turns with the screen. There are
     no words on the kids' screen, no timer and nothing to lose, and only the Games button in the corner, off the field.
     The animal faces the way it moves.
+  - *Ta-Da Safari* (1 player, the first card): a balloon flies to a new place (the jungle, the ocean, the ice, the
+    desert, the farm hills, the night woods). "Listen! Who is hiding?": a call comes from one of three hiding places, and
+    out bursts one of thirty animals the other games don't feed, each with its own sound and its own silly food ("It's a
+    walrus! The walrus wants a popsicle!"). The right food gets its surprise trick: "Ta-da! It plays its tummy like a
+    drum!" The animal then stays to be shown off (tap it to see the trick again) until the green arrow. It grows a little
+    harder: three foods, then four, then a wish to remember (tap the bubble to peek) and two foods at once. After a
+    place's five animals, "Who made that sound?" twice, and a show with all five. The book button has all thirty at any
+    time: tap one and it comes to eat and do its trick. A tap on the balloon lands it at once. A wrong answer only gets a
+    soft "uh-uh"; no timer, nothing to lose, and nothing is saved (the book's stars last until the toy is closed).
   - *Wild Tap Safari* (1 player): Safari, Zoo and Dino sound boards, Find It, egg hatching and bubble popping.
     Inside, an arrow steps back to the Wild Tap menu.
   - *Match Up* (1 player): the flip-two memory game. Two the same stay up, two different turn back. A 3x3 board (with a
@@ -383,6 +392,8 @@ about 1 dB of each other, and never a blast on headphones. A soft limiter rounds
 The camera scenes, Wild Tap and the games use the same sounds, plus recordings of a tiger's growl (also the leopard),
 a macaw, a frog, an owl (sped up: a great horned owl hoots too deep for a phone speaker), a cow, a dog, a cat, a duck,
 chicks (also the baby dinosaur) and a splash, and synthesized gorilla chest beats, a rhino's snort, a sloth and more.
+Ta-Da Safari's thirty animals each have a sound: the peacock, the wolves, the rooster, the woodpecker and the rattlesnake
+are recordings, the others are synthesized (some made up: nobody knows what a jellyfish says).
 
 ## The voice
 

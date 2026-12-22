@@ -1,5 +1,5 @@
 /* Train Tracks, the track puzzle, with real taps:
-   - it's in the Games menu, fifth, for one player, and its card opens it on the farm: "Turn the tracks! Help the train
+   - it's in the Games menu, sixth, for one player, and its card opens it on the farm: "Turn the tracks! Help the train
      get to the station!", "Tap a track to turn it!", a short line of three pieces and a hand on the one that's wrong;
    - a tap turns a piece on a wooden plate a quarter (a piece without a plate doesn't turn); the rails glow gold from the
      engine as far as they join up, further with each right turn;
@@ -88,7 +88,7 @@ const YAY = ['You did it!', 'Great driving!', 'The train made it!', 'Toot toot! 
       // 1. the card, and the first puzzle on the farm
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[4] === 'Train Tracks', `${tag}: Train Tracks is fifth in the Games menu ${JSON.stringify(names)}`);
+      check(names[5] === 'Train Tracks', `${tag}: Train Tracks is sixth in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Train Tracks"]');
       check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();

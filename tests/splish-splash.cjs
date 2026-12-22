@@ -1,5 +1,5 @@
 /* Splish Splash, the bath game, with real taps and rubs:
-   - it's in the Games menu, third, for one player; its card opens it with "Splish splash!";
+   - it's in the Games menu, fourth, for one player; its card opens it with "Splish splash!";
    - the pig always comes first ("Here comes the pig! Tap to jump in the mud!"); a tap makes it jump into the puddle,
      and an animal nobody taps jumps in by itself;
    - mud lands on the animal; rubbing the animal turns mud into foam (rubbing the sky does nothing), with a hand that
@@ -66,7 +66,7 @@ const CLEAN = ['Squeaky clean!', 'All clean!', 'Sparkly clean!', 'So shiny!'];
 
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[2] === 'Splish Splash', `${tag}: Splish Splash is third in the Games menu ${JSON.stringify(names)}`);
+      check(names[3] === 'Splish Splash', `${tag}: Splish Splash is fourth in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Splish Splash"]');
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox();
       let n0 = (await said()).length;

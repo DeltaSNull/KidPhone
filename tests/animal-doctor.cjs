@@ -1,5 +1,5 @@
 /* Animal Doctor, with real taps:
-   - it's in the Games menu, eighth, for one player; the first patient guides the soap tap and then the patient tap; three tools at first;
+   - it's in the Games menu, ninth, for one player; the first patient guides the soap tap and then the patient tap; three tools at first;
    - a tap with no tool: "Pick a tool first!"; the stethoscope always works (a heartbeat, "Ba-dum, ba-dum! A happy
      heart!") and is never a miss; a tool that isn't needed: "Try another tool.", then "Try the soap!" and it glows after another miss;
    - every trouble treated with real taps: germs (one tap of soap each), a scrape (a bandage that stays), a fever (the
@@ -113,7 +113,7 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
       // 1. the card and the first patient
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[7] === 'Animal Doctor', `${tag}: Animal Doctor is eighth in the Games menu ${JSON.stringify(names)}`);
+      check(names[8] === 'Animal Doctor', `${tag}: Animal Doctor is ninth in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Animal Doctor"]');
       check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();

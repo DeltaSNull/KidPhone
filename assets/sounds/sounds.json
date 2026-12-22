@@ -19,5 +19,10 @@
  "quack": "quack-v2.mp3",
  "screech": "screech.mp3",
  "peep": "peep.mp3",
- "splash": "splash.mp3"
+ "splash": "splash.mp3",
+ "peacock": "peacock.mp3",
+ "wolf": "wolf.mp3",
+ "rooster": "rooster.mp3",
+ "woodpecker": "woodpecker.mp3",
+ "rattlesnake": "rattlesnake.mp3"
 }
