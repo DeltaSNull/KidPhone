@@ -21,7 +21,8 @@ assert.deepEqual(spelled, [], 'every recorded word can be said, not spelled');
       await context.addInitScript(() => localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off'})));
       const page = await context.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForFunction(() => window.__toyPhone); await page.touchscreen.tap(width/2, 20);
-      const open = async app => { await page.evaluate(a => window.__toyPhone.go(a), app); await page.locator('#' + app).waitFor({state:'visible'}); await page.waitForTimeout(700); };
+      const open = async app => { await page.evaluate(a => window.__toyPhone.go(a), app); await page.locator('#' + app).waitFor({state:'visible'}); await page.waitForTimeout(700);
+        await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.animationName === 'appIn').map(a => a.finished.catch(() => {})))); };   // (a busy machine may still be showing the screen's opening zoom: its boxes aren't where they'll be)
       const box = sel => page.locator(sel).first().evaluate(el => { const r = el.getBoundingClientRect(); return {l:r.left, t:r.top, r:r.right, b:r.bottom, w:r.width, h:r.height}; });
       const apart = async (a, b, what) => { const [p, q] = [await box(a), await box(b)]; assert.ok(p.r <= q.l + 1 || q.r <= p.l + 1 || p.b <= q.t + 1 || q.b <= p.t + 1, `${at}: ${what} ${JSON.stringify([p, q])}`); };
       await open('numzoo'); await apart('#numzoo .nz-frame', '#numzoo .nz-grid', 'the number buttons leave the counting boxes uncovered');
