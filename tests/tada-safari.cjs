@@ -6,7 +6,8 @@
      trick ("Ta-da! ..."), and it stays until the arrow; tapping it plays it again;
    - it grows: three foods, four, then the wish hides (a tap on the bubble shows it), then two foods;
    - after a place's five, "Who made that sound?" twice, a show, and the balloon goes somewhere else;
-   - the book has all thirty: tapping one brings it with its food; closing the book goes back to the game;
+   - the book has all thirty, shadows until they're met: one already met only says hello; a shadow flies to where it hides
+     (one trip at a time), and the safari goes on from there until none is left; all shadows again after a restart;
    - all thirty have their own sound, food, trick and lines; every line is recorded; nothing is stored; leaving is quiet;
    - in every step what can be tapped is on screen, big enough and apart; no page errors.
    Portrait (a whole place), landscape with Reduce Motion, and a short phone. Run in Chromium, or with --webkit. */
@@ -26,7 +27,7 @@ const server = http.createServer((req, res) => {
 });
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
 const SHOTS = process.env.SHOTS;
-const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?', NOBODY = 'Nobody here!', WHO = 'Who made that sound?', SHOW = 'Ta-da! What a show!', BOOK = 'My animal book! Who do you want to see?';
+const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?', NOBODY = 'Nobody here!', WHO = 'Who made that sound?', SHOW = 'Ta-da! What a show!', BOOK = 'My animal book! Who is still hiding?';
 
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -105,7 +106,7 @@ const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?
       check(await page.locator(`.tds-spot[data-i="${s.spot}"] .tds-peek`).count() === 1, `${tag}: after two wrong spots it peeks out of its own`);
 
       const kinds = [];
-      /* one animal, from its hiding place (or the book) to its trick */
+      /* one animal, from its hiding place to its trick */
       const feed = async (i, tryWrong) => {
         const a = await st(); n = await logLen();
         if (a.phase === 'find') await touch(`.tds-spot[data-i="${a.spot}"]`);
@@ -160,25 +161,54 @@ const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?
         await touch('#tdsNext'); await ready('find');
       }
 
-      // the book, any time: all thirty; one visit; back to the one that was hiding
-      s = await st(); const hiding = s.animal, there = s.place, known = s.met;
-      n = await logLen(); await touch('#tdsBookBtn'); await sayWait(BOOK, n); await ready('book');
-      check(await page.locator('.tds-page').count() === 30 && await page.locator('.tds-page-star').count() === known.length, `${tag}: the book has all thirty, with a star on each one met (${known.length})`);
+      // the book, any time: all thirty, shadows until they're met; one already met only says hello, there in the book
+      s = await st(); let hiding = s.animal; const there = s.place, known = s.met;
+      const pages = () => page.locator('.tds-page').evaluateAll(bs => bs.map(b => ({k:b.dataset.k, shadow:!!b.querySelector('.shadow'), star:!!b.querySelector('.tds-page-star'), here:b.classList.contains('here')})));
+      const bookTap = async () => { await page.waitForTimeout(550); await touch('#tdsBookBtn'); };   // (the button takes one tap in half a second)
+      n = await logLen(); await bookTap(); await sayWait(BOOK, n); await ready('book');
+      let book = await pages();
+      check(book.length === 30 && book.every(b => b.shadow === !known.includes(b.k) && b.star === known.includes(b.k)), `${tag}: the book has all thirty: ${known.length} met, in color with a star, and ${30 - known.length} shadows`);
       await layout('the book', ['.tds-page']); await shot('book');
-      const guest = all.find(a => a.p !== there && !known.includes(a.k));
-      n = await logLen(); await touch(`.tds-page[data-k="${guest.k}"]`); await ready('want'); await sayWait("It's a", n);
-      s = await st();
-      check(s.solo && s.animal === guest.k && s.place === guest.p && s.offered.join() === guest.f, `${tag}: ${guest.k} comes, in its own place, with its own food`);
-      await touch(`[data-food="${guest.f}"]`); await until(() => window.__toyPhone.tada().next && !window.__toyPhone.tada().busy);
-      await touch('#tdsNext'); await ready('book');
-      await touch('#tdsBookBtn'); await ready('find'); s = await st();
-      check(s.place === there && s.animal === hiding, `${tag}: closing the book goes back to who was hiding`);
+      const old = all.find(a => known.includes(a.k)); n = await logLen(); await touch(`.tds-page[data-k="${old.k}"]`); await sayWait("That's the ", n); await page.waitForTimeout(300); s = await st();
+      check(s.phase === 'book' && s.place === there && await page.locator('#tdsBook').isVisible(), `${tag}: tapping one already met says who it is and goes nowhere`);
+      await bookTap(); await ready('find'); s = await st();
+      check(s.place === there && s.animal === hiding, `${tag}: the button closes the book, and the same one is still hiding`);
+      // a shadow: there, hiding like all the others (never only its own food), and one trip at a time
+      const guest = all.find(a => a.p !== there && !known.includes(a.k)), other = all.find(a => a.p !== there && a.p !== guest.p && !known.includes(a.k));
+      await bookTap(); await ready('book'); n = await logLen(); await touch(`.tds-page[data-k="${guest.k}"]`); await sayWait('Off to the ', n); await ready('find'); s = await st();
+      check(s.animal === guest.k && s.place === guest.p && s.trip === guest.k && await page.locator('.tds-spot').count() === 3, `${tag}: a shadow flies there: ${guest.k} is the first one hiding`);
+      await bookTap(); await ready('book'); await touch(`.tds-page[data-k="${other.k}"]`); await page.waitForTimeout(300); s = await st(); book = await pages();
+      check(s.phase === 'book' && s.trip === guest.k && book.filter(b => b.here).map(b => b.k).join() === guest.k, `${tag}: another shadow has to wait: ${guest.k} glows until it's met`);
+      await touch(`.tds-page[data-k="${guest.k}"]`); await ready('find'); check((await st()).animal === guest.k, `${tag}: and tapping the glowing one goes on to it`);
+      await feed(20); s = await st();
+      check(kinds.at(-1) !== 'solo' && s.met.includes(guest.k) && !s.trip, `${tag}: met like any other, with real choices of food (${kinds.at(-1)})`);
+      await touch('#tdsNext'); await ready('find'); s = await st();
+      check(s.place === guest.p && !s.met.includes(s.animal), `${tag}: and the safari goes on from there, with one still a shadow (${s.animal})`);
+      hiding = s.animal;
 
       // leaving: nothing asks behind the Home screen; coming back, it is still hiding; nothing was stored
       await page.evaluate(() => window.__toyPhone.go('home')); n = await logLen(); await page.waitForTimeout(2800);
       check(!(await said()).slice(n).some(l => /Listen|hiding|wants|Ta-da/.test(l)), `${tag}: nothing asks after leaving`);
       await page.evaluate(() => window.__toyPhone.go('tadasafari')); await sayWait(LISTEN, n); await ready('find');
       check((await st()).animal === hiding, `${tag}: coming back, the same one is hiding`);
+      // only shadows from here on: the last two, wherever they are; then the whole book in color, and the safari starts over
+      if (full){
+        const last = all.filter(a => a.p !== s.place).find(a => !s.met.includes(a.k)); s = await st();
+        await page.evaluate(ks => window.__toyPhone.tadaMeet(ks), all.map(a => a.k).filter(k => k !== last.k && k !== s.animal));
+        await feed(21); await touch('#tdsNext');
+        for (let i = 0; i < 2; i++){   // (two rounds of "Who made that sound?" and a show here, then the last one's place, and the same there)
+          for (let q = 0; q < 2; q++){ await until(k => { const x = window.__toyPhone.tada(); return x.phase === 'quiz' && !x.busy && x.asks === k; }, q); await touch(`.tds-act[data-k="${(await st()).animal}"]`); }
+          await until(() => window.__toyPhone.tada().phase === 'show' && window.__toyPhone.tada().next && !window.__toyPhone.tada().busy); n = await logLen(); await touch('#tdsNext');
+          if (!i){ await ready('find'); check((await st()).animal === last.k, `${tag}: it goes straight to the last one hiding (${last.k})`); await feed(22); await touch('#tdsNext'); }
+        }
+        await sayWait('Wow! You found all thirty animals!', n); book = await pages();
+        check(book.every(b => !b.shadow) && (await st()).crowned, `${tag}: the last one found: the whole book in color, and a cheer`); await shot('book-full');
+        n = await logLen(); await bookTap(); await sayWait('Off to the ', n); await ready('find');
+        check((await st()).left === 4, `${tag}: and the safari goes round again`); hiding = (await st()).animal;
+        await page.evaluate(() => window.__toyPhone.go('home')); await page.evaluate(() => window.__toyPhone.go('tadasafari')); await ready('find');
+        check((await st()).met.length === 30, `${tag}: still all found after leaving the game`);
+        await page.reload(); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded); check((await st()).met.length === 0, `${tag}: all shadows again when the toy is opened anew`);
+      }
       check(await stored() === before, `${tag}: nothing is stored (${before})`);
 
       const missing = await page.evaluate(() => window.__toyPhone.voiceMissing());

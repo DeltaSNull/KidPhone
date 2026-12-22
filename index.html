@@ -954,6 +954,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .tds-book[hidden]{display:none}
 .tds-page{position:relative; min-width:0; min-height:0; padding:0; border:3px solid #5A4A3E; background:var(--pg); display:grid; place-items:center; container-type:size}
 .tds-page-pic{width:min(92cqw, 92cqh); aspect-ratio:1; pointer-events:none}
+.tds-page.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)} .tds-page.here{border-color:#E8981E; box-shadow:0 0 0 3px #FFD23F; z-index:1}
 .tds-page-star{position:absolute; right:-3px; top:-3px; width:24px; height:24px; pointer-events:none}
 /* the tricks (the drawing changes too; with Reduce Motion only the drawing does) */
 .tds-pal.tk-rainbow .tds-pic{animation:tds-hue 2.4s linear infinite} @keyframes tds-hue{to{filter:hue-rotate(360deg)}}
@@ -981,7 +982,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
   .tds-friend{flex:none; width:76px; height:76px}
   .tds-book{grid-template-columns:repeat(10, minmax(0,1fr)); padding:10px 10px 10px 80px}
 }
-@media (prefers-reduced-motion:reduce){ .tds-pal .tds-pic,.app.tds .tds-next,.app.tds .tds-hear,.tds-friend,.tds-spot,.tds-act,.tds-act .tds-act-pic,.tds-food,.tds-spot .tds-spot-pic{animation:none!important} }
+@media (prefers-reduced-motion:reduce){ .tds-pal .tds-pic,.app.tds .tds-next,.app.tds .tds-hear,.tds-friend,.tds-spot,.tds-act,.tds-act .tds-act-pic,.tds-food,.tds-spot .tds-spot-pic,.app .round.go-on{animation:none!important} }
 
 /* Bath Time: a tub in a tiled bathroom; the room is one box (--rw wide) and everything in it is placed in % of it.
    Back to front: the faucet, the tub's inside and its water, the friend and its feet, the bubbles, the tub's front, then the toys and tools */
@@ -1634,6 +1635,12 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 @media (orientation:landscape){ :is(.ct,.ck) .st-map{padding:12px 12px 10px 80px} }
 .st-place{position:relative; min-height:0; min-width:0; border:4px solid #5A4A3E; box-shadow:inset 0 -5px 0 rgba(0,0,0,.14); background-color:#BDE8FA; display:flex; align-items:flex-end; justify-content:center; padding:0 0 4%}
 .st-place.here{border-color:#E8981E; box-shadow:0 0 0 4px #FFD23F, inset 0 -5px 0 rgba(0,0,0,.14)}
+/* Snack Time's cards hold everyone who lives there; a shadow is someone not fed yet */
+.st-place.all{container-type:size; padding:0; align-items:center} .st-place.all .st-place-who{flex-wrap:wrap; align-items:center; align-content:center; gap:1cqh 1cqw; box-sizing:border-box; width:94cqw; height:90cqh; background:rgba(255,250,236,.86)} .st-place.all .st-place-who .px{width:min(21.5cqw, 27.5cqh)}
+@media (orientation:landscape){ .st-place.all .st-place-who .px{width:min(21cqw, 27cqh)} }
+.shadow{filter:brightness(0) opacity(.62)}
+.st-place.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+.app .round.go-on{--disc:var(--d-go); animation:tds-cue 1.1s ease-in-out infinite}   /* (the map or book button while it's open: back to the game) */
 .st-place-who{display:flex; justify-content:center; gap:6%; width:86%; pointer-events:none} .st-place-who .px{width:44%; height:auto; aspect-ratio:1; display:block}
 .st-place-star{position:absolute; top:6px; right:6px; width:34px; height:34px; pointer-events:none} .st-place-star .px{width:100%; height:100%}
 .st-bus{position:absolute; left:0; bottom:6%; width:clamp(90px, 34%, 170px); z-index:6; pointer-events:none} .st-bus .px{width:100%; height:auto; display:block}
@@ -2057,7 +2064,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sbtn:disabled{opacity:.45}
 /* Game stages: step by step hides the maps and stage pickers (and Delivery's shortcut to its harder rounds, still offered
    after a finished route; Firefly Festival's Lanterns/Switches choice) */
-.step-only #stMapBtn,.step-only #ctMapBtn,.step-only #ckLevels,.step-only #akDishes,.step-only #drStages,.step-only #wwDays,.step-only #adChallenge,.step-only #ffLevels,.step-only #cpLevels{display:none!important}
+.step-only #adChallenge,.step-only #ffLevels,.step-only #cpLevels{display:none!important}
 .vhint{flex-basis:100%; font-weight:500; font-size:14px; color:#6A5848; line-height:1.3}
 .vlist{display:grid; gap:4px; padding:0 0 8px}
 .vopt{display:flex; align-items:center; gap:10px; min-height:58px; padding:0 4px; text-align:left; --fr:var(--f-cream)}
@@ -2544,7 +2551,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
       <!-- GAME: Snack Time (one player: give each hungry animal the food it is thinking of) -->
       <section class="app st" id="snacktime" hidden aria-label="Snack Time">
-        <button class="sc-back game-back" aria-label="Games"></button><button class="round st-mapbtn" id="stMapBtn" aria-label="Map: pick a place"></button><button class="round lesson-replay" id="stReplay" aria-label="Say it again"></button>
+        <button class="sc-back game-back" aria-label="Games"></button><button class="round st-mapbtn" id="stMapBtn" aria-label="Map"></button><button class="round lesson-replay" id="stReplay" aria-label="Say it again"></button>
         <div class="st-map" id="stMap" hidden role="group" aria-label="Places to visit"></div>
         <div class="st-scene" id="stScene">
           <div class="wt-stickers st-fed" id="stFed" aria-label="Animals fed"></div>
@@ -2589,7 +2596,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
       <!-- GAME: Train Tracks (one player: turn the track pieces so the train reaches the station, picking up the animals) -->
       <section class="app ct" id="tracks" hidden aria-label="Train Tracks">
-        <button class="sc-back game-back" aria-label="Games"></button><button class="round ct-mapbtn" id="ctMapBtn" aria-label="Map: pick a place" aria-controls="ctMap" aria-expanded="false"></button><button class="round lesson-replay" id="ctReplay" aria-label="Say it again"></button>
+        <button class="sc-back game-back" aria-label="Games"></button><button class="round ct-mapbtn" id="ctMapBtn" aria-label="Map" aria-controls="ctMap" aria-expanded="false"></button><button class="round lesson-replay" id="ctReplay" aria-label="Say it again"></button>
         <div class="ct-steps" id="ctSteps" aria-label="Puzzles here"></div>
         <div class="ct-stage" id="ctStage">
           <div class="ct-board" id="ctBoard" role="group" aria-label="Tracks"></div>
@@ -2870,7 +2877,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         <div class="spane" id="settingsSchool" role="tabpanel" aria-labelledby="tabSchool" hidden>
           <div class="srow"><span>Game stages</span>
             <div class="seg"><button class="sbtn" data-stages="step">Step by step</button><button class="sbtn" data-stages="pick">Pick any stage</button></div>
-            <span class="vhint">Step by step: Train Tracks, Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival, Animal Delivery and ABC Caterpillar start easy and move on by themselves, with no button to skip ahead. Pick any stage: a map or stage button lets the child jump to any place or level.</span></div>
+            <span class="vhint">Step by step: Train Tracks, Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival, Animal Delivery and ABC Caterpillar start easy and move on by themselves, with no way to skip ahead. The map and picture buttons are for looking: the child can see everything, then goes on where the game was. (Snack Time has no levels: animals not fed yet are shadows, and tapping a place with shadows goes there.) Pick any stage: those buttons let the child jump to any place or level.</span></div>
           <div class="srow"><span>Tilt games</span>
             <div class="seg"><button class="sbtn" data-tilt="on">Tilt and touch</button><button class="sbtn" data-tilt="off">Touch only</button></div>
             <span class="vhint">Ball Trail and Star Flight: tip the phone to steer, or hold a finger where to go. Tap Tilt and touch to answer Safari's motion question now, so it never pops up during play.</span>
@@ -6452,6 +6459,9 @@ const saveSettings = () => store.set('settings', settings);
 if ('vol' in settings){ delete settings.vol; saveSettings(); }   // (no volume setting any more: the phone's own buttons set how loud the toy is)
 /* Game stages: step by step (the default) hides every button that jumps to another place or stage, so the games build up
    in order; a grown-up can turn the pickers on in Settings */
+const lookOnly = () => settings.stages !== 'pick';   // step by step: a map or picker shows everything but goes nowhere
+/* the button of a look-only map: its own picture, or the arrow back to the game while the map is open */
+const mapFace = (b, open, html) => { put(b, open ? ART.right : html); b.classList.toggle('go-on', open); };
 const renderStages = () => document.documentElement.classList.toggle('step-only', settings.stages !== 'pick');
 renderStages();
 
@@ -12969,13 +12979,14 @@ const SnackTime = (() => {
   const FOOD = Object.fromEntries(SNACKS.map(s => [s.food, s.w.replace(/^(an?|some) /, '')]));
   const pic = f => ART[f] || schoolPic(f);   // (the newer foods are little pictures drawn with the School ones)
   const WANTS = s => `The ${s.n} wants ${s.w}!`, TWO = s => `The ${s.n} wants two ${s.fp}!`, YUM = s => `Yum! The ${s.n} loves ${s.fp}!`;
-  const MORE = 'One more!', WHERE = 'Where shall we go?';
+  const MORE = 'One more!', WHERE = 'Where shall we go?', SEE = 'Look at all the animals!';
   const HELLO = pl => `Welcome to ${pl.n}!`, OFF = pl => `Off to ${pl.n}!`, FULL = pl => `Picnic parade! Everyone ${pl.in} is full!`;
   const countable = s => !/^some /.test(s.w);   // "two" only for foods you can count: two bananas, never two milk
   const here = pl => SNACKS.filter(s => s.p === pl.k);
   const root = $('#snacktime'), scene = $('#stScene'), animalEl = $('#stAnimal'), think = $('#stThink'), wantEl = $('#stWant'), foodsEl = $('#stFoods'), fedEl = $('#stFed'), mapEl = $('#stMap');
   let cur = null, queue = [], fed = 0, misses = 0, eating = true, quietUntil = 0, asked = 1, need = 1;
-  let place = PLACES[0], visited = new Set();   // (this visit only: nothing is saved)
+  let place = PLACES[0], visited = new Set(), full = new Set(), again = new Set(), trip = false;   // (places finished, animals fed, and whether a place picked on the map still waits for its first snack: in memory only, nothing is saved)
+  const hungry = pl => here(pl).filter(s => !full.has(s.a));   // (the shadows on the map)
   const steps = () => [0,.16,.32,.48,.64].forEach(d => tone(190, 150, .07, 'sine', .14, d));   // pitter-patter feet
   const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };   // a soft "nuh-uh", never a buzzer
   const yum = at => { tone(523, 784, .14, 'triangle', .14, at); tone(659, 1047, .2, 'triangle', .13, at + .13); return at + .35; };
@@ -12990,7 +13001,8 @@ const SnackTime = (() => {
   function scenery(pl){ const fn = BG.place(pl.k); bgFor.set(scene, fn); paintBG(scene, fn, true); root.dataset.place = pl.k; }
   /* arrive at a place: its scenery, a hello, and its animals one by one in a fresh order */
   function visit(pl, first){
-    place = pl; queue = shuffle(here(pl)); cur = null; fedEl.innerHTML = ''; foodsEl.innerHTML = ''; think.classList.remove('on'); animalEl.innerHTML = '';
+    if (!hungry(pl).length) here(pl).forEach(s => again.add(s.a));   // (everyone here is full: they all come round again)
+    place = pl; queue = shuffle(here(pl).filter(s => !full.has(s.a) || again.has(s.a))); cur = null; fedEl.innerHTML = ''; here(pl).filter(s => !queue.includes(s)).forEach(addSticker); foodsEl.innerHTML = ''; think.classList.remove('on'); animalEl.innerHTML = '';
     scenery(pl); say((first ? 'Snack Time! ' : '') + HELLO(pl), 0, first ? 'menus' : 'names');
     later(arrive, first ? 600 : 1200);
   }
@@ -13048,7 +13060,7 @@ const SnackTime = (() => {
     if (cur !== s || current !== 'snacktime') return;
     act('chomp');
     const end = s.x === 'munch' ? FX.munch(0) : call(s, FX.crunch(0) + .05);
-    fed++; addSticker(s);
+    fed++; full.add(s.a); again.delete(s.a); trip = false; addSticker(s);
     later(() => { act('hop'); hearts(); }, 700);
     say(YUM(s), 0, 'names');
     // every fifth animal a cheer; when everyone here is fed, they all march past in a picnic parade, then on we go
@@ -13089,8 +13101,10 @@ const SnackTime = (() => {
     later(() => { row.getAnimations({subtree:true}).forEach(a => a.cancel()); row.remove(); }, long);
     return long;
   }
+  /* the next place on the way with someone still hungry; when nobody is, simply the next one */
+  const onward = () => { const i = PLACES.indexOf(place), round = PLACES.map((_, k) => PLACES[(i + 1 + k) % PLACES.length]); return round.find(pl => pl !== place && hungry(pl).length) || round[0]; };
   /* on to the next place: the bus drives across (it's just there, with reduced motion), and the scenery changes */
-  function travel(to = PLACES[(PLACES.indexOf(place) + 1) % PLACES.length]){
+  function travel(to = onward()){
     const bus = document.createElement('div'), still = calm(), w = scene.getBoundingClientRect().width;
     bus.className = 'st-bus art'; bus.innerHTML = ART.bus; scene.appendChild(bus); fedEl.innerHTML = '';
     say(OFF(to), 0, 'names'); [0, .25, .5, .75, 1, 1.25].forEach(d => tone(150, 120, .18, 'square', .05, d));   // brrm brrm
@@ -13099,21 +13113,24 @@ const SnackTime = (() => {
     later(() => scenery(to), long*.55);
     later(() => { bus.getAnimations().forEach(a => a.cancel()); bus.remove(); visit(to); }, long);
   }
-  /* the map: every place as a picture card; a star on the ones already visited today */
+  /* the map: every place as a picture card with everyone who lives there, a shadow until they've been fed, and a star on the places
+     finished today. Step by step, a place with shadows can be picked (one trip at a time: the next after a snack there), and the
+     journey goes on from it until nobody is a shadow; a finished place, or this one, only says hello. The button closes it again. */
   function openMap(){
-    if (!mapEl.hidden) return;
+    if (!mapEl.hidden){ FX.pop(); closeMap(); if (queue.length) arrive(); else { visited.add(place.k); travel(); } return; }
     clearLater(); hush(); $$('.st-bite, .st-parade, .st-bus', root).forEach(t => { t.getAnimations({subtree:true}).forEach(a => { a.onfinish = null; a.cancel(); }); t.remove(); });
-    cur = null; eating = true; queue = []; think.classList.remove('on'); foodsEl.innerHTML = '';
+    if (cur && !queue.includes(cur) && (!full.has(cur.a) || again.has(cur.a))) queue.unshift(cur);   // (still hungry: first again afterwards)
+    cur = null; eating = true; think.classList.remove('on'); mapFace($('#stMapBtn'), true, ''); foodsEl.innerHTML = '';
     mapEl.innerHTML = ''; mapEl.hidden = false; root.classList.add('st-mapping');
     PLACES.forEach(pl => {
-      const b = document.createElement('button'); b.className = 'st-place' + (pl === place ? ' here' : ''); b.dataset.place = pl.k; b.setAttribute('aria-label', pl.title);
-      b.innerHTML = `<span class="st-place-who">${here(pl).slice(0, 2).map(s => animalPic(s.a)).join('')}</span>${visited.has(pl.k) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
+      const b = document.createElement('button'); b.className = 'st-place all' + (pl === place ? ' here' : ''); b.dataset.place = pl.k; b.setAttribute('aria-label', pl.title);
+      b.innerHTML = `<span class="st-place-who">${here(pl).map(s => full.has(s.a) ? animalPic(s.a) : animalPic(s.a).replace('class="', 'class="shadow ')).join('')}</span>${visited.has(pl.k) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
       mapEl.appendChild(b); paintBG(b, BG.place(pl.k), true);
-      tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); visit(pl); }, {bump:false});
+      tap(b, () => { if (mapEl.hidden) return; FX.pop(); if (lookOnly() && (trip || pl === place || !hungry(pl).length)){ retrigger(b, 'hop'); const s = here(pl).find(s => full.has(s.a)); if (s) call(s); return; } trip = true; closeMap(); visit(pl); }, {bump:false});
     });
-    say(WHERE, 0, 'names');
+    say(lookOnly() && (trip || !PLACES.some(pl => pl !== place && hungry(pl).length)) ? SEE : WHERE, 0, 'names');
   }
-  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; root.classList.remove('st-mapping'); }
+  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; root.classList.remove('st-mapping'); mapFace($('#stMapBtn'), false, schoolPic('map')); }
   /* tap the animal for its call, or the bubble to hear what it wants */
   tap(animalEl, () => { const now = performance.now(); if (eating || !cur || now < quietUntil) return; act('hop'); quietUntil = now + call(cur)*1000; }, {bump:false});
   tap(think, () => { if (eating || !cur) return; FX.pop(); retrigger(think, 'wig'); hush(); wants(); }, {bump:false});
@@ -13126,13 +13143,13 @@ const SnackTime = (() => {
     enter(){ $('#stReplay').hidden = !voiceOn('names'); closeMap(); visit(place, true); },
     leave(){ $$('.st-bite, .st-parade, .st-bus', root).forEach(t => { t.getAnimations({subtree:true}).forEach(a => { a.onfinish = null; a.cancel(); }); t.remove(); }); closeMap(); cur = null; eating = true; },
     state: () => ({want: cur && !eating ? cur.food : null, animal: cur && cur.a, fed, choices: foodsEl.children.length, two: asked === 2, need,
-      parade: !!$('.st-parade', root), bus: !!$('.st-bus', root), place: place.k, left: queue.length + (cur ? 1 : 0), visited: [...visited], map: !mapEl.hidden,
+      parade: !!$('.st-parade', root), bus: !!$('.st-bus', root), place: place.k, left: queue.length + (cur ? 1 : 0), visited: [...visited], full: [...full], trip, map: !mapEl.hidden,
       places: PLACES.map(pl => ({k:pl.k, animals:here(pl).map(s => s.a)})), offered: $$('.st-food', foodsEl).map(b => b.dataset.food),
       foods: Object.fromEntries(SNACKS.map(s => [s.a, s.food])), calls: Object.fromEntries(SNACKS.map(s => [s.a, s.x]))}),
     // (More Snacks borrows the animals whose snacks can be counted)
     pals: () => SNACKS.filter(countable).map(s => ({a:s.a, n:s.n, food:s.food, fp:s.fp})),
     places: () => PLACES.map(pl => ({...pl, animals:here(pl).map(s => ({a:s.a, n:s.n, x:s.x}))})),   // (Train Tracks' journey)
-    lines: () => ['Hooray! Five full tummies!', MORE, WHERE, ...PLACES.flatMap(pl => [HELLO(pl), 'Snack Time! ' + HELLO(pl), OFF(pl), FULL(pl)]),
+    lines: () => ['Hooray! Five full tummies!', MORE, WHERE, SEE, ...PLACES.flatMap(pl => [HELLO(pl), 'Snack Time! ' + HELLO(pl), OFF(pl), FULL(pl)]),
       ...SNACKS.flatMap(s => [WANTS(s), YUM(s), ...(countable(s) ? [TWO(s)] : [])])]
   };
 })();
@@ -13173,7 +13190,7 @@ const Tracks = (() => {
   const GO = 'Turn the tracks! Help the train get to the station!', TAP = 'Tap a track to turn it!', STATION = 'Get the train to the station!',
     PICK = p => `Pick up the ${p.n} on the way!`, PICKS = 'Pick up all your friends on the way!', WAIT = 'Wait! Someone needs a ride!',
     HINT = 'Try turning this one!', ABOARD = 'All aboard! Choo choo!', YAY = ['You did it!', 'Great driving!', 'The train made it!', 'Toot toot! Hooray!'],
-    ALL = 'You drove the train all the way! Wow!', WHERE = 'Where shall we go?', HELLO = pl => `Welcome to ${pl.n}!`, OFF = pl => `Off to ${pl.n}!`;
+    ALL = 'You drove the train all the way! Wow!', WHERE = 'Where shall we go?', SEE = 'Look at all the places!', HELLO = pl => `Welcome to ${pl.n}!`, OFF = pl => `Off to ${pl.n}!`;
   const root = $('#tracks'), stage = $('#ctStage'), boardEl = $('#ctBoard'), stepsEl = $('#ctSteps'), mapEl = $('#ctMap'), handEl = $('#ctHand');
   const mapButton = $('#ctMapBtn'), replay = $('#ctReplay');
   let places = null, place = null, pi = 0, lvl = 0, lap = 0, praise = 0, visited = new Set(), started = false, mode = 'off', seq = 0;
@@ -13460,9 +13477,12 @@ const Tracks = (() => {
   }
 
   /* ----- the map: every place as a picture card; a star on the ones finished this visit ----- */
+  let held = null;   // {hand}: the map is only for looking, and the puzzle waits as it was
   function openMap(event){
-    if (!mapEl.hidden || mode === 'ride') return;
-    seq++; clearLater(); hush(); mode = 'map'; handEl.hidden = true;
+    if (!mapEl.hidden){ if (held) closeMap(event); return; }
+    if (lookOnly()){ if (mode !== 'play' && mode !== 'intro') return; held = {hand:!handEl.hidden}; seq++; unLater(hintT); }
+    else { if (mode === 'ride') return; seq++; clearLater(); }
+    hush(); mode = 'map'; handEl.hidden = true; mapFace(mapButton, !!held, schoolPic('map'));
     mapEl.innerHTML = ''; mapEl.hidden = false;
     stage.inert = replay.hidden = true;
     mapButton.setAttribute('aria-expanded', 'true');
@@ -13470,16 +13490,19 @@ const Tracks = (() => {
       const b = document.createElement('button'); b.className = 'st-place' + (pl === place ? ' here' : ''); b.dataset.place = pl.k; b.setAttribute('aria-label', pl.title);
       b.innerHTML = `<span class="st-place-who">${pl.animals.slice(0, 2).map(s => animalPic(s.a)).join('')}</span>${visited.has(pl.k) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
       mapEl.appendChild(b); paintBG(b, BG.place(pl.k), true);
-      tap(b, e => { if (mapEl.hidden) return; FX.pop(); closeMap(e); lap = 0; visit(i, false); }, {bump:false});
+      tap(b, e => { if (mapEl.hidden) return; FX.pop(); if (held){ retrigger(b, 'hop'); call(pl.animals[0]); return; } closeMap(e); lap = 0; visit(i, false); }, {bump:false});
     });
     if (event.type === 'click') $('.here', mapEl)?.focus({preventScroll:true});
-    say(WHERE, 0, 'find');
+    say(held ? SEE : WHERE, 0, 'find');
   }
   function closeMap(event){
     mapEl.hidden = true; mapEl.innerHTML = '';
     stage.inert = replay.hidden = false;
     mapButton.setAttribute('aria-expanded', 'false');
     if (event?.type === 'click') mapButton.focus({preventScroll:true});
+    if (!held) return;
+    const h = held; held = null; mapFace(mapButton, false, schoolPic('map'));
+    if (event && mode === 'map'){ mode = 'play'; hush(); say(pz.goal, 0, 'find'); wait(); if (h.hand) showHand(); }   // (the same puzzle, turned as it was)
   }
   put(mapButton, schoolPic('map')); tap(mapButton, event => { FX.boop(); openMap(event); }, {throttle:700});
   put(replay, ART.ear); tap(replay, () => { if (!pz || (mode !== 'play' && mode !== 'intro')) return; hush(); say(pz.goal, 0, 'find'); }, {throttle:700});
@@ -13491,7 +13514,7 @@ const Tracks = (() => {
     // the journey picks up where it was this visit (a fresh puzzle at the same step); the first visit starts on the farm
     enter(){ places = places || SnackTime.places(); closeMap(); visit(started ? pi : 0, !started, started); started = true; },
     leave(){ seq++; mode = 'off'; cancelAnimationFrame(raf); raf = 0; unLater(hintT); closeMap(); handEl.hidden = true; boardEl.getAnimations({subtree:true}).forEach(a => a.cancel()); },
-    lines: () => { const ps = SnackTime.places(); return [GO, TAP, STATION, PICKS, WAIT, HINT, ABOARD, ALL, WHERE, ...YAY, ...ps.flatMap(pl => [HELLO(pl), OFF(pl), ...pl.animals.map(PICK)])]; },
+    lines: () => { const ps = SnackTime.places(); return [GO, TAP, STATION, PICKS, WAIT, HINT, ABOARD, ALL, WHERE, SEE, ...YAY, ...ps.flatMap(pl => [HELLO(pl), OFF(pl), ...pl.animals.map(PICK)])]; },
     jump(i, l){ seq++; mode = 'off'; cancelAnimationFrame(raf); raf = 0; closeMap(); lap = 0; visit(i, false); lvl = l; puzzle(); },   // (tests)
     state: () => pz ? ({mode, place:place.k, pi, level:lvl, lap, goal:pz.goal, picked:pickedUp.slice(), visited:[...visited], map:!mapEl.hidden, Wd:pz.Wd, Ht:pz.Ht, es:pz.es, xs:pz.xs,
       lit:trace().lit.length, done:trace().done, hint:hinted ? [hinted.r, hinted.c] : null, route:pz.path.map(p => [p.r, p.c]),
@@ -13730,7 +13753,10 @@ const FireflyFestival = (() => {
    food; the right one makes it do its own surprise trick ("Ta-da! It puffs up big!"), and it stays there to be shown off:
    tap it to see the trick again, the arrow when you're done. It grows a little harder as animals are met: three foods, then
    four; then the wish hides and has to be remembered (tap the bubble to peek); then two foods at once. After a place's five,
-   "Who made that sound?" twice, and a show with everyone. The book has all thirty, any time: tap one to meet it.
+   "Who made that sound?" twice, and a show with everyone. The book has all thirty, any time: shadows,
+   until they've been met. Tapping a shadow flies there, where it's hiding first (one trip at a time: the next after meeting that
+   one), and the safari goes on from there until nobody is a shadow; one already met only says hello, in the book. All shadows
+   again when the toy is opened anew.
    A wrong food or spot only gets a soft "uh-uh"; no timer, nothing to lose, and nothing is stored (stars last this visit). ---------- */
 const TaDa = (() => {
   const PLACES = {jungle:['the jungle', '#BDEBD6'], ocean:['the ocean', '#9ADCF6'], ice:['the ice and snow', '#E4F4FF'], desert:['the desert', '#FFDFA0'], hills:['the farm hills', '#CDEFB2'], night:['the night woods', '#A9A2D8']};
@@ -13770,13 +13796,15 @@ const TaDa = (() => {
   const ALIKE = [['cupcake', 'muffin'], ['cookie', 'cracker', 'pancake', 'waffle', 'pie', 'toast', 'donut'], ['icecream', 'smoothie'], ['lollipop', 'popsicle', 'candycane'], ['sandwich', 'burger', 'toast'], ['hotdog', 'burrito', 'taco'], ['meatball', 'spaghetti', 'cookie'], ['jellybeans', 'cereal'], ['donut', 'pretzel']];
   const alike = (f, g) => ALIKE.some(a => a.includes(f) && a.includes(g));
   const FOOD = Object.fromEntries(ALL.map(a => [a.f, a.w])), bare = w => w.replace(/^(an?|some) /, '');
-  const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?', NOBODY = 'Nobody here!', WHO = 'Who made that sound?', SHOW = 'Ta-da! What a show!', BOOK = 'My animal book! Who do you want to see?', MORE = 'One more!';
+  const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?', NOBODY = 'Nobody here!', WHO = 'Who made that sound?', SHOW = 'Ta-da! What a show!', BOOK = 'My animal book! Who is still hiding?', EVERY = 'My animal book! Look at all the animals!', FOUND = 'Wow! You found all thirty animals!', MORE = 'One more!';
   const OFF = p => `Off to ${PLACES[p][0]}!`, ITS = a => `It's ${article(a.n)}!`, WANTS = a => `The ${a.n} wants ${a.w}!`, AND = f => `And ${FOOD[f]}!`, TADA = a => `Ta-da! ${a.t}`, THATS = a => `That's the ${a.n}!`;
   const SPOTS = [[17, 5], [50, 15], [83, 5]];
   const root = $('#tadasafari'), scene = $('#tdsScene'), stand = $('#tdsStand'), spotsEl = $('#tdsSpots'), pal = $('#tdsPal'), pic = $('.tds-pic', pal), think = $('#tdsThink'), rowEl = $('#tdsRow'), front = $('#tdsFx'), behind = $('#tdsBehind'),
     dark = $('#tdsDark'), nextBtn = $('#tdsNext'), tray = $('#tdsTray'), book = $('#tdsBook'), bookBtn = $('#tdsBookBtn'), replay = $('#tdsReplay');
-  let route = [], place = null, queue = [], cur = null, solo = false, phase = '', busy = true, epoch = 0, started = false, met = new Set(), fed = 0;
+  let route = [], place = null, queue = [], cur = null, trip = null, crowned = false, phase = '', busy = true, epoch = 0, started = false, met = new Set(), fed = 0;
   let spot = 0, need = [], both = [], hidden = false, misses = 0, asks = 0, peekT = 0, wigT = 0, nobody = false, lastTrick = 0;
+  /* trip: the shadow picked in the book, until it's met; crowned: all thirty met, and cheered */
+  const hiding = p => here(p).filter(a => !met.has(a.k)), complete = () => met.size === ALL.length;
   const here = p => ALL.filter(a => a.p === p), sound = (a, at = 0) => FX[a.k](at);
   /* the voice waits for a long call to end (say() itself waits at most 1.5 s); still() drops a line that hasn't started */
   let talkT = 0;
@@ -13804,9 +13832,12 @@ const TaDa = (() => {
 
   /* ---- the balloon flies to the next place ---- */
   function travel(first){
-    clear(); solo = false; cur = null; phase = 'fly';
-    if (!route.length){ const old = place; do route = shuffle(Object.keys(PLACES)); while (route[0] === old); }
-    const to = route.shift(); queue = shuffle(here(to)); asks = 0;
+    if (complete() && !crowned){ crowned = true; return openBook(true); }
+    clear(); cur = null; phase = 'fly';
+    const all = complete(), open = p => all || hiding(p).length > 0; route = route.filter(open);   // (only places where someone is still hiding, until all are found)
+    if (!route.length){ route = shuffle(Object.keys(PLACES).filter(open)); if (route[0] === place) route.push(route.shift()); }
+    const to = trip ? trip.p : route[0]; route = route.filter(p => p !== to); asks = 0;
+    queue = shuffle(all ? here(to) : hiding(to)); if (trip) queue = [trip, ...queue.filter(a => a !== trip)];
     if (first) paint(to);
     const b = document.createElement('button'); b.className = 'tds-balloon'; b.setAttribute('aria-label', 'Balloon'); b.innerHTML = tdBalloon(); stand.appendChild(b);
     const w = stand.getBoundingClientRect().width, bw = b.getBoundingClientRect().width;
@@ -13821,7 +13852,7 @@ const TaDa = (() => {
   /* ---- who's hiding? three spots; the call comes from one ---- */
   function hide(){
     if (!queue.length) return quiz();
-    clear(); solo = false; cur = queue.shift(); phase = 'find'; nobody = false; spot = Math.floor(Math.random()*3);
+    clear(); cur = queue.shift(); phase = 'find'; nobody = false; spot = Math.floor(Math.random()*3);
     SPOTS.forEach(([x, y], i) => { const b = document.createElement('button'); b.className = 'tds-spot'; b.dataset.i = i; b.style.cssText = `--x:${x};--y:${y};animation-delay:${i*.08}s`; b.setAttribute('aria-label', 'Hiding place');
       b.innerHTML = `<span class="tds-spot-pic">${tdHide(place)}</span>`; tap(b, () => look(i, b), {bump:false}); spotsEl.appendChild(b); });
     friends(); busy = false; ask();
@@ -13847,11 +13878,10 @@ const TaDa = (() => {
   function showPal(a){ pal.hidden = false; pic.innerHTML = tdPic(a.k); pal.setAttribute('aria-label', a.n); retrigger(pal, 'in'); }
 
   /* ---- what it wants ---- */
-  const level = () => solo ? 'solo' : fed < 2 ? 'three' : fed < 4 ? 'four' : ['memory', 'two', 'four'][(fed - 4) % 3];
+  const level = () => fed < 2 ? 'three' : fed < 4 ? 'four' : ['memory', 'two', 'four'][(fed - 4) % 3];
   let kind = '';
   function pickFoods(){
     const mates = shuffle([...here(cur.p), ...ALL.filter(a => met.has(a.k))]).map(a => a.f), rest = shuffle(ALL).map(a => a.f), out = [cur.f];
-    if (solo) return out;
     const n = kind === 'three' ? 3 : 4;
     for (const f of [...mates, ...rest]) if (out.length < n && !out.includes(f) && !out.some(g => alike(f, g))) out.push(f);
     return out;
@@ -13918,7 +13948,7 @@ const TaDa = (() => {
     lastTrick = performance.now();
   }
   function trick(first){
-    phase = 'trick'; think.classList.remove('on'); think.hidden = true; tray.replaceChildren(); if (first){ fed++; met.add(cur.k); } busy = true; const a = cur;
+    phase = 'trick'; think.classList.remove('on'); think.hidden = true; tray.replaceChildren(); if (first){ fed++; met.add(cur.k); if (trip === cur) trip = null; } busy = true; const a = cur;
     fanfare(0);
     soon(() => { perform(); const [x, y] = rel(pal); confetti(x, y, 34); sound(a, .62); speak(TADA(a)); soon(() => { busy = false; onward(); }, 1500); }, 640);
   }
@@ -13931,7 +13961,6 @@ const TaDa = (() => {
   function next(){
     if (nextBtn.hidden || busy) return; FX.pop();
     if (phase === 'show') return travel();
-    if (solo) return openBook();
     hide();
   }
 
@@ -13939,7 +13968,7 @@ const TaDa = (() => {
   function cast(list, cls){ rowEl.hidden = false; rowEl.className = 'tds-row ' + cls;
     rowEl.replaceChildren(...list.map((a, i) => { const b = document.createElement('button'); b.className = 'tds-act'; b.dataset.k = a.k; b.style.animationDelay = i*.08 + 's'; b.setAttribute('aria-label', a.n); b.innerHTML = `<span class="tds-act-pic">${tdPic(a.k)}</span>`; tap(b, () => answer(a, b), {bump:false}); return b; })); }
   function quiz(){
-    clear(); solo = false; phase = 'quiz'; const prev = cur, team = shuffle(here(place)); cur = team.find(a => a !== prev) || team[0];
+    clear(); phase = 'quiz'; const prev = cur, team = shuffle(here(place)); cur = team.find(a => a !== prev) || team[0];
     cast(shuffle([cur, ...team.filter(a => a !== cur).slice(0, 2)]), 'ask');
     const h = document.createElement('button'); h.className = 'round tds-hear'; h.setAttribute('aria-label', 'Hear it again'); put(h, ART.ear); tap(h, repeat, {throttle:900}); tray.replaceChildren(h); busy = false; who();
   }
@@ -13963,17 +13992,23 @@ const TaDa = (() => {
   }
 
   /* ---- the book: all thirty, any time ---- */
-  const bookOpen = on => { book.hidden = !on; bookBtn.setAttribute('aria-expanded', String(on)); if (!on) book.replaceChildren(); };
-  function openBook(){
-    if (!solo && cur && ['find', 'meet', 'want'].includes(phase)) queue.unshift(cur);   // (it will be hiding again afterwards)
-    clear(); solo = false; cur = null; phase = 'book';
-    book.replaceChildren(...ALL.map(a => { const b = document.createElement('button'); b.className = 'tds-page'; b.dataset.k = a.k; b.style.setProperty('--pg', PLACES[a.p][1]); b.setAttribute('aria-label', a.n);
-      b.innerHTML = `<span class="tds-page-pic">${tdPic(a.k)}</span>${met.has(a.k) ? `<span class="tds-page-star">${ART.star}</span>` : ''}`; tap(b, () => visit(a), {bump:false}); return b; }));
-    bookOpen(true); busy = false; speak(BOOK);
+  const bookOpen = on => { book.hidden = !on; bookBtn.setAttribute('aria-expanded', String(on)); mapFace(bookBtn, on, schoolPic('book')); if (!on) book.replaceChildren(); };
+  function openBook(party){
+    if (cur && ['find', 'meet', 'want'].includes(phase)) queue.unshift(cur);   // (it will be hiding again afterwards)
+    clear(); cur = null; phase = 'book';
+    book.replaceChildren(...ALL.map(a => { const b = document.createElement('button'); const known = met.has(a.k); b.className = 'tds-page' + (a === trip ? ' here' : ''); b.dataset.k = a.k; b.style.setProperty('--pg', PLACES[a.p][1]); b.setAttribute('aria-label', known ? a.n : 'Still hiding');
+      b.innerHTML = `<span class="tds-page-pic${known ? '' : ' shadow'}">${tdPic(a.k)}</span>${known ? `<span class="tds-page-star">${ART.star}</span>` : ''}`; tap(b, () => page(a, b), {bump:false}); return b; }));
+    bookOpen(true); busy = false; if (party === true){ FX.cheer(); const [x, y] = rel(book); confetti(x, y, 50); speak(FOUND); } else bookLine();
   }
-  let home = null;   // the place the safari was at, while the book shows animals from others
-  function visit(a){ if (phase !== 'book') return; home = home || place; bookOpen(false); solo = true; cur = a; if (place !== a.p) paint(a.p); reveal(); }
-  function resume(){ bookOpen(false); solo = false; if (home){ if (home !== place) paint(home); home = null; } if (queue.length) hide(); else if (asks < 2) quiz(); else travel(); }
+  const bookLine = () => speak(complete() ? EVERY : BOOK);
+  function page(a, b){
+    if (phase !== 'book') return; retrigger(b, 'hop');
+    if (met.has(a.k)){ if (!calling()){ still(); sound(a); speak(THATS(a)); } return; }
+    FX.pop(); if (trip){ if (a === trip) resume(); else retrigger($('.here', book), 'hop'); return; }   // (one trip at a time: the glowing one first)
+    trip = a; bookOpen(false);
+    if (a.p === place && queue.length){ queue = [a, ...queue.filter(x => x !== a)]; hide(); } else travel();
+  }
+  function resume(){ bookOpen(false); if (queue.length) hide(); else if (asks < 2) quiz(); else travel(); }
   function toggleBook(){ FX.pop(); if (phase === 'fly' || !started) return; if (phase === 'book') resume(); else openBook(); }
 
   function repeat(){
@@ -13981,18 +14016,19 @@ const TaDa = (() => {
     else if (phase === 'want') again();
     else if (phase === 'quiz' && !busy) who();
     else if (phase === 'trick' && !busy) speak(TADA(cur));
-    else if (phase === 'book') speak(BOOK);
+    else if (phase === 'book') bookLine();
   }
-  put(replay, ART.ear); put(bookBtn, schoolPic('book')); put(nextBtn, ART.right);
+  put(replay, ART.ear); mapFace(bookBtn, false, schoolPic('book')); put(nextBtn, ART.right);
   tap(replay, repeat, {throttle:900}); tap(bookBtn, toggleBook, {throttle:500}); tap(nextBtn, next, {throttle:400}); tap(pal, onPal, {bump:false}); tap(think, again, {bump:false, throttle:700});
   QUIET.when('tadasafari', () => !busy && ['find', 'want', 'quiz'].includes(phase), replay);
   return {
-    enter(){ bookOpen(false); if (!started){ started = true; travel(true); } else if (phase === 'fly') { route.unshift(place); if (queue.length) route[0] = queue[0].p; travel(true); } else { if (!solo && cur && ['find', 'meet', 'want'].includes(phase)) queue.unshift(cur); resume(); } },
+    enter(){ bookOpen(false); if (!started){ started = true; travel(true); } else if (phase === 'fly') { route.unshift(place); if (queue.length) route[0] = queue[0].p; travel(true); } else { if (cur && ['find', 'meet', 'want'].includes(phase)) queue.unshift(cur); resume(); } },
     leave(){ epoch++; busy = true; still(); $$('.tds-bite, .tds-balloon', root).forEach(x => x.remove()); calmPal(); },
-    state: () => ({phase, busy, place, animal:cur && cur.k, food:cur && cur.f, need:need.slice(), kind, hidden, spot, misses, met:[...met], fed, left:queue.length, asks, solo, next:!nextBtn.hidden,
+    state: () => ({phase, busy, place, animal:cur && cur.k, food:cur && cur.f, need:need.slice(), kind, hidden, spot, misses, met:[...met], fed, left:queue.length, asks, trip:trip && trip.k, crowned, next:!nextBtn.hidden,
       offered:$$('.tds-food', tray).map(b => b.dataset.food), pose:pal.className, bits:front.children.length + behind.children.length, animals:ALL.map(a => ({k:a.k, p:a.p, f:a.f})), alike:ALIKE}),
     skip(n){ fed = n; },   // (tests: as if this many had been fed)
-    lines: () => [HELLO, LISTEN, NOBODY, WHO, SHOW, BOOK, MORE, ...Object.keys(PLACES).map(OFF), ...ALL.flatMap(a => [ITS(a), WANTS(a), AND(a.f), TADA(a), THATS(a)])]
+    meet(ks){ ks.forEach(k => met.add(k)); queue = queue.filter(a => !met.has(a.k)); },   // (tests: as if these had been met)
+    lines: () => [HELLO, LISTEN, NOBODY, WHO, SHOW, BOOK, EVERY, FOUND, MORE, ...Object.keys(PLACES).map(OFF), ...ALL.flatMap(a => [ITS(a), WANTS(a), AND(a.f), TADA(a), THATS(a)])]
   };
 })();
 
@@ -14276,7 +14312,7 @@ const CookieShop = (() => {
     {shapes:['circle', 'star', 'heart', 'square'], frost:['pink', 'blue', 'yellow', 'green', 'chocolate'], plain:true, candies:5, sprinkles:true, memory:true, need:Infinity}
   ];
   const WELCOME = 'Welcome to the cookie shop!', FIRST = 'Make a cookie just like this one!', SHAPE_FIRST = 'Pick a shape first!', REMEMBER = 'Remember the cookie!',
-    PICK = 'Which cookies today?', FIVE = 'Five happy customers! Hooray!', YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'],
+    PICK = 'Which cookies today?', SEE = 'Look at all the cookies!', FIVE = 'Five happy customers! Hooray!', YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'],
     LOOK = {shape:'Look at the shape!', frost:'Look at the color!', candies:'Count the candies!', sprinkles:'Look at the sprinkles!'},
     NEW = [null, 'Now with frosting!', 'Now with candies!', 'Now with sprinkles too!', 'Now remember the cookie!'];
   const first = o => o.frost ? `A ${o.frost} ${o.shape} cookie!` : `A ${o.shape} cookie!`;
@@ -14397,33 +14433,40 @@ const CookieShop = (() => {
   /* ----- the cookie picker: each stage as a sample cookie ----- */
   const SAMPLE = [{shape:'star', frost:null, candies:0, sprinkles:false}, {shape:'heart', frost:'pink', candies:0, sprinkles:false}, {shape:'circle', frost:'blue', candies:3, sprinkles:false},
     {shape:'square', frost:'chocolate', candies:5, sprinkles:true}, {shape:'heart', frost:'green', candies:2, sprinkles:true}];
+  let held = false;   // the picker is only for looking, and the cookie waits as it was
   function openMap(event){
-    if (!mapEl.hidden || mode === 'eat') return;
-    seq++; clearLater(); hush(); mode = 'map'; unLater(peekT);
+    if (!mapEl.hidden){ if (held) closeMap(event); return; }
+    if (lookOnly()){ if (!order || !making()) return; held = true; chain++; }
+    else { if (mode === 'eat') return; seq++; clearLater(); }
+    hush(); mode = 'map'; unLater(peekT); face(held);
     mapEl.innerHTML = ''; mapEl.hidden = false;
     shop.inert = replay.hidden = true;
     mapButton.setAttribute('aria-expanded', 'true');
     STAGES.forEach((s, i) => {
       const b = document.createElement('button'); b.className = 'st-place ck-pick' + (i === stage ? ' here' : '') + (s.memory ? ' memory' : ''); b.dataset.stage = i + 1; b.setAttribute('aria-label', 'Cookies ' + (i + 1));
       b.innerHTML = `<span class="ck-sample">${ckImg(SAMPLE[i])}</span><span class="ck-steps">${'<i></i>'.repeat(i + 1)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
-      tap(b, e => { if (mapEl.hidden) return; FX.pop(); closeMap(e); stage = i; inStage = 0; tools(); next(); }, {bump:false});
+      tap(b, e => { if (mapEl.hidden) return; FX.pop(); if (held){ retrigger(b, 'hop'); FX.crunch(); return; } closeMap(e); stage = i; inStage = 0; tools(); next(); }, {bump:false});
       mapEl.appendChild(b);
     });
     if (event.type === 'click') $('.here', mapEl)?.focus({preventScroll:true});
-    say(PICK, 0, 'find');
+    say(held ? SEE : PICK, 0, 'find');
   }
   function closeMap(event){
     mapEl.hidden = true; mapEl.innerHTML = '';
     shop.inert = replay.hidden = false;
     mapButton.setAttribute('aria-expanded', 'false');
     if (event?.type === 'click') mapButton.focus({preventScroll:true});
+    if (!held) return;
+    held = false; face(false);
+    if (event && mode === 'map'){ mode = 'make'; sync(); hush(); say(said(order), 0, 'find'); if (S().memory && !thinkEl.classList.contains('closed')) peekT = later(() => { if (mode === 'make' && !thinkEl.classList.contains('big')) closeBubble(); }, 3400); }
   }
 
   tap(serveEl, serve, {bump:false, throttle:500}); put(serveEl, ART.check);
   put(undoEl, ICON.left); tap(undoEl, takeCandy, {throttle:150});
   tap(thinkEl, peek, {bump:false, throttle:300});
   tap(palEl, () => { if (pal && making()){ retrigger(palEl, 'hop'); call(pal); } }, {bump:false, throttle:800});
-  put(mapButton, ckImg({shape:'star', frost:'pink', candies:3, sprinkles:true})); tap(mapButton, event => { FX.boop(); openMap(event); }, {throttle:700});
+  const face = open => mapFace(mapButton, open, ckImg({shape:'star', frost:'pink', candies:3, sprinkles:true}));
+  face(false); tap(mapButton, event => { FX.boop(); openMap(event); }, {throttle:700});
   put(replay, ART.ear); tap(replay, () => { if (order && making()){ hush(); retrigger(thinkEl, 'wig'); say(said(order), 0, 'find'); } }, {throttle:700});
   QUIET.when('cookies', () => !!order && making(), replay);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current === 'cookies' && mode === 'make' && order) later(() => say(said(order), 0, 'find'), 600); });
@@ -14433,7 +14476,7 @@ const CookieShop = (() => {
     enter(){ closeMap(); if (!started){ row(); started = true; } tools(); const intro = welcomed ? [] : [WELCOME, FIRST]; welcomed = true; next(intro); },
     leave(){ seq++; mode = 'off'; unLater(peekT); closeMap(); [palEl, cookieEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); },
     lines: () => {
-      const out = new Set([WELCOME, FIRST, SHAPE_FIRST, REMEMBER, PICK, FIVE, ...YUM, ...Object.values(LOOK), ...NEW.filter(Boolean)]);
+      const out = new Set([WELCOME, FIRST, SHAPE_FIRST, REMEMBER, PICK, SEE, FIVE, ...YUM, ...Object.values(LOOK), ...NEW.filter(Boolean)]);
       ['circle', 'star', 'heart', 'square'].forEach(sh => [null, 'pink', 'blue', 'yellow', 'green', 'chocolate'].forEach(f => out.add(first({shape:sh, frost:f}))));
       for (let n = 0; n <= 5; n++) [false, true].forEach(sp => { const e = extra({candies:n, sprinkles:sp}); if (e) out.add(e); });
       return [...out];
@@ -14494,7 +14537,7 @@ const Kitchen = (() => {
   const SHELF = [0, 3, 4, 4, 5, 5];   // foods on the shelf, by tier
   const FULL_TOP = {pancakes:3, porridge:1}, SIP = new Set(['carrotsoup', 'stew', 'porridge', 'pinkshake', 'mangoshake', 'grapeshake', 'juice', 'honeymilk', 'peasoup', 'noodles']);
   const CHOPS = 4, HEAT_MS = 2800;
-  const WELCOME = 'Welcome to the kitchen!', FOLLOW = "Let's follow the recipe!", PICK = 'What shall we cook?', OOPS = 'Oops! Look at the recipe!', NEXT_Q = 'What goes in next?',
+  const WELCOME = 'Welcome to the kitchen!', FOLLOW = "Let's follow the recipe!", PICK = 'What shall we cook?', SEE = 'Look at all the yummy food!', OOPS = 'Oops! Look at the recipe!', NEXT_Q = 'What goes in next?',
     STIR = 'Stir it round and round!', CRACK = 'Crack the egg!', READY = "Ding! It's ready!", ALL = 'You cooked everything! What a chef!',
     HEAT = {stove:'Cook it on the stove!', oven:'Bake it in the oven!', blender:'Blend it up!', pan:'Cook it in the pan!'},
     YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'], FIVE = 'Five happy customers! Hooray!', COUNT = ['One!', 'Two!', 'Three!', 'Four!'];
@@ -14530,7 +14573,7 @@ const Kitchen = (() => {
   const ding = () => { tone(1568, 1568, 1.1, 'sine', .17); tone(2349, 2349, .8, 'sine', .06, .01); };
   const sip = () => [0, .3].forEach(d => tone(380, 720, .22, 'triangle', .14, d));
   function step(text, fn){ const my = seq; let ok = false; const go = () => { if (!ok && my === seq){ ok = true; fn(); } }; say(text, 0, 'find', go); later(go, lineMs(text, 0) + 2500); }
-  function talk(lines, fn){ const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
+  function talk(lines, fn){ if (mode === 'map') return; const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
 
   /* ----- the shelf, the recipe card, the pot ----- */
   function stock(){
@@ -14756,19 +14799,26 @@ const Kitchen = (() => {
   function row(){ rowEl.innerHTML = '<span class="ss-slot"></span>'.repeat(5); }
 
   /* ----- the dish picker ----- */
+  let held = false;   // the picker is only for looking, and the dish waits as it was
   function openMap(){
-    if (!mapEl.hidden || mode === 'eat') return;
-    seq++; chain++; clearLater(); hush(); mode = 'map'; unLater(nudgeT);
+    if (!mapEl.hidden){ if (held) closeMap(true); return; }
+    if (lookOnly()){ if (mode === 'intro') begin(0, true); if (mode !== 'step') return; held = true; chain++; }
+    else { if (mode === 'eat') return; seq++; chain++; clearLater(); }
+    hush(); mode = 'map'; unLater(nudgeT); mapFace($('#akDishes'), held, akDish('carrotsoup'));
     mapEl.innerHTML = ''; mapEl.hidden = false;
     RECIPES.forEach((r, i) => {
       const b = document.createElement('button'); b.className = 'st-place ak-pick' + (i === ri ? ' here' : ''); b.dataset.dish = r.id; b.setAttribute('aria-label', r.dish.replace(/^an? /, ''));
       b.innerHTML = `<span class="ak-sample">${akDish(r.out, FULL_TOP[r.out] || 0)}</span><span class="ak-who">${animalPic(r.who)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
-      tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); start(i); }, {bump:false});
+      tap(b, () => { if (mapEl.hidden) return; FX.pop(); if (held){ retrigger(b, 'hop'); call(who(r)); return; } closeMap(); start(i); }, {bump:false});
       mapEl.appendChild(b);
     });
-    say(PICK, 0, 'find');
+    say(held ? SEE : PICK, 0, 'find');
   }
-  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; }
+  function closeMap(back){
+    mapEl.hidden = true; mapEl.innerHTML = ''; if (!held) return;
+    held = false; mapFace($('#akDishes'), false, akDish('carrotsoup'));
+    if (back && mode === 'map'){ mode = 'step'; talk([line(cur(), rec, misses > 0)]); nudge(); }
+  }
 
   vesselEl.addEventListener('pointerdown', e => { e.preventDefault(); keepAwake(); stirAt = [e.clientX, e.clientY]; try{ vesselEl.setPointerCapture(e.pointerId); }catch(err){} onVessel(); });
   vesselEl.addEventListener('pointermove', e => { if (!stirAt) return; const d = Math.hypot(e.clientX - stirAt[0], e.clientY - stirAt[1]); if (d < 4) return; stirAt = [e.clientX, e.clientY]; stirBy(d/Math.max(60, vesselEl.offsetWidth)*.4); });
@@ -14786,7 +14836,7 @@ const Kitchen = (() => {
     enter(){ closeMap(); if (!started){ row(); started = true; } const intro = welcomed ? [] : [WELCOME, FOLLOW]; welcomed = true; start(ri, intro); },
     leave(){ seq++; chain++; mode = 'off'; unLater(nudgeT); stirAt = null; closeMap(); vesselEl.classList.remove('hot', 'whirl'); [palEl, vesselEl, ovenEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); $$('.ak-fly').forEach(e => e.remove()); },
     lines: () => {
-      const out = new Set([WELCOME, FOLLOW, PICK, OOPS, NEXT_Q, STIR, CRACK, READY, ALL, FIVE, ...YUM, ...COUNT, ...Object.values(HEAT)]);
+      const out = new Set([WELCOME, FOLLOW, PICK, SEE, OOPS, NEXT_Q, STIR, CRACK, READY, ALL, FIVE, ...YUM, ...COUNT, ...Object.values(HEAT)]);
       RECIPES.forEach(r => { out.add(WANTS(r)); r.steps.forEach(st => { out.add(line(st, r, true)); out.add(line(st, r, false)); }); });
       return [...out];
     },
@@ -14827,7 +14877,7 @@ const Doctor = (() => {
     {tools:TOOL_ORDER, script:[['paw'], ['paw', 'scrape'], ['cold', 'paw']], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], must:['paw'], max:2, news:'You have an X-ray machine and a wrap.'},
     {tools:TOOL_ORDER, script:[], pool:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], must:['germs', 'scrape', 'fever', 'thorn', 'cold', 'paw'], max:3, ask:true, news:'Now you are the doctor!'}
   ];
-  const SOAP_GUIDE = 'Tap the soap!', PATIENT_GUIDE = 'Now tap your patient!', PICK = 'Which patients today?', PICK_TOOL = 'Pick a tool first!',
+  const SOAP_GUIDE = 'Tap the soap!', PATIENT_GUIDE = 'Now tap your patient!', PICK = 'Which patients today?', SEE = 'Look at all the doctor tools!', PICK_TOOL = 'Pick a tool first!',
     NOPE = 'Try another tool.', ASK = 'What does it need?', HEART = 'A stethoscope helps you hear the heartbeat.', FIVE = 'You helped five animals. Great work!',
     WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are a super doctor!'],
     SAY = {germs:['Yucky germs! Spray them with soap!'], scrape:['A boo-boo! It needs a bandage!'], fever:['Feeling hot? Use the thermometer!', 'A fever! Cool it with the ice pack!'],
@@ -14850,7 +14900,7 @@ const Doctor = (() => {
   const stick = () => { noise(.05, 'lowpass', 2500, 1200, .2); tone(620, 760, .07, 'triangle', .1); };
   const sneeze = () => { noise(.35, 'lowpass', 500, 1400, .1); noise(.14, 'bandpass', 2400, 1300, .32, .38); tone(420, 260, .16, 'sawtooth', .07, .38, 0, 1400); };
   function step(text, fn){ const my = seq; let ok = false; const go = () => { if (!ok && my === seq){ ok = true; fn(); } }; say(text, 0, 'find', go); later(go, lineMs(text, 0) + 2500); }
-  function talk(lines, fn){ const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
+  function talk(lines, fn){ if (mode === 'map') return; const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
 
   /* ----- what's wrong, and what to say about it ----- */
   const at = (spot, dx = 0, dy = 0) => { const [x, y] = PAT[pat][spot]; return `left:${(x + dx)/32*100}%; top:${(y + dy)/32*100}%`; };
@@ -15058,20 +15108,27 @@ const Doctor = (() => {
   function row(){ rowEl.innerHTML = '<span class="ss-slot"></span>'.repeat(5); }
 
   /* ----- the stage picker: each stage as its tools ----- */
+  let held = false;   // the picker is only for looking, and the patient waits as it was
   function openMap(){
-    if (!mapEl.hidden || mode === 'well') return;
-    seq++; chain++; clearLater(); hush(); mode = 'map'; unLater(nudgeT);
+    if (!mapEl.hidden){ if (held) closeMap(true); return; }
+    if (lookOnly()){ if (mode !== 'treat' && mode !== 'intro' || !open().length) return; held = true; chain++; }
+    else { if (mode === 'well') return; seq++; chain++; clearLater(); }
+    hush(); mode = 'map'; unLater(nudgeT); mapFace($('#drStages'), held, drClipboard());
     mapEl.innerHTML = ''; mapEl.hidden = false;
     STAGES.forEach((s, i) => {
       const fresh = i ? s.tools.filter(t => !STAGES[i - 1].tools.includes(t)) : s.tools.slice(1), show = fresh.length ? fresh : ['steth', 'xray', 'wrap'];
       const b = document.createElement('button'); b.className = 'st-place dr-pick' + (i === stage ? ' here' : ''); b.dataset.stage = i + 1; b.setAttribute('aria-label', 'Patients ' + (i + 1));
       b.innerHTML = `<span class="dr-pick-tools">${show.map(t => drTool[t]()).join('')}</span><span class="ck-steps">${'<i></i>'.repeat(i + 1)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
-      tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); stage = i; inStage = 0; tray(); start(); }, {bump:false});
+      tap(b, () => { if (mapEl.hidden) return; FX.pop(); if (held){ retrigger(b, 'hop'); return; } closeMap(); stage = i; inStage = 0; tray(); start(); }, {bump:false});
       mapEl.appendChild(b);
     });
-    say(PICK, 0, 'find');
+    say(held ? SEE : PICK, 0, 'find');
   }
-  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; }
+  function closeMap(back){
+    mapEl.hidden = true; mapEl.innerHTML = ''; if (!held) return;
+    held = false; mapFace($('#drStages'), false, drClipboard());
+    if (back && mode === 'map'){ mode = 'treat'; progress(toolTrouble()); talk([guided ? updateGuide() : line(open()[0], misses > 0)]); nudge(); }
+  }
 
   tap(palEl, onPatient, {bump:false, throttle:180});
   put($('#drStages'), drClipboard()); tap($('#drStages'), () => { FX.boop(); openMap(); }, {throttle:700});
@@ -15086,7 +15143,7 @@ const Doctor = (() => {
     enter(){ closeMap(); if (!started){ row(); started = true; } tray(); start([], !welcomed); welcomed = true; },
     leave(){ seq++; chain++; mode = 'off'; unLater(nudgeT); closeMap(); xrayEl.hidden = true; [palEl, xrayEl].forEach(e => e.getAnimations().forEach(a => a.cancel())); },
     lines: () => {
-      const out = new Set([SOAP_GUIDE, PATIENT_GUIDE, PICK, PICK_TOOL, NOPE, ASK, HEART, FIVE, ...WELL, ...STAGES.map(s => s.news).filter(Boolean)]);
+      const out = new Set([SOAP_GUIDE, PATIENT_GUIDE, PICK, SEE, PICK_TOOL, NOPE, ASK, HEART, FIVE, ...WELL, ...STAGES.map(s => s.news).filter(Boolean)]);
       Object.values(SAY).flat().forEach(l => out.add(l)); TOOL_ORDER.slice(1).forEach(t => out.add(TRY(t)));
       Object.keys(PAT).forEach(a => out.add(SICK(a)));
       return [...out];
@@ -15125,7 +15182,7 @@ const Wardrobe = (() => {
     {items:ITEMS, need:FULL, order:[], secret:true, news:'Now you choose!'}
   ];
   const WELCOME = 'Welcome to the weather wardrobe!', LOOK = 'Look outside!', PICTURES = 'Put on the things in the pictures!', ASK = 'What does it need?',
-    READY = "All ready! Let's go outside!", FIVE = 'Five happy friends! Hooray!', PICK = 'Which weather today?', TAP = 'Tap the glowing one!';
+    READY = "All ready! Let's go outside!", FIVE = 'Five happy friends! Hooray!', PICK = 'Which weather today?', SEE = 'Look at all the weather!', TAP = 'Tap the glowing one!';
   const TRY = it => `Try the ${NAME[it]}!`;
   const pals = () => SnackTime.places().flatMap(pl => pl.animals);
   const who = a => pals().find(p => p.a === a) || {a, n:a, x:'pop'};
@@ -15143,7 +15200,7 @@ const Wardrobe = (() => {
   const uhuh = () => { tone(392, 370, .15, 'triangle', .13); tone(330, 300, .22, 'triangle', .13, .19); };
   const puton = () => { tone(520, 880, .12, 'triangle', .14); noise(.06, 'lowpass', 2400, 1200, .08, .05); };
   function step(text, fn){ const my = seq; let ok = false; const go = () => { if (!ok && my === seq){ ok = true; fn(); } }; say(text, 0, 'find', go); later(go, lineMs(text, 0) + 2500); }
-  function talk(lines, fn){ const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
+  function talk(lines, fn){ if (mode === 'map') return; const ck = ++chain; hush(); let i = 0; const nx = () => { if (ck !== chain) return; if (i < lines.length) step(lines[i++], nx); else if (fn) fn(); }; nx(); }
   const prompt = () => S().secret ? ASK : PICTURES;
 
   /* ----- the weather: the window, its sound ----- */
@@ -15305,19 +15362,26 @@ const Wardrobe = (() => {
 
   /* ----- the stage picker: each stage as its weathers ----- */
   const WICON = {sunny:() => schoolPic('sun'), rainy:() => wwItem.umbrella(), snowy:() => wwSnowman(), windy:() => wwItem.kite()};
+  let held = false;   // the picker is only for looking, and the friend waits as it was
   function openMap(){
-    if (!mapEl.hidden || mode === 'out') return;
-    seq++; chain++; clearLater(); hush(); mode = 'map'; unLater(nudgeT); outEl.hidden = true;
+    if (!mapEl.hidden){ if (held) closeMap(true); return; }
+    if (lookOnly()){ if (mode !== 'dress' && mode !== 'intro') return; held = true; chain++; }
+    else { if (mode === 'out') return; seq++; chain++; clearLater(); outEl.hidden = true; }
+    hush(); mode = 'map'; unLater(nudgeT); mapFace($('#wwDays'), held, wwItem.umbrella());
     mapEl.innerHTML = ''; mapEl.hidden = false;
     STAGES.forEach((s, i) => {
       const b = document.createElement('button'); b.className = 'st-place ww-pick' + (i === stage ? ' here' : ''); b.dataset.stage = i + 1; b.setAttribute('aria-label', 'Weather ' + (i + 1));
       b.innerHTML = `<span class="ww-pick-w">${Object.keys(s.need).map(w => WICON[w]()).join('')}</span><span class="ck-steps">${'<i></i>'.repeat(i + 1)}</span>${done.has(i) ? `<span class="st-place-star art">${ART.star}</span>` : ''}`;
-      tap(b, () => { if (mapEl.hidden) return; FX.pop(); closeMap(); stage = i; inStage = 0; tray(); start(); }, {bump:false});
+      tap(b, () => { if (mapEl.hidden) return; FX.pop(); if (held){ retrigger(b, 'hop'); weatherFx(Object.keys(s.need).at(-1)); return; } closeMap(); stage = i; inStage = 0; tray(); start(); }, {bump:false});
       mapEl.appendChild(b);
     });
-    say(PICK, 0, 'find');
+    say(held ? SEE : PICK, 0, 'find');
   }
-  function closeMap(){ mapEl.hidden = true; mapEl.innerHTML = ''; }
+  function closeMap(back){
+    mapEl.hidden = true; mapEl.innerHTML = ''; if (!held) return;
+    held = false; mapFace($('#wwDays'), false, wwItem.umbrella());
+    if (back && mode === 'map'){ mode = 'dress'; talk([LOOK, W[weather].say, prompt()]); nudge(); }
+  }
 
   tap(palEl, () => { if (pal && (mode === 'dress' || mode === 'intro')){ retrigger(palEl, 'hop'); call(who(pal)); } }, {bump:false, throttle:800});
   tap(outEl, playAgain, {bump:false, throttle:250});
@@ -15330,7 +15394,7 @@ const Wardrobe = (() => {
     // (a visit picks up at the same stage with a new friend; the very first starts with a hello)
     enter(){ closeMap(); if (!started){ row(); started = true; } tray(); const intro = welcomed ? [] : [WELCOME]; welcomed = true; start(intro); },
     leave(){ seq++; chain++; mode = 'off'; unLater(nudgeT); closeMap(); outEl.hidden = true; outEl.innerHTML = ''; palEl.getAnimations().forEach(a => a.cancel()); $$('.ww-fly').forEach(e => e.remove()); },
-    lines: () => [...new Set([WELCOME, LOOK, PICTURES, ASK, READY, FIVE, PICK, TAP, ...Object.values(GOT), ...Object.values(SILLY), ...ITEMS.map(TRY),
+    lines: () => [...new Set([WELCOME, LOOK, PICTURES, ASK, READY, FIVE, PICK, SEE, TAP, ...Object.values(GOT), ...Object.values(SILLY), ...ITEMS.map(TRY),
       ...Object.values(W).flatMap(w => [w.say, w.play]), ...STAGES.map(s => s.news).filter(Boolean), ...Object.keys(WW_SPOT).map(WANTS)])],
     dress(a, items){ pal = a; worn = items.slice(); draw(); },   // (tests and screenshots: any animal in anything)
     jump(i, w){ closeMap(); stage = i; inStage = 0; tray(); if (w){ const o = STAGES[i].order; STAGES[i] = {...STAGES[i], order:[w, ...o]}; start(); STAGES[i] = {...STAGES[i], order:o}; } else start(); },   // (tests)
@@ -16794,7 +16858,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

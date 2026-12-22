@@ -75,6 +75,17 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   story and demonstration pages sit in the middle sideways; `saShape` circles and triangles have even steps; the sunglasses look like
   sunglasses. Test tests/small-screens.cjs. Wording read through: no changes needed. A listen on a real phone is pending.
 
+- **R-63 Look, don't jump** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: the book and the maps invite
+  jumping around, but seeing everyone at a glance is a joy, and hiding the buttons took that away. So: a step-by-step game's
+  map or picker (Train Tracks, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe) is shown again but only for
+  looking; games without levels (Ta-Da Safari, Snack Time) show whoever hasn't been met or fed as a shadow, and tapping one goes
+  there, one trip at a time, then the game goes on through the rest until nobody is a shadow. In memory only: all shadows
+  again when the toy is opened anew. In code: `lookOnly()` (`settings.stages !== 'pick'`), `mapFace(button, open, picture)`
+  (the go-on arrow while a map is open), and in each picker `held`: the mode is parked, nothing is cancelled except the
+  words and nudges, and `closeMap(true)` puts it back. Ta-Da: `trip`, `hiding(p)`, `complete()`, `page()` (its `solo` visits
+  are gone); Snack Time: `full`, `again`, `trip`, `hungry(pl)`, `onward()`. Hook `tadaMeet(keys)`. Tests game-stages,
+  tada-safari and snack-time. Match Up's three boards are only pictures of its progress, never buttons. Family check pending.
+
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -150,8 +161,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   `enterApp` calls `Today.follow(name)`, which ends the adventure when the child leaves School. A new stop game needs
   those two calls and a line in `KINDS`/`NAME`/`DO`. Test hooks `today()`, `todayPlan(plan, doFor)`, `todayDone(app)`.
 - **Game stages:** `settings.stages` is `'step'` (default) or `'pick'`; `renderStages()` puts `step-only` on `<html>`,
-  and one CSS rule hides every jump control (`#stMapBtn, #ctMapBtn, #ckLevels, #akDishes, #drStages, #wwDays,
-  #adChallenge, #ffLevels, #cpLevels`). A new game with a map or stage picker adds its button to that rule and makes sure step by
+  and one CSS rule hides the controls that only skip ahead (`#adChallenge, #ffLevels, #cpLevels`). Maps and pickers stay,
+  for looking: `lookOnly()` parks the game while one is open (R-63). A new game with a map or stage picker does the same (`held`), and makes sure step by
   step still reaches every stage by itself (Firefly's `last()` does this for its switch puzzles).
 - **Settings tabs:** five `.spane` panels (`settingsAccess`, `settingsSound`, `settingsCamera`, `settingsSchool` for the
   Games tab, `settingsTools` for More), shown by `showTab(id)` from the `[data-settings-jump]` tabs; it reopens on
@@ -194,8 +205,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   took 51 minutes and longer and the WebKit jobs hit their limits before any test ran. Each job now sets apt's timeout to
   8 s before installing a browser (`99-quick-mirror`), so it moves on to the next mirror quickly.
 - Settings tests: a control is only tappable on its tab, so tests open the tab first (smoke's `center`/`tapAll`
-  helpers, parent-controls' and refinement's `tap` do it for every Settings control, the letters fold too). Games
-  with a map or picker need `stages:'pick'` in their test settings.
+  helpers, parent-controls' and refinement's `tap` do it for every Settings control, the letters fold too). A test that
+  jumps with a map or picker needs `stages:'pick'` in its settings.
 - Test settings: newer Chromium (153 here) has `DeviceOrientationEvent.requestPermission` like Safari, so with tilt games
   or the moving pretend camera on (the defaults) the getting-ready card covers the toy. Suites set `tilt:'off'` and
   `look:'drag'` (or dismiss the card, as smoke and pages do). CI's Chromium doesn't have it yet. Settings values are
