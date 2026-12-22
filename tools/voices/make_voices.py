@@ -55,6 +55,7 @@ FIXES = [(re.compile(r'\b%s\b' % w, re.I), wrong, right) for w, wrong, right in 
     ('hooray', 'hˈɔːɹeɪ', 'həɹˈeɪ'), ('iguanas?', 'ˌɪɡjuːˈɑːnə', 'ɪɡwˈɑːnə'), ('pterodactyls?', 'tˈɛɹədˌæktaɪl', 'tˌɛɹədˈæktəl'),
     ('savanna', 'sævˈænə', 'səvˈænə'), ('kookaburras?', 'kˈuːkɐbˌɜːɹə', 'kˈʊkəbˌɜːɹə'), ('raspberr(?:y|ies)', 'ɹˈæsbɛɹi', 'ɹˈæzbɛɹi'), ('safari', 'sɐfˈɑːɹɹi', 'səfˈɑːɹi'),
     ('snowman', 'snˈoʊmən', 'snˈoʊmˌæn'), ('orangutans?', 'ɔɹˈæŋɡətˌæn', 'ɔɹˈæŋətˌæn'), ('harrumph', 'hˈæɹʌmf', 'həɹˈʌmf'),
+    ('nachos?', 'nˈætʃoʊ', 'nˈɑːtʃoʊ'), ('spinosaurus', 'spˌɪnəsˈɔːɹəs', 'spˌaɪnəsˈɔːɹəs'), ('parasaurolophus', 'pˈæɹəsˌɔːɹəlˌɑːfəs', 'pˌæɹəsɔːɹˈɑːləfəs'), ('velociraptor', 'vəlˈɑːsɚɹˌæptɚ', 'vəlˈɑːsəɹˌæptɚ'),
     ('buddies', 'bˈʌdɪz', 'bˈʌdiz'), ('tummies', 'tˈʌmɪz', 'tˈʌmiz')]]
 # "Shh!" is a hush, not a word: the front end spelled it out ("S, H, H"), and the model can't hold an sh by itself (it says
 # "sure"). See hush().

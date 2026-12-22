@@ -119,6 +119,14 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   Test tests/home-screen.cjs: Home at 19 shapes and every screen with the bars taken off; run it for any new screen. **School's scenes:**
   Pattern Train is a steam engine on rails in a meadow (it rolls when the pattern is right), More Snacks a picnic, Sorting and
   Feelings are rooms (`PLACE`, `BG.meadow`, `BG.room`).
+- **R-67 Ta-Da Safari grows to fifty** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: it was a hit, expand it.
+  Four new places of five (bug garden, river, mountains, dinosaur valley: the last uses Snack Time's Dino Land), twenty animals
+  with a trick drawing each, twenty foods, twenty calls (the pelican is a recording; the rest are synthesized: Commons was overloaded
+  that night. Worth fetching: `2006, Murmeldjur BHW 2006.ogg` for the marmot, a whooper swan, a moose), tricks `leap`, `climb`, `bonk` and bits `web`, `eggs`, `rocks`. A visit begins in
+  one of `NEWEST`. From ten fed the wish can be `both`: two foods to remember. The book is a row of five per place (ten across
+  sideways); on a short phone it scrolls under a solid border that holds the buttons, so its pages use `tapInScroll`.
+  To add a place: `PLACES`, five rows in `ALL`, `BG.tada`, `tdHide`, `tdDraw`, `tdFoodDraw`, `FX`, `FX_TRIM`, `ALIKE`, then the
+  voice tool; the narrator's names for four dinosaurs and foods are in make_voices.py's `FIXES`.
 
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.

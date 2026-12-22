@@ -958,12 +958,12 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .tds-food span{width:calc(var(--fs) * .74); aspect-ratio:1; pointer-events:none}
 .tds-food.yes{--fr:var(--f-lit)} .tds-food.no{animation:wt-wiggle .45s} .tds-food.off{opacity:.35} .tds-food.hint{--fr:var(--f-lit); animation:st-hint 1.1s ease-in-out infinite}
 .tds-bite{position:absolute; left:0; top:0; width:72px; height:72px; z-index:12; pointer-events:none} .tds-bite .px{width:100%; height:100%}
-.tds-book{position:absolute; inset:0; z-index:8; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:6px; padding:80px 8px 10px; background:#FFF1CE}
+.tds-book{position:absolute; inset:0; z-index:8; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); grid-auto-rows:minmax(50px,1fr); gap:6px; border:0 solid #FFF1CE; border-top-width:78px; padding:3px 8px 10px; background:#FFF1CE; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
 .tds-book[hidden]{display:none}
 .tds-page{position:relative; min-width:0; min-height:0; padding:0; border:3px solid #5A4A3E; background:var(--pg); display:grid; place-items:center; container-type:size}
 .tds-page-pic{width:min(92cqw, 92cqh); aspect-ratio:1; pointer-events:none}
 .tds-page.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)} .tds-page.here{border-color:#E8981E; box-shadow:0 0 0 3px #FFD23F; z-index:1}
-.tds-page-star{position:absolute; right:-3px; top:-3px; width:24px; height:24px; pointer-events:none}
+.tds-page-star{--st:clamp(15px, 31cqw, 24px); position:absolute; right:-3px; top:-3px; width:var(--st); height:var(--st); pointer-events:none}
 /* the tricks (the drawing changes too; with Reduce Motion only the drawing does) */
 .tds-pal.tk-rainbow .tds-pic{animation:tds-hue 2.4s linear infinite} @keyframes tds-hue{to{filter:hue-rotate(360deg)}}
 .tds-pal.tk-grow .tds-pic{animation:tds-puff .9s cubic-bezier(.3,1.8,.5,1) both} @keyframes tds-puff{from{transform:scale(.55)}to{transform:scale(1.14)}}
@@ -978,6 +978,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .tds-pal.tk-swing .tds-pic{transform-origin:50% 0; animation:tds-swing 1.1s ease-in-out 3} @keyframes tds-swing{0%,100%{transform:none}25%{transform:rotate(15deg)}75%{transform:rotate(-15deg)}}
 .tds-pal.tk-peck .tds-pic{transform-origin:70% 60%; animation:tds-peck .11s linear 16} @keyframes tds-peck{50%{transform:translateX(-5%) rotate(-7deg)}}
 .tds-pal.tk-kick .tds-pic{animation:tds-kick .55s ease-in-out 4} @keyframes tds-kick{40%{transform:translateY(-14%) rotate(12deg)}70%{transform:rotate(-5deg)}}
+.tds-pal.tk-leap .tds-pic{animation:tds-leap .95s cubic-bezier(.3,.1,.4,1) 3} @keyframes tds-leap{0%,100%{transform:none}14%{transform:scale(1.14,.78)}50%{transform:translateY(-46%) scale(.94,1.08) rotate(-8deg)}88%{transform:scale(1.1,.86)}}
+.tds-pal.tk-climb .tds-pic{animation:tds-climb 1.6s cubic-bezier(.3,1.3,.5,1) both} @keyframes tds-climb{0%{transform:none}30%{transform:translate(-9%,-14%) rotate(-7deg)}60%{transform:translate(8%,-27%) rotate(7deg)}100%{transform:translateY(-38%)}}
+.tds-pal.tk-bonk .tds-pic{transform-origin:50% 90%; animation:tds-bonk .8s ease-in-out 3} @keyframes tds-bonk{0%,100%{transform:none}35%{transform:rotate(9deg) translateY(-6%)}52%{transform:rotate(-13deg) translateY(8%) scale(1.08)}62%{transform:rotate(-5deg)}72%{transform:rotate(-9deg)}}
 .tds-pal.tk-hop .tds-pic{animation:hop .5s cubic-bezier(.3,1.6,.5,1) 3}
 .tds-pal.tk-sway .tds-pic{animation:tds-sway 1.4s ease-in-out 2} @keyframes tds-sway{30%{transform:rotate(-4deg) scale(1.03)}70%{transform:rotate(4deg) scale(1.03)}}
 @media (orientation:landscape){
@@ -988,8 +991,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
   .tds-spot{--sw:min(30cqw, 52cqh)} .tds-act{width:min(30cqw, 66cqh)} .tds-row.show .tds-act{width:min(30cqw, 43cqh)}
   .tds-tray{--fs:clamp(84px, min(15vw, 31vh), 132px); width:calc(var(--fs) * 2 + 32px); min-height:0; flex-wrap:wrap; align-content:center; gap:10px} .tds-food{flex:none; width:var(--fs)}
   .tds-friend{flex:none; width:76px; height:76px}
-  .tds-book{grid-template-columns:repeat(10, minmax(0,1fr)); padding:10px 10px 10px 80px}
+  .tds-book{grid-template-columns:repeat(10, minmax(0,1fr)); border-width:0 0 0 76px; padding:10px 10px 10px 4px}
 }
+@media (orientation:landscape) and (max-width:760px){ .tds-book{grid-template-columns:repeat(5, minmax(0,1fr)); grid-auto-rows:minmax(56px,1fr)} }
 @media (prefers-reduced-motion:reduce){ .tds-pal .tds-pic,.app.tds .tds-next,.app.tds .tds-hear,.tds-friend,.tds-spot,.tds-act,.tds-act .tds-act-pic,.tds-food,.tds-spot .tds-spot-pic,.app .round.go-on{animation:none!important} }
 
 /* First Words: big, slow and one thing at a time. The whole stage is the button; .fw-hear (it is the child's turn) glows softly */
@@ -6413,8 +6417,9 @@ const BG = {
     [[.02, 1], [.28, .7]].forEach(([x, sz]) => { const f = P.fern(Math.round(h*.16*sz)); p.put(f, Math.round(w*x), g + 6 - f.height); });
     return p;
   },
-  /* Ta-Da Safari's places: the jungle and the farm hills are Snack Time's; the sea floor, the ice, the desert and the night woods are its own */
+  /* Ta-Da Safari's places: the jungle, the farm hills and Dino Land are Snack Time's; the rest are its own */
   tada: k => (w, h) => {
+    if (k === 'valley') return BG.place('dino')(w, h);
     if (k === 'jungle') return BG.place('jungle')(w, h);
     if (k === 'hills') return BG.place('farm')(w, h);
     const g = Math.floor(h*.7), sun = r => sunArt(Math.max(5, Math.round(Math.min(w, h)*r)));
@@ -6432,6 +6437,19 @@ const BG = {
       const cactus = (x, t) => { const r = Math.max(2.4, t*.09); P.tube(x, g + 8, x, g - t*.4, x, g - t, r, r, 'c').tube(x, g - t*.35, x - t*.3, g - t*.35, x - t*.3, g - t*.7, r*.75, r*.75, 'c').tube(x, g - t*.2, x + t*.3, g - t*.2, x + t*.28, g - t*.5, r*.75, r*.75, 'c'); };
       cactus(w*.1, h*.24); cactus(w*.92, h*.17); P.shade('c', 'C', 'l', 1);
       return p.put(sun(.09), w*.7, Math.max(24, h*.12)).put(P.canvas({m:'#E88A5A', M:'#C8683E', c:'#4FA85A', C:'#2F7A40', l:'#8AD07A'}), 0, 0).put(hillArt(w, h - g, x => 4 + 3*Math.sin(x*.045), ['#FFE7A8', '#F7D486', '#EBC06C', '#DCA952'], 43), 0, g); }
+    if (k === 'bugs'){ const p = new Paper(w, h).ramp(['#A8E2F8', '#CDF1F2', '#E9F9DC'], 0, g), P = new Pix(w, h);   // (as small as a bug: grass as tall as trees)
+      for (let i = 0; i < 15; i++){ const x = w*(i + .5)/15, t = h*(.16 + .2*sr(i*3.7) + .16*Math.abs(i/7 - 1)); P.tube(x, g + 8, x, g - t*.5, x + (sr(i*5.1) - .5)*w*.14, g - t, Math.max(2, w*.018), .7, i % 2 ? 'g' : 'q'); }
+      [[.1, .36, 'r', 'y'], [.9, .42, 'v', 'y'], [.27, .19, 'y', 'n'], [.74, .22, 'w', 'y']].forEach(([x, t, c, m]) => { const X = w*x, Y = g - h*t, R = Math.max(4, Math.min(w, h)*.06); P.tube(X, g + 8, X + 2, (g + Y)/2, X, Y, 1.8, 1.6, 'G'); for (let i = 0; i < 7; i++){ const a = i/7*Math.PI*2; P.ell(X + Math.cos(a)*R, Y + Math.sin(a)*R, R*.62, R*.62, c); } P.ell(X, Y, R*.66, R*.66, m); });
+      return p.put(sun(.07), w*.52, Math.max(20, h*.1)).put(P.canvas({g:'#6CC05A', q:'#93D873', G:'#3F9048', r:'#FF8A9E', v:'#C99AF2', y:'#FFD84A', w:'#FFFFFF', n:'#8A5A30'}), 0, 0).put(hillArt(w, h - g, x => 4 + 3*Math.sin(x*.06), ['#A6E07C', '#86CE64', '#6CB852', '#559E44'], 53), 0, g); }
+    if (k === 'river'){ const p = new Paper(w, h).ramp(['#8FD6F5', '#BDE9F8', '#E2F7F4'], 0, Math.floor(h*.46)), a = Math.floor(h*.46), fh = Math.floor(h*.2);
+      p.ramp(['#7FD3EE', '#4FB6E2', '#3A9CD2'], a + Math.round(fh*.4), g + 6).dots((x, y) => y > a + fh*.4 && y < g + 2 && (y % 5 === 0) && ((x + y*7) % 31) < 8 ? '#C9F1FB' : null);
+      p.put(sun(.07), w*.08, Math.max(20, h*.1)).put(cloudArt(.42), w*.56, h*.12).put(hillArt(w, Math.round(fh*.8), x => fh*.28 + fh*.2*Math.sin(x*.05 + 1), ['#B5E29A', '#9AD483', '#84C872', '#6FBA62'], 57), 0, a - Math.round(fh*.4));
+      const P = new Pix(w, h); [[.05, .3], [.1, .22], [.95, .32], [.9, .2], [.99, .24]].forEach(([x, t], i) => { const X = w*x; P.tube(X, g + 8, X, g - h*t*.5, X + (i % 2 ? 4 : -2), g - h*t, 1.3, .8, 'g').ell(X + (i % 2 ? 3.6 : -1.8), g - h*t*.92, 2, h*.022, 'n'); }); [[.3, .2], [.62, .5], [.78, .16]].forEach(([x, y]) => { const Y = a + fh*.4 + (g - a - fh*.4)*(.3 + y); P.ell(w*x, Y, w*.05, Math.max(2, h*.009), 'l').ell(w*x + 2, Y - 2, 2, 1.6, 'p'); });
+      return p.put(P.canvas({g:'#3F9A56', n:'#8A5230', l:'#4FB86A', p:'#FFB8DA'}), 0, 0).put(hillArt(w, h - g, x => 4 + 3*Math.sin(x*.05 + 2), ['#A2DB84', '#84C86A', '#6CB458', '#559A48'], 59), 0, g); }
+    if (k === 'mountain'){ const p = new Paper(w, h).ramp(['#6FA8E8', '#A3CCF4', '#DCEEFB'], 0, g), P = new Pix(w, h), Q = new Pix(w, h);
+      [[-.12, .5, .3], [.62, .52, .36], [.2, .58, .46]].forEach(([x, bw, t], i) => { const l = w*x, r = w*(x + bw), m = w*(x + bw*.5), top = g - h*t, c = i === 2 ? 'r' : 'm'; P.poly([[l, g + 6], [m, top], [r, g + 6]], c); if (i === 2) P.poly([[m, top], [r, g + 6], [m + w*.05, g + 6], [m + w*.03, g - h*t*.6]], 'R'); const s = .34, u = (r - l)/2; P.poly([[m, top], [m + u*s, top + h*t*s], [m + u*s*.5, top + h*t*s*.78], [m + u*s*.1, top + h*t*s*1.15], [m - u*s*.35, top + h*t*s*.8], [m - u*s, top + h*t*s]], 'w'); });
+      [[.04, .2], [.14, .14], [.86, .16], [.96, .22]].forEach(([x, t]) => { const H = h*t, X = w*x; for (let i = 0; i < 3; i++) Q.poly([[X - H*(.34 - i*.07), g + 6 - H*(.14 + i*.22)], [X, g + 6 - H*(.56 + i*.22)], [X + H*(.34 - i*.07), g + 6 - H*(.14 + i*.22)]], 'g'); Q.rect(X - 1, g + 6 - H*.16, 3, H*.18, 't'); }); Q.shade('g', 'G', 'l', 1);
+      return p.put(cloudArt(.4), w*.06, h*.14).put(cloudArt(.32), w*.72, h*.1).put(P.canvas({m:'#A9B6D6', r:'#8E99B8', R:'#727D9E', w:'#FFFFFF'}), 0, 0).put(Q.canvas({g:'#3E8F62', G:'#2B6B4C', l:'#67B683', t:'#6A4630'}), 0, 0).put(hillArt(w, h - g, x => 4 + 3*Math.sin(x*.05 + 1), ['#B4DE8E', '#97CC74', '#7CB65E', '#649C4C'], 61), 0, g); }
     /* the night woods */
     const p = new Paper(w, h).ramp(['#1E2350', '#34356E', '#57508C', '#7D6AA0'], 0, g).dots((x, y) => y < g*.8 && sr(x*3.3 + y*7.7) < .014 ? '#FFF3C0' : null), r = Math.max(6, Math.round(Math.min(w, h)*.07));
     const moon = new Pix(r*2, r*2).ell(r, r, r, r, 'm').ell(r*.7, r*.8, r*.2, r*.2, 'd').ell(r*1.3, r*1.3, r*.26, r*.24, 'd').canvas({m:'#FFF2C2', d:'#EBD592'}); p.put(moon, w*.74, Math.max(24, h*.13));
@@ -7102,7 +7120,7 @@ const FX = {
     noise(.35,'bandpass',1400,500,.6,at); noise(1.3,'bandpass',800,380,.5,at+.05); tone(150,60,.6,'sawtooth',.14,at,0,900);
     return at + 1.6;
   },
-  /* Ta-Da Safari's thirty (a real recording replaces one when assets/sounds has it) */
+  /* Ta-Da Safari's fifty (a real recording replaces one when assets/sounds has it) */
   chameleon(at=0){   // a sticky tongue: zwip out, thwack, zwip back
     [0,.55].forEach(d => { tone(300,1700,.16,'triangle',.3,at+d); noise(.05,'bandpass',2400,1500,.5,at+d+.16); tone(1500,420,.18,'triangle',.24,at+d+.2); });
     return at + 1;
@@ -7226,6 +7244,84 @@ const FX = {
     [0,.62].forEach(d => { for (let i = 0; i < 9; i++){ noise(.025,'bandpass',1500,1100,.7,at+d+i*.052); tone(880,700,.035,'triangle',.5,at+d+i*.052); } });
     return at + 1.15;
   },
+  ladybug(at=0){   // tiny wings, "frrr, frrr", and two little bells
+    [0,.42].forEach((d, i) => { for (let j = 0; j < 9; j++) tone(700+i*160+j*26, 900+i*160+j*26, .03, 'triangle', .3, at+d+j*.036); }); [1319,1760].forEach((f, i) => tone(f,f,.22,'sine',.22,at+.86+i*.13));
+    return at + 1.2;
+  },
+  grasshopper(at=0){   // chirp-chirp-chirp... boing
+    [0,.24,.48].forEach(d => { for (let j = 0; j < 5; j++){ tone(3300,3100,.022,'square',.12,at+d+j*.032); noise(.018,'bandpass',4200,3600,.5,at+d+j*.032); } }); tone(260,900,.26,'triangle',.3,at+.8,16);
+    return at + 1.1;
+  },
+  spider(at=0){   // eight tiptoes up, and a thread going down
+    [523,622,698,784,880,1047,1175,1397].forEach((f, i) => tone(f,f*.98,.075,'triangle',.3,at+i*.085)); tone(1500,520,.42,'sine',.24,at+.76,10);
+    return at + 1.2;
+  },
+  ant(at=0){   // "hup, hup, hup, HUP!" in a tiny voice, marching
+    [0,.24,.48,.76].forEach((d, i) => { vox({at:at+d, vol:.32, f0:[[0,560+i*30],[.06,760+i*60],[.13,600]], amp:[[0,0],[.02,1],[.1,.8],[.14,0]], form:[{f:1150, q:4}, {f:2500, q:5, g:.5}], noise:.06}); noise(.04,'bandpass',1900,1200,.4,at+d); });
+    return at + 1;
+  },
+  dragonfly(at=0){   // a little helicopter: whirrrr past your ear and back
+    return vox({at, vol:.34, f0:[[0,210],[.35,330],[.62,250],[1,390],[1.35,220]], amp:[[0,0],[.3,1],[.6,.45],[.95,1],[1.36,0]], form:[{f:[[0,900],[.35,2000],[.62,1100],[1,2300],[1.35,900]], q:2.4}, {f:3200, q:3, g:.4}], rough:.85, roughHz:27, noise:.1, drive:3});
+  },
+  platypus(at=0){   // "grrk, grrk", the bill goes clap-clap, blub
+    [0,.24].forEach(d => vox({at:at+d, vol:.34, f0:[[0,250],[.09,330],[.18,230]], amp:[[0,0],[.03,1],[.14,.8],[.19,0]], form:[{f:800, q:3}, {f:1700, q:4, g:.6}], rough:.7, roughHz:44, noise:.2, drive:3}));
+    [.54,.68].forEach(d => { noise(.04,'bandpass',1700,1000,.7,at+d); tone(620,380,.05,'square',.12,at+d); }); [.86,1].forEach((d, i) => tone(420+i*120,1050+i*200,.11,'sine',.32,at+d));
+    return at + 1.15;
+  },
+  pelican(at=0){   // clack, clack, "GRO-ark!"
+    [0,.13].forEach(d => { noise(.045,'bandpass',1500,850,.8,at+d); tone(720,420,.05,'triangle',.3,at+d); });
+    return vox({at:at+.32, vol:.36, f0:[[0,230],[.14,300],[.24,250],[.42,370],[.7,240]], amp:[[0,0],[.04,.9],[.2,.6],[.32,1],[.56,.7],[.72,0]], form:[{f:[[0,520],[.24,700],[.42,1250],[.7,700]], q:3.4}, {f:2300, q:4, g:.5}], rough:.65, roughHz:36, noise:.2, drive:4});
+  },
+  moose(at=0){   // a long "mmmWAAAuuuh" through the nose
+    return vox({at, vol:.38, f0:[[0,190],[.3,240],[.7,330],[1.1,260],[1.45,170]], amp:[[0,0],[.12,.55],[.5,1],[1,.8],[1.46,0]], form:[{f:[[0,380],[.35,520],[.7,950],[1.1,760],[1.45,420]], q:3.6}, {f:[[0,1300],[.7,1900],[1.45,1200]], q:5, g:.6}], rough:.3, roughHz:24, noise:.1, drive:3, vib:24, vibHz:5});
+  },
+  axolotl(at=0){   // bloop, bloop, "wheee?"
+    [0,.2].forEach((d, i) => { tone(380+i*90,980+i*160,.13,'sine',.34,at+d); tone(760+i*180,1960,.09,'sine',.08,at+d); });
+    return vox({at:at+.44, vol:.32, type:'triangle', f0:[[0,760],[.2,1180],[.36,980],[.62,1560]], amp:[[0,0],[.06,1],[.45,.9],[.64,0]], form:[{f:[[0,1000],[.62,1700]], q:2}, {f:2800, q:4, g:.4}], noise:.05, vib:40, vibHz:9});
+  },
+  swan(at=0){   // a bugle: "hoo-HOO! hoo-HOO!"
+    [0,.72].forEach(d => vox({at:at+d, vol:.32, f0:[[0,440],[.17,460],[.2,690],[.42,720],[.54,640]], amp:[[0,0],[.03,.8],[.16,.6],[.22,1],[.42,.9],[.56,0]], form:[{f:[[0,760],[.2,1150],[.54,900]], q:3}, {f:2200, q:4, g:.5}], noise:.05, drive:2.4}));
+    return at + 1.3;
+  },
+  snowleopard(at=0){   // two soft puffs through the nose, then "mrrrOW"
+    [0,.18].forEach(d => noise(.13,'bandpass',1000,1500,.8,at+d));
+    return vox({at:at+.44, vol:.36, f0:[[0,260],[.22,300],[.42,560],[.62,500],[.85,320]], amp:[[0,0],[.06,.7],[.26,.8],[.44,1],[.66,.8],[.87,0]], form:[{f:[[0,520],[.22,600],[.45,1250],[.85,700]], q:3.4}, {f:2600, q:4, g:.45}], rough:.55, roughHz:28, noise:.1, drive:2});
+  },
+  redpanda(at=0){   // "wheet! wheet! huff-quack"
+    [0,.24].forEach(d => vox({at:at+d, vol:.3, type:'triangle', f0:[[0,900],[.08,1500],[.17,1050]], amp:[[0,0],[.03,1],[.13,.8],[.18,0]], form:[{f:1400, q:2}, {f:3000, q:4, g:.4}], noise:.08}));
+    noise(.12,'bandpass',1300,800,.7,at+.5); return vox({at:at+.64, vol:.34, f0:[[0,520],[.1,700],[.3,430]], amp:[[0,0],[.03,1],[.22,.7],[.32,0]], form:[{f:1300, q:4}, {f:2500, q:5, g:.6}], rough:.4, roughHz:52, noise:.15, drive:2});
+  },
+  ram(at=0){   // a deep "BLEH-eh-eh", then the horns: tock!
+    vox({at, vol:.36, f0:[[0,230],[.12,270],[.7,215]], amp:[[0,0],[.04,1],[.55,.8],[.74,0]], form:[{f:760, q:3.4}, {f:1750, q:4, g:.7}], rough:.75, roughHz:9, noise:.14, drive:3, vib:50, vibHz:9});
+    [.92].forEach(d => { tone(940,560,.09,'triangle',.44,at+d); tone(1500,1100,.05,'square',.1,at+d); noise(.05,'bandpass',1800,1000,.6,at+d); }); return at + 1.05;
+  },
+  marmot(at=0){   // three sharp whistles
+    [0,.34,.68].forEach((d, i) => { tone(2100,2700,.07,'sine',.26,at+d); tone(2700,2350,.17,'sine',.26,at+d+.07,8); tone(1350,1180,.17,'triangle',.1,at+d+.07); });
+    return at + .95;
+  },
+  mammoth(at=0){   // a rumble that climbs into a long, wobbly trumpet
+    vox({at, vol:.34, f0:[[0,95],[.3,120],[.5,150]], amp:[[0,0],[.08,.9],[.4,.8],[.52,0]], form:[{f:420, q:2.5}, {f:900, q:3, g:.7}], rough:.7, roughHz:22, noise:.12, drive:4});
+    return vox({at:at+.42, vol:.3, f0:[[0,250],[.2,470],[.7,520],[1.05,330],[1.3,410],[1.5,300]], amp:[[0,0],[.08,.9],[.6,1],[1.05,.7],[1.3,.8],[1.52,0]], form:[{f:[[0,800],[.25,1400],[1.05,1000],[1.5,900]], q:2.6}, {f:2600, q:4, g:.6}], rough:.35, roughHz:58, noise:.08, drive:4, vib:26, vibHz:7});
+  },
+  ankylosaurus(at=0){   // "hrrrmph", a big swoosh, THUMP
+    vox({at, vol:.36, f0:[[0,170],[.16,210],[.42,150]], amp:[[0,0],[.05,1],[.3,.8],[.44,0]], form:[{f:560, q:3}, {f:1200, q:4, g:.7}], rough:.75, roughHz:30, noise:.2, drive:4});
+    noise(.32,'bandpass',500,2200,.6,at+.5); tone(420,150,.2,'triangle',.5,at+.84); noise(.09,'bandpass',1100,600,.9,at+.84); return at + 1.1;
+  },
+  parasaurolophus(at=0){   // a horn in its own head: "hooo-WOOO-hooo"
+    return vox({at, vol:.34, type:'triangle', f0:[[0,294],[.36,300],[.44,440],[.98,452],[1.08,330],[1.45,320]], amp:[[0,0],[.08,.9],[.36,.7],[.46,1],[.95,.9],[1.08,.7],[1.47,0]], form:[{f:[[0,560],[.44,900],[1.08,620]], q:2.4}, {f:1500, q:4, g:.7}], drive:5, noise:.05, vib:20, vibHz:5});
+  },
+  spinosaurus(at=0){   // splash, then a rolling roar
+    noise(.24,'bandpass',900,2600,.6,at); tone(900,300,.12,'sine',.2,at+.04);
+    return vox({at:at+.26, vol:.38, f0:[[0,170],[.25,300],[.7,250],[1.15,140]], amp:[[0,0],[.1,.8],[.3,1],[.8,.8],[1.17,0]], form:[{f:[[0,480],[.3,1100],[1.15,500]], q:2.4}, {f:2200, q:3, g:.5}], rough:.8, roughHz:26, noise:.35, drive:4});
+  },
+  velociraptor(at=0){   // "kek-kek-kek, SKREEE!"
+    [0,.13,.26].forEach(d => vox({at:at+d, vol:.32, f0:[[0,620],[.04,860],[.09,560]], amp:[[0,0],[.015,1],[.07,.7],[.1,0]], form:[{f:1500, q:3}, {f:2800, q:4, g:.6}], rough:.4, roughHz:80, noise:.2, drive:3}));
+    return vox({at:at+.46, vol:.3, f0:[[0,700],[.14,1300],[.4,1180],[.62,620]], amp:[[0,0],[.06,1],[.4,.8],[.64,0]], form:[{f:[[0,1300],[.15,2200],[.62,1200]], q:2.6}, {f:3300, q:4, g:.4}], rough:.6, roughHz:74, noise:.2, drive:3});
+  },
+  pachycephalosaurus(at=0){   // "hmm?", BONK, and a wobble
+    vox({at, vol:.34, f0:[[0,220],[.14,240],[.32,370]], amp:[[0,0],[.05,1],[.24,.9],[.34,0]], form:[{f:600, q:3}, {f:1400, q:4, g:.6}], rough:.3, roughHz:34, noise:.1, drive:2});
+    [.5,.76].forEach((d, i) => { tone(i ? 620 : 780, i ? 420 : 520, .13, 'triangle', .5, at+d); tone(1560,1300,.05,'square',.08,at+d); noise(.05,'bandpass',1500,800,.7,at+d); }); tone(500,720,.36,'sine',.18,at+.94,90); return at + 1.3;
+  },
   pop(){ tone(500+Math.random()*400, 1300+Math.random()*400, .09, 'sine', .3); },
   boop(){ tone(560,440,.18,'sine',.2); },
   tick(){ tone(1800,1800,.03,'square',.03); },
@@ -7261,7 +7357,8 @@ const FX_TRIM = {roar:2.2, bigroar:2.3, trumpet:-2.1, munch:7.1, neigh:-2, bray:
   tweet:7.4, snap:3.7, peep:6.3, boing:1, boom:7.5, crunch:8, flick:8, flutter:8,
   zebra:2.3, rasp:3.9, slap:6.2, bloop:4.4, clack:6.5, snore:4.7, hop:10.4, slurp:6, knock:9.2, bamboo:8.3, hiss:2.4,
   chameleon:8.1, peacock:-5.2, anteater:6.6, orangutan:-.4, kookaburra:-2.7, pufferfish:8.7, dolphin:2.8, shark:6.9, jellyfish:5.7, seahorse:-10.2, walrus:2, polarbear:-1.9, narwhal:5.5, seal:.5, reindeer:4.2, meerkat:4,
-  ostrich:-1.9, llama:-.6, porcupine:-8.5, armadillo:9.7, rattlesnake:3, rooster:-6.9, donkey:-2.8, turkey:-2.2, hamster:6.8, skunk:.9, wolf:-5.3, bat:5.5, otter:-8, woodpecker:3.7};
+  ostrich:-1.9, llama:-.6, porcupine:-8.5, armadillo:9.7, rattlesnake:3, rooster:-6.9, donkey:-2.8, turkey:-2.2, hamster:6.8, skunk:.9, wolf:-5.3, bat:5.5, otter:-8, woodpecker:3.7,
+  ladybug:5, grasshopper:-7.9, spider:4, ant:1.0, dragonfly:2.9, platypus:6.0, pelican:2.3, moose:-1.0, axolotl:-8.1, swan:-3.3, snowleopard:-.3, redpanda:-5.3, ram:2.3, marmot:1.1, mammoth:-.6, ankylosaurus:6.4, parasaurolophus:-2.7, spinosaurus:1.5, velociraptor:-2.8, pachycephalosaurus:4.8};
 /* after the trim, a soft limiter: untouched up to 0.7, then rounding off below 1, so a boosted thud or snort never clips.
    The curve covers -2..2 (the trim feeds it at half level), so even a peak at twice full scale is rounded, not cut off. */
 let softCurve = null;
@@ -7566,7 +7663,7 @@ function tapInScroll(el, fn, {throttle=110,bump=true} = {}){
   el.addEventListener('pointermove', e => { if (down && e.pointerId === down.id && Math.hypot(e.clientX-down.x, e.clientY-down.y) > slop) down = null; });
   el.addEventListener('pointerup', e => { if(down && e.pointerId===down.id){ const d=down;down=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<=slop)fire(e); } });
   el.addEventListener('pointercancel', () => down = null);
-  el.closest('.sheet, .pgrid, .gamelist, #contacts')?.addEventListener('scroll',()=>down=null,{passive:true});
+  el.closest('.sheet, .pgrid, .gamelist, .tds-book, #contacts')?.addEventListener('scroll',()=>down=null,{passive:true});
   keyboardTap(el,fire);
 }
 /* Instruments: tap a bar or key, or slide a finger across them (works with many fingers at once). */
@@ -12050,7 +12147,7 @@ const btBoat = () => btArt('boat', () => { const P = new Pix(20, 16);
   P.poly([[1, 9], [19, 9], [16, 14], [4, 14]], 'r').rect(9, 1, 1, 8, 'm').poly([[10.5, 1], [10.5, 8], [17, 8]], 's').poly([[8.5, 3], [8.5, 8], [4, 8]], 'S').outline('o');
   return P.canvas({r:'#E8553E', m:'#7A5230', s:'#FFFFFF', S:'#FFE38A', o:'#5A2420'}); });
 
-/* Ta-Da Safari's pictures: thirty animals on a 48x48 grid, each drawn twice (t: doing its trick), and their funny foods.
+/* Ta-Da Safari's pictures: fifty animals on a 48x48 grid, each drawn twice (t: doing its trick), and their funny foods.
    Letters are colors (k eyes, h their shine, c cheeks, o outline). */
 const tdEye = (P, x, y, r = 2.6) => P.ell(x, y, r, r + .5, 'k').rect(x - r*.6, y - r*.7, Math.max(1, r*.7), Math.max(1, r*.7), 'h');
 const tdEyes = (P, x, y, gap, r) => { tdEye(P, x - gap, y, r); tdEye(P, x + gap, y, r); return P; };
@@ -12183,7 +12280,103 @@ const tdDraw = {
     {n:'#9A6640', N:'#70452A', l:'#C48E62', w:'#F6E0C2', k:'#241610', h:'#FFFFFF', o:'#40220F'}],
   woodpecker:[P => { P.rect(0, 0, 9, 48, 'b').rect(7, 0, 2, 48, 'B'); [[2, 6], [3, 19], [1, 33], [4, 41]].forEach(([x, y]) => P.rect(x, y, 1, 5, 'B')); P.ell(9, 13, 1.6, 2.2, 'B').tube(30, 34, 34, 42, 30, 47, 4, 2, 'd').ell(29, 29, 9.5, 11, 'd').ell(24, 30, 6, 8, 'w').ell(33, 28, 5, 8, 'd'); [[33, 23], [35, 27], [32, 31]].forEach(([x, y]) => P.rect(x, y, 4, 1, 'w'));
     P.poly([[20, 7], [30, 0], [44, 8], [36, 11], [33, 17]], 'r').ell(26, 13, 9.5, 8, 'w').poly([[18, 9], [24, 3], [35, 7], [35, 13], [26, 8]], 'r').line(20, 17, 34, 17, 'd').line(21, 18, 34, 18, 'd').shade('r', 'R', null, 1); tdEye(P, 23, 11.5, 2.6); P.poly([[18, 11], [9, 14], [18, 16]], 'y').line(15, 34, 22, 35, 'y').line(9, 32, 16, 34, 'y').line(9, 38, 22, 37, 'y').rect(25, 15, 3, 1, 'c').outline('o'); },
-    {d:'#34303C', w:'#FFFBF2', r:'#EE3B3B', R:'#B8262C', y:'#EDB84A', b:'#A9774A', B:'#7C522E', c:'#F59A92', k:'#1C161C', h:'#FFFFFF', o:'#2A1E1C'}]
+    {d:'#34303C', w:'#FFFBF2', r:'#EE3B3B', R:'#B8262C', y:'#EDB84A', b:'#A9774A', B:'#7C522E', c:'#F59A92', k:'#1C161C', h:'#FFFFFF', o:'#2A1E1C'}],
+  ladybug:[(P, t) => { [19, 28, 37].forEach(x => P.tube(x, 36, x - 1, 41, x - 4, 45, 1.4, 1.1, 'd')); P.ell(29, 32, 16, 7, 'd');
+    if (t) P.shape(37, 21, -.45, 16, (u, v) => (u/15)**2 + (v/6)**2 <= 1, 'w').line(27, 27, 47, 16, 'W').shape(34, 13, -1.0, 16, (u, v) => (u/14)**2 + (v/8)**2 <= 1, 'r').shape(23, 13, -1.45, 15, (u, v) => (u/14)**2 + (v/8)**2 <= 1, 'r');
+    else P.ell(29, 24, 18, 16, 'r').rect(0, 35, 48, 3, 0).rect(13, 34, 32, 3, 'd');
+    P.shade('r', 'R', 'l', 2); (t ? [[22, 6], [25, 15], [37, 5], [35, 16]] : [[20, 18], [30, 13], [39, 20], [27, 27], [37, 31], [17, 29]]).forEach(([x, y]) => P.ell(x, y, 2.9, 2.8, 'd')); if (!t) P.tube(28, 9, 23, 20, 22, 34, .7, .7, 'R');
+    P.ell(11, 29, 9.5, 9, 'd').ell(6, 21, 1.6, 1.6, 'd').tube(9, 22, 7, 15, 3, 12, 1, 1, 'd').tube(14, 21, 14, 14, 11, 10, 1, 1, 'd').ell(3, 11.6, 1.8, 1.8, 'd').ell(11, 9.6, 1.8, 1.8, 'd');
+    [7, 15].forEach(x => P.ell(x, 27, 3.7, 4, 'h').ell(x - .4, 27.6, 2.3, 2.7, 'k').rect(x - 1.8, 25.6, 1.4, 1.4, 'h')); P.line(7, 33, 9, 35, 'h').line(9, 35, 13, 35, 'h').line(13, 35, 15, 33, 'h').rect(2, 31, 2, 2, 'c').rect(17, 31, 2, 2, 'c').outline('o'); },
+    {r:'#F03E36', R:'#B9242A', l:'#FF8A72', d:'#3A3442', w:'#DDF1FF', W:'#A9CBE4', c:'#FF7F92', k:'#1B1620', h:'#FFFFFF', o:'#1E1826'}],
+  grasshopper:[(P, t) => { P.shape(29, 27, .12, 19, (u, v) => (u/18)**2 + (v/6)**2 <= 1, 'g').shape(32, 24, .16, 18, (u, v) => (u/15)**2 + (v/4)**2 <= 1, 'w');
+    if (t) P.tube(28, 32, 36, 36, 46, 44, 3.6, 1.6, 'g').tube(22, 33, 26, 38, 34, 45, 2, 1.2, 'G'); else P.tube(27, 33, 31, 20, 40, 9, 3.6, 2.4, 'g').tube(40, 9, 43, 26, 38, 44, 1.8, 1.4, 'g').tube(38, 44, 41, 45, 45, 45, 1.3, 1.1, 'g');
+    [[17, 13], [22, 20]].forEach(([x, e]) => P.tube(x, 33, x - 1, 39, e, 45, 1.5, 1.2, 'g')); P.shade('g', 'G', 'l', 2).line(20, 23, 44, 27, 'W').line(22, 21, 43, 24, 'W');
+    P.ell(12, 25, 9.5, 9, 'g').shade('g', 'G', null, 2).tube(8, 17, 6, 8, 1, 4, 1, .9, 'G').tube(14, 16, 14, 7, 10, 2, 1, .9, 'G'); tdEye(P, 9, 22.5, 3.4); P.line(4, 30, 8, 32, 'k').line(8, 32, 14, 30, 'k').rect(13, 27, 3, 2, 'c').outline('o'); },
+    {g:'#76CC46', G:'#4C9A2E', l:'#B4F080', w:'#D9F2A0', W:'#93BE58', c:'#FF9C8A', k:'#1E2E16', h:'#FFFFFF', o:'#234A18'}],
+  spider:[(P, t) => { [-1, 1].forEach(d => { (t ? [[8, 18, 20, 4, 21, -4 + 6], [9, 22, 22, 10, 23, 13]] : [[9, 18, 19, 4, 22, 22], [10, 22, 22, 12, 23, 33]]).concat([[10, 28, 20, 24, 21, 43], [8, 33, 15, 32, 13, 46]]).forEach(([a, b, c, e, f, g]) => P.tube(24 + d*a, b + 4, 24 + d*c, e, 24 + d*f, g, 2, 1.4, 'P')); });
+    P.ell(24, 26, 14.5, 14, 'p').shade('p', 'P', 'l', 2); for (let i = 0; i < 9; i++) P.poly([[12 + i*2.8, 14], [13.5 + i*2.8, 9 - Math.sin(i/8*Math.PI)*3 + (i % 2)], [15 + i*2.8, 14]], 'p');
+    P.ell(24, 34, 7, 4, 'l'); [[17.6, 4.6], [30.4, 4.6]].forEach(([x, r]) => P.ell(x, 24, r, r + .3, 'h').ell(x, 24.6, r - 1.6, r - 1.2, 'k').rect(x - 2, 22, 2, 2, 'h')); [[13, 16.6], [24, 15.4], [35, 16.6]].forEach(([x, y]) => P.ell(x, y, 1.9, 1.9, 'h').ell(x, y, 1, 1, 'k'));
+    if (t) P.ell(24, 33, 4, 2.6, 'k').rect(21, 31, 2, 2, 'h').rect(26, 31, 2, 2, 'h'); else { tdGrin(P, 24, 31, 5); P.rect(21, 34, 2, 2, 'h').rect(26, 34, 2, 2, 'h'); } P.rect(11, 29, 3, 2, 'c').rect(35, 29, 3, 2, 'c').outline('o'); },
+    {p:'#8A62D8', P:'#5F3DA8', l:'#BC9CF4', c:'#FF8AB8', k:'#1C1230', h:'#FFFFFF', o:'#2A1850'}],
+  ant:[(P, t) => { const y = t ? 6 : 0; [[19, 12], [25, 24], [30, 37]].forEach(([x, e]) => P.tube(x, 32 + y*.6, x + (e - x)*.6, 36, e, 46, 1.6, 1.3, 'N')); P.ell(38, 28 + y, 9.5, 8.5, 'n').ell(25, 30 + y, 6.4, 5.6, 'n').ell(12, 25 + y, 10, 9.4, 'n').shade('n', 'N', 'l', 2);
+    P.tube(9, 17 + y, 8, 10 + y, t ? 5 : 2, 9 + y, 1.1, 1, 'N').tube(15, 17 + y, 17, 10 + y, t ? 13 : 12, 7 + y, 1.1, 1, 'N').line(35, 22 + y, 33, 32 + y, 'N').line(40, 20 + y, 39, 34 + y, 'N');
+    if (t) P.tube(20, 32 + y, 21, 26, 17, 18, 1.8, 1.6, 'N').tube(28, 32 + y, 32, 26, 34, 18, 1.8, 1.6, 'N').poly([[3, 14], [7, 4], [18, 0], [34, 1], [44, 6], [46, 15], [38, 19], [10, 19]], 'g').shade('g', 'G', 'w', 2).line(18, 4, 22, 10, 'G').line(33, 5, 31, 11, 'G');
+    [8, 16].forEach(x => P.ell(x, 23 + y, 3.4, 3.8, 'h').ell(x - .3, 23.6 + y, 2.1, 2.5, 'k').rect(x - 1.7, 22 + y, 1.3, 1.3, 'h')); if (t) P.line(8, 31 + y, 16, 31 + y, 'k').rect(9, 30 + y, 7, 1, 'h'); else tdGrin(P, 12, 29, 4); P.rect(3, 27 + y, 2, 2, 'c').rect(19, 27 + y, 2, 2, 'c').outline('o'); },
+    {n:'#D2553A', N:'#93301F', l:'#F78E6C', g:'#A8AEB8', G:'#777E8C', w:'#D8DEE6', c:'#FFB09A', k:'#24120E', h:'#FFFFFF', o:'#451710'}],
+  dragonfly:[(P, t) => { const a = t ? .55 : .12; [[1, 14, 17, a], [-1, 34, 17, -a], [1, 14, 27, -a*.8 - .1], [-1, 34, 27, a*.8 + .1]].forEach(([d, x, y, g]) => { P.shape(x, y - (t && y < 20 ? 4 : 0), g, 15, (u, v) => (u/13.6)**2 + (v/4.6)**2 <= 1, 'w'); P.shape(x, y - (t && y < 20 ? 4 : 0), g, 15, (u, v) => (u/11)**2 + (v/.7)**2 <= 1, 'W').shape(x - d*8, y - (t && y < 20 ? 4 : 0) + (d > 0 ? -1 : -1)*8*Math.sin(g)*0, g, 4, (u, v) => u*u/5 + v*v/3 <= 1, 'W'); });
+    P.tube(24, 22, 24, 34, t ? 28 : 24, 46, 4.2, 2, 'b').shade('b', 'B', 'l', 1); [27, 32, 37, 42].forEach((y, i) => P.rect(20 + i*.6 + (t ? i*.8 : 0), y, 8 - i, 1, 'B')); P.ell(24, 20, 6, 5.4, 'b').ell(24, 11, 8, 7, 'b').shade('b', 'B', 'l', 1);
+    [16, 32].forEach(x => P.ell(x, 9.5, 6, 6.4, 'e').ell(x - 1, 8.6, 4, 4.4, 'E').ell(x, 10, 2.4, 2.8, 'k').rect(x - 2, 7.4, 2, 2, 'h')); tdGrin(P, 24, 13, 3); P.outline('o'); },
+    {b:'#2FB6C4', B:'#1D7F94', l:'#8CEBEC', w:'#E4F6FF', W:'#A6D2EA', e:'#F2605A', E:'#FF9A8C', k:'#1A1C30', h:'#FFFFFF', o:'#154454'}],
+  platypus:[(P, t) => { P.poly([[36, 28], [46, 22], [48, 34], [44, 42], [35, 36]], 'N'); [[38, 26], [42, 25], [40, 32], [44, 31], [40, 37]].forEach(([x, y]) => P.line(x, y, x + 3, y + 3, 'd')); P.ell(27, 32, 15, 10, 'n').ell(15, 23, 10.5, 9.5, 'n').shade('n', 'N', 'l', 2).ell(25, 38, 10, 4, 'w');
+    [[19, 43], [34, 43]].forEach(([x, y]) => P.poly([[x - 3, y - 4], [x + 2, y - 4], [x + 2, y + 3], [x - 7, y + 3]], 'y').line(x - 4, y, x - 5, y + 2, 'Y').line(x - 1, y, x - 1, y + 2, 'Y'));
+    if (t) P.ell(6, 23.4, 7, 2.8, 'y').ell(6.4, 31, 6.6, 2.6, 'y').rect(5, 25, 9, 4, 'm').ell(8, 28.6, 3.4, 1.8, 'c'); else P.ell(7, 27, 8, 3.6, 'y').line(1, 28, 14, 29, 'Y'); P.set(4, t ? 22 : 25, 'k').set(7, t ? 22 : 25, 'k'); tdEye(P, 13, 18.6, 3); P.rect(18, 24, 3, 2, 'c').outline('o'); },
+    {n:'#9A6238', N:'#6E4224', l:'#C89060', d:'#4E2C16', w:'#EBCB9E', y:'#F6A93C', Y:'#C47A1C', m:'#9A2C3A', c:'#FF9C90', k:'#24140C', h:'#FFFFFF', o:'#3E220F'}],
+  pelican:[(P, t) => { P.rect(27, 40, 2, 6, 'y').rect(34, 40, 2, 6, 'y').rect(23, 45, 6, 2, 'y').rect(30, 45, 6, 2, 'y').poly([[38, 28], [48, 26], [46, 36], [36, 38]], 'w').ell(31, 32, 13, 9.5, 'w').tube(25, 32, 15, 26, 21, 11, 5, 3.6, 'w').ell(20, 9.5, 7.5, 7, 'w').poly([[22, 4], [32, 3], [28, 11]], 'w').shade('w', 'W', null, 2).ell(34, 31, 9, 6, 'g').shade('g', 'G', null, 2).line(29, 33, 41, 35, 'G').line(28, 30, 42, 31, 'G');
+    if (t) P.ell(9, 24, 9, 12, 'p').rect(0, 8, 17, 9, 0).shade('p', 'Q', 'l', 2).poly([[17, 7], [0, 8], [0, 11], [17, 13]], 'y').ell(9, 13.4, 4.6, 3, 'b').poly([[12, 12], [17, 9], [16, 17]], 'b').set(7, 12.6, 'k').ell(9, 25, 4, 5, 'Q');
+    else P.poly([[16, 8], [0, 22], [2, 25], [17, 13]], 'y').poly([[15, 13], [3, 24], [9, 26], [17, 18]], 'p').line(14, 12, 2, 23, 'Y');
+    P.ell(20, 9, 3.6, 3.8, 'y'); tdEye(P, 20, 8.6, 2.6); P.outline('o'); },
+    {w:'#FFFFFF', W:'#D2DCE8', g:'#9FAEC0', G:'#74849A', y:'#FFB43A', Y:'#CC7E1C', p:'#FF8E5E', Q:'#D9643C', l:'#FFC09A', b:'#4AA3F0', k:'#1E2430', h:'#FFFFFF', o:'#3A4658'}],
+  moose:[(P, t) => { [-1, 1].forEach(d => { P.tube(24 + d*6, 13, 24 + d*11, 14, 24 + d*13, 10, 2, 2.4, 'a').ell(24 + d*16, 9, 7, 5, 'a'); [[9, 1], [13, 0], [17, 0], [21, 2], [23, 7]].forEach(([x, y]) => P.tube(24 + d*(x*.6 + 6), 8, 24 + d*x, 5, 24 + d*x, y + 1, 1.8, 1.1, 'a')); }); P.shade('a', 'A', null, 1);
+    P.ell(24, 43, 14, 8, 'n').tube(16, 17, 10, 18, 7, 21, 3, 1.6, 'n').tube(32, 17, 38, 18, 41, 21, 3, 1.6, 'n').ell(24, 20, 9.5, 9, 'n').ell(24, 30, 10, 9, 'n').shade('n', 'N', 'l', 2).ell(24, 32, 9, 6.6, 'm').ell(24, 41.6, 2.6, 4, 'N');
+    P.ell(19.6, 29.6, 1.6, 1.4, 'k').ell(28.4, 29.6, 1.6, 1.4, 'k'); tdEyes(P, 24, 19, 5, 2.6); if (t) P.ell(24, 35, 4.4, 2.6, 'k').ell(24, 36, 2.4, 1.2, 't'); else tdGrin(P, 24, 34, 4.6); P.outline('o');
+    if (t) [[7, 5, 'b'], [41, 5, 'r']].forEach(([x, y, c], i) => { P.ell(x, y, 5, 4, c).poly([[x + (i ? -4 : 4), y - 1], [x + (i ? -8 : 8), y - 4], [x + (i ? -7 : 7), y + 2]], c).poly([[x + (i ? 4 : -4), y - 1], [x + (i ? 6.6 : -6.6), y + 1], [x + (i ? 4 : -4), y + 2]], 'y').rect(x + (i ? 1 : -2), y - 2, 2, 2, 'k').outline('o'); }); },
+    {n:'#8A5836', N:'#623A20', l:'#B68258', m:'#B98E68', a:'#EBCB94', A:'#C09A5E', t:'#F2707E', b:'#4AA3F0', r:'#F2555A', y:'#FFC23A', k:'#22140C', h:'#FFFFFF', o:'#38200F'}],
+  axolotl:[(P, t) => { [-1, 1].forEach(d => { (t ? [[12, -8], [17, 0], [16, 9]] : [[14, -4], [18, 3], [16, 10]]).forEach(([x, y], i) => { P.tube(24 + d*12, 19 + i*2, 24 + d*(x + 1), 19 + y*.7, 24 + d*(x + 5), 18 + y, 2, 1.4, 'm'); for (let j = 1; j < 4; j++){ const X = 24 + d*(12 + (x - 7)*j/3.4), Y = 19 + i*2 + (y - 1 - i*2)*j/3.4; P.line(X, Y, X + d*1, Y - 3, 'm').line(X, Y, X + d*1, Y + 3, 'm'); } }); });
+    P.tube(29, 40, 42, 44, 44, 33, 4, 2, 'q').ell(24, 38, 9.5, 8.5, 'p').tube(16, 36, 11, 38, t ? 7 : 10, t ? 33 : 43, 2.4, 1.8, 'p').tube(32, 36, 37, 38, t ? 41 : 38, t ? 33 : 43, 2.4, 1.8, 'p').ell(18, 46, 4, 1.8, 'p').ell(30, 46, 4, 1.8, 'p').ell(24, 21, 16, 11.5, 'p').shade('p', 'P', 'l', 2).ell(24, 39, 5.5, 5.5, 'w');
+    tdEye(P, 14, 19, 2.6); tdEye(P, 34, 19, 2.6); if (t) P.ell(24, 25.6, 6.4, 4, 'k').ell(24, 27.4, 3.8, 1.9, 't'); else P.line(16, 23, 19, 26, 'k').line(19, 26, 29, 26, 'k').line(29, 26, 32, 23, 'k'); P.ell(11.6, 24.6, 2.2, 1.4, 'c').ell(36.4, 24.6, 2.2, 1.4, 'c'); [[20, 13], [28, 12], [24, 15]].forEach(([x, y]) => P.set(x, y, 'P')); P.outline('o'); },
+    {p:'#FFB3CC', P:'#E98AAC', l:'#FFDCE8', q:'#F79ABC', m:'#E0407E', w:'#FFF0F5', t:'#FF7F9A', c:'#FF7FA6', k:'#321826', h:'#FFFFFF', o:'#7E2850'}],
+  swan:[(P, t) => { if (t) for (let i = 0; i < 7; i++){ const a = -1.95 + i*.27; P.shape(32 + Math.cos(a)*11, 31 + Math.sin(a)*16, a, 14, (u, v) => (u/14)**2 + (v/4.4)**2 <= 1, 'W').shape(32 + Math.cos(a)*11, 31 + Math.sin(a)*16, a, 14, (u, v) => (u/13)**2 + (v/3.2)**2 <= 1, 'w'); }
+    const x = t ? -2 : 0; P.poly([[38 + x, 30], [47 + x, 23], [45 + x, 36], [38 + x, 40]], 'w').ell(30 + x, 36, 14, 8.5, 'w').shade('w', 'W', null, 2); if (!t) P.ell(34, 33, 10, 6, 'v').shade('v', 'W', null, 2).line(28, 35, 42, 36, 'W');
+    P.tube(20 + x, 37, 9 + x, 27, 18 + x, 17, 5, 3.6, 'w').tube(18 + x, 17, 22 + x, 10, 16 + x, 8, 3.6, 3.6, 'w').ell(15 + x, 8, 6.4, 5.8, 'w').poly([[10 + x, 6], [3 + x, 11], [10 + x, 13]], 'y').poly([[11 + x, 4], [8 + x, 7.6], [11 + x, 13]], 'k'); tdEye(P, 14.6 + x, 7.4, 2.3); P.rect(17 + x, 10, 2, 1, 'c').outline('o').ell(24, 45, 22, 2.6, 'b').rect(6, 44, 14, 1, 'B').rect(26, 45, 14, 1, 'B'); },
+    {w:'#FFFFFF', W:'#D3DEEC', v:'#F4F8FD', y:'#FF9A34', c:'#FFA9B6', b:'#7FCBF2', B:'#D4F0FF', k:'#26283A', h:'#FFFFFF', o:'#526382'}],
+  snowleopard:[(P, t) => { if (!t) P.tube(33, 42, 47, 44, 43, 24, 4.6, 5, 'w'); P.ell(24, 38, 12, 9.5, 'w').ell(11.6, 7.6, 4.2, 4.2, 'w').ell(36.4, 7.6, 4.2, 4.2, 'w').ell(24, 18, 15, 12.6, 'w').shade('w', 'W', null, 2).ell(11.8, 8, 2, 2, 'i').ell(36.2, 8, 2, 2, 'i');
+    [[17, 8], [24, 7], [31, 8], [11, 14], [37, 14], [20.4, 11], [27.6, 11], [15, 34], [33, 34], [16, 40], [32, 40]].forEach(([x, y]) => P.ell(x, y, 1.6, 1.3, 'd')); P.ell(20, 23, 4.8, 3.8, 'm').ell(28, 23, 4.8, 3.8, 'm').ell(24, 20.4, 2.6, 1.8, 'n');
+    if (t) P.line(13, 17, 15, 15, 'k').line(15, 15, 18, 17, 'k').line(30, 17, 32, 15, 'k').line(32, 15, 35, 17, 'k').line(13, 18, 15, 16, 'k').line(35, 18, 33, 16, 'k').tube(34, 33, 22, 34, 11, 31, 6.2, 6.2, 'W').tube(40, 45, 47, 32, 34, 33, 4.6, 5, 'w').tube(34, 33, 22, 34, 11, 31, 5, 5, 'w'); else tdEyes(P, 24, 16.4, 6.6, 2.8);
+    if (t){ [[42, 38], [36, 32], [29, 33], [22, 33], [15, 32]].forEach(([x, y]) => P.tube(x, y - 3.4, x + 1, y, x, y + 3.4, 1, 1, 'd')); P.ell(17, 38, 3.6, 2.8, 'm').ell(31, 38, 3.6, 2.8, 'm'); } else [[45, 38], [46, 32], [44, 26]].forEach(([x, y]) => P.tube(x - 3.6, y - 1, x, y, x + 3, y, 1, 1, 'd'));
+    P.line(24, 22, 24, 24, 'k'); tdGrin(P, 24, 24, 3); P.rect(10, 21, 3, 2, 'c').rect(35, 21, 3, 2, 'c').ell(17, 46, 4.6, 2, 'w').ell(31, 46, 4.6, 2, 'w').outline('o'); },
+    {w:'#EEF2F8', W:'#C2CCDC', d:'#6A7488', i:'#F2B4C0', m:'#FFFFFF', n:'#E8809A', c:'#FFB0BE', k:'#1E2636', h:'#FFFFFF', o:'#46526A'}],
+  redpanda:[(P, t) => { P.tube(33, 42, 47, 45, 44, 26, 4, 4.8, 'r'); [[42, 42], [46, 36], [45, 29]].forEach(([x, y]) => P.tube(x - 4, y, x, y + 1, x + 3, y - 1, 1.1, 1.1, 'y')); if (t) P.tube(14, 32, 5, 28, 6, 18, 3.6, 3.4, 'd').tube(34, 32, 43, 28, 42, 18, 3.6, 3.4, 'd').ell(6, 17, 2, 2, 'i').ell(42, 17, 2, 2, 'i');
+    P.ell(24, 37, 11.5, 10.5, 'r').ell(24, 39, 7, 8.5, 'd').poly([[8, 14], [8, 1], [21, 7]], 'r').poly([[40, 14], [40, 1], [27, 7]], 'r').ell(24, 17.6, 15, 12, 'r').shade('r', 'R', 'l', 2).poly([[10.4, 10], [10.4, 4.6], [16, 8]], 'w').poly([[37.6, 10], [37.6, 4.6], [32, 8]], 'w');
+    P.ell(14, 22, 5, 4.4, 'w').ell(34, 22, 5, 4.4, 'w').ell(24, 23, 7, 5, 'w').ell(17.6, 10.6, 3, 1.8, 'w').ell(30.4, 10.6, 3, 1.8, 'w').line(16, 19, 13, 27, 'R').line(17, 19, 14, 27, 'R').line(32, 19, 35, 27, 'R').line(31, 19, 34, 27, 'R').ell(24, 20.4, 2.4, 1.7, 'k'); tdEyes(P, 24, 16, 6.4, 2.6);
+    if (t) P.ell(24, 25, 3.8, 2.8, 'k').ell(24, 26, 2, 1.2, 'i'); else { tdGrin(P, 24, 23, 3.4); P.tube(15, 33, 14, 38, 19, 39, 2.8, 2.6, 'd').tube(33, 33, 34, 38, 29, 39, 2.8, 2.6, 'd'); } P.ell(17, 46, 4.4, 2, 'd').ell(31, 46, 4.4, 2, 'd').outline('o'); },
+    {r:'#DE6530', R:'#A8421C', l:'#FF9A5C', y:'#FFC878', w:'#FFF6E8', d:'#4A2A26', i:'#F58A8A', k:'#1E120E', h:'#FFFFFF', o:'#43190C'}],
+  ram:[(P, t) => { [16, 28].forEach(x => P.rect(x, 40, 5, 7, 'n').rect(x, 45, 5, 2, 'd')); P.ell(24, 37, 13.5, 9, 'n').ell(24, 18, 9.5, 10.5, 'n').ell(24, 26, 7.4, 6.4, 'n').shade('n', 'N', 'l', 2).ell(24, 27.6, 6.4, 4.6, 'w').ell(24, 40, 7, 5, 'w');
+    [-1, 1].forEach(d => { P.tube(24 + d*4, 9, 24 + d*16, 1, 24 + d*20, 14, 4.6, 5, 'a').tube(24 + d*20, 14, 24 + d*21, 28, 24 + d*11, 25, 4.8, 3, 'a').tube(24 + d*11, 25, 24 + d*8, 20, 24 + d*13, 18, 2.6, 1.4, 'a'); }); P.shade('a', 'A', 'y', 2);
+    [-1, 1].forEach(d => [[10, 3, 10, 9], [15, 4, 13, 10], [22, 9, 17, 12], [23, 16, 17, 16], [21, 23, 17, 19], [15, 27, 14, 22]].forEach(([a, b, c, e]) => P.line(24 + d*a, b, 24 + d*c, e, 'A')));
+    if (t) P.line(17, 17, 20, 15, 'k').line(20, 15, 22, 17, 'k').line(26, 17, 28, 15, 'k').line(28, 15, 31, 17, 'k'); else tdEyes(P, 24, 16.6, 4.6, 2.5); P.poly([[22, 24], [27, 24], [24.4, 27]], 'k'); tdGrin(P, 24, 28, 3.4); P.rect(16, 22, 2, 2, 'c').rect(30, 22, 2, 2, 'c').outline('o'); },
+    {n:'#B98A60', N:'#8A6040', l:'#DCB288', w:'#FFF4E2', a:'#E8C684', A:'#A98048', y:'#FFE9B8', d:'#4A3426', c:'#F59A8A', k:'#24160E', h:'#FFFFFF', o:'#43291A'}],
+  marmot:[(P, t) => { P.tube(32, 43, 42, 46, 45, 38, 3.4, 2.6, 'd').ell(24, 34, 13.5, 13, 'n').ell(12.6, 6.6, 3.8, 3.6, 'n').ell(35.4, 6.6, 3.8, 3.6, 'n').ell(24, 16, 13.5, 11.5, 'n').ell(15, 21, 5, 4.6, 'n').ell(33, 21, 5, 4.6, 'n').shade('n', 'N', 'l', 2).ell(24, 36, 8.5, 9.5, 'y').ell(24, 21, 6.6, 4.8, 'w').ell(12.4, 6.6, 1.6, 1.4, 'd').ell(35.6, 6.6, 1.6, 1.4, 'd').ell(24, 17.6, 2.6, 1.8, 'k');
+    tdEyes(P, 24, 13.6, 6.8, 2.6); if (t) P.ell(24, 23.4, 3.2, 3.4, 'k').ell(24, 24.6, 1.8, 1.4, 't').tube(12, 30, 9, 24, 16, 23, 2.8, 2.6, 'N').tube(36, 30, 39, 24, 32, 23, 2.8, 2.6, 'N'); else { P.line(24, 19, 24, 21, 'k'); tdGrin(P, 24, 20, 3.4); P.rect(22, 23, 4, 4, 'h').line(24, 23, 24, 26, 'N').tube(12, 30, 12, 36, 19, 36, 2.8, 2.4, 'N').tube(36, 30, 36, 36, 29, 36, 2.8, 2.4, 'N'); }
+    P.rect(10, 18, 3, 2, 'c').rect(35, 18, 3, 2, 'c').ell(17, 46, 5, 2, 'd').ell(31, 46, 5, 2, 'd').outline('o'); },
+    {n:'#B98852', N:'#8A5E34', l:'#E0B47C', d:'#5E4028', y:'#F2C684', w:'#FFF2DA', t:'#F2707E', c:'#F79C86', k:'#22160E', h:'#FFFFFF', o:'#432A16'}],
+  mammoth:[(P, t) => { P.ell(24, 34, 17, 13, 'n').rect(9, 36, 9, 11, 'n').rect(30, 36, 9, 11, 'n').ell(9, 21, 6, 7, 'n').ell(39, 21, 6, 7, 'n').ell(24, 18, 14, 13, 'n').ell(24, 7, 9, 7, 'n').shade('n', 'N', 'l', 2); [[12, 5], [16, 2], [20, 0], [25, 1], [30, 0], [34, 3], [36, 7]].forEach(([x, y]) => P.line(x, y, x + (24 - x)*.3, y + 8, 'N'));
+    for (let i = 0; i < 8; i++) P.poly([[7 + i*4.2, 36], [11.6 + i*4.2, 36], [9 + i*4.2, 43 - (i % 2)*2]], i % 2 ? 'n' : 'N'); P.ell(9, 22, 3, 4, 'i').ell(39, 22, 3, 4, 'i');
+    if (t){ [['N', 1.3], ['l', 0]].forEach(([c, e]) => P.tube(24, 21, 24, 34, 34, 30, 4.4 + e, 3.6 + e, c).tube(34, 30, 45, 25, 42, 7, 3.6 + e, 2.8 + e, c)); P.ell(42, 4.6, 3.6, 1.8, 'i'); [[25, 30], [31, 32], [38, 28], [42, 22], [43, 15]].forEach(([x, y]) => P.line(x - 1, y - 2, x + 1, y + 2, 'n')); } else { P.tube(24, 21, 24, 32, 24, 38, 5.8, 4.4, 'N').tube(24, 21, 24, 32, 24, 38, 4.6, 3.2, 'l').tube(24, 38, 24, 44, 18, 43, 3.2, 2.4, 'l'); [27, 31, 35].forEach(y => P.line(21, y, 27, y, 'n')); }
+    P.tube(17, 26, 8, 36, 14, 43, 2.6, 1.3, 'w').tube(31, 26, 40, 36, 34, 43, 2.6, 1.3, 'w'); tdEyes(P, 24, 16.6, 7, 2.6); P.rect(12, 21, 3, 2, 'c').rect(33, 21, 3, 2, 'c').rect(10, 45, 7, 2, 'w').rect(31, 45, 7, 2, 'w').outline('o'); },
+    {n:'#A0623A', N:'#6F3E20', l:'#C88A5C', i:'#EBA48C', w:'#FFF9EA', c:'#FF9A8A', k:'#22130C', h:'#FFFFFF', o:'#3E1F0E'}],
+  ankylosaurus:[(P, t) => { if (t) P.tube(37, 32, 47, 26, 42, 13, 4, 2.6, 'g').ell(41, 8, 6.4, 6, 'd'); else P.tube(37, 32, 44, 34, 45, 40, 4, 2.4, 'g').ell(43.4, 42, 4.6, 4.4, 'd'); [15, 23, 30].forEach((x, i) => P.rect(x, 37, 5, 9, i % 2 ? 'G' : 'g')); P.ell(25, 31, 16, 9, 'g').shade('g', 'G', 'l', 2);
+    P.ell(26, 26, 15.5, 11, 'd').rect(8, 31, 36, 7, 0).ell(25, 34, 15, 5, 'g').shade('d', 'D', 'e', 2); [[13, 20], [19, 15], [26, 13], [33, 15], [39, 20]].forEach(([x, y]) => P.poly([[x - 3, y + 3], [x + (x - 26)*.16, y - 5], [x + 3, y + 3]], 'w')); [[17, 24], [23, 20], [30, 20], [36, 25], [27, 27], [20, 29]].forEach(([x, y]) => P.ell(x, y, 1.9, 1.6, 'w'));
+    P.ell(9.4, 31, 9, 8, 'g').shade('g', 'G', null, 1).poly([[11, 24], [17, 18], [17, 27]], 'w').poly([[4, 25], [4, 18], [9, 23.6]], 'w'); tdEye(P, 8, 29, 2.8); if (t) P.ell(6, 35.4, 4, 2.2, 'k').ell(6, 36.2, 2.2, 1, 't'); else P.line(2, 34, 5, 36, 'k').line(5, 36, 11, 35, 'k'); P.rect(12, 32, 3, 2, 'c').rect(15, 45, 5, 2, 'w').rect(30, 45, 5, 2, 'w').outline('o'); },
+    {g:'#8CBF5A', G:'#5F8E38', l:'#C2E890', d:'#A8744A', D:'#7A4E2E', e:'#CC9C6C', w:'#FFF1D0', t:'#F2707E', c:'#FF9C84', k:'#1E2412', h:'#FFFFFF', o:'#33401A'}],
+  parasaurolophus:[(P, t) => { P.tube(34, 33, 43, 33, 47, 24, 6, 1.6, 't').rect(24, 36, 6, 10, 'T').rect(32, 36, 6, 10, 't').ell(30, 31, 12, 9.5, 't').tube(24, 30, 15, 28, 16, 17, 6, 4.6, 't').ell(13.6, 14, 8.6, 7, 't').ell(6, 17, 5, 3.8, 't').shade('t', 'T', 'l', 2).ell(28, 35, 8, 5, 'w').tube(20, 30, 14, 32, 14, 37, 2.2, 1.6, 'T');
+    P.tube(15, 10, 24, 0, 38, 6, 3.4, t ? 3.8 : 2.8, 'r').shade('r', 'R', 'y', 1); [[25, 3], [31, 4]].forEach(([x, y]) => P.line(x, y - 2, x + 1, y + 3, 'y')); [[26, 25], [31, 23], [36, 25], [41, 29]].forEach(([x, y]) => P.line(x, y, x + 1, y + 4, 'r').line(x + 1, y, x + 2, y + 4, 'r'));
+    tdEye(P, 13, 12.6, 2.8); if (t) P.poly([[1, 18], [9, 19], [3, 25]], 'k').poly([[3, 23], [10, 20], [9, 24]], 'T'); else P.line(2, 19, 6, 20, 'k').line(6, 20, 11, 18, 'k'); P.rect(15, 17, 3, 2, 'c').rect(24, 45, 6, 2, 'w').rect(32, 45, 6, 2, 'w').outline('o');
+    if (t) [[42, 5, 0], [45, 7, 0]].forEach(([x, y], i) => P.tube(x, y - 4 - i, x + 2 + i, y, x, y + 3 + i, .5, .5, 'y')); },
+    {t:'#36B9A6', T:'#1F8478', l:'#8FEBD6', w:'#E8FBE8', r:'#F2703E', R:'#BE4620', y:'#FFE27A', c:'#FF9C90', k:'#12282A', h:'#FFFFFF', o:'#0F4844'}],
+  spinosaurus:[(P, t) => { for (let i = 0; i < 8; i++){ const x = 18 + i*3.2, h = 20*Math.sin((i + 1)/9*Math.PI); P.poly([[x - 2.4, 30], [x - 1.2, 25 - h], [x + 2, 25 - h], [x + 3.4, 30]], i % 2 ? 'a' : 'r'); } P.shade('r', 'R', null, 1);
+    P.tube(35, 33, 43, 36, 47, 29, 6, 1.6, 'b').rect(23, 37, 6, 9, 'B').rect(32, 37, 6, 9, 'b').ell(29, 33, 13, 8, 'b').tube(21, 32, 15, 30, 15, 22, 6, 5, 'b').ell(13.6, 20, 8, 7, 'b').tube(9, 21, 5, 22, 2, 23, 4.4, 2.8, 'b').shade('b', 'B', 'l', 2).ell(27, 37, 9, 4, 'w').tube(20, 34, 14, 36, 13, 40, 2, 1.5, 'B');
+    if (t) P.poly([[0, 24], [12, 24], [4, 31], [0, 30]], 'm').tube(3, 32, 7, 31, 12, 27, 2, 3, 'b').ell(5, 27, 5.6, 3.2, 'f').poly([[0, 24], [0, 31], [3, 27.6]], 'f').set(8, 26, 'k').line(4, 25, 4, 29, 'F'); else { P.line(0, 25, 5, 26, 'k').line(5, 26, 12, 24, 'k'); [2, 5, 8].forEach(x => P.rect(x, 26, 1, 2, 'h')); }
+    tdEye(P, 13.4, 17.6, 2.8); P.poly([[14, 13], [17, 9], [19, 15]], 'r').rect(15, 23, 3, 2, 'c').rect(23, 45, 6, 2, 'w').rect(32, 45, 6, 2, 'w').outline('o'); },
+    {b:'#5C82D8', B:'#3A58A6', l:'#A2C0FF', r:'#F2553E', R:'#B8321E', a:'#FFB03A', w:'#EEF4FF', m:'#A02A3C', f:'#FF9A5C', F:'#D06A30', c:'#FFA0B0', k:'#141E3C', h:'#FFFFFF', o:'#1E2E62'}],
+  velociraptor:[(P, t) => { P.tube(32, 28, 42, 28, 47, 17, 5, 1.6, 'n'); [[44, 20], [46, 16]].forEach(([x, y]) => P.poly([[x - 2, y + 2], [x + 2, y - 6], [x + 2, y + 1]], 'r')); P.ell(28, 27, 11, 8, 'n').tube(22, 27, 16, 23, 17, 14, 5.4, 4.4, 'n').ell(14.6, 12, 8, 7, 'n').tube(9, 13, 6, 14, 3, 15.4, 4, 2.6, 'n');
+    if (t) P.tube(26, 32, 17, 33, 8, 29, 4, 2.4, 'n').tube(8, 29, 5, 28, 3, 24, 2, 1.3, 'y').tube(31, 33, 34, 38, 30, 45, 3.6, 2, 'n').rect(24, 45, 8, 2, 'y'); else P.tube(25, 32, 29, 37, 23, 41, 4, 2, 'N').tube(23, 41, 23, 44, 21, 46, 1.6, 1.4, 'N').tube(32, 32, 37, 37, 32, 41, 4, 2, 'n').tube(32, 41, 32, 44, 30, 46, 1.6, 1.4, 'n').rect(16, 45, 7, 2, 'y').rect(26, 45, 7, 2, 'y');
+    P.shade('n', 'N', 'l', 2).ell(27, 31, 8, 3.6, 'w'); [[17, 4], [21, 3], [24, 6]].forEach(([x, y]) => P.poly([[x - 4, y + 5], [x + 3, y - 3], [x + 1, y + 7]], 'r')); [[26, 20], [31, 20], [36, 22]].forEach(([x, y]) => P.poly([[x - 2, y + 3], [x + 2, y - 2], [x + 3, y + 3]], 'r')); [[20, 25], [24, 23], [28, 23]].forEach(([x, y]) => P.line(x, y, x + 2, y + 5, 'd'));
+    P.tube(20, 28, 14, t ? 24 : 32, t ? 11 : 15, t ? 21 : 34, 2, 1.4, 'N').poly(t ? [[12, 22], [8, 17], [15, 19]] : [[13, 33], [11, 38], [17, 35]], 'y'); tdEye(P, 14, 10, 2.7); if (t) P.poly([[2, 16], [12, 17], [5, 21]], 'k').rect(4, 16, 1, 2, 'h').rect(7, 17, 1, 2, 'h'); else { P.line(2, 17, 6, 18, 'k').line(6, 18, 13, 16, 'k'); [4, 7].forEach(x => P.rect(x, 18, 1, 2, 'h')); } P.rect(15, 15, 3, 2, 'c').outline('o'); },
+    {n:'#E8964A', N:'#B4642A', l:'#FFC78A', w:'#FFF0D4', d:'#8E4418', r:'#3E8EE0', y:'#5A4650', c:'#FF8A7A', k:'#24140E', h:'#FFFFFF', o:'#48230E'}],
+  pachycephalosaurus:[(P, t) => { const y = t ? 5 : 0; P.tube(33, 40, 44, 45, 46, 34, 5, 1.8, 'p').ell(24, 37, 11, 9.5, 'p').tube(15, 33, 10, 35, 11, 40, 2.4, 2, 'p').tube(33, 33, 38, 35, 37, 40, 2.4, 2, 'p').ell(24, 21 + y, 13.5, 10.5, 'p').shade('p', 'P', 'l', 2).ell(24, 39, 6.5, 7, 'w');
+    P.ell(24, 11 + y, 10.5, 9.6, 'y').rect(12, 15 + y, 24, 6, 'p').shade('y', 'Y', 'h', 2); [[11, 17], [13, 13], [14.6, 9], [37, 17], [35, 13], [33.4, 9]].forEach(([x, z]) => P.poly([[x - 2, z + y + 2], [x + (x < 24 ? -4 : 4), z + y - 3], [x + 2, z + y - 1]], 'a').ell(x, z + y, 2, 2, 'a')); P.rect(16, 5 + y, 3, 2, 'h'); P.ell(24, 26 + y, 8, 4.6, 'q').set(22, 24 + y, 'k').set(26, 24 + y, 'k');
+    if (t) [0, 1].forEach(e => P.line(14, 18 + y + e, 18, 20 + y + e, 'k').line(18, 20 + y + e, 14, 22 + y + e, 'k').line(33, 18 + y + e, 29, 20 + y + e, 'k').line(29, 20 + y + e, 33, 22 + y + e, 'k')); else tdEyes(P, 24, 20, 7, 2.7); tdGrin(P, 24, 27 + y, 4); P.rect(11, 25 + y, 3, 2, 'c').rect(34, 25 + y, 3, 2, 'c').ell(17, 46, 5, 2, 'P').ell(31, 46, 5, 2, 'P').outline('o'); },
+    {p:'#B07AE0', P:'#7E4EAE', l:'#DAB4FF', q:'#CDA2F2', w:'#F7E9FF', y:'#E3C2FF', Y:'#B48ADC', a:'#FFE3A0', c:'#FF9AB4', k:'#22143A', h:'#FFFFFF', o:'#3E2060'}]
 };
 const tdPic = (k, t = false) => btArt('tds-' + k + (t && tdDraw[k][0].length > 1 ? '-t' : ''), () => { const P = new Pix(48, 48), [draw, pal] = tdDraw[k]; draw(P, t); return P.canvas(pal); }, 4);
 const tdFoodDraw = {   // (32x32, like the School pictures)
@@ -12246,11 +12439,55 @@ const tdFoodDraw = {   // (32x32, like the School pictures)
   sushi:[P => { [[10, 13, 'p'], [22, 20, 'g']].forEach(([x, y, c]) => { P.ell(x, y + 5, 9, 5.4, 'n').rect(x - 9, y, 18, 5, 'n').ell(x, y, 9, 5.8, 'n').ell(x, y, 7.6, 4.6, 'w').ell(x - 1.4, y, 2.4, 2, c).ell(x + 2, y + .4, 2, 1.8, 'y'); }); P.outline('o'); },
     {n:'#2E5A46', w:'#FFFFFF', p:'#FF7A5E', g:'#7ED05A', y:'#FFD84A', o:'#16281F'}],
   toast:[P => { P.ell(10, 9, 7.5, 6.4, 'b').ell(22, 9, 7.5, 6.4, 'b').rect(5, 9, 22, 20, 'b').shade('b', 'B', null, 2).ell(11, 10, 5, 4, 't').ell(21, 10, 5, 4, 't').rect(8, 10, 16, 16, 't').ell(16, 17, 7, 6, 'r').ell(12, 14, 3, 2.6, 'r').ell(20, 20, 3.4, 2.6, 'r').set(13, 14, 'w').set(14, 13, 'w').set(13, 15, 'w').outline('o'); },
-    {b:'#B8742E', B:'#8A4E16', t:'#FBDC9E', r:'#EE3E50', w:'#FFC4CA', o:'#4A260A'}]
+    {b:'#B8742E', B:'#8A4E16', t:'#FBDC9E', r:'#EE3E50', w:'#FFC4CA', o:'#4A260A'}],
+  cake:[P => { P.rect(4, 17, 24, 11, 'b').ell(16, 28, 12, 3, 'b').ell(16, 17, 12, 4, 'p'); [4, 9, 14, 19, 24].forEach((x, i) => P.rect(x, 17, 4, 4 + (i % 2)*3, 'p').ell(x + 2, 21 + (i % 2)*3, 2, 1.6, 'p')); P.rect(4, 25, 24, 2, 'w').shade('p', 'P', 'l', 1); [[9, 'u'], [16, 'y'], [23, 'g']].forEach(([x, c]) => P.rect(x - 1, 7, 2, 10, c).ell(x, 4.4, 1.8, 2.8, 'f').set(x - 1, 5, 'w')); [[7, 23], [13, 26], [19, 24], [25, 23]].forEach(([x, y]) => P.set(x, y, 'r')); P.outline('o'); },
+    {b:'#F7D48E', p:'#FF8FC4', P:'#E0609E', l:'#FFCBE4', w:'#FFFFFF', u:'#4AA3F0', y:'#FFD23F', g:'#5CC85A', f:'#FF9A2E', r:'#A85BE0', o:'#6A2848'}],
+  gummyworms:[P => { [[9, 'r', 'y', 0], [23, 'g', 'u', 2.4]].forEach(([y, a, b, k]) => { const at = u => [4 + u*24, y + Math.sin(u*7 + k)*4]; for (let i = 0; i <= 60; i++){ const [X, Y] = at(i/60); P.ell(X, Y, 3.2, 3.2, Math.floor(i/10) % 2 ? a : b); } for (let i = 5; i < 60; i += 10){ const [X, Y] = at(i/60); P.set(X - 1, Y - 2, 'w').set(X, Y - 2, 'w'); } P.outline('o'); }); },
+    {r:'#F2505A', y:'#FFD23F', g:'#5CC85A', u:'#4AA3F0', a:'#FF9240', p:'#E46CD0', w:'#FFFFFF', o:'#5A2A3A'}],
+  macaroni:[P => { P.ell(16, 20, 15, 10, 'b').rect(0, 6, 32, 11, 0).shade('b', 'B', 'c', 2).ell(16, 14, 13, 7, 'Y').rect(0, 18, 32, 1, 'B'); [[8, 13, 0], [24, 13, 0], [16, 8, 0], [12, 16, 1], [20, 16, 1], [16, 12, 1]].forEach(([x, y, d]) => { const f = d ? 1 : -1; [[2.5, 'k'], [1.5, 'y']].forEach(([r, c]) => P.tube(x - 3.6, y - f*1.6, x, y + f*4, x + 3.6, y - f*1.6, r, r, c)); P.set(x - 1, y + f*1 - 1, 'l').set(x, y + f*1 - 1, 'l'); }); P.rect(1, 18, 30, 2, 'c').outline('o'); },
+    {b:'#F2606A', B:'#C23E50', c:'#FF9A9A', y:'#FFC02E', Y:'#E8901E', l:'#FFE48A', k:'#B8681A', o:'#5E2414'}],
+  nuggets:[P => { [[9, 12, 7.5, 6], [23, 10, 7, 6.4], [16, 20, 8, 6.4], [6, 24, 5.4, 5.4], [26, 22, 5.6, 6]].forEach(([x, y, a, b], i) => { P.ell(x, y, a, b, 'n').ell(x + (i % 2 ? 3 : -3), y + 2, a*.7, b*.7, 'n').shade('n', 'N', 'l', 1); for (let j = 0; j < 5; j++) P.set(x - 4 + sr(i*7 + j*3)*8, y - 3 + sr(i*5 + j*4)*6, j % 2 ? 'N' : 'l'); P.outline('o'); }); },
+    {n:'#EBA648', N:'#C07A24', l:'#FFD48A', o:'#5E3210'}],
+  soup:[P => { P.tube(12, 6, 10, 3, 12, 0, .8, .8, 's').tube(20, 6, 18, 3, 20, 0, .8, .8, 's').ell(16, 20, 15, 10.5, 'b').rect(0, 9, 32, 6, 0).ell(16, 15, 15, 5, 'w').ell(16, 15, 12.6, 3.8, 'r').ell(16, 30, 7, 1.8, 'B').shade('b', 'B', 'l', 2); [[9, 14, 'g'], [14, 16.4, 'a'], [19, 13.6, 'y'], [23, 16, 'g'], [12, 13, 'y'], [18, 17, 'a']].forEach(([x, y, c]) => P.ell(x, y, 1.6, 1.2, c)); P.outline('o', 's'); },
+    {b:'#46B8B0', B:'#2A8A88', l:'#94E6DC', w:'#FFFFFF', r:'#F2683A', g:'#6FCB4E', a:'#FFB03A', y:'#FFE27A', s:'#FFFFFF', o:'#164648'}],
+  friedegg:[P => { P.ell(16, 18, 14.5, 10.5, 'w').ell(9, 12, 7, 6, 'w').ell(23, 11, 6.6, 6, 'w').ell(26, 21, 5, 5.4, 'w').shade('w', 'W', null, 2).ell(16, 16, 7, 6.4, 'y').shade('y', 'Y', 'l', 1).rect(12, 12, 3, 2, 'h').set(11, 14, 'h').outline('o'); },
+    {w:'#FFFFFF', W:'#DDD6CC', y:'#FFC02A', Y:'#EE9414', l:'#FFE06A', h:'#FFFFFF', o:'#7A5A34'}],
+  bacon:[P => { [9, 23].forEach((y, k) => { for (let x = 1; x < 31; x++){ const Y = Math.round(y + Math.sin(x*.5 + k*2)*2.2) - 5; [...'rrffRRRfrr'].forEach((c, i) => P.set(x, Y + i, c)); } P.outline('o'); }); },
+    {r:'#D9483A', R:'#A82A28', f:'#FFD2B0', o:'#4E1614'}],
+  cottoncandy:[P => { P.poly([[13, 19], [19, 19], [16.6, 32], [15.4, 32]], 'w').line(14, 22, 17, 24, 'r').line(15, 26, 17, 28, 'r'); [[16, 7, 7, 6], [9, 12, 7, 6, 'u'], [23, 12, 7, 6, 'u'], [16, 15, 9, 6.6], [8, 17, 4.6, 4], [24, 17, 4.6, 4]].forEach(([x, y, a, b]) => P.ell(x, y, a, b, 'p')); P.shade('p', 'P', 'l', 2); [[11, 9], [18, 6], [21, 13], [13, 15], [8, 14], [17, 18]].forEach(([x, y]) => P.tube(x, y, x + 2, y - 2, x + 4, y, .5, .5, 'l')); P.outline('o'); },
+    {p:'#FF9ED2', P:'#E070B4', l:'#FFD9EF', w:'#FFFFFF', r:'#F2505A', o:'#7A2E62'}],
+  jello:[P => { P.ell(16, 28.6, 14.5, 3, 'w').poly([[8, 10], [24, 10], [27, 28], [5, 28]], 'g').ell(16, 10, 8, 3, 'g').ell(16, 27, 11, 2.6, 'g').shade('g', 'G', 'l', 2); [10, 16, 21].forEach((x, i) => P.line(x, 13, x - 2 + i*1.6, 25, 'G')); P.ell(16, 9.4, 5.6, 1.6, 'l').ell(16, 6.4, 4, 2.8, 'c').ell(16, 3.4, 2, 2, 'r').rect(9, 14, 2, 5, 'l').outline('o'); },
+    {g:'#5AD06A', G:'#2E9E48', l:'#B8F5B0', c:'#FFFFFF', r:'#EE3340', w:'#E6EEF6', o:'#174A26'}],
+  juicebox:[P => { P.tube(19, 8, 19, 3, 25, 1, 1.1, 1.1, 'w').poly([[7, 9], [22, 9], [22, 31], [7, 31]], 'u').poly([[22, 9], [26, 6], [26, 28], [22, 31]], 'U').poly([[7, 9], [11, 6], [26, 6], [22, 9]], 'l').rect(7, 25, 15, 3, 'y').ell(14.5, 17.5, 5.4, 5.4, 'a').shade('a', 'A', 'L', 1).tube(14, 12, 15, 10, 17, 10.4, .8, .8, 'g').outline('o'); },
+    {u:'#4AA3F0', U:'#2C74BE', l:'#A8DBFF', y:'#FFE04A', a:'#FF9A2E', A:'#D9721A', L:'#FFC98A', g:'#4DB04A', w:'#FFFFFF', o:'#1C3E68'}],
+  nachos:[P => { [[4, 12, 13, 2, 18, 15], [12, 13, 24, 3, 27, 16], [2, 24, 8, 11, 17, 23], [14, 24, 20, 10, 30, 23]].forEach(p => P.poly([[p[0], p[1]], [p[2], p[3]], [p[4], p[5]]], 'y').shade('y', 'Y', 'l', 1).outline('o')); P.tube(6, 15, 16, 20, 27, 14, 2, 2, 'c').tube(9, 15, 9, 19, 10, 21, 1.4, 1.3, 'c').tube(22, 16, 23, 20, 22.6, 22, 1.4, 1.3, 'c'); [[10, 12, 'g'], [18, 14, 'r'], [24, 12, 'g'], [14, 18, 'r'], [21, 18, 'g']].forEach(([x, y, c]) => P.ell(x, y, 1.4, 1.3, c)); P.ell(16, 28, 14, 3.4, 'u').rect(3, 23, 26, 5, 'u').shade('u', 'U', null, 1).outline('o'); },
+    {y:'#FFD45E', Y:'#DE9E2C', l:'#FFECA0', c:'#FF9A1E', g:'#5FC04E', r:'#EE4A3C', u:'#E8505A', U:'#B8303E', o:'#5E340C'}],
+  salad:[P => { P.ell(16, 18, 15, 13, 'b').rect(0, 4, 32, 14, 0).shade('b', 'B', 'c', 2); [[7, 13, 6, 6], [15, 9, 7, 6.6], [25, 13, 6, 6], [11, 15, 6, 4], [20, 15, 6, 4]].forEach(([x, y, a, b], i) => P.ell(x, y, a, b, i % 2 ? 'g' : 'q')); P.shade('g', 'G', null, 1).shade('q', 'g', 'l', 1).line(15, 4, 15, 12, 'l').line(26, 9, 25, 15, 'G').ell(9, 13, 3.2, 3, 'r').ell(22, 11, 3, 2.8, 'r').rect(7, 11, 2, 1, 'w').rect(20, 9, 2, 1, 'w').ell(16, 15.6, 3.4, 1.8, 'a').rect(1, 18, 30, 2, 'c').outline('o'); },
+    {g:'#4DB04A', q:'#86D65A', G:'#2C7C30', l:'#C8F296', r:'#EE4038', w:'#FFFFFF', a:'#FF9A2E', b:'#C98A52', B:'#96602E', c:'#EBBA86', o:'#2A3A14'}],
+  potato:[P => { P.ell(16, 20, 15, 10, 'n').shade('n', 'N', 'l', 2).ell(16, 15.4, 10.6, 5.6, 'y').shade('y', 'Y', null, 1).ell(16, 12.6, 6.4, 3.6, 'w').rect(18, 9, 6, 5, 'b').rect(18, 9, 6, 2, 'h'); [[9, 15], [12, 11], [16, 14], [21, 16], [14, 17], [11, 14]].forEach(([x, y]) => P.rect(x, y, 2, 1, 'g')); [[5, 22], [11, 26], [22, 25], [27, 20]].forEach(([x, y]) => P.set(x, y, 'N').set(x + 1, y, 'N')); P.outline('o'); },
+    {n:'#B27A44', N:'#7E5028', l:'#D6A46C', y:'#FFF0B8', Y:'#F0CE7A', w:'#FFFFFF', b:'#FFD84A', h:'#FFF3B0', g:'#3FA03E', o:'#472A10'}],
+  cinnamonroll:[P => { P.ell(16, 18, 15, 12.6, 'b').shade('b', 'B', 'l', 2); for (let i = 0; i < 150; i++){ const a = i*.13, r = 1 + i*.075; P.ell(16 + Math.cos(a)*r*1.05, 17 + Math.sin(a)*r*.85, 1, .9, 'n'); } P.ell(12, 9, 6, 2.6, 'w').ell(20, 11, 6, 2.4, 'w').ell(16, 16, 4.6, 2.6, 'w').tube(8, 9, 6, 14, 7, 18, 1.3, 1.4, 'w').tube(24, 11, 27, 15, 26, 20, 1.3, 1.4, 'w').tube(17, 17, 18, 21, 17, 24, 1.3, 1.3, 'w').outline('o'); },
+    {b:'#EDB468', B:'#BE7E38', l:'#FFD898', n:'#8E4A1E', w:'#FFFBF2', o:'#542A0E'}],
+  pineapple:[P => { [[16, 0, 16, 11], [10, 2, 14, 11], [22, 2, 18, 11], [6, 6, 13, 12], [26, 6, 19, 12]].forEach(([x, y, a, b]) => P.poly([[a - 2.6, b], [x, y], [a + 2.6, b]], 'g')); P.shade('g', 'G', 'q', 1).ell(16, 21, 9.6, 10.6, 'y').shade('y', 'Y', 'l', 2); P.each(0, 0, 31, 31, (x, y) => { if ('yYl'.split('').map(code).includes(P.get(x, y)) && ((x + y) % 5 === 0 || (x - y + 60) % 5 === 0)) P.set(x, y, 'n'); }); P.outline('o'); },
+    {y:'#FFCB3A', Y:'#E89E1E', l:'#FFE88A', n:'#B8741A', g:'#46B050', G:'#26783A', q:'#8EDC6E', o:'#4A3208'}],
+  bagel:[P => { P.ell(16, 18, 15, 12.4, 'b').shade('b', 'B', 'l', 2).ell(16, 16.4, 4.6, 3.6, 'B').ell(16, 17, 3.6, 2.6, 0); [[7, 14], [11, 9], [17, 8], [23, 11], [26, 17], [22, 23], [14, 25], [7, 21], [10, 17], [22, 16], [13, 12], [19, 12]].forEach(([x, y], i) => P.rect(x, y, i % 2 ? 2 : 1, i % 2 ? 1 : 2, i % 3 ? 'w' : 'k')); P.outline('o'); },
+    {b:'#DE9A4A', B:'#A9641E', l:'#FFCE8C', w:'#FFF6DA', k:'#5A3A2A', o:'#4E2A0C'}],
+  chocolate:[P => { P.poly([[5, 2], [25, 2], [25, 18], [5, 18]], 'b'); [5, 12, 19].forEach(x => [3, 10].forEach(y => P.rect(x + 1, y, 5, 5, 'n').rect(x + 1, y, 5, 1, 'l').rect(x + 1, y, 1, 5, 'l'))); P.poly([[25, 0], [32, 0], [32, 9], [22, 7]], 0).ell(25, 5, 3.4, 3.6, 0).poly([[3, 15], [8, 17], [13, 15], [18, 17], [23, 15], [27, 17], [27, 31], [3, 31]], 'r').shade('r', 'R', null, 2).rect(3, 21, 24, 5, 'y').rect(3, 15, 1, 3, 's').ell(15, 23.6, 2.6, 2, 'r').outline('o'); },
+    {b:'#5E3018', n:'#7E4626', l:'#A86A40', r:'#E83E4C', R:'#AE2434', y:'#FFD84A', s:'#E6EEF6', o:'#341608'}],
+  lemonade:[P => { P.tube(20, 10, 22, 4, 26, 1, 1.3, 1.3, 'r').poly([[7, 8], [25, 8], [23, 31], [9, 31]], 'y').poly([[7, 8], [25, 8], [24.6, 12], [7.4, 12]], 'w').shade('y', 'Y', 'l', 2); [[11, 14], [17, 17], [12, 22]].forEach(([x, y]) => P.rect(x, y, 5, 5, 'i').rect(x, y, 5, 1, 'w').rect(x, y, 1, 5, 'w')); P.ell(7.6, 8, 6, 6, 'a').ell(7.6, 8, 4.4, 4.4, 'L').line(7, 4, 7, 12, 'a').line(4, 6, 11, 10, 'a').line(4, 10, 11, 6, 'a').outline('o'); },
+    {y:'#FFE66A', Y:'#EFC030', l:'#FFF6B8', w:'#FFFFFF', i:'#EAF7E0', a:'#FFC81E', L:'#FFF08A', r:'#F2505A', o:'#6A4E0E'}],
+  dumpling:[P => { P.ell(16, 20, 14.5, 10.6, 'w').poly([[7, 16], [16, 3], [25, 16]], 'w').shade('w', 'W', null, 2); [[16, 4, 16, 14], [15, 5, 9, 15], [17, 5, 23, 15], [15, 6, 12, 15], [17, 6, 20, 15]].forEach(p => P.line(...p, 'W')); P.ell(16, 4.6, 2.6, 2, 'w').rect(10, 20, 2, 3, 'k').rect(20, 20, 2, 3, 'k').line(14, 24, 17, 24, 'k').rect(7, 23, 3, 2, 'c').rect(22, 23, 3, 2, 'c').ell(16, 30, 13, 1.6, 'g').outline('o'); },
+    {w:'#FFF9EC', W:'#E2CDA8', k:'#4A3A34', c:'#FFA6A0', g:'#6FCB4E', o:'#6E5230'}],
+  coconut:[P => { P.ell(14, 19, 13, 12.4, 'n').shade('n', 'N', 'l', 2).ell(14, 14.6, 11.4, 6.6, 'w').ell(14, 15.2, 8.8, 4.6, 'm').ell(13, 14.6, 5, 2, 'h').tube(17, 15, 19, 8, 24, 3, 1.1, 1.1, 'r').tube(6, 11, 4, 6, 8, 2, .6, .6, 'v').line(7, 11, 7, 3, 'v').poly([[0, 3], [7, 1], [15, 3], [7, 5]], 'p').poly([[3, 2.6], [7, 1], [11, 2.6], [7, 4]], 'y'); for (let i = 0; i < 9; i++) P.line(4 + i*2.4, 23 + (i % 3)*2, 6 + i*2.4, 25 + (i % 3)*2, 'N'); P.outline('o'); },
+    {n:'#9A6236', N:'#6A3E1C', l:'#C08A58', w:'#FFFFFF', m:'#E4F1EC', h:'#FFFFFF', r:'#F2505A', p:'#FF7FB6', y:'#FFE27A', v:'#E8C48A', o:'#38200C'}]
 };
 const tdFood = k => btArt('tdf-' + k, () => { const P = new Pix(32, 32), [draw, pal] = tdFoodDraw[k]; draw(P); return P.canvas(pal); }, 4);
 /* Ta-Da Safari's props: a hiding spot for each place, the balloon, and what the tricks throw around */
 const tdHide = k => btArt('tdh-' + k, () => { const P = new Pix(40, 40);
+  if (k === 'bugs'){ [[20, 9], [31, 15], [31, 26], [20, 31], [9, 26], [9, 15]].forEach(([x, y]) => P.ell(x, y, 8, 7.4, 'p')); P.shade('p', 'P', 'l', 2).ell(20, 20, 8, 7.6, 'y').shade('y', 'Y', null, 1).rect(18, 33, 4, 7, 'g').ell(11, 36, 7, 3, 'g').ell(29, 36, 7, 3, 'g'); for (let i = 0; i < 9; i++) P.set(16 + (i*5) % 9, 16 + (i*7) % 9, 'Y'); return P.outline('o').canvas({p:'#FF7FB0', P:'#D9508A', l:'#FFC4DC', y:'#FFD43F', Y:'#D99A1E', g:'#4DAE4A', o:'#5E1E40'}); }
+  if (k === 'river'){ [[6, 38, 3, 8], [12, 38, 13, 3], [18, 38, 18, 10], [24, 38, 24, 1], [30, 38, 31, 9], [35, 38, 38, 5]].forEach(([a, b, c, d], i) => { P.tube(a, b, a, (b + d)/2, c, d, 1.6, .9, 'g').tube(a + 3, b, a + 4, 26, a + (i % 2 ? 7 : -3), 15 + i, 1.8, .7, 'q'); if (i % 2 || i === 2) P.tube(c, d + 1, c, d + 5, c, d + 9, 2.2, 2.2, 'n'); }); P.rect(1, 26, 38, 13, 'g').shade('g', 'G', 'q', 2); for (let i = 0; i < 11; i++) P.poly([[i*3.7, 28], [i*3.7 + 2, 17 + (i*5) % 7], [i*3.7 + 4, 28]], i % 2 ? 'g' : 'q'); return P.ell(12, 36, 7, 3, 'l').ell(28, 37, 7, 2.6, 'l').ell(12, 34, 2, 1.6, 'p').outline('o').canvas({g:'#4FA65A', G:'#2E7A46', q:'#86CC6A', n:'#8A5230', l:'#6FD08A', p:'#FFC4E0', o:'#173E2A'}); }
+  if (k === 'mountain') return P.poly([[1, 39], [6, 22], [16, 5], [22, 1], [29, 9], [36, 24], [39, 39]], 'r').shade('r', 'R', 'l', 3).poly([[11, 14], [16, 5], [22, 1], [29, 9], [31, 14], [26, 12], [23, 17], [19, 11], [15, 16]], 'w').line(26, 20, 29, 30, 'R').line(29, 30, 26, 38, 'R').line(12, 24, 9, 34, 'R').ell(9, 37, 8, 3.4, 'g').ell(31, 37, 8, 3.4, 'g').outline('o').canvas({r:'#9AA3B8', R:'#6B748C', l:'#C6CDDC', w:'#FFFFFF', g:'#6DBB5E', o:'#2E3448'});
+  if (k === 'valley'){ P.ell(20, 25, 14, 14.6, 'e').shade('e', 'E', 'l', 3); [[14, 20, 3], [24, 15, 2.6], [27, 26, 3.2], [17, 31, 2.6], [20, 23, 1.8], [12, 27, 1.8]].forEach(([x, y, r]) => P.ell(x, y, r, r, 's')); [[2, 6, -1], [38, 6, 1], [6, 1, -1], [34, 1, 1]].forEach(([x, y, d], i) => { P.tube(20 + d*8, 39, 20 + d*17, 28, x, y + 14, 1.8, .8, 'g'); for (let j = 0; j < 5; j++) P.line(20 + d*(10 + j*1.7), 35 - j*3.4, 20 + d*(15 + j*1.4), 33 - j*3.8, 'g').line(20 + d*(10 + j*1.7), 35 - j*3.4, 20 + d*(8 + j*1.7), 31 - j*3.8, 'g'); }); return P.ell(20, 38, 18, 3, 'n').shade('n', 'N', null, 1).outline('o').canvas({e:'#FFF0CE', E:'#E0C08C', l:'#FFFFFF', s:'#7ACB9A', g:'#4CA64E', n:'#B98452', N:'#8A5A30', o:'#4A3018'}); }
   if (k === 'jungle') return P.ell(11, 28, 11, 10, 'g').ell(29, 28, 11, 10, 'g').ell(20, 21, 13, 12, 'g').rect(1, 30, 38, 9, 'g').shade('g', 'G', 'l', 3).speck('g', 'l', 60, 5).speck('g', 'G', 60, 9).ell(10, 24, 2, 2, 'p').ell(27, 18, 2, 2, 'p').ell(31, 31, 2, 2, 'p').set(10, 24, 'y').set(27, 18, 'y').set(31, 31, 'y').outline('o').canvas({g:'#3FA04A', G:'#2A7438', l:'#74CC66', p:'#FF7FB6', y:'#FFE04A', o:'#143E1E'});
   if (k === 'ocean'){ [[20, 6, 4.4], [9, 13, 3.8], [31, 12, 3.8], [3, 22, 3], [37, 22, 3]].forEach(([x, y, r]) => P.tube(20, 38, x, 34, x, y, r + 1, r, 'c')); P.ell(20, 34, 17, 6, 'c').shade('c', 'C', 'l', 2); for (let i = 0; i < 26; i++){ const x = Math.floor(sr(i*2.3)*40), y = Math.floor(sr(i*5.1)*38); if (P.get(x, y) === code('c')) P.set(x, y, 'l'); } return P.outline('o').canvas({c:'#FF7F8E', C:'#D04E6C', l:'#FFC2C0', o:'#6A1E3E'}); }
   if (k === 'ice') return P.ell(20, 32, 19, 16, 's').ell(12, 24, 9, 9, 's').ell(26, 20, 11, 11, 's').rect(0, 38, 40, 2, 0).shade('s', 'S', null, 3).ell(22, 14, 3, 1.4, 'w').ell(10, 20, 2, 1.2, 'w').outline('o').canvas({s:'#FFFFFF', S:'#C2DEF2', w:'#E6F4FF', o:'#6A92B8'});
@@ -12263,6 +12500,12 @@ const tdBalloon = () => btArt('tds-balloon', () => { const P = new Pix(48, 60); 
   P.shade('r', 'R', null, 1).shade('y', 'Y', null, 1).line(19, 45, 18, 50, 'k').line(29, 45, 30, 50, 'k').rect(16, 50, 16, 8, 'n').rect(16, 50, 16, 2, 'N').rect(19, 54, 10, 1, 'N').ell(13, 11, 2.6, 4, 'w').outline('o');
   return P.canvas({r:'#F2505A', R:'#C23440', y:'#FFD23F', Y:'#E0A828', b:'#4AA3F0', n:'#C08648', N:'#8E5C28', k:'#6A4420', w:'#FFFFFF', o:'#4A1E24'}); }, 4);
 const tdRainbow = () => btArt('tds-rainbow', () => { const P = new Pix(64, 34); 'roygbp'.split('').forEach((c, i) => P.ell(32, 34, 31 - i*2.6, 32 - i*2.6, c)); P.ell(32, 34, 15.4, 16.4, 0); return P.canvas({r:'#FF5A64', o:'#FF9A3D', y:'#FFE04A', g:'#5FD068', b:'#4AA3F0', p:'#A56BE0'}); }, 4);
+const tdWeb = () => btArt('tds-web', () => { const P = new Pix(72, 72), at = (i, d) => { const a = Math.PI*2*i/10 + .2; return [36 + Math.cos(a)*d, 36 + Math.sin(a)*d]; };
+  P.poly(Array.from({length:10}, (_, i) => at(i, 35)), 'b');
+  for (let i = 0; i < 10; i++){ P.line(36, 36, ...at(i, 35), 'w'); [9, 16, 23, 30].forEach(d => P.line(...at(i, d), ...at(i + .5, d*.86), 'w').line(...at(i + .5, d*.86), ...at(i + 1, d), 'w')); }
+  return P.canvas({w:'#FFFFFF', b:'#7E9ED0'}); }, 4);
+const tdEgg = () => btArt('tds-egg', () => new Pix(20, 24).ell(10, 13, 8, 9.6, 'e').shade('e', 'E', 'l', 2).ell(7, 10, 1.6, 1.6, 's').ell(12, 15, 2, 2, 's').ell(11, 7, 1.2, 1.2, 's').outline('o').canvas({e:'#FFF3D6', E:'#E2C596', l:'#FFFFFF', s:'#8CD6C4', o:'#6A4A2A'}), 4);
+const tdRocks = () => btArt('tds-rocks', () => { const P = new Pix(56, 40); [[28, 34, 27, 12], [30, 22, 19, 11], [27, 11, 12, 9]].forEach(([x, y, a, b]) => { P.ell(x, y, a, b, 'r').shade('r', 'R', 'l', 2).outline('o'); }); return P.rect(0, 39, 56, 1, 0).canvas({r:'#A7AEC2', R:'#747C96', l:'#CFD5E4', o:'#333A50'}); }, 4);
 const tdStink = () => btArt('tds-stink', () => { const P = new Pix(24, 20); P.ell(8, 12, 7, 6, 'g').ell(15, 9, 7.5, 7, 'g').ell(18, 14, 5, 4.4, 'g').shade('g', 'G', 'l', 2).rect(9, 9, 2, 2, 'k').rect(15, 9, 2, 2, 'k').line(10, 14, 12, 13, 'k').line(12, 13, 15, 14, 'k').outline('o'); return P.canvas({g:'#B8E05A', G:'#88B838', l:'#E2F8A0', k:'#3E5A1A', o:'#4E7020'}); }, 4);
 const tdDrop = () => btArt('tds-drop', () => new Pix(12, 14).poly([[6, 0], [10.5, 8], [1.5, 8]], 'b').ell(6, 9, 4.6, 4, 'b').set(4, 9, 'w').set(4, 8, 'w').outline('o').canvas({b:'#7CCBF5', w:'#FFFFFF', o:'#2F78B4'}), 4);
 const tdPuff = () => btArt('tds-puff', () => new Pix(18, 14).ell(6, 8, 5, 4.6, 'w').ell(11, 6, 5.4, 5, 'w').ell(13, 9, 4, 3.6, 'w').shade('w', 's', null, 1).outline('o').canvas({w:'#FFFFFF', s:'#E2E6EE', o:'#A8B4C4'}), 4);
@@ -13972,20 +14215,41 @@ const FireflyFestival = (() => {
 })();
 
 /* ---------- Ta-Da Safari: "Look at this one!"
-   A balloon flies to a place (the jungle, the ocean, the ice, the desert, the hills, the night woods; a new order every time).
+   A balloon flies to one of ten places (the bug garden, the river, the mountains, the dinosaur valley, the jungle, the ocean,
+   the ice, the desert, the hills, the night woods; a new order every time).
    Something is hiding: its call comes from one of three spots, and it bursts out ("It's a pufferfish!"). It wants a funny
    food; the right one makes it do its own surprise trick ("Ta-da! It puffs up big!"), and it stays there to be shown off:
    tap it to see the trick again, the arrow when you're done. It grows a little harder as animals are met: three foods, then
-   four; then the wish hides and has to be remembered (tap the bubble to peek); then two foods at once. After a place's five,
-   "Who made that sound?" twice, and a show with everyone. The book has all thirty, any time: shadows,
+   four; then the wish hides and has to be remembered (tap the bubble to peek); then two foods at once; later, two to remember. After a place's five,
+   "Who made that sound?" twice, and a show with everyone. The book has all fifty, any time: shadows,
    until they've been met. Tapping a shadow flies there, where it's hiding first (one trip at a time: the next after meeting that
    one), and the safari goes on from there until nobody is a shadow; one already met only says hello, in the book. All shadows
    again when the toy is opened anew.
    A wrong food or spot only gets a soft "uh-uh"; no timer, nothing to lose, and nothing is stored (stars last this visit). ---------- */
 const TaDa = (() => {
-  const PLACES = {jungle:['the jungle', '#BDEBD6'], ocean:['the ocean', '#9ADCF6'], ice:['the ice and snow', '#E4F4FF'], desert:['the desert', '#FFDFA0'], hills:['the farm hills', '#CDEFB2'], night:['the night woods', '#A9A2D8']};
+  const PLACES = {bugs:['the bug garden', '#FFD3E2'], river:['the river', '#AEE6E0'], mountain:['the mountains', '#D3DAEE'], valley:['the dinosaur valley', '#E9D9A8'], jungle:['the jungle', '#BDEBD6'], ocean:['the ocean', '#9ADCF6'], ice:['the ice and snow', '#E4F4FF'], desert:['the desert', '#FFDFA0'], hills:['the farm hills', '#CDEFB2'], night:['the night woods', '#A9A2D8']};
   /* k: its picture and its sound; f: its food, w: how the narrator asks for it; mv: how it moves in its trick, b: what flies about; m: its mouth */
   const ALL = [
+    {k:'ladybug', n:'ladybug', p:'bugs', f:'cake', w:'some birthday cake', t:'It opens its wings, and up it goes!', mv:'fly', b:'stars', m:[.2, .66]},
+    {k:'grasshopper', n:'grasshopper', p:'bugs', f:'cinnamonroll', w:'a cinnamon roll', t:'Boing! What a great big jump!', mv:'leap', b:'puffs', m:[.2, .66]},
+    {k:'spider', n:'spider', p:'bugs', f:'gummyworms', w:'some gummy worms', t:'It spins a great big web!', mv:'sway', b:'web', m:[.5, .62]},
+    {k:'ant', n:'ant', p:'bugs', f:'pineapple', w:'a pineapple', t:'It picks up a giant rock! So strong!', mv:'shake', b:'stars', m:[.22, .62]},
+    {k:'dragonfly', n:'dragonfly', p:'bugs', f:'lemonade', w:'some lemonade', t:'Zoom! It flies like a helicopter!', mv:'fly', b:'puffs', m:[.2, .5]},
+    {k:'platypus', n:'platypus', p:'river', f:'macaroni', w:'some mac and cheese', t:'Surprise! Look at all the eggs!', mv:'hop', b:'eggs', m:[.2, .56]},
+    {k:'pelican', n:'pelican', p:'river', f:'soup', w:'some soup', t:'Look at that great big mouth!', mv:'dance', b:'splash', m:[.2, .5]},
+    {k:'moose', n:'moose', p:'river', f:'nachos', w:'some nachos', t:'Tweet, tweet! Birds on its antlers!', mv:'sway', b:'notes', m:[.5, .7]},
+    {k:'axolotl', n:'axolotl', p:'river', f:'dumpling', w:'a dumpling', t:'It wiggles its fluffy pink gills!', mv:'dance', b:'bubbles', m:[.5, .56]},
+    {k:'swan', n:'swan', p:'river', f:'jello', w:'some jello', t:'Look at those big, white wings!', mv:'sway', b:'stars', m:[.08, .22]},
+    {k:'snowleopard', n:'snow leopard', p:'mountain', f:'cottoncandy', w:'some cotton candy', t:'It hugs its big, fluffy tail!', mv:'sway', b:'hearts', m:[.5, .5]},
+    {k:'redpanda', n:'red panda', p:'mountain', f:'juicebox', w:'a juice box', t:'Boo! It stands up tall to scare you!', mv:'hop', b:'stars', m:[.5, .5]},
+    {k:'ram', n:'ram', p:'mountain', f:'potato', w:'a baked potato', t:'It climbs way up high!', mv:'climb', b:'rocks', m:[.3, .5]},
+    {k:'marmot', n:'marmot', p:'mountain', f:'bagel', w:'a bagel', t:'It whistles so loud!', mv:'shake', b:'notes', m:[.5, .42]},
+    {k:'mammoth', n:'woolly mammoth', p:'mountain', f:'coconut', w:'a coconut', t:'Splash! It sprays water with its trunk!', mv:'sway', b:'splash', m:[.5, .62]},
+    {k:'ankylosaurus', n:'ankylosaurus', p:'valley', f:'chocolate', w:'some chocolate', t:'Swoosh! It swings its great big tail!', mv:'dance', b:'puffs', m:[.16, .7]},
+    {k:'parasaurolophus', n:'parasaurolophus', p:'valley', f:'salad', w:'a salad', t:'Toot, toot! Its head is like a horn!', mv:'sway', b:'notes', m:[.16, .4]},
+    {k:'spinosaurus', n:'spinosaurus', p:'valley', f:'bacon', w:'some bacon', t:'It caught a great big fish!', mv:'hop', b:'splash', m:[.14, .4]},
+    {k:'velociraptor', n:'velociraptor', p:'valley', f:'nuggets', w:'some chicken nuggets', t:'Hi-yah! A karate kick!', mv:'kick', b:'stars', m:[.16, .34]},
+    {k:'pachycephalosaurus', n:'pachycephalosaurus', p:'valley', f:'friedegg', w:'a fried egg', t:'Bonk! What a hard, hard head!', mv:'bonk', b:'stars', m:[.5, .56]},
     {k:'chameleon', n:'chameleon', p:'jungle', f:'jellybeans', w:'some jelly beans', t:'It turns every color of the rainbow!', mv:'rainbow', b:'stars', m:[.18, .6]},
     {k:'peacock', n:'peacock', p:'jungle', f:'popcorn', w:'some popcorn', t:'Look at that big, beautiful tail!', mv:'sway', b:'stars', m:[.5, .38]},
     {k:'anteater', n:'anteater', p:'jungle', f:'spaghetti', w:'some spaghetti', t:'What a long, long tongue!', mv:'dance', b:'notes', m:[.08, .7]},
@@ -14017,17 +14281,17 @@ const TaDa = (() => {
     {k:'otter', n:'otter', p:'night', f:'sushi', w:'some sushi', t:'It can juggle!', mv:'sway', b:'juggle', m:[.5, .46]},
     {k:'woodpecker', n:'woodpecker', p:'night', f:'toast', w:'some toast', t:'Rat-a-tat-tat! It drums on the tree!', mv:'peck', b:'notes', m:[.22, .3]}
   ];
-  const ALIKE = [['cupcake', 'muffin'], ['cookie', 'cracker', 'pancake', 'waffle', 'pie', 'toast', 'donut'], ['icecream', 'smoothie'], ['lollipop', 'popsicle', 'candycane'], ['sandwich', 'burger', 'toast'], ['hotdog', 'burrito', 'taco'], ['meatball', 'spaghetti', 'cookie'], ['jellybeans', 'cereal'], ['donut', 'pretzel']];
+  const ALIKE = [['cupcake', 'muffin'], ['cookie', 'cracker', 'pancake', 'waffle', 'pie', 'toast', 'donut'], ['icecream', 'smoothie'], ['lollipop', 'popsicle', 'candycane'], ['sandwich', 'burger', 'toast'], ['hotdog', 'burrito', 'taco'], ['meatball', 'spaghetti', 'cookie'], ['jellybeans', 'cereal', 'gummyworms'], ['donut', 'pretzel', 'bagel', 'cinnamonroll'], ['cinnamonroll', 'cookie', 'bagel'], ['cake', 'cupcake', 'pie', 'muffin'], ['lemonade', 'juicebox', 'smoothie', 'coconut'], ['soup', 'cereal', 'macaroni', 'spaghetti', 'salad'], ['nachos', 'taco', 'pizza', 'fries'], ['nuggets', 'meatball', 'potato', 'dumpling'], ['cottoncandy', 'lollipop', 'icecream'], ['marshmallow', 'dumpling'], ['jello', 'popsicle', 'gummyworms'], ['burrito', 'potato'], ['cookie', 'chocolate']];
   const alike = (f, g) => ALIKE.some(a => a.includes(f) && a.includes(g));
   const FOOD = Object.fromEntries(ALL.map(a => [a.f, a.w])), bare = w => w.replace(/^(an?|some) /, '');
-  const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?', NOBODY = 'Nobody here!', WHO = 'Who made that sound?', SHOW = 'Ta-da! What a show!', BOOK = 'My animal book! Who is still hiding?', EVERY = 'My animal book! Look at all the animals!', FOUND = 'Wow! You found all thirty animals!', MORE = 'One more!';
+  const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?', NOBODY = 'Nobody here!', WHO = 'Who made that sound?', SHOW = 'Ta-da! What a show!', BOOK = 'My animal book! Who is still hiding?', EVERY = 'My animal book! Look at all the animals!', FOUND = 'Wow! You found all fifty animals!', MORE = 'One more!';
   const OFF = p => `Off to ${PLACES[p][0]}!`, ITS = a => `It's ${article(a.n)}!`, WANTS = a => `The ${a.n} wants ${a.w}!`, AND = f => `And ${FOOD[f]}!`, TADA = a => `Ta-da! ${a.t}`, THATS = a => `That's the ${a.n}!`;
-  const SPOTS = [[17, 5], [50, 15], [83, 5]];
+  const SPOTS = [[17, 5], [50, 15], [83, 5]], NEWEST = ['bugs', 'river', 'mountain', 'valley'];
   const root = $('#tadasafari'), scene = $('#tdsScene'), stand = $('#tdsStand'), spotsEl = $('#tdsSpots'), pal = $('#tdsPal'), pic = $('.tds-pic', pal), think = $('#tdsThink'), rowEl = $('#tdsRow'), front = $('#tdsFx'), behind = $('#tdsBehind'),
     dark = $('#tdsDark'), nextBtn = $('#tdsNext'), tray = $('#tdsTray'), book = $('#tdsBook'), bookBtn = $('#tdsBookBtn'), replay = $('#tdsReplay');
   let route = [], place = null, queue = [], cur = null, trip = null, crowned = false, phase = '', busy = true, epoch = 0, started = false, met = new Set(), fed = 0;
   let spot = 0, need = [], both = [], hidden = false, misses = 0, asks = 0, peekT = 0, wigT = 0, nobody = false, lastTrick = 0;
-  /* trip: the shadow picked in the book, until it's met; crowned: all thirty met, and cheered */
+  /* trip: the shadow picked in the book, until it's met; crowned: all fifty met, and cheered */
   const hiding = p => here(p).filter(a => !met.has(a.k)), complete = () => met.size === ALL.length;
   const here = p => ALL.filter(a => a.p === p), sound = (a, at = 0) => FX[a.k](at);
   /* the voice waits for a long call to end (say() itself waits at most 1.5 s); still() drops a line that hasn't started */
@@ -14059,7 +14323,7 @@ const TaDa = (() => {
     if (complete() && !crowned){ crowned = true; return openBook(true); }
     clear(); cur = null; phase = 'fly';
     const all = complete(), open = p => all || hiding(p).length > 0; route = route.filter(open);   // (only places where someone is still hiding, until all are found)
-    if (!route.length){ route = shuffle(Object.keys(PLACES).filter(open)); if (route[0] === place) route.push(route.shift()); }
+    if (!route.length){ route = shuffle(Object.keys(PLACES).filter(open)); if (route[0] === place) route.push(route.shift()); if (first){ const i = route.findIndex(p => NEWEST.includes(p)); if (i > 0) route.unshift(...route.splice(i, 1)); } }   // (a visit begins in one of the newest places)
     const to = trip ? trip.p : route[0]; route = route.filter(p => p !== to); asks = 0;
     queue = shuffle(all ? here(to) : hiding(to)); if (trip) queue = [trip, ...queue.filter(a => a !== trip)];
     if (first) paint(to);
@@ -14102,7 +14366,8 @@ const TaDa = (() => {
   function showPal(a){ pal.hidden = false; pic.innerHTML = tdPic(a.k); pal.setAttribute('aria-label', a.n); retrigger(pal, 'in'); }
 
   /* ---- what it wants ---- */
-  const level = () => fed < 2 ? 'three' : fed < 4 ? 'four' : ['memory', 'two', 'four'][(fed - 4) % 3];
+  const level = () => fed < 2 ? 'three' : fed < 4 ? 'four' : fed < 10 ? ['memory', 'two', 'four'][(fed - 4) % 3] : ['both', 'four', 'memory', 'two'][(fed - 10) % 4];
+  const pair = () => kind === 'two' || kind === 'both', recall = () => kind === 'memory' || kind === 'both';   // (both: two foods to remember)
   let kind = '';
   function pickFoods(){
     const mates = shuffle([...here(cur.p), ...ALL.filter(a => met.has(a.k))]).map(a => a.f), rest = shuffle(ALL).map(a => a.f), out = [cur.f];
@@ -14115,10 +14380,10 @@ const TaDa = (() => {
     think.setAttribute('aria-label', open ? both.map(f => bare(FOOD[f])).join(' and ') : 'What did it want?');
   }
   function want(){
-    kind = level(); const foods = pickFoods(); both = kind === 'two' ? foods.slice(0, 2) : [cur.f]; need = both.slice(); misses = 0;
+    kind = level(); const foods = pickFoods(); both = pair() ? foods.slice(0, 2) : [cur.f]; need = both.slice(); misses = 0;
     phase = 'want'; think.hidden = false; drawWish(true); void think.offsetWidth; think.classList.add('on'); FX.pop();
     const wish = fn => speak(WANTS(cur), () => both.length > 1 ? speak(AND(both[1]), fn) : fn && fn());
-    if (kind === 'memory' || kind === 'two') wish(() => soon(() => { if (kind === 'memory') shut(); deal(foods); }, 350));   // (look first, then the foods come)
+    if (pair() || recall()) wish(() => soon(() => { if (recall()) shut(); deal(foods); }, 350));   // (look first, then the foods come)
     else { deal(foods); wish(); }
   }
   function shut(){ hidden = true; drawWish(false); retrigger(think, 'wig'); FX.boop(); }
@@ -14161,6 +14426,9 @@ const TaDa = (() => {
     glow(){ dark.classList.add('on'); BITS.burst([ART.starBright, btBubble()], 10); },
     babies(){ [[-.02, .8], [.1, .24], [.92, .2], [1.02, .56], [.95, .92], [-.05, .5]].forEach(([x, y], i) => { const [px, py] = at(x, y), [cx, cy] = at(.5, .6); bit(front, tdPic('seahorse'), Math.min(.9, Math.max(.1, px)), py, .27, from((cx - px)*stand.clientWidth, (cy - py)*stand.clientHeight), {delay:200 + i*200, easing:'cubic-bezier(.3,1.5,.5,1)'}); }); },
     family(){ [[-.06, .72, .56], [1.06, .72, .56], [.12, .82, .36], [.88, .82, .36]].forEach(([x, y, s], i) => { const [px, py] = at(x, y); bit(i < 2 ? behind : front, tdPic('meerkat'), Math.min(.87, Math.max(.13, px)), py, s, from(0, pal.offsetWidth*.6), {delay:250 + i*260, easing:'cubic-bezier(.3,1.6,.5,1)'}); }); },
+    web(){ const [x, y] = at(.5, .5); bit(behind, tdWeb(), x, y, 1.45, [{transform:'scale(0) rotate(-120deg)'}, {transform:'none'}], {duration:1300}); BITS.burst([ART.starBright], 6); },
+    eggs(){ [[-.02, .9], [.22, .99], [.5, 1.01], [.78, .99], [1.02, .9]].forEach(([x, y], i) => { const [px, py] = at(x, y); bit(front, tdEgg(), Math.min(.92, Math.max(.08, px)), Math.min(.93, py), .22, from(0, -pal.offsetWidth*.5), {delay:200 + i*220, easing:'cubic-bezier(.4,1.6,.6,1)'}); }); BITS.burst([ART.star], 6); },
+    rocks(){ const [x, y] = at(.5, .98); bit(behind, tdRocks(), x, y, 1.1, from(0, pal.offsetWidth*.7, 1), {duration:700, easing:'cubic-bezier(.3,1.4,.5,1)'}); BITS.burst([ART.star], 6, .2); },
     rainbow(){ const [x, y] = at(.5, .12); bit(behind, tdRainbow(), x, y, 1.25, [{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0 0 0)'}], {duration:1200, delay:200}); BITS.burst([ART.star], 6); },
     sun(){ const [x, y] = at(.62, .1); bit(behind, schoolPic('sun'), x, y, .8, from(0, pal.offsetWidth*.8, 1), {duration:1500}); BITS.burst([ART.note], 6); },
     moon(){ const [x, y] = at(.2, .06); bit(behind, schoolPic('moon'), x, y, .62, from(0, pal.offsetWidth*.7, 1), {duration:1500}); BITS.burst([ART.note, ART.star], 6); },
@@ -14215,13 +14483,13 @@ const TaDa = (() => {
     soon(() => { FX.cheer(); const [x, y] = rel(stand); confetti(x, y, 50); speak(SHOW, () => { busy = false; onward(); }); }, 3200);
   }
 
-  /* ---- the book: all thirty, any time ---- */
+  /* ---- the book: all fifty, a row for each place, any time (a short phone scrolls it) ---- */
   const bookOpen = on => { book.hidden = !on; bookBtn.setAttribute('aria-expanded', String(on)); mapFace(bookBtn, on, schoolPic('book')); if (!on) book.replaceChildren(); };
   function openBook(party){
     if (cur && ['find', 'meet', 'want'].includes(phase)) queue.unshift(cur);   // (it will be hiding again afterwards)
     clear(); cur = null; phase = 'book';
     book.replaceChildren(...ALL.map(a => { const b = document.createElement('button'); const known = met.has(a.k); b.className = 'tds-page' + (a === trip ? ' here' : ''); b.dataset.k = a.k; b.style.setProperty('--pg', PLACES[a.p][1]); b.setAttribute('aria-label', known ? a.n : 'Still hiding');
-      b.innerHTML = `<span class="tds-page-pic${known ? '' : ' shadow'}">${tdPic(a.k)}</span>${known ? `<span class="tds-page-star">${ART.star}</span>` : ''}`; tap(b, () => page(a, b), {bump:false}); return b; }));
+      b.innerHTML = `<span class="tds-page-pic${known ? '' : ' shadow'}">${tdPic(a.k)}</span>${known ? `<span class="tds-page-star">${ART.star}</span>` : ''}`; tapInScroll(b, () => page(a, b), {bump:false}); return b; }));
     bookOpen(true); busy = false; if (party === true){ FX.cheer(); const [x, y] = rel(book); confetti(x, y, 50); speak(FOUND); } else bookLine();
   }
   const bookLine = () => speak(complete() ? EVERY : BOOK);

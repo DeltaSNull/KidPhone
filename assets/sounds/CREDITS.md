@@ -37,5 +37,6 @@ and the dinosaur sounds layer several of them. Files made from a CC BY-SA record
 | [157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav](https://commons.wikimedia.org/wiki/File%3A157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav) | felix-blume | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | donkey |
 | [Cucaburra.ogg](https://commons.wikimedia.org/wiki/File%3ACucaburra.ogg) | Wilfredo Cox | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | kookaburra |
 | [Keel-billed toucan.ogg](https://commons.wikimedia.org/wiki/File%3AKeel-billed_toucan.ogg) | Thatcher | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | clack |
+| [Baby pelican.ogg](https://commons.wikimedia.org/wiki/File%3ABaby_pelican.ogg) | U.S. Fish and Wildlife Service | Public domain | pelican |
 
 Duck revision: `quack-v2.mp3` uses seconds 1.08–2.68 at natural pitch, high-passed, faded and levelled. The adapted clip is shared under CC BY-SA 3.0.
