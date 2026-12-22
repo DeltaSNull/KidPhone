@@ -184,6 +184,10 @@ jobs:
         if: matrix.part == 3
         run: node tests/retry-crash.cjs tests/small-screens.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: First Words
+        if: matrix.part == 2
+        run: node tests/retry-crash.cjs tests/first-words.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Bath Time
         if: matrix.part == 4
         run: node tests/retry-crash.cjs tests/bath-time.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

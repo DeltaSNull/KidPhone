@@ -208,7 +208,8 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   const homeBtn = await page.locator('#homeBtn').boundingBox();
   check(homeBtn.width >= 80 && homeBtn.height >= 80, 'home button is at least 80px');
   const tile = await page.locator('.appicon .tile').first().boundingBox();
-  check(tile.width >= 120 && tile.height >= 120, `app icons are at least 120px (${Math.round(tile.width)})`);
+  const big = viewport.height > viewport.width && viewport.height < 800 ? 112 : 120;   // (seven icons: three across on a short phone)
+  check(tile.width >= big && tile.height >= big, `app icons are at least ${big}px (${Math.round(tile.width)})`);
   check(await page.evaluate(() => !document.querySelector('a[href^="tel:"]')), 'no tel: links');
   const vb = await page.evaluate(() => window.__toyPhone.voice());
   check(vb.loaded && vb.clips > 500, `the recorded voice loads (${vb.clips} lines)`);
@@ -338,8 +339,8 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await shot('5-settings');
   // voice checkboxes: on only where the voice is the point (calls, Find It); the rest start off
   const voiceBoxes = await page.$$eval('[data-voice]', bs => Object.fromEntries(bs.map(b => [b.dataset.voice, b.getAttribute('aria-checked')])));
-  check(JSON.stringify(voiceBoxes) === JSON.stringify({ calls: 'true', find: 'true', menus: 'false', names: 'false', camera: 'false', school: 'true', numbers: 'false', music: 'false' }),
-    `voice checkboxes start on for calls, Find It and School only ${JSON.stringify(voiceBoxes)}`);
+  check(JSON.stringify(voiceBoxes) === JSON.stringify({ calls: 'true', find: 'true', menus: 'false', names: 'false', camera: 'false', school: 'true', words: 'true', numbers: 'false', music: 'false' }),
+    `voice checkboxes start on for calls, Find It, School and First Words only ${JSON.stringify(voiceBoxes)}`);
   for (const k of ['menus', 'names', 'camera']) await tap(`[data-voice="${k}"]`);   // turn these on: the checks below hear them
   await tap('[data-voice="numbers"]'); await tap('[data-voice="numbers"]');      // on and off again
   const savedVoice = await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).voice);

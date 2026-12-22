@@ -91,7 +91,7 @@ async function run(browser, base, name, viewport) {
   if (await visible('#ready')) await tap('#readySkip');
 
   check(await visible('#home'), 'opens on the home screen');
-  check(await page.locator('.appicon').count() === 6, 'shows all six apps');
+  check(await page.locator('.appicon').count() === 7, 'shows all seven apps');
 
   const layout = await page.evaluate(() => {
     const b = document.querySelector('#homeBtn').getBoundingClientRect();

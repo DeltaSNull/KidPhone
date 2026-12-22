@@ -3,7 +3,7 @@
 **Play it:** https://deltasnull.github.io/KidPhone/
 
 A pretend phone for a 1.5-year-old and a 3.5-year-old, made to run on Dad's iPhone in Safari under
-Guided Access. It's one self-contained `index.html` (vanilla JS, no build step), drawn entirely in pixel art, with six apps:
+Guided Access. It's one self-contained `index.html` (vanilla JS, no build step), drawn entirely in pixel art, with seven apps:
 
 - **Phone**: animal and dinosaur contacts, a keypad with real touch-tones, and outgoing calls (ringback, then the
   animal answers, makes its call and chats every ~6 seconds until hang-up). Animals also call in every
@@ -344,6 +344,20 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
   - Parents get a page in settings: every Letter Path letter with its stars (tap one to hear its sound and lesson
     line, see its words and how to say the sound), In order or All open, and starting the path over; and ABC Snack's
     stage and the letters it has seen the child know, with a way to fix it at big letters, little letters or sounds.
+- **First Words**: four small apps for saying first words together, for the youngest and a grown-up side by side. Each is one
+  short routine, always the same: hear the word, slowly, then a quiet wait of about four and a half seconds with a soft
+  glow (the child's turn: a word, a sound, a wave, a look or a tap), then the fun part, whether or not anything was said,
+  with the word once more. There are no questions, no wrong answers and no score; nothing is stored, and the microphone is
+  never used. A line at the bottom of each screen tells the grown-up what to do.
+  - *Say It*: one big picture at a time ("Ball!" ... "Ball!" ... wait ... "Ball! Bounce, bounce!"). Four words, each twice, then
+    the next four: animal sounds (moo, baa, woof, quack), play (ball, pop, beep, boat), everyday words (up, hi, bye-bye, uh-oh),
+    food (milk, banana, cookie, apple) and home (baby, shoe, book, night-night). Tapping the picture says it again; the green
+    arrow goes on.
+  - *Ready, Set, Go!*: "Ready." "Set." and then the wait: a sound or a tap is "Go!" (or it goes by itself) and the car, ball,
+    rocket or boat is off. "Again?" waits for a tap.
+  - *More Bubbles*: five big bubbles to pop ("Pop!"), "All gone!", "More?" and the wait before more come.
+  - *Peekaboo*: "Where's the dog?", the wait, then the quilt drops: "Peekaboo! Hi, dog!" Eight friends take turns.
+
 ## School roadmap and progress
 
 Track the learning improvements in [School learning roadmap](SCHOOL_ROADMAP.md).
@@ -560,8 +574,8 @@ Hold the clock in the top-left corner for **3 seconds**. If **Parent PIN** is On
 ### App access and parent PIN
 
 - **School only:** launches directly into School; Home returns there. Phone, incoming calls, Games (including nested games), Camera, Photos, and Music are unavailable.
-- **Custom:** choose which of the six apps are available. At least one must remain available. Disabled sections are hidden and blocked at navigation entry points.
-- **Full phone:** all six apps are available, preserving the original experience.
+- **Custom:** choose which of the seven apps are available. At least one must remain available. Disabled sections are hidden and blocked at navigation entry points.
+- **Full phone:** all seven apps are available, preserving the original experience.
 - **Parent PIN** is the first settings row and defaults to **Off**. School only and Custom work with just the hidden clock hold. Turn the switch **On** to create and confirm a four-digit PIN; **Change PIN** appears while protection is on. Canceling setup leaves it off.
 - Turn PIN protection **Off** inside unlocked settings to stop being asked. App restrictions remain in place. Its salted digest is kept locally so turning it back on can reuse the same PIN; turning it off clears failed-attempt delays. Existing configured PINs stay enabled when upgrading, until a parent switches them off.
 - Camera permissions are not requested while Camera is disabled, and motion only for what's allowed: the pretend camera (Camera allowed, *Move the phone*) or the tilt games (Games allowed, *Tilt and touch*). Neither is asked for in School only. Disabling Camera stops its stream; disabling Phone ends an active call.
