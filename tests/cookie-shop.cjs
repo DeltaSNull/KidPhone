@@ -1,5 +1,5 @@
 /* Cookie Shop, with real taps:
-   - it's in the Games menu, sixth, for one player; it opens with "Welcome to the cookie shop!", "Make a cookie just like
+   - it's in the Games menu, seventh, for one player; it opens with "Welcome to the cookie shop!", "Make a cookie just like
      this one!" and the order, said and shown in the customer's bubble; at first only the three shapes, and nothing to
      serve until a shape is picked;
    - a wrong cookie: the customer shakes its head, says what to look at ("Look at the shape!", "Look at the color!",
@@ -70,7 +70,7 @@ const YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'];
       // 1. the card and the first customer
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[5] === 'Cookie Shop', `${tag}: Cookie Shop is sixth in the Games menu ${JSON.stringify(names)}`);
+      check(names[6] === 'Cookie Shop', `${tag}: Cookie Shop is seventh in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Cookie Shop"]');
       check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();

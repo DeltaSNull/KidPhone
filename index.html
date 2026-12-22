@@ -6969,11 +6969,11 @@ const FX = {
     return at + 1.18;
   },
   armadillo(at=0){   // snuffle, then it tumbles: buh-dum, buh-dum, buh-dum
-    [0,.14].forEach(d => noise(.1,'bandpass',1700,1000,.9,at+d)); [.4,.52,.72,.84,1.04,1.16].forEach((d, i) => { tone(i%2 ? 300 : 420, 180, .09, 'triangle', .36, at+d); noise(.04,'bandpass',900,600,.4,at+d); });
+    [0,.14].forEach(d => noise(.1,'bandpass',1700,1000,.9,at+d)); [.4,.52,.72,.84,1.04,1.16].forEach((d, i) => { tone(i%2 ? 470 : 620, 300, .1, 'triangle', .36, at+d); noise(.05,'bandpass',1000,700,.5,at+d); });
     return at + 1.3;
   },
   rattlesnake(at=0){   // chicka-chicka-chicka: a tail like a maraca
-    for (let i = 0; i < 24; i++) noise(.035,'bandpass',5200+(i%3)*500,4200,(i%4 === 0 ? 1 : .6),at+i*.052);
+    for (let i = 0; i < 24; i++) { noise(.03,'bandpass',5200+(i%3)*500,4200,(i%4 === 0 ? .5 : .3),at+i*.052); tone(3700+(i%3)*260,2900,.03,'triangle',(i%4 === 0 ? .3 : .2),at+i*.052); }
     return at + 1.3;
   },
   rooster(at=0){   // "cock-a-doodle-DOOO!"
@@ -7051,7 +7051,7 @@ const FX_TRIM = {roar:2.2, bigroar:2.3, trumpet:-2.1, munch:7.1, neigh:-2, bray:
   tweet:7.4, snap:3.7, peep:6.3, boing:1, boom:7.5, crunch:8, flick:8, flutter:8,
   zebra:2.3, rasp:3.9, slap:6.2, bloop:4.4, clack:6.5, snore:4.7, hop:10.4, slurp:6, knock:9.2, bamboo:8.3, hiss:2.4,
   chameleon:8.1, peacock:-5.2, anteater:6.6, orangutan:-.4, kookaburra:-2.7, pufferfish:8.8, dolphin:2.8, shark:7, jellyfish:5.7, seahorse:-10.2, walrus:2, polarbear:-1.9, narwhal:5.5, seal:.5, reindeer:4.2, meerkat:4,
-  ostrich:-1.5, llama:-.1, porcupine:-8.5, armadillo:10, rattlesnake:1.6, rooster:-6.9, donkey:-2.8, turkey:-2.2, hamster:5.2, skunk:.9, wolf:-5.3, bat:5.5, otter:-8, woodpecker:4};
+  ostrich:-1.9, llama:-.1, porcupine:-8.5, armadillo:8.4, rattlesnake:3, rooster:-6.9, donkey:-2.8, turkey:-2.2, hamster:5.2, skunk:.9, wolf:-5.3, bat:5.5, otter:-8, woodpecker:3.7};
 /* after the trim, a soft limiter: untouched up to 0.7, then rounding off below 1, so a boosted thud or snort never clips.
    The curve covers -2..2 (the trim feeds it at half level), so even a peak at twice full scale is rounded, not cut off. */
 let softCurve = null;

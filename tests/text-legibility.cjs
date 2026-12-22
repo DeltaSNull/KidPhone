@@ -78,7 +78,7 @@ const server=http.createServer((req,res)=>{const p=path.join(ROOT,new URL(req.ur
     await first.dispatchEvent('pointerup',{pointerId:77,clientX:100,clientY:200});
     assert.ok(await page.locator('#games').isVisible(),'scrolling game cards never opens a game');
     await first.scrollIntoViewIfNeeded();await page.screenshot({path:shot+'-games.png'});
-    await first.tap();assert.ok(await page.locator('#wildtap').isVisible(),'stationary card tap still opens its game');
+    await first.tap();assert.ok(await page.locator('#tadasafari').isVisible(),'stationary card tap still opens its game');
     // A long optional family contact must not crowd portraits or make a card unreachable.
     await page.route('**/assets/family/family.json',r=>r.fulfill({json:{contacts:[{name:'Alexandropoulos',color:'#BFE3F7'}]}}));
     await page.reload();await page.waitForFunction(()=>window.__toyPhone);await page.evaluate(()=>document.fonts.ready);

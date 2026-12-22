@@ -1,5 +1,5 @@
 /* Animal Kitchen, with real taps:
-   - it's in the Games menu, seventh, for one player; it opens with "Welcome to the kitchen!", "Let's follow the recipe!"
+   - it's in the Games menu, eighth, for one player; it opens with "Welcome to the kitchen!", "Let's follow the recipe!"
      and the first order ("The monkey wants fruit salad!"); the recipe card shows each step, the first one glowing;
    - a wrong food: "Oops! Look at the recipe!" and the step on the card glows; after two misses the right food glows and
      the narrator names it; the right food flies into the bowl;
@@ -132,7 +132,7 @@ const ORDER = ['fruitsalad', 'smoothie', 'grapeshake', 'salad', 'slaw', 'juice',
       // 1. the card and the first order
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[6] === 'Animal Kitchen', `${tag}: Animal Kitchen is seventh in the Games menu ${JSON.stringify(names)}`);
+      check(names[7] === 'Animal Kitchen', `${tag}: Animal Kitchen is eighth in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Animal Kitchen"]');
       check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();

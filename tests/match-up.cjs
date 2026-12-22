@@ -1,5 +1,5 @@
 /* Match Up, the flip-two memory game, with real taps:
-   - it's in the Games menu, second, for one player;
+   - it's in the Games menu, third, for one player;
    - it starts at 3x3: four pairs and a star in the middle that's always up; then 4x4 (eight pairs); then 5x5
      (twelve pairs and a star), and 5x5 again after that;
    - every card starts face down; a tap turns it over and the animal makes its call; no two pairs on a board are the same
@@ -50,7 +50,7 @@ const SHOTS = process.env.SHOTS;   // a folder: also save a picture of each boar
 
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[1] === 'Match Up', `${tag}: Match Up is second in the Games menu ${JSON.stringify(names)}`);
+      check(names[2] === 'Match Up', `${tag}: Match Up is third in the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Match Up"]');
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox();
       let n0 = (await said()).length;
