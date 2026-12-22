@@ -127,6 +127,11 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   sideways); on a short phone it scrolls under a solid border that holds the buttons, so its pages use `tapInScroll`.
   To add a place: `PLACES`, five rows in `ALL`, `BG.tada`, `tdHide`, `tdDraw`, `tdFoodDraw`, `FX`, `FX_TRIM`, `ALIKE`, then the
   voice tool; the narrator's names for four dinosaurs and foods are in make_voices.py's `FIXES`.
+- **R-68 No band around the case; a hung download can't stop a publish** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`).
+  Behind the notch and the home bar the page (`:root`) shows the case's own top and bottom colors, the ends of `BG.device`'s ramp:
+  change them together (tests/home-screen.cjs compares the pixels). R-66's publish was cancelled because one CI machine hung
+  while downloading WebKit until its job timed out, with every test green: `tools/ci/install-browser.sh` now gives each try three
+  minutes, three times. After a merge, always confirm the deployment itself, not only the checks.
 
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.

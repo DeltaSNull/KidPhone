@@ -71,7 +71,7 @@ jobs:
         run: echo 'Acquire::http::Timeout "8";' | sudo tee /etc/apt/apt.conf.d/99-quick-mirror
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: tools/ci/install-browser.sh chromium
 
       - name: Run ${{ matrix.viewport }} smoke suite
         run: ONLY=${{ matrix.viewport }} node tests/retry-crash.cjs tests/smoke.cjs
@@ -119,7 +119,7 @@ jobs:
         run: echo 'Acquire::http::Timeout "8";' | sudo tee /etc/apt/apt.conf.d/99-quick-mirror
 
       - name: Install ${{ matrix.engine }}
-        run: npx playwright install --with-deps ${{ matrix.engine }}
+        run: tools/ci/install-browser.sh ${{ matrix.engine }}
 
       - name: Text and number legibility
         if: matrix.part == 1
@@ -279,7 +279,7 @@ jobs:
   webkit-smoke:
     name: WebKit iPhone smoke
     runs-on: ubuntu-26.04   # (Playwright 1.65.1 has browsers for 26.04: move the runner and Playwright up together)
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -302,7 +302,7 @@ jobs:
         run: echo 'Acquire::http::Timeout "8";' | sudo tee /etc/apt/apt.conf.d/99-quick-mirror
 
       - name: Install WebKit
-        run: npx playwright install --with-deps webkit
+        run: tools/ci/install-browser.sh webkit
 
       - run: node tests/retry-crash.cjs tests/webkit.cjs
 
