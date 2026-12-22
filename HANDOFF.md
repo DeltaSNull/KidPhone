@@ -132,8 +132,18 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   change them together (tests/home-screen.cjs compares the pixels). R-66's publish was cancelled because one CI machine hung
   while downloading WebKit until its job timed out, with every test green: `tools/ci/install-browser.sh` now gives each try three
   minutes, three times. After a merge, always confirm the deployment itself, not only the checks.
+- **R-69 Ball Trail and Star Flight, made new** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: "Keep it up". A look
+  at all 41 screens at the owner's phone shape: these two were the weakest (a small square field, half the screen empty,
+  trees floating in the sky, a counter of tiny icons), and silent by default (their lines were in the "Opening apps" voice,
+  which is off; now `find`, like the other games). `MotionGames` works in **units**: the field is `W` x `H`, its shorter side
+  100, `--u` a unit in px; `measure()` on every start, `refit()` when the phone turns. `MAZES` are written along the long side
+  (`a`) and over the short one (`b`), so each suits both ways up; `flips` mirrors them. `state().path` and `.walls` are what
+  tests/motion-games.cjs follows: a new maze only needs a path with room (8 units) all the way, the test checks it. The
+  animals at the stars come from `TaDa.animals()`. `SF_ART` holds Star Flight's moving sprites (two pictures each);
+  `BG.bamboo` is new. The 8/10/12 foods stay (owner's feedback). **All scenes:** `Paper.flat()` lets the sky's last color run
+  on under the hills (a thin blue strip used to show in their dips), and Train Tracks' scene fills the screen.
 
-- Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
+- Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
   of their own, behind/in front in Animal Delivery, two-step directions away from the phone; ask the owner first.
