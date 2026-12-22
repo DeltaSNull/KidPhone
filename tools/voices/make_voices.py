@@ -45,6 +45,24 @@ LETTER_IPA = dict(A='ˈeɪ', B='bˈiː', C='sˈiː', D='dˈiː', E='ˈiː', F='�
                   N='ˈɛn', O='ˈoʊ', P='pˈiː', Q='kjˈuː', R='ˈɑːɹ', S='ˈɛs', T='tˈiː', U='jˈuː', V='vˈiː', W='dˈʌbəljˌuː', X='ˈɛks', Y='wˈaɪ', Z='zˈiː')
 
 
+# Words the speech front end gets wrong: (the word in the line, what it makes of it, how it should sound). "Dino" came out
+# as "deeno", "Hooray" as "HOR-ay", "Use the tissue" as the noun ("yoos"). Raise FIXES_VERSION when one changes, or phones keep
+# their old copy of the clip.
+FIXES_VERSION = 1
+FIXES = [(re.compile(r'\b%s\b' % w, re.I), wrong, right) for w, wrong, right in [
+    ('dinos?', 'dˈiːnoʊ', 'dˈaɪnoʊ'), ('use', 'jˈuːs', 'jˈuːz'), ('hmm+', 'həm', 'hmmm'), ('woof', 'wˈuːf', 'wˈʊf'),
+    ('ptooey', 'tˈuːi', 'pətˈuːi'),
+    ('hooray', 'hˈɔːɹeɪ', 'həɹˈeɪ'), ('iguanas?', 'ˌɪɡjuːˈɑːnə', 'ɪɡwˈɑːnə'), ('pterodactyls?', 'tˈɛɹədˌæktaɪl', 'tˌɛɹədˈæktəl'),
+    ('savanna', 'sævˈænə', 'səvˈænə'), ('kookaburras?', 'kˈuːkɐbˌɜːɹə', 'kˈʊkəbˌɜːɹə'), ('raspberr(?:y|ies)', 'ɹˈæsbɛɹi', 'ɹˈæzbɛɹi'), ('safari', 'sɐfˈɑːɹɹi', 'səfˈɑːɹi'),
+    ('snowman', 'snˈoʊmən', 'snˈoʊmˌæn'), ('orangutans?', 'ɔɹˈæŋɡətˌæn', 'ɔɹˈæŋətˌæn'), ('harrumph', 'hˈæɹʌmf', 'həɹˈʌmf'),
+    ('buddies', 'bˈʌdɪz', 'bˈʌdiz'), ('tummies', 'tˈʌmɪz', 'tˈʌmiz')]]
+# "Shh!" is a hush, not a word: the front end spelled it out ("S, H, H"), and the model can't hold an sh by itself (it says
+# "sure"). See hush().
+HUSH = re.compile(r'\bsh+\b', re.I)
+# any other word without a vowel would be spelled out letter by letter too: refuse to record it until it has a rule above
+NO_VOWEL = re.compile(r"(?<![\w'\u2019])(?!(?:mm+|hmm+|grr+|brr+|shh*)\b)[bcdfghjklmnpqrstvwxz]{2,}\b", re.I)
+
+
 def tts_text(t):
     for a, b in RESPELL:
         t = re.sub(a, b, t, flags=re.I)
@@ -70,7 +88,13 @@ def phonemes(k, text):
         rest = rest[1:]
     if rest.strip():
         out.append(ph(rest))
-    return ' '.join(out)
+    said = ' '.join(out)
+    for word, wrong, right in FIXES:
+        if word.search(text):
+            if wrong not in said:
+                sys.exit(f'{text!r}: expected {wrong} in {said}; check FIXES')
+            said = said.replace(wrong, right)
+    return said
 
 
 def voices_npz(path):
@@ -87,6 +111,10 @@ def clip_name(who, text, spk):
     key = f"{VERSION}|{who}|{text}|{spk['voice']}|{spk['speed']}|{spk['semis']}" + ('|letters2' if LONE_LETTER.search(text) else '') + (f'|sounds{SOUNDS_VERSION}' if SOUND_TOKEN.search(text) else '') + ('|lone1' if LONE.match(text) else '')   # (a new name for re-recorded letter lines and changed sounds, so no phone keeps an old copy)
     if HUM.search(text):
         key += '|hum1'
+    if any(word.search(text) for word, _, _ in FIXES):
+        key += f'|fix{FIXES_VERSION}'
+    if HUSH.search(text):
+        key += '|hush1'
     return hashlib.sha1(key.encode()).hexdigest()[:12] + '.mp3'
 
 
@@ -229,6 +257,28 @@ def letter_sound(k, key):
     return _level(k, key, kind, s)
 
 
+def hush(k, seconds=.9):
+    """A soft "shhh": breath noise with the spectrum of the narrator's own sh (cut from "ship"), swelling and fading."""
+    if 'hush' in _sounds:
+        return _sounds['hush']
+    a, _ = k.create(k.tokenizer.phonemize('ship', 'en-us'), voice='af_heart', speed=1, is_phonemes=True)
+    al = align(a.astype(np.float32), 'ship')
+    if al[0][0] != 'SH':
+        sys.exit(f'hush: no SH at the start of "ship", the aligner heard {al}')
+    t0, t1 = al[0][1], al[0][2]; d = t1 - t0
+    seg = a[max(0, int((t0 + d*.25)*SR)):int((t1 - d*.25)*SR)]
+    n = int(SR * seconds); hz = np.fft.rfftfreq(n, 1 / SR)
+    mag = np.abs(np.fft.rfft(seg * np.hanning(len(seg)), 2048)); mag = np.convolve(mag, np.ones(25) / 25, 'same')
+    shape = np.interp(hz, np.fft.rfftfreq(2048, 1 / SR), mag) * np.clip((hz - 900) / 900, 0, 1)   # no voice under it
+    s = np.fft.irfft(np.fft.rfft(np.random.RandomState(7).standard_normal(n)) * shape, n)
+    t = np.arange(n) / n
+    s = s * np.minimum(1, t / .12) * np.minimum(1, (1 - t) / .4) ** 1.3
+    if not _speech_ref:
+        letter_sound(k, 's')   # (measures how loud the narrator speaks)
+    _sounds['hush'] = (s * (_speech_ref[0] * 10 ** (-6 / 20) / _peak30(s))).astype(np.float32)
+    return _sounds['hush']
+
+
 def _peak30(a):
     n = int(SR * .03)
     return max(float(np.sqrt((a[i:i + n] ** 2).mean())) for i in range(0, max(1, len(a) - n), n // 2)) + 1e-9
@@ -252,15 +302,17 @@ LONE = re.compile(r'^[A-Za-z][!.?]$')   # a letter said on its own ("T!"): slowe
 
 
 def speak(k, text, spk):
-    """the words through the model; /s/ tokens as the letter sounds, with a short pause either side"""
+    """the words through the model; /s/ tokens as the letter sounds and "shh" as a hush, with a short pause either side"""
     parts, pos, out = [], 0, []
-    for m in SOUND_TOKEN.finditer(text):
-        parts += [('t', text[pos:m.start()]), ('s', m.group(1))]; pos = m.end()
+    for m in re.finditer(f'{SOUND_TOKEN.pattern}|{HUSH.pattern}', text, re.I):
+        parts += [('t', text[pos:m.start()]), ('s', m.group(1)) if m.group(1) else ('h', '')]; pos = m.end()
     parts.append(('t', text[pos:]))
     gap = np.zeros(int(SR * .12), dtype=np.float32)
     for kind, v in parts:
         if kind == 's':
             out += [gap, letter_sound(k, v), gap]
+        elif kind == 'h':
+            out += [gap, hush(k), gap]
         elif re.search(r'[A-Za-z0-9]', v):
             a, sr = k.create(phonemes(k, tts_text(v.lstrip(' ,.!?').strip())), voice=spk['voice'], speed=max(spk['speed'], 1) if LONE.match(text) else spk['speed'], is_phonemes=True, sentence_pause=.28, clause_pause=.12)
             assert sr == SR
@@ -269,13 +321,15 @@ def speak(k, text, spk):
 
 
 def render(k, text, spk):
-    phon = text if SOUND_TOKEN.search(text) else phonemes(k, tts_text(text))
+    phon = text if SOUND_TOKEN.search(text) or HUSH.search(text) else phonemes(k, tts_text(text))
     a = speak(k, text, spk)
     chain = [HighpassFilter(cutoff_frequency_hz=80), LowShelfFilter(cutoff_frequency_hz=200, gain_db=-6), PeakFilter(cutoff_frequency_hz=3000, gain_db=2.5, q=.8)]
     if spk['semis']:
         chain.insert(0, PitchShift(semitones=spk['semis']))
     a = Pedalboard(chain)(a, SR)
     a = a * (10 ** (min(PHONE_LUFS - loudness(speaker(a)), FULL_MAX - loudness(a)) / 20))
+    if not re.search(r'[A-Za-z]', HUSH.sub('', text)):
+        a = a * 10 ** (-5 / 20)   # a hush alone, leveled like speech, would be a loud hiss
     a = limit(a, SR, -1.5)
     a = trim(a)
     n = len(a); fi, fo = min(n, int(SR * .008)), min(n, int(SR * .03))
@@ -347,6 +401,8 @@ def main():
         who, text = ln['who'], ln['s']
         if who not in spk:
             sys.exit(f'speakers.json has no speaker {who!r}')
+        if NO_VOWEL.search(re.sub(r'\d', '', text)):
+            sys.exit(f'{text!r}: {NO_VOWEL.search(text).group()!r} would be spelled out letter by letter; add a rule for it')
         f = clip_name(who, text, spk[who])
         manifest[f'{who}|{text}'] = f
         if not os.path.exists(os.path.join(OUT, f)):

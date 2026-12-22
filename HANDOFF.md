@@ -65,6 +65,16 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   recordings (CC0) are on Commons; it refused the downloads that evening. Family check pending (is the hiding call
   easy enough to place; do the memory and two-food wishes come too soon?).
 
+- **R-62 Polish review** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: the toy says "S-H-H-H" for "shh";
+  look over the whole app for things like that. All 3,378 clips transcribed and all 984 words checked against a
+  pronunciation dictionary: a real hush for "Shh!", and Dino, Hooray, Use, buddies, tummies, iguana, pterodactyl and a
+  dozen more said right (tools/voices/README.md, "Fixed pronunciations"; 90-odd clips re-recorded; the recorder now refuses a
+  word it would spell out). Every screen looked at in portrait and sideways, on a usual and a small phone: the clothes list
+  was squashed sideways (Weather Wardrobe), 123 Zoo's buttons covered the counting boxes, ABC Zoo's letter ran into its
+  word, Train Tracks' row of trains ran off the bottom, Animal Delivery had sky under its grass and stars on its tree;
+  story and demonstration pages sit in the middle sideways; `saShape` circles and triangles have even steps; the sunglasses look like
+  sunglasses. Test tests/small-screens.cjs. Wording read through: no changes needed. A listen on a real phone is pending.
+
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
