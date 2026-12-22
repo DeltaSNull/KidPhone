@@ -94,8 +94,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   and the wait must stay silent. `epoch` cancels a round that was left; `again()` starts it over after Settings or the
   background. Its lines are speaker `t` (the narrator at .76, `areaLines().words`): a one-word clip came out with a stray "uh" in
   front ("uh-ball"), so this speaker has a `lead` sentence that is cut off again (tools/voices/README.md). To add a word: a
-  row in `SETS` (fours), then `make_voices.py`. Home: seven icons plus `#friends` in the last place (one friend, two on a
-  short portrait phone; they take turns). Hook `__toyPhone.words()`. Test tests/first-words.cjs. (The other voices, at normal
+  row in `SETS` (fours), then `make_voices.py`. Hook `__toyPhone.words()`. Test tests/first-words.cjs. (The other voices, at normal
   speed, only have a short natural voicing there: checked on eight words.) Open: family check (is the wait long enough; which words to add).
 - **R-65 A second look at everything** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: a complete review,
   down to new sprites and sounds. Every screen was looked at upright and sideways, opened and mid-play. **Sprites**
@@ -108,6 +107,18 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   under everything sideways; Doctor's map has bigger pictures in even rows; four clothes sit two by two; a small photo
   album shows big pictures and an opened photo is as big as fits; Wild Tap's animals are bigger sideways and the sound word no longer covers their faces.
   `make_sounds.py --only a,b` builds just those; add their lines to `sounds.json` and `CREDITS.md` by hand.
+- **R-66 A calm Home that fits** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: Home was overcrowded and ran
+  off the screen on their phone (a 440x956 iPhone, the toy added to the home screen); fold Photos into Camera. **Why it was
+  missed:** every test and screenshot gave the toy the whole display, but an installed app loses about 100px to the notch and
+  home bar, and Home was sized from the display's height (`vh`). Now `#home` is a size container and `.icons` is sized in
+  `cqw`/`cqh`; use those (or the box itself), never `vh`, for anything that must fit. Six icons, two across (three sideways),
+  no friend in a spare place. **Photos** has no icon: `#lastShot` in Camera opens it, `#toCam` goes back; it stays a section
+  of its own for a parent's Custom choices (Camera off, Photos on: the icon is the album; see `applyAccess`). `fillScreen()`
+  (the strip iOS leaves at the bottom) looks again whenever the page's box changes, since the phone can report its status bar
+  late; whether the strip is gone needs the owner's eye. A keyboard's focus box no longer shows after a finger (`.by-touch`).
+  Test tests/home-screen.cjs: Home at 19 shapes and every screen with the bars taken off; run it for any new screen. **School's scenes:**
+  Pattern Train is a steam engine on rails in a meadow (it rolls when the pattern is right), More Snacks a picnic, Sorting and
+  Feelings are rooms (`PLACE`, `BG.meadow`, `BG.room`).
 
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.

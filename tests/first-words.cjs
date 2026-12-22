@@ -38,11 +38,11 @@ const check = (ok, message) => { assert.ok(ok, message); console.log('ok  ' + me
       phase:p => page.waitForFunction(p => window.__toyPhone.words().phase === p, p, {timeout:20000, polling:50})};
   };
   try {
-    // Home on every size: all seven icons whole and on the screen
+    // Home on every size: all six icons whole and on the screen (home-screen.cjs has the installed app's shapes)
     await Promise.all([[390, 844], [390, 664], [375, 667], [320, 568], [844, 390], [667, 375], [568, 320]].map(async ([w, h]) => {
       const {context, page, errors, touch} = await open(w, h);
       const boxes = await page.evaluate(() => { const a = document.querySelector('#apps').getBoundingClientRect(); return [...document.querySelectorAll('.appicon')].map(e => { const r = e.getBoundingClientRect(); return {n:e.dataset.app, w:r.width, ok:r.left >= a.left - 1 && r.right <= a.right + 1 && r.top >= a.top - 1 && r.bottom <= a.bottom + 1}; }); });
-      check(boxes.length === 7 && boxes.every(b => b.ok && b.w >= 84), `${w}x${h}: seven icons, all on the screen ${JSON.stringify(boxes.filter(b => !b.ok || b.w < 84))}`);
+      check(boxes.length === 6 && boxes.every(b => b.ok && b.w >= 84), `${w}x${h}: six icons, all on the screen ${JSON.stringify(boxes.filter(b => !b.ok || b.w < 84))}`);
       await touch('.appicon[data-app="words"]'); await page.waitForTimeout(500);
       const cards = await page.locator('#wordsList .gamecard:visible').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(), n = e.querySelector('.gname').getBoundingClientRect(); return {n:e.getAttribute('aria-label'), ok:r.width >= 80 && r.height >= 100 && r.bottom <= innerHeight && n.left >= r.left && n.right <= r.right}; }));
       check(cards.map(c => c.n).join() === 'Say It,Ready, Set, Go!,More Bubbles,Peekaboo' && cards.every(c => c.ok), `${w}x${h}: four cards, their names whole`);

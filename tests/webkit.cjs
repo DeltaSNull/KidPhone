@@ -91,7 +91,7 @@ async function run(browser, base, name, viewport) {
   if (await visible('#ready')) await tap('#readySkip');
 
   check(await visible('#home'), 'opens on the home screen');
-  check(await page.locator('.appicon').count() === 7, 'shows all seven apps');
+  check(await page.locator('.appicon').count() === 6, 'shows all six apps');
 
   const layout = await page.evaluate(() => {
     const b = document.querySelector('#homeBtn').getBoundingClientRect();
@@ -117,10 +117,8 @@ async function run(browser, base, name, viewport) {
   await tap('#shutter');
   await sleep(500);
   check(await page.evaluate(() => window.__toyPhone.photos()) === beforePhotos + 1, 'pretend camera takes and stores a photo');
-  await home();
-
-  await tap('[data-app="photos"]');
-  check(await visible('#photos') && await page.locator('#pgrid .pic').count() > 0, 'Photos opens with saved pictures');
+  await tap('#lastShot'); await sleep(500);
+  check(await visible('#photos') && await visible('#viewer') && await page.locator('#pgrid .pic').count() > 0, 'the little picture beside the shutter opens Photos, with the saved pictures');
   await home();
 
   await tap('[data-app="music"]');

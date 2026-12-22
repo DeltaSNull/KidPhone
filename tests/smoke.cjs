@@ -208,15 +208,13 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   const homeBtn = await page.locator('#homeBtn').boundingBox();
   check(homeBtn.width >= 80 && homeBtn.height >= 80, 'home button is at least 80px');
   const tile = await page.locator('.appicon .tile').first().boundingBox();
-  const big = viewport.height > viewport.width && viewport.height < 800 ? 112 : 120;   // (seven icons: three across on a short phone)
-  check(tile.width >= big && tile.height >= big, `app icons are at least ${big}px (${Math.round(tile.width)})`);
+  check(tile.width >= 120 && tile.height >= 120, `app icons are at least 120px (${Math.round(tile.width)})`);
   check(await page.evaluate(() => !document.querySelector('a[href^="tel:"]')), 'no tel: links');
   const vb = await page.evaluate(() => window.__toyPhone.voice());
   check(vb.loaded && vb.clips > 500, `the recorded voice loads (${vb.clips} lines)`);
   const missing = await page.evaluate(() => window.__toyPhone.voiceMissing());
   check(!missing.length, `every line the toy can say has a recorded clip ${missing.length} missing ${JSON.stringify(missing.slice(0, 4))}`);
   let before = await osc();
-  if (await visible('.friend')) { await tapAll('.friend'); check(await osc() > before, 'home friends make sounds'); }
   if (name === 'portrait') {
     const calls = ['roar','bigroar','trumpet','munch','neigh','ooh','bray','hippo','bellow','huff','stego','screech','snort','growl','squawk','honk','thump','ribbit','hoot','yawn','moo','woof','meow','quack','squeak','chitter','oink','sniff','baa','maa','yip','buzz','trill','grumble','fire','zebra','grunt','rasp','slap','song','bloop','clack','pinch','caw','snore','hop','slurp','knock','bamboo','hiss',
       'chameleon','peacock','anteater','orangutan','kookaburra','pufferfish','dolphin','shark','jellyfish','seahorse','walrus','polarbear','narwhal','seal','reindeer','meerkat','ostrich','porcupine','armadillo','rattlesnake','rooster','donkey','llama','turkey','hamster','skunk','wolf','bat','otter','woodpecker'];
@@ -1077,7 +1075,9 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await tap('#yesClear'); await sleep(150);
   check(await page.evaluate(() => window.__toyPhone.photos()) === 0, 'photos cleared');
   await tap('#doneBtn');
-  await tap('[data-app="photos"]'); await sleep(600);
+  await tap('[data-app="camera"]'); await tap('#lastShot'); await sleep(300);
+  check(await visible('#camera'), 'with no pictures yet, the little picture beside the shutter stays in the camera');
+  await page.evaluate(() => window.__toyPhone.go('photos')); await sleep(600);
   await shot('15-photos-empty');
   check(await visible('#goCam'), 'empty album shows a big camera button');
   await tap('#goCam'); await sleep(500);

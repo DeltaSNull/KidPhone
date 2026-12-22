@@ -232,12 +232,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --display:"ToyPhone Text Numbers","Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
   --digits:"Press Start 2P",ui-monospace,monospace;   /* bundled clear digits; never fall back to Pixelify's ambiguous numerals */
   --status:30px; --bar:84px; --gap:10px; --home:84px;
-  --icon:clamp(120px, min(32vw, 19vh), 150px); --igap:clamp(20px,8vw,40px);
+  --igap:clamp(20px,8vw,40px);
   color-scheme:light;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   background:var(--case);
 }
-@media (orientation:landscape){ :root{ --status:26px; --bar:80px; --gap:8px; --icon:clamp(120px, min(15vw, 29vh), 140px) } }
+@media (orientation:landscape){ :root{ --status:26px; --bar:80px; --gap:8px } }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -248,6 +248,7 @@ body{
 }
 button{font:inherit; color:inherit; border:0; background:none; padding:0; margin:0; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:4px solid var(--ink); outline-offset:3px}
+.by-touch :focus-visible{outline:none}   /* (the box is for a keyboard: a finger never needs it) */
 img{max-width:100%; -webkit-user-drag:none}
 /* pixel pictures: scaled with hard edges, never stretched, never dragged or long-pressed */
 .px{display:block; image-rendering:-webkit-optimize-contrast; image-rendering:pixelated; object-fit:contain; pointer-events:none; -webkit-user-drag:none; -webkit-touch-callout:none}
@@ -322,26 +323,20 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
 /* ---------- Home ---------- */
 #home{justify-content:space-between; background:#A9DDF5}
-/* seven icons and, in the last place, a friend who makes its noise: two columns on a tall phone, three on a short one, four sideways */
-.icons{flex:1; min-height:0; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:12px var(--igap); width:100%; max-width:calc(var(--icon)*2 + var(--igap) + 8px); margin:0 auto}
-@media (orientation:portrait) and (max-height:799px){ #home{--icon:clamp(84px, min(calc((100vw - 48px)/3), 18vh), 140px); --igap:8px; padding-left:4px; padding-right:4px} .icons{max-width:calc(var(--icon)*3 + var(--igap)*2 + 4px)} .appicon .lbl{font-size:clamp(15px, 4.6vw, 19px)!important} }
-@media (orientation:landscape){ #home{--icon:clamp(120px, min(14vw, 29vh), 140px); --igap:clamp(10px, calc(7vw - 36px), 36px)} .icons{max-width:calc(var(--icon)*4 + var(--igap)*3 + 8px)} .appicon .lbl{font-size:18px} }
-@media (orientation:landscape) and (max-width:640px){ #home{--icon:92px; --igap:8px} .appicon .lbl{font-size:15px!important} }
+/* six icons, two across upright and three sideways, sized from the room Home really has (cqw, cqh) and not from the
+   phone's height: a notch, a home bar or Safari's bars can each take a good part of that */
+#home{container-type:size}
+.icons{--icon:clamp(56px, min(calc((100cqw - var(--igap))/2), calc((100cqh - 24px)/3 - 34px)), max(150px, 22cqw));
+  flex:1; min-height:0; display:flex; flex-wrap:wrap; justify-content:center; align-content:space-evenly; gap:12px var(--igap); width:100%; max-width:calc(var(--icon)*2 + var(--igap) + 8px); margin:0 auto}
+@media (orientation:landscape){ .icons{--igap:clamp(12px, 5cqw, 44px); --icon:clamp(56px, min(calc((100cqw - 2*var(--igap))/3), calc((100cqh - 12px)/2 - 32px)), max(140px, 18cqw)); max-width:calc(var(--icon)*3 + var(--igap)*2 + 8px)} }
 .appicon{display:flex; flex-direction:column; align-items:center; gap:4px}
 .appicon .tile{
   position:relative; width:var(--icon); height:var(--icon); display:grid; place-items:center;
 }
 .appicon .tile .px{width:100%; height:100%}
-.appicon .lbl{font-size:21px; color:#fff; text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),0 4px 0 var(--ink)}
+.appicon .lbl{font-size:clamp(15px, calc(var(--icon)*.155), 22px); color:#fff; text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),0 4px 0 var(--ink)}
 .appicon{width:var(--icon)} .appicon .lbl{white-space:nowrap}   /* (a long name may stick out a little, it never moves the icons) */
 .appicon.go .tile{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
-.friends{flex:none; display:flex; justify-content:center; align-items:center; gap:var(--igap); width:var(--icon)}
-.friend{position:relative; flex:none; width:var(--icon); aspect-ratio:1; display:grid; place-items:center; font-size:calc(var(--icon)*.72)}
-.friend:nth-child(n+2){display:none}
-@media (orientation:portrait) and (max-height:799px){ .friends{width:calc(var(--icon)*2 + var(--igap))} .friend:nth-child(2){display:grid} }
-.friend .art{transform-origin:50% 100%; display:block}
-.friend.go .art{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
-.friend .word{top:-10%}
 
 /* ---------- Phone ---------- */
 #phone{background:#B8EEDF}
@@ -508,6 +503,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
 /* ---------- Photos ---------- */
 #photos{background:#FFEDAE}
+/* Photos lives inside Camera: the little picture beside the shutter opens it, and this goes back */
+.pcam{width:64px; height:64px; align-self:flex-start} .pcam .px{width:60%; height:60%}
+@media (orientation:landscape){ #photos{flex-direction:row} }
 .pgrid{flex:1; min-height:0; overflow-y:auto; touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
   display:grid; grid-template-columns:repeat(auto-fill,minmax(102px,1fr)); gap:14px; align-content:start; padding:6px 4px 14px}
 .pic{aspect-ratio:1; padding:0; touch-action:pan-y}
@@ -1780,7 +1778,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .az-letters{--H:clamp(64px, min(26vh, 36vw, 100cqh), 200px)}
 .az-letters .glyph{height:var(--H); width:auto; display:block}
 .az-letters .glyph + .glyph{height:calc(var(--H) * .62); margin:0 0 calc(var(--H) * .099) -2%}   /* the capital as tall as the little letter */
-.az-pic{grid-row:2; font-size:clamp(40px, min(13vh, 20vw, calc((100cqh - 40px) / 1.15)), 110px)}
+.az-pic{grid-row:2; font-size:clamp(40px, min(14vh, 25vw, calc((100cqh - 40px) / 1.15)), 120px)}
 .az-word{grid-row:3; font-size:clamp(22px, 6vw, 34px); padding:0 6px} .az-word b{color:var(--lc)}
 .az-show.pop .az-letters,.az-show.pop .az-pic{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
 .az-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; padding-top:4px}
@@ -2166,8 +2164,18 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sa-duck{width:min(34cqw, 52cqh); height:min(34cqw, 52cqh); flex:none} .sa-duck .px,.sa-away .px{transform:scaleX(-1)}   /* the friend looks at the story */
 .sa-mid{width:min(25cqw, 44cqh); height:min(25cqw, 44cqh); flex:none} .sa-mid.sa-up{width:min(13cqw, 22cqh); height:min(13cqw, 22cqh); align-self:flex-start; margin:4cqh 6cqw 0}
 .sa-think{width:min(22cqw, 34cqh); height:min(22cqw, 34cqh); display:grid; place-items:center; font-size:min(16cqw, 26cqh); line-height:1; color:#7A5A3A; --fr:var(--f-paper)}
-.sa-train{display:flex; align-items:center; justify-content:center; gap:1.5%; width:100%}
-.sa-engine{flex:1.2; max-width:14%; transform:scaleX(-1)} .sa-engine .px{width:100%; height:auto}
+.sa-train{position:relative; isolation:isolate; display:flex; align-items:flex-end; justify-content:center; gap:1.5%; width:100%}
+/* the hills behind the train, and the rails and the grass under it, from side to side of the screen (the app cuts them off) */
+.sa-train::before,.sa-train::after{content:''; position:absolute; left:-90px; right:-160px; z-index:-1; pointer-events:none; image-rendering:pixelated}
+.sa-train::before{bottom:0; height:102px; background:var(--sa-hills) calc(50% - 35px) 0/360px 102px repeat-x}
+.sa-train::after{top:calc(100% - 3px); height:120vh; background:var(--sa-rail) 50% 0/30px 24px repeat-x, var(--sa-lawn) 50% 24px/144px 96px}
+/* it heads left: when it goes, the rails slide by quickly and the far hills slowly; the chimney always puffs a little */
+.sa-train.go::before{animation:sa-hills 2.6s ease-in-out forwards} .sa-train.go::after{animation:sa-rails 2.6s ease-in-out forwards}
+@keyframes sa-hills{to{background-position:calc(50% + 60px) 0}} @keyframes sa-rails{to{background-position:calc(50% + 300px) 0, calc(50% + 288px) 24px}}
+.sa-engine::after{content:''; position:absolute; left:58%; top:-8%; width:30%; aspect-ratio:1; background:var(--sa-puff) center/100% 100% no-repeat; image-rendering:pixelated; opacity:0; animation:sa-puff 1.8s ease-out infinite}
+@keyframes sa-puff{0%{opacity:0; transform:scale(.5)}20%{opacity:.95}100%{opacity:0; transform:translate(-120%, -110%) scale(1.7)}}
+#patterntrain .sa-choices{position:relative}   /* (above the grass) */
+.sa-engine{position:relative; flex:1.45; max-width:17%; transform:scaleX(-1)} .sa-engine .px{width:100%; height:auto}
 /* wagons: a cream box with a dark rim on two square wheels (the frames are too thick for something this small) */
 .sa-car{position:relative; display:block; flex:1; min-width:0; max-width:12.5%; aspect-ratio:1; padding:3px; margin-bottom:6px; background:#FFFDF6; border:3px solid #5A4A3E; box-shadow:inset 0 -4px 0 #E2D6C2}
 .sa-car::before,.sa-car::after{content:''; position:absolute; bottom:-9px; width:9px; height:9px; background:#3B2B20} .sa-car::before{left:12%} .sa-car::after{right:12%}
@@ -2177,6 +2185,8 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sa-choice{flex:1 1 0; min-width:0; height:clamp(96px, 17vh, 150px); display:flex; align-items:center; justify-content:center; padding:4px; --fr:var(--f-paper)}
 .sa-choice .sa-pic{display:block; height:100%; max-height:100%; max-width:100%; aspect-ratio:1} .sa-choice .sa-pic .px{width:100%; height:100%; display:block; object-fit:contain}   /* never stretched when the card isn't square */
 .sa-target{flex:none; width:calc((100% - 20px)/3); height:clamp(96px, 17vh, 150px); --fr:var(--f-cream)}   /* Sorting: one answer card's size */
+/* Sorting's picture stands on a wooden shelf */
+#sorting .sa-target{position:relative} #sorting .sa-target::after{content:''; position:absolute; left:-34%; right:-34%; top:calc(100% + 6px); height:15px; pointer-events:none; background:linear-gradient(#E0A86C 0 3px, #C98A4E 3px 12px, #8E5A2A 12px); box-shadow:0 0 0 3px #4A2A12, 0 9px 0 rgba(90,50,20,.16)}
 .sa-choices.sa-sized{justify-content:center} .sa-sized .sa-choice{flex:0 0 calc((100% - 20px)/3)}   /* "the same size" has two answers: still the size of the picture to match */
 /* ---------- School: Today's Adventure ----------
    A path across a meadow: three stops (each with its School card's picture), a friend who walks from one to the next, a
@@ -2286,8 +2296,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .ml-pile{flex:1; width:100%; min-height:0; display:grid; place-items:center; container-type:size}
 .ml-sq{position:relative; width:min(100cqw, 100cqh); height:min(100cqw, 100cqh)}
 .sa-choice .ml-item{position:absolute; width:22%; height:22%} .sa-choice .ml-item .px{width:100%; height:100%}
+.ml-rows{padding:12px; border:9px solid transparent; background:linear-gradient(#FFF9EC, #FFF9EC) padding-box, repeating-conic-gradient(#E0574A 0 25%, #FFF6EC 0 50%) 0 0/18px 18px border-box; box-shadow:0 5px 0 rgba(40,80,30,.25)}   /* the line-up sits on a picnic cloth */
 .sa-duck.ml-b .px{transform:none}   /* the two animals look at each other */
-.ml-rows{--c:min(calc(84cqw / var(--cols)), 34cqh); display:grid; grid-template-columns:repeat(var(--cols), var(--c)); grid-auto-rows:var(--c); gap:min(2cqw, 4cqh) min(1.4cqw, 3cqh); align-items:center; justify-content:center}
+.ml-rows{--c:min(calc(76cqw / var(--cols)), 34cqh - 16px); display:grid; grid-template-columns:repeat(var(--cols), var(--c)); grid-auto-rows:var(--c); gap:min(2cqw, 4cqh) min(1.4cqw, 3cqh); align-items:center; justify-content:center}
 .ml-who .px{transform:scaleX(-1)}
 .ml-cell{animation:ml-pop .3s cubic-bezier(.3,1.6,.5,1) backwards; animation-delay:var(--d)}
 .ml-extra{border-radius:8px; background:#FFF1A6; box-shadow:0 0 0 3px #F5C542; animation:ml-pop .3s cubic-bezier(.3,1.6,.5,1) backwards var(--d), hop .5s calc(var(--d) + .5s) 2}
@@ -2323,13 +2334,11 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
       <section class="app" id="home" aria-label="Home">
         <div class="icons">
           <button class="appicon" data-app="phone" aria-label="Phone"><span class="tile t-phone"></span><span class="lbl">Phone</span></button>
-          <button class="appicon" data-app="camera" aria-label="Camera"><span class="tile t-camera"></span><span class="lbl">Camera</span></button>
-          <button class="appicon" data-app="photos" aria-label="Photos"><span class="tile t-photos"></span><span class="lbl">Photos</span></button>
+          <button class="appicon" data-app="camera" aria-label="Camera and photos"><span class="tile t-camera"></span><span class="lbl">Camera</span></button>
           <button class="appicon" data-app="music" aria-label="Music"><span class="tile t-music"></span><span class="lbl">Music</span></button>
           <button class="appicon" data-app="games" aria-label="Games"><span class="tile t-games"></span><span class="lbl">Games</span></button>
           <button class="appicon" data-app="school" aria-label="School"><span class="tile t-school"></span><span class="lbl">School</span></button>
           <button class="appicon" data-app="words" aria-label="First Words"><span class="tile t-words"></span><span class="lbl">First Words</span></button>
-          <div class="friends" id="friends"></div>
         </div>
       </section>
 
@@ -2372,6 +2381,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
       <!-- PHOTOS -->
       <section class="app" id="photos" hidden aria-label="Photos">
+        <button class="round pcam" id="toCam" aria-label="Back to the camera"></button>
         <div class="pgrid" id="pgrid"></div>
         <div class="pempty" id="pempty" hidden><button class="bigcam" id="goCam" aria-label="Open the camera"></button></div>
         <div class="viewer" id="viewer" hidden>
@@ -3036,17 +3046,23 @@ const calm = () => { try{ return matchMedia('(prefers-reduced-motion: reduce)').
 function fly(el, frames, o){ return el.animate(frames, calm() ? {...o, duration:1} : o); }
 
 /* Added to an iPhone's home screen, the toy runs with the status bar drawn over its top. iOS then lays the page out as
-   if the status bar still took its own space, yet draws it from the top of the screen, so a status-bar-high strip at
-   the bottom goes unused. When the page comes out exactly that much short of the screen, it's sized to the screen. */
+   if the status bar still took its own space, yet draws it from the top of the screen, so a strip at the bottom goes
+   unused. When the page comes out about that much short of the screen, it's sized to the screen. The phone may only say
+   how tall its status bar is a moment after the page starts, so this looks again whenever the page's box changes. */
 function fillScreen(){
   const de = document.documentElement, home = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   de.style.height = '';
   if (!home) return;
   const top = parseFloat(getComputedStyle(de).paddingTop) || 0;   // the status bar: safe-area-inset-top
   const full = innerWidth > innerHeight ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
-  if (top > 0 && Math.abs(full - de.clientHeight - top) <= 2) de.style.height = full + 'px';
+  const short = full - de.getBoundingClientRect().height;
+  if (top > 0 && short > 2 && short <= top + 40) de.style.height = full + 'px';   // (+40: a home bar left out as well)
 }
 fillScreen();
+if (typeof ResizeObserver === 'function') new ResizeObserver(fillScreen).observe(document.documentElement);
+['load', 'pageshow', 'orientationchange'].forEach(e => window.addEventListener(e, fillScreen));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fillScreen(); });
+[300, 1200, 4000].forEach(ms => setTimeout(fillScreen, ms));
 
 /* Family contacts can also be pasted in here (data: URIs work), instead of assets/family/family.json.
    Example: { name:'Daddy', photo:'data:image/jpeg;base64,...', clips:['data:audio/mp4;base64,...'] }  */
@@ -6454,6 +6470,19 @@ const BG = {
   hide(w, h){ const g = Math.floor(h*.5), p = new Paper(w, h).ramp(['#8FD3F5', '#B6E4F8', '#D6F2FF'], 0, g), s = sunArt(Math.max(6, Math.round(Math.min(w, h)*.06)));
     p.put(s, w - s.width - 4, Math.max(18, h*.1)).put(cloudArt(.45), w*.1, h*.14).put(cloudArt(.35), w*.55, h*.24);
     return p.put(hillArt(w, h - g, x => 4 + 3*Math.sin(x*.04 + 2), ['#A8E08A', '#8FD470', '#7CC85E', '#68BA4C'], 17), 0, g); },
+  /* School's small games as places: a meadow under a big sky, and a room (wall, skirting board, wooden floor) */
+  meadow: f => (w, h) => { const g = Math.floor(h*f), s = sunArt(Math.max(6, Math.round(Math.min(w, h)*.06))), p = new Paper(w, h).ramp(['#9FDCF7', '#BDE8FA', '#D6F2FF'], 0, g + 8);
+    p.put(s, w - s.width - 4, Math.max(30, h*.13)).put(cloudArt(.5), w*.05, Math.max(28, h*.14)).put(cloudArt(.35), w*.52, Math.max(34, h*.2));
+    p.put(hillArt(w, h - g + 14, x => 9 + 6*Math.sin(x*.045 + 1), ['#D3EFC0', '#BFE3AC', '#AEDA98'], 5, 20), 0, g - 14);
+    return p.put(hillArt(w, h - g, x => 3 + 2.5*Math.sin(x*.05 + 2), ['#C2EBA6', '#A2D982', '#8ACC6C', '#77BE5B'], 11), 0, g); },
+  room: (wall, mark, up, side, rug) => (w, h) => { const f = Math.round(h*(w > h ? side : up)), rows = [];   // (where the floor starts: upright, sideways)
+    for (let y=f, d=5;y<h;y+=d, d=Math.min(16, d + 1.5)) rows.push(Math.round(y));   // boards get wider toward you
+    const p = new Paper(w, h).ramp(wall, 0, f).ramp(['#E6BE8C', '#DDB07A', '#D4A46C'], f, h)
+      .dots((x, y) => y < f - 5 ? mark(x, y) : y < f - 4 ? '#FFFDF6' : y < f - 1 ? '#F5E9D8' : y < f ? '#B98A5A' : null)
+      .dots((x, y) => { if (y <= f) return null; if (rows.includes(y)) return '#C4925C'; const k = rows.findIndex(q => q > y); return (x + (k < 0 ? rows.length : k)*53) % 131 === 0 ? '#C4925C' : null; });
+    if (rug){ const P = new Pix(w, h), cy = h*(w > h ? .84 : .62); P.ell(w/2, cy, w*(w > h ? .36 : .46), h*(w > h ? .13 : .075), 'a').ell(w/2, cy, w*(w > h ? .33 : .42), h*(w > h ? .11 : .062), 'b').ell(w/2, cy, w*(w > h ? .31 : .39), h*(w > h ? .098 : .054), 'a').outline('o');
+      p.put(P.canvas({a:rug[0], b:rug[1], o:rug[2]}), 0, 0); }
+    return p; },
   picnic(w, h){ return new Paper(w, h).ramp(['#FFF6EC']).dots((x, y) => y < 2 ? (y ? '#E0574A' : '#B8382D') : gingham(x + 2, y - 2)); },
   ppSide(top, bottom, cols, seed){ return (w, h) => new Paper(w, h).ramp([top, bottom]).dots(splats(w, h, cols, seed, 7, .11)); },
   lawn(w, h){ return new Paper(w, h).ramp(['#A6DE8C', '#98D47C', '#8BCB6C']).dots((x, y) => (x >> 4) % 2 ? null : bay(x, y) < .22 ? '#B2E59A' : null).dots((x, y) => sr(x*3.7 + y*9.1) < .012 ? '#FFF3A0' : sr(x*8.3 + y*1.9) < .008 ? '#FFFFFF' : null); },
@@ -6505,6 +6534,14 @@ function repaint(el){ const fn = bgFor.get(el); if (fn) paintBG(el, fn); }
   const D = {lit:discURL('#FFF3B0', 28, '#9A6A10'), sun:discURL('#FFC83D', 28, '#7A4A0A'), go:discURL('#3BBF5C', 28, '#16502A'), stop:discURL('#F04E4E', 28, '#6A1A1A'), paper:discURL('#FFFDF6', 28, '#5A4A3E'), glass:discURL('#D9F0FF', 28, '#2A5A8A'), berry:discURL('#E8506E', 28, '#6E1832'), dark:discURL('#3A2C22', 28, '#1A120C')};
   Object.entries(D).forEach(([k, v]) => r.setProperty('--d-' + k, v));
   r.setProperty('--d-cookie', discURL('#F2C27A', 28, '#8A5A2B')); r.setProperty('--d-shutter', shutterURL()); r.setProperty('--d-ring', ringURL()); r.setProperty('--bubble', bubbleURL()); r.setProperty('--nest', nestURL()); r.setProperty('--think', thinkURL());
+  // Pattern Train's strips, repeated from side to side: far hills with trees, the rails on their bed, and the grass
+  const T = 2*Math.PI/120, hills = new Paper(120, 34).put(hillArt(120, 34, x => 8 + 5*Math.sin(x*T), ['#D3EFC0', '#BFE3AC', '#AEDA98'], 5, 20), 0, 0)
+    .put(SCENERY.pine(17), 18, 9).put(SCENERY.roundTree(15), 78, 12).put(SCENERY.pine(13), 96, 14)
+    .put(hillArt(120, 34, x => 23 + 3*Math.sin(x*T*2 + 1), ['#C2EBA6', '#A2D982', '#8ACC6C'], 9, 11), 0, 0);
+  r.setProperty('--sa-hills', hills.url());
+  { const P = new Pix(11, 11); P.ell(5.5, 5.5, 4.4, 4.2, 'w').shade('w', 'b', null, 1); r.setProperty('--sa-puff', pxURL(P.canvas({w:'#FFFFFF', b:'#DCE6EE'}))); }
+  r.setProperty('--sa-rail', new Paper(10, 8).dots((x, y) => ['#D5DDE6', '#93A0AD', '#5E6B78'][y] || (x > 1 && x < 7 && y < 6 ? (y === 3 ? '#A5743F' : '#7A4E2A') : (x*3 + y*5) % 7 < 2 ? '#B8A88C' : '#CBBDA2')).url());
+  r.setProperty('--sa-lawn', new Paper(48, 32).dots((x, y) => { const q = sr(x*3.7 + y*9.1); return q < .006 ? '#FFF3A0' : q < .01 ? '#FFFFFF' : q < .06 ? '#7CBE5E' : q > .95 ? '#A2D982' : '#8ACC6C'; }).url());
 })();
 
 /* ---------- Contacts: who you can call ---------- */
@@ -7623,7 +7660,7 @@ function returnToActivityMenu(menu, event){
 function enterApp(name){
   Today.follow(name);
   if (!appAllowed(name)) return;
-  if (name === 'home'){ const f = $('#friends'); if (f.children.length) f.appendChild(f.firstElementChild); if (incomingDue) later(() => maybeRing(), 3500); }
+  if (name === 'home' && incomingDue) later(() => maybeRing(), 3500);
   if (name === 'phone'){ showPhoneTab('contacts', true); say(APP_SAY.phone, 0, 'menus'); }
   if (name === 'camera'){ startCamera(); say(CAM_SAY[cam.mode] || APP_SAY.camera, 0, 'menus'); }
   if (name === 'photos'){ openPhotos(); }
@@ -7698,6 +7735,8 @@ function leaveApp(name){
   if (name === 'dinopicnic') DinoPicnic.leave();
 }
 $('#homeBtn').innerHTML = ICON.home;
+window.addEventListener('pointerdown', e => document.documentElement.classList.toggle('by-touch', e.pointerType === 'touch'), true);
+window.addEventListener('keydown', () => document.documentElement.classList.remove('by-touch'), true);
 tap($('#homeBtn'), () => {
   if (PLAY.returnPreview()){ FX.boop(); return; }
   FX.boop();
@@ -7706,19 +7745,10 @@ tap($('#homeBtn'), () => {
   go('home');
   if (inCall) (call.state === 'ringing' ? decline() : hangUp());
 });
-const TILE_ICON = {phone:ICON.phone, camera:ICON.camera, photos:ICON.photos, music:ICON.music, games:ICON.controller, school:ART.appSchool, words:ART.appWords};
+const TILE_ICON = {phone:ICON.phone, camera:ICON.camera, music:ICON.music, games:ICON.controller, school:ART.appSchool, words:ART.appWords};
 $$('.appicon').forEach(b => {
   b.querySelector('.tile').innerHTML = TILE_ICON[b.dataset.app];
-  tap(b, () => { FX.pop(); retrigger(b, 'go'); go(b.dataset.app, b.querySelector('.tile')); }, {bump:false});
-});
-
-/* friends on the home hills just make noise */
-const FRIENDS = [ANIMALS[0], ANIMALS[7], ANIMALS[1]];
-FRIENDS.forEach(f => {
-  const b = document.createElement('button'); b.className = 'friend'; b.setAttribute('aria-label', f.n);
-  const s = document.createElement('span'); put(s, f.a); b.appendChild(s);
-  tap(b, () => { retrigger(b, 'go'); animalSound(f); popWord(b, f.snd.split(' ')[0].toUpperCase() + '!'); later(() => say(sp(f) + '!', f, 'names'), 450); }, {bump:false});
-  $('#friends').appendChild(b);
+  tap(b, () => { FX.pop(); retrigger(b, 'go'); go(b.dataset.app === 'camera' && !appAllowed('camera') ? 'photos' : b.dataset.app, b.querySelector('.tile')); }, {bump:false});   // (a parent left only the pictures on)
 });
 
 /* ======================= PHONE ======================= */
@@ -8718,7 +8748,8 @@ function renderGrid(){
     tapInScroll(b, () => openViewer(i));
   });
 }
-$('#goCam').innerHTML = ICON.camera;
+$('#goCam').innerHTML = $('#toCam').innerHTML = ICON.camera;
+tap($('#toCam'), () => { FX.pop(); go('camera', $('#toCam')); });
 tap($('#goCam'), () => { FX.pop(); go('camera', $('#goCam')); });
 let vIdx = 0;
 $('#viewer').setAttribute('aria-label','Photo viewer');
@@ -9271,6 +9302,14 @@ const glyphImg = (ch, col) => `<img class="px glyph" src="${pxURL(glyphCanvas(ch
 
 /* the picture for each letter: an animal from the toy where one starts with it, or a new little picture */
 const SCHOOL_PIX = {
+  loco:[P => { P.rect(3,10,11,14,'r').rect(2,7,13,3,'b').rect(5,12,7,6,'c');
+    P.rect(13,14,14,10,'g').ell(26.5,18.6,2.6,5,'g').rect(17,14,2,10,'y').rect(23,14,1,10,'y');
+    P.rect(21,7,4,7,'b').rect(20,5,6,2,'b').ell(16.5,13.4,2.6,2.8,'y');
+    P.shade('r','R','p',1).shade('g','G','l',1);
+    P.rect(2,23,27,2,'b').poly([[27,25],[31,30],[25,30]],'y').ell(29.4,16.4,1.5,1.7,'y');
+    P.ell(8,26.4,4.2,4.2,'k').ell(8,26.4,1.6,1.6,'y').ell(17.4,27.6,3,3,'k').ell(17.4,27.6,1,1,'y').ell(23.6,27.6,3,3,'k').ell(23.6,27.6,1,1,'y');
+    P.outline('o'); },   // a little steam engine from the side, heading right
+    {r:'#E8524F',R:'#B8322F',p:'#FF8A80',b:'#3F4E63',c:'#CDEFFF',g:'#3FA76B',G:'#2A7A4C',l:'#7ACB92',y:'#FFC83D',k:'#4A5568',o:'#2A1E1A'}],
   apple:[P => { P.ell(16, 19, 11, 10.5, 'r').ell(11, 10, 4, 3, 'r').ell(21, 10, 4, 3, 'r').ell(16, 9.5, 2.5, 2, '.'); P.shade('r', 'R', 'l', 2);
     P.rect(15, 3, 2, 7, 'b'); P.shape(21, 6, -.5, 7, (u, v) => (u/5)**2 + (v/2.2)**2 <= 1, 'g'); P.set(10, 14, 'w').set(11, 13, 'w').set(10, 15, 'w'); P.outline('o'); },
     {r:'#F0524F', R:'#B8322F', l:'#FF8A80', b:'#7A4A1E', g:'#5CC05A', w:'#FFFFFF', o:'#3B1A14'}],
@@ -16266,7 +16305,11 @@ function renderAccess(){
   $$('[data-incoming], #testRing').forEach(b => b.disabled = !appAllowed('phone'));
 }
 function applyAccess(){
-  $$('.appicon').forEach(b => b.hidden = !appAllowed(b.dataset.app));
+  $$('.appicon').forEach(b => b.hidden = !(appAllowed(b.dataset.app) || (b.dataset.app === 'camera' && appAllowed('photos'))));
+  { const cam = appAllowed('camera'), b = $('.appicon[data-app="camera"]');   // Photos lives inside Camera; with Camera off and Photos on, that icon is the album
+    b.querySelector('.tile').innerHTML = cam ? ICON.camera : ICON.photos; b.querySelector('.lbl').textContent = cam ? 'Camera' : 'Photos';
+    b.setAttribute('aria-label', cam ? appAllowed('photos') ? 'Camera and photos' : 'Camera' : 'Photos');
+    $('#lastShot').style.visibility = appAllowed('photos') ? '' : 'hidden'; $('#toCam').hidden = !cam; }
   if (!appAllowed('camera')){
     stopCamera(); motionOff(); AR.ok = false;
     READY.motion = READY.camera = false; $('#ready').hidden = true;
@@ -16722,6 +16765,9 @@ function saProp(kind){
 
 const SchoolAdventures = (() => {
   const TITLE = {sorting:'Sorting Station', patterntrain:'Pattern Train', moresnacks:'More Snacks', storytime:'Story Time', feelings:'Feelings Friends'};
+  const PLACE = {patterntrain:BG.meadow(.72), moresnacks:BG.meadow(.36),
+    sorting:BG.room(['#FFF1E4', '#FFE8D4', '#FFDDC2'], (x, y) => x % 16 < 8 ? null : '#FFE3CB', .74, .84),
+    feelings:BG.room(['#FFF0F5', '#FDE6EE', '#FADAE5'], (x, y) => (x % 14 < 2 && y % 14 < 2) || ((x + 7) % 14 < 2 && (y + 7) % 14 < 2) ? '#F6CBDA' : null, .5, .62, ['#8FC7E8', '#FFF6E4', '#4A7FA3'])};
   const BACK = {sorting:['#FFF1E4', '#FFE2C9', '#FBD3B0'], patterntrain:['#EAF7FF', '#D3EDFA', '#BCE2F4'], moresnacks:['#FFF9E6', '#FFF0C7', '#FBE4A6'], storytime:['#F0F9E4', '#E0F2CC', '#CDE8B2'], feelings:['#FFF0F5', '#FBDDE8', '#F5C9DA']};
   const COLORS = ['red', 'blue', 'yellow', 'green'], KINDS = ['square', 'circle', 'triangle'], PETS = ['duck', 'owl', 'cat', 'dog', 'frog', 'chick'];
   const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -16817,7 +16863,7 @@ const SchoolAdventures = (() => {
   }
   const car = c => c.color ? saShape(c.color, c.kind || 'circle', c.size || 'big', !!c.kind) : ART[c.pet];
   const carKey = c => c.pet || `${c.size || 'big'}-${c.color}-${c.kind || 'circle'}`;
-  const trainScene = (seq, q) => () => `<div class="sa-train"><span class="sa-engine">${schoolPic('bus')}</span>${seq.map(c => `<span class="sa-car">${car(c)}</span>`).join('')}${q ? '<span class="sa-car sa-q">?</span>' : ''}</div>`;
+  const trainScene = (seq, q) => () => `<div class="sa-train"><span class="sa-engine">${schoolPic('loco')}</span>${seq.map(c => `<span class="sa-car">${car(c)}</span>`).join('')}${q ? '<span class="sa-car sa-q">?</span>' : ''}</div>`;
   /* a pattern train: the repeating unit laid out 4 or 5 cars long, so the "?" falls on a different part of the pattern
      from play to play; the answers are the unit's own cars plus, for a two-car unit, one that isn't in it */
   function trainRound(unit, extra, {actual = false, ask = SAY.patterntrain.ask} = {}){
@@ -16979,6 +17025,7 @@ const SchoolAdventures = (() => {
     busy = true; solved++; b.classList.add('yes'); FX.pop(); stars(); sayThenNext(r.yesFor ? r.yesFor(key) : r.yes, 700);
     if (r.reveal){ e.scene.innerHTML = r.reveal(); retrigger(e.scene.lastElementChild, 'hop'); }   // Feelings: now the face shows
     if (r.rows && misses === 0) lineUp(e, r);   // More Snacks: and here's why (already lined up after a miss)
+    if (r.train) $('.sa-train', e.scene)?.classList.add('go');
     if (r.train) $$('.sa-car', e.scene).forEach((c, i) => later(() => { retrigger(c, 'hop'); tone(392 + i*66, 392 + i*66, .09, 'square', .07); }, 120*i));
     later(() => FX.cheer(), 250);
   }
@@ -17005,7 +17052,7 @@ const SchoolAdventures = (() => {
   function freeTrain(){   // Pattern Train's last stop: any cars, any order, no wrong answers
     const e = els[id]; phase = 'free'; cars = [];
     e.finish.hidden = true; e.scene.hidden = e.choices.hidden = false; e.replay.hidden = true;
-    const draw = () => { e.scene.innerHTML = `<div class="sa-train"><span class="sa-engine">${schoolPic('bus')}</span>${cars.map(c => `<span class="sa-car">${car(c)}</span>`).join('')}</div>`; };
+    const draw = () => { e.scene.innerHTML = `<div class="sa-train"><span class="sa-engine">${schoolPic('loco')}</span>${cars.map(c => `<span class="sa-car">${car(c)}</span>`).join('')}</div>`; };
     draw(); e.choices.innerHTML = '';
     [...COLORS.map(color => ({color})), {pet:'duck'}].forEach((c, i) => {
       const b = document.createElement('button'); b.className = 'sa-choice'; b.dataset.choice = carKey(c); b.setAttribute('aria-label', c.pet || c.color);
@@ -17072,9 +17119,9 @@ const SchoolAdventures = (() => {
     put($('.sa-more', s), schoolPic('book')); tap($('.sa-more', s), event => { if (id === k) returnToShelf(e, event); });
     tap(e.scene, () => { if (id === k && phase === 'page') readPage(); }, {bump:false, throttle:700});
     put($('.sa-again', s), ART.play); tap($('.sa-again', s), event => { if (id === k){ start(); if (event.type === 'click') focusStep(e); } });
-    put($('.sa-train-own', s), schoolPic('bus')); tap($('.sa-train-own', s), event => { if (id === k){ freeTrain(); if (event.type === 'click') focusStep(e); } });
+    put($('.sa-train-own', s), schoolPic('loco')); tap($('.sa-train-own', s), event => { if (id === k){ freeTrain(); if (event.type === 'click') focusStep(e); } });
     if (k === 'patterntrain' && window.ResizeObserver) new ResizeObserver(() => { const r = cur(); if (id === k && r && r.actual && phase === 'ask') carSize(e); }).observe(e.scene);
-    const paint = BG.grad(BACK[k]); bgFor.set(s, paint); if (bgWatch) bgWatch.observe(s);
+    const paint = PLACE[k] || BG.grad(BACK[k]); bgFor.set(s, paint); if (bgWatch) bgWatch.observe(s);
   });
   // in the background nothing moves on (the voice is already hushed); back in front, the story picks up again
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible'){ unLater(turnT); turnT = 0; } else resume(); });
