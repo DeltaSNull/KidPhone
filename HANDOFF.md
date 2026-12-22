@@ -97,6 +97,17 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   row in `SETS` (fours), then `make_voices.py`. Home: seven icons plus `#friends` in the last place (one friend, two on a
   short portrait phone; they take turns). Hook `__toyPhone.words()`. Test tests/first-words.cjs. (The other voices, at normal
   speed, only have a short natural voicing there: checked on eight words.) Open: family check (is the wait long enough; which words to add).
+- **R-65 A second look at everything** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: a complete review,
+  down to new sprites and sounds. Every screen was looked at upright and sideways, opened and mid-play. **Sprites**
+  redrawn: the two children on the player buttons (`PIX.kidA/kidB`), turtle, whale, beetle, cricket, dates, yoyo, clover,
+  sausage, eucalyptus, fern, the bathtub and its faucet, Wild Tap's nest. **Sounds:** eight more animals are real
+  recordings (pig, sheep, goat, bee, turkey, donkey, kookaburra, toucan); each cut was checked with a sound recognizer
+  (YAMNet: "Pig .94", "Sheep .97"…) beside the old synthesized one. Tried and turned down: a real fox (a harsh scream),
+  a bear (sounds like a cow), jaguar, camel, otter, squirrel, humpback (each unclear in two seconds); those stay
+  synthesized. **Looks:** Doctor's, Wardrobe's and My Pet's walls fill the whole screen; Animal Delivery's grass runs
+  under everything sideways; Doctor's map has bigger pictures in even rows; four clothes sit two by two; a small photo
+  album shows big pictures and an opened photo is as big as fits; Wild Tap's animals are bigger sideways and the sound word no longer covers their faces.
+  `make_sounds.py --only a,b` builds just those; add their lines to `sounds.json` and `CREDITS.md` by hand.
 
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.

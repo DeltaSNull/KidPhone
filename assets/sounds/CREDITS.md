@@ -29,5 +29,13 @@ and the dinosaur sounds layer several of them. Files made from a CC BY-SA record
 | [Rooster crowing.ogg](https://commons.wikimedia.org/wiki/File%3ARooster_crowing.ogg) | Filo gèn' | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | rooster |
 | [Great Spotted Woodpecker drum.ogg](https://commons.wikimedia.org/wiki/File%3AGreat_Spotted_Woodpecker_drum.ogg) | T.Voekler | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | woodpecker |
 | [Rattlesnake.ogg](https://commons.wikimedia.org/wiki/File%3ARattlesnake.ogg) | unknown | Public domain | rattlesnake |
+| [Pig grunt - Erdie.ogg](https://commons.wikimedia.org/wiki/File%3APig_grunt_-_Erdie.ogg) | erdie | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | oink |
+| [Sheep bleating.ogg](https://commons.wikimedia.org/wiki/File%3ASheep_bleating.ogg) | earthcalling | Public domain | baa |
+| [Herd of goats bleating.ogg](https://commons.wikimedia.org/wiki/File%3AHerd_of_goats_bleating.ogg) | stephan | Public domain | maa |
+| [Bee buzzing sound (animal noises).opus](https://commons.wikimedia.org/wiki/File%3ABee_buzzing_sound_%28animal_noises%29.opus) | Free Sounds Library User Spanac | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | buzz |
+| [Gobbler.ogg](https://commons.wikimedia.org/wiki/File%3AGobbler.ogg) | bod | Public domain | turkey |
+| [157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav](https://commons.wikimedia.org/wiki/File%3A157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav) | felix-blume | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | donkey |
+| [Cucaburra.ogg](https://commons.wikimedia.org/wiki/File%3ACucaburra.ogg) | Wilfredo Cox | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | kookaburra |
+| [Keel-billed toucan.ogg](https://commons.wikimedia.org/wiki/File%3AKeel-billed_toucan.ogg) | Thatcher | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | clack |
 
 Duck revision: `quack-v2.mp3` uses seconds 1.08–2.68 at natural pitch, high-passed, faded and levelled. The adapted clip is shared under CC BY-SA 3.0.

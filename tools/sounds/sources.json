@@ -163,7 +163,7 @@
   "note": "a red-tailed hawk's scream, a little slower and lower (for the eagle and the pterodactyl)"
  },
  "peep": {
-  "file": "File:\u09ae\u09c1\u09b0\u0997\u09bf\u09b0 \u09ac\u09be\u099a\u09cd\u099a\u09be\u09b0 \u09a1\u09be\u0995.oga",
+  "file": "File:মুরগির বাচ্চার ডাক.oga",
   "start": 2.5,
   "end": 3.3,
   "hp": 2000,
@@ -178,9 +178,116 @@
   "shelf": -8,
   "presence": 4
  },
-  "peacock": {"file": "File:MalePeacockCall.ogg", "start": 0.1, "end": 2.75, "note": "a peacock calling twice (Ta-Da Safari)"},
-  "wolf": {"file": "File:Wolf howls.ogg", "start": 6.4, "end": 9.2, "note": "a pack of wolves howling (Ta-Da Safari)"},
-  "rooster": {"file": "File:Rooster crowing.ogg", "start": 0.9, "end": 2.75, "note": "a rooster crowing (Ta-Da Safari)"},
-  "woodpecker": {"layers": [{"file": "File:Great Spotted Woodpecker drum.ogg", "start": 0.6, "end": 1.4}, {"file": "File:Great Spotted Woodpecker drum.ogg", "start": 4.35, "end": 5.1, "at": 0.95}], "note": "a great spotted woodpecker drumming, twice (Ta-Da Safari)"},
-  "rattlesnake": {"file": "File:Rattlesnake.ogg", "end": 1.9, "note": "a rattlesnake's rattle (Ta-Da Safari)"}
+ "peacock": {
+  "file": "File:MalePeacockCall.ogg",
+  "start": 0.1,
+  "end": 2.75,
+  "note": "a peacock calling twice (Ta-Da Safari)"
+ },
+ "wolf": {
+  "file": "File:Wolf howls.ogg",
+  "start": 6.4,
+  "end": 9.2,
+  "note": "a pack of wolves howling (Ta-Da Safari)"
+ },
+ "rooster": {
+  "file": "File:Rooster crowing.ogg",
+  "start": 0.9,
+  "end": 2.75,
+  "note": "a rooster crowing (Ta-Da Safari)"
+ },
+ "woodpecker": {
+  "layers": [
+   {
+    "file": "File:Great Spotted Woodpecker drum.ogg",
+    "start": 0.6,
+    "end": 1.4
+   },
+   {
+    "file": "File:Great Spotted Woodpecker drum.ogg",
+    "start": 4.35,
+    "end": 5.1,
+    "at": 0.95
+   }
+  ],
+  "note": "a great spotted woodpecker drumming, twice (Ta-Da Safari)"
+ },
+ "rattlesnake": {
+  "file": "File:Rattlesnake.ogg",
+  "end": 1.9,
+  "note": "a rattlesnake's rattle (Ta-Da Safari)"
+ },
+ "oink": {
+  "layers": [
+   {
+    "file": "File:Pig grunt - Erdie.ogg"
+   },
+   {
+    "file": "File:Pig grunt - Erdie.ogg",
+    "rate": 1.12,
+    "at": 0.72
+   }
+  ],
+  "hp": 120,
+  "note": "a pig grunting, twice"
+ },
+ "baa": {
+  "file": "File:Sheep bleating.ogg",
+  "start": 0.5,
+  "end": 1.75,
+  "hp": 150,
+  "note": "one long baa"
+ },
+ "maa": {
+  "layers": [
+   {
+    "file": "File:Herd of goats bleating.ogg",
+    "start": 2.95,
+    "end": 3.42
+   },
+   {
+    "file": "File:Herd of goats bleating.ogg",
+    "start": 4.32,
+    "end": 5.02,
+    "at": 0.55
+   }
+  ],
+  "hp": 200,
+  "note": "a goat, twice"
+ },
+ "buzz": {
+  "file": "File:Bee buzzing sound (animal noises).opus",
+  "start": 8.35,
+  "end": 10.15,
+  "hp": 330,
+  "note": "a bee flying past"
+ },
+ "turkey": {
+  "file": "File:Gobbler.ogg",
+  "start": 0,
+  "end": 0.98,
+  "hp": 150,
+  "note": "a wild turkey gobbling"
+ },
+ "donkey": {
+  "file": "File:157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav",
+  "start": 6.4,
+  "end": 8.6,
+  "hp": 200,
+  "note": "a donkey braying"
+ },
+ "kookaburra": {
+  "file": "File:Cucaburra.ogg",
+  "start": 0,
+  "end": 2.1,
+  "hp": 300,
+  "note": "a kookaburra laughing"
+ },
+ "clack": {
+  "file": "File:Keel-billed toucan.ogg",
+  "start": 3.98,
+  "end": 5.55,
+  "hp": 350,
+  "note": "a keel-billed toucan croaking, three times"
+ }
 }

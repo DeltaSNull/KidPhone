@@ -29,7 +29,7 @@ CACHE = os.path.join(HERE, '.cache')
 SR = 44100
 PHONE_LUFS = -24.0    # every animal call's loudness on a phone speaker (the page trims its synthesized calls to the same)
 FULL_MAX = -19.0      # and never louder than this full-range, so a deep sound isn't a blast on headphones
-UA = 'KidPhoneSoundBuilder/1.0 (https://github.com/DeltaSNull/KidPhone)'
+UA = 'AnimalSoundBuilder/1.0'
 OK_LICENSE = re.compile(r'^(public domain|pd\b.*|cc0.*|cc[ -]by(-sa)?[ -][0-9.]+.*)$', re.I)
 
 
