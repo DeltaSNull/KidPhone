@@ -324,7 +324,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 #home{justify-content:space-between; background:#A9DDF5}
 /* seven icons and, in the last place, a friend who makes its noise: two columns on a tall phone, three on a short one, four sideways */
 .icons{flex:1; min-height:0; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:12px var(--igap); width:100%; max-width:calc(var(--icon)*2 + var(--igap) + 8px); margin:0 auto}
-@media (orientation:portrait) and (max-height:799px){ #home{--icon:clamp(84px, min(27vw, 17vh), 124px); --igap:8px} .icons{max-width:calc(var(--icon)*3 + var(--igap)*2 + 4px)} .appicon .lbl{font-size:clamp(15px, 4.6vw, 19px)!important} }
+@media (orientation:portrait) and (max-height:799px){ #home{--icon:clamp(84px, min(calc((100vw - 48px)/3), 18vh), 140px); --igap:8px; padding-left:4px; padding-right:4px} .icons{max-width:calc(var(--icon)*3 + var(--igap)*2 + 4px)} .appicon .lbl{font-size:clamp(15px, 4.6vw, 19px)!important} }
 @media (orientation:landscape){ #home{--icon:clamp(120px, min(14vw, 29vh), 140px); --igap:clamp(10px, calc(7vw - 36px), 36px)} .icons{max-width:calc(var(--icon)*4 + var(--igap)*3 + 8px)} .appicon .lbl{font-size:18px} }
 @media (orientation:landscape) and (max-width:640px){ #home{--icon:92px; --igap:8px} .appicon .lbl{font-size:15px!important} }
 .appicon{display:flex; flex-direction:column; align-items:center; gap:4px}

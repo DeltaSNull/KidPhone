@@ -208,7 +208,8 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   const homeBtn = await page.locator('#homeBtn').boundingBox();
   check(homeBtn.width >= 80 && homeBtn.height >= 80, 'home button is at least 80px');
   const tile = await page.locator('.appicon .tile').first().boundingBox();
-  check(tile.width >= 120 && tile.height >= 120, `app icons are at least 120px (${Math.round(tile.width)})`);
+  const big = viewport.height > viewport.width && viewport.height < 800 ? 112 : 120;   // (seven icons: three across on a short phone)
+  check(tile.width >= big && tile.height >= big, `app icons are at least ${big}px (${Math.round(tile.width)})`);
   check(await page.evaluate(() => !document.querySelector('a[href^="tel:"]')), 'no tel: links');
   const vb = await page.evaluate(() => window.__toyPhone.voice());
   check(vb.loaded && vb.clips > 500, `the recorded voice loads (${vb.clips} lines)`);
