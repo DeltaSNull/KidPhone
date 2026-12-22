@@ -338,8 +338,8 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await shot('5-settings');
   // voice checkboxes: on only where the voice is the point (calls, Find It); the rest start off
   const voiceBoxes = await page.$$eval('[data-voice]', bs => Object.fromEntries(bs.map(b => [b.dataset.voice, b.getAttribute('aria-checked')])));
-  check(JSON.stringify(voiceBoxes) === JSON.stringify({ calls: 'true', find: 'true', menus: 'false', names: 'false', camera: 'false', school: 'true', numbers: 'false', music: 'false' }),
-    `voice checkboxes start on for calls, Find It and School only ${JSON.stringify(voiceBoxes)}`);
+  check(JSON.stringify(voiceBoxes) === JSON.stringify({ calls: 'true', find: 'true', menus: 'false', names: 'false', camera: 'false', school: 'true', words: 'true', numbers: 'false', music: 'false' }),
+    `voice checkboxes start on for calls, Find It, School and First Words only ${JSON.stringify(voiceBoxes)}`);
   for (const k of ['menus', 'names', 'camera']) await tap(`[data-voice="${k}"]`);   // turn these on: the checks below hear them
   await tap('[data-voice="numbers"]'); await tap('[data-voice="numbers"]');      // on and off again
   const savedVoice = await page.evaluate(() => JSON.parse(localStorage.getItem('toyphone.settings')).voice);

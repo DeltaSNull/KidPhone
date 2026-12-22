@@ -115,6 +115,8 @@ def clip_name(who, text, spk):
         key += f'|fix{FIXES_VERSION}'
     if HUSH.search(text):
         key += '|hush1'
+    if spk.get('lead'):
+        key += '|lead1|' + spk['lead']
     return hashlib.sha1(key.encode()).hexdigest()[:12] + '.mp3'
 
 
@@ -301,6 +303,18 @@ def _level(k, key, kind, s):
 LONE = re.compile(r'^[A-Za-z][!.?]$')   # a letter said on its own ("T!"): slowed down, T's puff turned into a hiss like C's
 
 
+def after_lead(a, lead):
+    """What comes after the lead-in sentence. A single word said on its own gets a stray "uh" in front ("uh-ball"); after a
+    sentence it starts cleanly, so the sentence is said too and cut off at the pause after it."""
+    n = int(SR * .01)
+    fr = np.sqrt(np.mean(a[:len(a) // n * n].reshape(-1, n) ** 2, axis=1) + 1e-12)
+    quiet = 20 * np.log10(fr / fr.max()) < -34
+    for i in range(40, len(quiet)):   # (the first 0.4 s is always the sentence)
+        if not quiet[i] and quiet[i - 10:i].all():   # the first pause of a tenth of a second ends here
+            return a[max(0, i - 3) * n:]
+    raise SystemExit(f'no pause after the lead-in "{lead}"')
+
+
 def speak(k, text, spk):
     """the words through the model; /s/ tokens as the letter sounds and "shh" as a hush, with a short pause either side"""
     parts, pos, out = [], 0, []
@@ -314,9 +328,10 @@ def speak(k, text, spk):
         elif kind == 'h':
             out += [gap, hush(k), gap]
         elif re.search(r'[A-Za-z0-9]', v):
-            a, sr = k.create(phonemes(k, tts_text(v.lstrip(' ,.!?').strip())), voice=spk['voice'], speed=max(spk['speed'], 1) if LONE.match(text) else spk['speed'], is_phonemes=True, sentence_pause=.28, clause_pause=.12)
+            lead = spk.get('lead')
+            a, sr = k.create(phonemes(k, tts_text(((lead + ' ') if lead else '') + v.lstrip(' ,.!?').strip())), voice=spk['voice'], speed=max(spk['speed'], 1) if LONE.match(text) else spk['speed'], is_phonemes=True, sentence_pause=.28, clause_pause=.12)
             assert sr == SR
-            out.append(a.astype(np.float32))
+            out.append(after_lead(a.astype(np.float32), lead) if lead else a.astype(np.float32))
     return np.concatenate(out) if out else np.zeros(1, dtype=np.float32)
 
 

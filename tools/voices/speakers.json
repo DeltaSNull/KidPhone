@@ -1,6 +1,7 @@
 {
-  "_about": "Who says what. voice: a Kokoro voice. speed: talking speed (1 = normal; big animals a little slower). semis: pitch shift in semitones; kept at 0 because even 1 semitone doubled the transcription errors (see README, Casting). Change one, run make_voices.py, and only that speaker is re-recorded.",
+  "_about": "Who says what. voice: a Kokoro voice. speed: talking speed (1 = normal; big animals a little slower). semis: pitch shift in semitones; kept at 0 because even 1 semitone doubled the transcription errors (see README, Casting). lead: said first and cut off again (see README, First Words). Change one, run make_voices.py, and only that speaker is re-recorded.",
   "n": { "name": "Narrator", "voice": "af_heart", "speed": 0.93, "semis": 0 },
+  "t": { "name": "First Words (the narrator, slow and clear)", "voice": "af_heart", "speed": 0.76, "semis": 0, "lead": "Listen to me now." },
   "lion": { "name": "Lion", "voice": "am_michael", "speed": 0.92, "semis": 0 },
   "elephant": { "name": "Elephant", "voice": "bm_george", "speed": 0.9, "semis": 0 },
   "giraffe": { "name": "Giraffe", "voice": "af_bella", "speed": 0.94, "semis": 0 },

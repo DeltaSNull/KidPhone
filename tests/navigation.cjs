@@ -26,7 +26,7 @@ const PLAY = {tadasafari:'#tdsScene .tds-spot, #tdsPal, #tdsTray button', wildta
   balltrail:'#balltrail .mg-board', starflight:'#starflight .mg-board'};
 const CONTROLS = '.round, .sc-back, .wt-back, .who-btn';
 const ACTIVITIES = ['tadasafari', 'wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cookies', 'kitchen', 'doctor', 'wardrobe', 'mypet', 'fireflies', 'bathtime', 'goodnight', 'dinobuddies', 'snacktime', 'paintpals', 'balltrail', 'starflight', 'letterpath', 'abczoo', 'abcsnack', 'caterpillar', 'numzoo', 'numsnack', 'delivery', 'dinopicnic',
-  'sorting', 'patterntrain', 'moresnacks', 'storytime', 'feelings', 'today', 'playtogether', 'phone', 'camera', 'photos', 'music'];
+  'sorting', 'patterntrain', 'moresnacks', 'storytime', 'feelings', 'today', 'playtogether', 'words', 'sayit', 'readygo', 'morebubbles', 'peekaboo', 'phone', 'camera', 'photos', 'music'];
 
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));

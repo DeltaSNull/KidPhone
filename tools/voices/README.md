@@ -102,6 +102,13 @@ sound needs `SOUNDS_VERSION` raised, so the lines that use it get new clip names
 clips whose words came back furthest from the script. pocketsphinx is a rough listener (it garbles short exclamations
 even when they're clear), so read it as a comparison: between speakers, and for outliers.
 
+## First Words
+
+Speaker `t` is the narrator again, slower (.76), for the First Words section, where the word itself is the lesson. A single word
+rendered on its own came out with a short stray "uh" in front ("uh-ball"; the transcripts said "Ebola", "about"). After a
+sentence the model starts the word cleanly, so a speaker can have a `lead` in `speakers.json`: it is said first and cut
+off at the pause (`after_lead()`). All 65 lines were transcribed again afterwards.
+
 ## Casting
 
 Voices were chosen by rendering the same eight longer lines in each candidate voice and transcribing them: the

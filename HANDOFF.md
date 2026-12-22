@@ -86,6 +86,18 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   are gone); Snack Time: `full`, `again`, `trip`, `hungry(pl)`, `onward()`. Hook `tadaMeet(keys)`. Tests game-stages,
   tada-safari and snack-time. Match Up's three boards are only pictures of its progress, never buttons. Family check pending.
 
+- **R-64 First Words** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: a section of its own, beside Games and
+  School, of apps that help with first words. Home icon `words` (`ART.appWords`; the section can be switched off in Custom
+  like the others), menu `#wordsList`, screens `#sayit`, `#readygo`, `#morebubbles`, `#peekaboo` (class `fw`), one module
+  `FirstWords` (before `GoodnightBarn`). Every round is: model the word, `hear()` (the child's turn: `WAIT` 4.5 s, `.fw-hear` glow, a tap
+  ends it), `fun()`. Keep it that way: few words, many repeats, no question, no wrong answer, nothing stored, no microphone,
+  and the wait must stay silent. `epoch` cancels a round that was left; `again()` starts it over after Settings or the
+  background. Its lines are speaker `t` (the narrator at .76, `areaLines().words`): a one-word clip came out with a stray "uh" in
+  front ("uh-ball"), so this speaker has a `lead` sentence that is cut off again (tools/voices/README.md). To add a word: a
+  row in `SETS` (fours), then `make_voices.py`. Home: seven icons plus `#friends` in the last place (one friend, two on a
+  short portrait phone; they take turns). Hook `__toyPhone.words()`. Test tests/first-words.cjs. (The other voices, at normal
+  speed, only have a short natural voicing there: checked on eight words.) Open: family check (is the wait long enough; which words to add).
+
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game

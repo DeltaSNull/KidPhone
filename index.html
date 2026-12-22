@@ -322,18 +322,23 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
 /* ---------- Home ---------- */
 #home{justify-content:space-between; background:#A9DDF5}
+/* seven icons and, in the last place, a friend who makes its noise: two columns on a tall phone, three on a short one, four sideways */
 .icons{flex:1; min-height:0; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:12px var(--igap); width:100%; max-width:calc(var(--icon)*2 + var(--igap) + 8px); margin:0 auto}
-@media (orientation:landscape){ .icons{max-width:calc(var(--icon)*3 + var(--igap)*2 + 8px)} .appicon .lbl{font-size:18px} }
+@media (orientation:portrait) and (max-height:799px){ #home{--icon:clamp(84px, min(27vw, 17vh), 124px); --igap:8px} .icons{max-width:calc(var(--icon)*3 + var(--igap)*2 + 4px)} .appicon .lbl{font-size:clamp(15px, 4.6vw, 19px)!important} }
+@media (orientation:landscape){ #home{--icon:clamp(120px, min(14vw, 29vh), 140px); --igap:clamp(10px, calc(7vw - 36px), 36px)} .icons{max-width:calc(var(--icon)*4 + var(--igap)*3 + 8px)} .appicon .lbl{font-size:18px} }
+@media (orientation:landscape) and (max-width:640px){ #home{--icon:92px; --igap:8px} .appicon .lbl{font-size:15px!important} }
 .appicon{display:flex; flex-direction:column; align-items:center; gap:4px}
 .appicon .tile{
   position:relative; width:var(--icon); height:var(--icon); display:grid; place-items:center;
 }
 .appicon .tile .px{width:100%; height:100%}
 .appicon .lbl{font-size:21px; color:#fff; text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),0 4px 0 var(--ink)}
+.appicon{width:var(--icon)} .appicon .lbl{white-space:nowrap}   /* (a long name may stick out a little, it never moves the icons) */
 .appicon.go .tile{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
-.friends{flex:none; display:flex; justify-content:space-around; align-items:flex-end; height:96px}
-@media (orientation:landscape), (max-height:799px){ .friends{display:none} }   /* five big icons need the room */
-.friend{position:relative; width:clamp(84px,24vw,120px); height:100%; display:grid; place-items:end center; font-size:76px}
+.friends{flex:none; display:flex; justify-content:center; align-items:center; gap:var(--igap); width:var(--icon)}
+.friend{position:relative; flex:none; width:var(--icon); aspect-ratio:1; display:grid; place-items:center; font-size:calc(var(--icon)*.72)}
+.friend:nth-child(n+2){display:none}
+@media (orientation:portrait) and (max-height:799px){ .friends{width:calc(var(--icon)*2 + var(--igap))} .friend:nth-child(2){display:grid} }
 .friend .art{transform-origin:50% 100%; display:block}
 .friend.go .art{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
 .friend .word{top:-10%}
@@ -983,6 +988,55 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
   .tds-book{grid-template-columns:repeat(10, minmax(0,1fr)); padding:10px 10px 10px 80px}
 }
 @media (prefers-reduced-motion:reduce){ .tds-pal .tds-pic,.app.tds .tds-next,.app.tds .tds-hear,.tds-friend,.tds-spot,.tds-act,.tds-act .tds-act-pic,.tds-food,.tds-spot .tds-spot-pic,.app .round.go-on{animation:none!important} }
+
+/* First Words: big, slow and one thing at a time. The whole stage is the button; .fw-hear (it is the child's turn) glows softly */
+#words .gamelist{flex:1; min-height:0; grid-template-columns:repeat(2, minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:10px}
+#words #wordsList .gamecard{--a:clamp(48px, min(58cqw, 46cqh), 150px)} #words #wordsList .gname{font-size:clamp(14px, min(4.5vw, 4.4vh), 20px); padding:0 4px; white-space:normal; text-align:center; line-height:1.1; text-wrap:balance} #words #wordsList .g-more-b{--a:clamp(40px, min(42cqw, 46cqh), 130px)}
+@media (orientation:landscape){ #words .gamelist{grid-template-columns:repeat(4, minmax(0,1fr))} }
+.fw-tip{flex:none; align-self:center; margin:8px auto 0; padding:6px 12px; border-radius:10px; background:#FFFDF6E6; max-width:34em; text-align:center; text-wrap:balance}
+.app.fw{display:grid; grid-template-rows:72px minmax(0,1fr) auto; overflow:hidden}
+.fw .fw-tip{grid-row:3; justify-self:center; margin-bottom:4px; z-index:3; position:relative}
+.fw-next{position:absolute; right:10px; top:8px; width:72px; height:72px; z-index:4}
+.fw-stage{grid-row:2; position:relative; min-width:0; min-height:0; width:100%; container-type:size; display:grid; place-items:center; background:none; border:0; padding:0; touch-action:none; -webkit-user-select:none; user-select:none}
+@media (orientation:landscape){ .app.fw{grid-template-rows:minmax(0,1fr) auto; grid-template-columns:72px minmax(0,1fr) 72px} .fw-stage{grid-row:1; grid-column:1 / -1} .fw .fw-tip{grid-row:2; grid-column:1 / -1; padding:4px 12px; margin-top:2px; font-size:15px; max-width:none} }
+.fw-pic{position:relative; display:grid; place-items:center; width:min(80cqw, 84cqh); aspect-ratio:1; pointer-events:none}
+.fw-pic .px{display:block; width:100%; height:100%; object-fit:contain}
+.fw-pic::before{content:''; position:absolute; inset:-9%; border-radius:50%; background:radial-gradient(closest-side, #FFF6A0 40%, #FFF6A000); opacity:0; transition:opacity .5s}
+.fw-hear .fw-pic::before{opacity:.95; animation:fw-hear 1.8s ease-in-out infinite}
+@keyframes fw-hear{50%{transform:scale(1.07)}}
+.fw-art{position:relative; display:block; width:86%; height:86%; transform-origin:50% 100%}
+.fw-pic.in .fw-art{animation:fw-in .5s cubic-bezier(.3,1.5,.5,1) both} @keyframes fw-in{from{transform:scale(.3); opacity:0}}
+.fw-pic.a-hop .fw-art{animation:fw-hop .55s ease-in-out 2} @keyframes fw-hop{35%{transform:translateY(-12%) scale(.96,1.05)}70%{transform:scale(1.05,.94)}}
+.fw-pic.a-bounce .fw-art{animation:fw-bounce .5s cubic-bezier(.4,0,.6,1) 3} @keyframes fw-bounce{0%,100%{transform:scale(1.08,.9)}50%{transform:translateY(-22%)}}
+.fw-pic.a-pop .fw-art{transform-origin:50% 50%; animation:fw-burst 1.3s ease-out} @keyframes fw-burst{0%{transform:none}18%{transform:scale(1.18); opacity:1}24%,55%{transform:scale(1.35); opacity:0}56%{transform:scale(.2); opacity:0}100%{transform:none; opacity:1}}
+.fw-pic.a-drive .fw-art{animation:fw-drive 1.5s ease-in-out} @keyframes fw-drive{25%{transform:translateX(16%)}60%{transform:translateX(-16%)}}
+.fw-pic.a-rock .fw-art{animation:fw-rock .8s ease-in-out 2} @keyframes fw-rock{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.fw-pic.a-up .fw-art{animation:fw-up 2s ease-in-out} @keyframes fw-up{55%{transform:translateY(-46%)}}
+.fw-pic.a-bye .fw-art{animation:fw-bye 2.4s ease-in-out} @keyframes fw-bye{15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}65%,80%{transform:translateX(160%)}81%{transform:translateX(160%); opacity:0}82%{transform:scale(.2); opacity:0}100%{transform:none; opacity:1}}
+.fw-pic.a-fall .fw-art{transform-origin:70% 90%; animation:fw-fall 1.8s ease-in} @keyframes fw-fall{25%,80%{transform:rotate(88deg)}32%{transform:rotate(80deg)}}
+.fw-pic.a-eat .fw-art{transform-origin:50% 50%; animation:fw-eat .4s ease-in-out 4} @keyframes fw-eat{50%{transform:scale(.88)}}
+.fw-pic.a-sleep .fw-art{animation:fw-rock 2.4s ease-in-out}
+/* Ready, Set, Go!: the toy waits on the grass, then off it goes */
+#readygo .fw-stage::after{content:''; position:absolute; left:-20px; right:-20px; bottom:-110px; height:calc(24cqh + 110px); background:#7CC96B; border-top:6px solid #5AA84C; z-index:0}
+.fw-toy{position:relative; z-index:1; display:block; align-self:end; margin-bottom:calc(17cqh); width:min(62cqw, 58cqh); aspect-ratio:1; pointer-events:none; display:flex; align-items:flex-end}
+.fw-toy .px{display:block; width:100%; height:auto}
+.fw-toy.in{animation:fw-roll .8s ease-out both} @keyframes fw-roll{from{transform:translateX(-120cqw)}}
+.fw-hear .fw-toy{animation:fw-rev .24s linear infinite} @keyframes fw-rev{50%{transform:translate(-1.2%,-1.2%)}}
+.fw-toy.go{animation:fw-zoom 1.3s cubic-bezier(.6,0,.9,.5) both} @keyframes fw-zoom{12%{transform:translateX(-7%)}100%{transform:translateX(130cqw)}}
+.fw-toy.go.up{animation-name:fw-lift} @keyframes fw-lift{12%{transform:translateY(3%)}100%{transform:translateY(-150cqh)}}
+/* More Bubbles */
+.fw-pop{position:absolute; left:var(--x); top:var(--y); width:max(84px, min(27cqw, 34cqh)); aspect-ratio:1; transform:translate(-50%,-50%); background:none; border:0; padding:0; z-index:2}
+.fw-pop .px{display:block; width:100%; height:100%; pointer-events:none; animation:fw-float 3.4s ease-in-out var(--d) infinite} @keyframes fw-float{50%{transform:translate(4%,-9%)}}
+.fw-pop.gone{pointer-events:none} .fw-pop.gone .px{animation:fw-gone .28s ease-out forwards} @keyframes fw-gone{to{transform:scale(1.5); opacity:0}}
+.fw-wand{position:relative; width:min(46cqw, 60cqh); aspect-ratio:1; padding:0; background:none; border:0; display:grid; place-items:center}
+.fw-wand .fw-pic{width:100%} .fw-wand .fw-art{height:94%}
+/* Peekaboo */
+.fw-peek{position:relative; width:min(74cqw, 80cqh); aspect-ratio:1; pointer-events:none}
+.fw-peek .fw-pic{position:absolute; inset:0; width:100%}
+.fw-quilt{position:absolute; left:-4%; width:108%; bottom:-4%; height:84%; transition:transform .45s cubic-bezier(.5,0,.8,.4), opacity .45s}
+.fw-quilt .px{display:block; width:100%; height:100%}
+.fw-peek.open .fw-quilt{transform:translateY(70%) scaleY(.3); opacity:0}
+.fw-hear .fw-quilt{animation:fw-rev .5s ease-in-out infinite}
 
 /* Bath Time: a tub in a tiled bathroom; the room is one box (--rw wide) and everything in it is placed in % of it.
    Back to front: the faucet, the tub's inside and its water, the friend and its feet, the bubbles, the tub's front, then the toys and tools */
@@ -1697,13 +1751,13 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 /* School has seven games: picture cards in a grid (two across, four in landscape), the picture over the name */
 #schoolList{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:10px}
 @media (orientation:landscape){ #schoolList{grid-template-columns:repeat(4,minmax(0,1fr))} }
-#schoolList .gamecard{flex-direction:column-reverse; justify-content:center; align-items:stretch; gap:2px; padding:2px 2px 4px; --a:clamp(24px, min(30cqw, 50cqh), 104px)}
+:is(#schoolList, #wordsList) .gamecard{flex-direction:column-reverse; justify-content:center; align-items:stretch; gap:2px; padding:2px 2px 4px; --a:clamp(24px, min(30cqw, 50cqh), 104px)}
 #schoolList .gamecard:last-child:nth-child(odd){grid-column:1 / -1}
 @media (orientation:landscape){ #schoolList .gamecard:last-child:nth-child(odd){grid-column:auto} }
-#schoolList .gtext{width:auto; align-items:center}
-#schoolList .gname{font-size:clamp(14px, min(4.6vw, 3.4vh), 20px)}
-#schoolList .gnote{display:none}
-#schoolList .gart{flex:1; min-height:0; align-items:center}
+:is(#schoolList, #wordsList) .gtext{width:auto; align-items:center}
+:is(#schoolList, #wordsList) .gname{font-size:clamp(14px, min(4.6vw, 3.4vh), 20px)}
+:is(#schoolList, #wordsList) .gnote{display:none}
+:is(#schoolList, #wordsList) .gart{flex:1; min-height:0; align-items:center}
 .gamecard .gnote{padding:0 6px; font-size:15px; color:#5A4A3E; white-space:nowrap}
 .sc-back,.lp-back{position:absolute; left:8px; top:8px; z-index:5; width:64px; height:64px; display:grid; place-items:center; background:var(--d-paper) center/100% 100% no-repeat}
 .sc-back .px,.lp-back .px{width:30px; height:30px; margin-top:-4px}
@@ -2267,8 +2321,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
           <button class="appicon" data-app="music" aria-label="Music"><span class="tile t-music"></span><span class="lbl">Music</span></button>
           <button class="appicon" data-app="games" aria-label="Games"><span class="tile t-games"></span><span class="lbl">Games</span></button>
           <button class="appicon" data-app="school" aria-label="School"><span class="tile t-school"></span><span class="lbl">School</span></button>
+          <button class="appicon" data-app="words" aria-label="First Words"><span class="tile t-words"></span><span class="lbl">First Words</span></button>
+          <div class="friends" id="friends"></div>
         </div>
-        <div class="friends" id="friends"></div>
       </section>
 
       <!-- PHONE -->
@@ -2355,6 +2410,32 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         <button class="sc-back game-back" aria-label="Games"></button>
         <div class="wt-stickers mg-got" aria-label="Animal, food, difficulty and food collected"></div>
         <div class="mg-field"><div class="mg-board" role="application" aria-label="Steer the animal to its food"><div class="mg-world"></div><span class="mg-piece mg-me"></span></div></div>
+      </section>
+      <!-- FIRST WORDS: first words to say together, for the youngest -->
+      <section class="app" id="words" hidden aria-label="First Words">
+        <div class="gamelist" id="wordsList"></div>
+        <p class="sa-together fw-tip">For the two of you, a few minutes at a time. Say it, wait, and cheer for any try.</p>
+      </section>
+      <section class="app fw" id="sayit" hidden aria-label="Say It">
+        <button class="sc-back words-back" aria-label="First Words"></button>
+        <button class="round go fw-next" id="fwNext" aria-label="Next word" hidden></button>
+        <button class="fw-stage" id="fwSay"><span class="fw-pic"><span class="fw-art"></span></span></button>
+        <p class="sa-together fw-tip">Face to face: say the word, then wait and smile. A sound, a wave or a look all count.</p>
+      </section>
+      <section class="app fw" id="readygo" hidden aria-label="Ready, Set, Go!">
+        <button class="sc-back words-back" aria-label="First Words"></button>
+        <button class="fw-stage" id="fwGo"><span class="fw-toy"></span></button>
+        <p class="sa-together fw-tip">Say “Ready, set...” and wait. Let any sound, wiggle or look start the “Go!”</p>
+      </section>
+      <section class="app fw" id="morebubbles" hidden aria-label="More Bubbles">
+        <button class="sc-back words-back" aria-label="First Words"></button>
+        <div class="fw-stage" id="fwBubbles"><button class="fw-wand" id="fwWand" aria-label="More bubbles"><span class="fw-pic"><span class="fw-art"></span></span></button></div>
+        <p class="sa-together fw-tip">All gone? Wait a moment. “More” can be a word, a sign or a look.</p>
+      </section>
+      <section class="app fw" id="peekaboo" hidden aria-label="Peekaboo">
+        <button class="sc-back words-back" aria-label="First Words"></button>
+        <button class="fw-stage" id="fwPeek"><span class="fw-peek"><span class="fw-pic"><span class="fw-art"></span></span><span class="fw-quilt"></span></span></button>
+        <p class="sa-together fw-tip">Hide your own face too. Stop before the “Boo!” and see who says it.</p>
       </section>
       <!-- SCHOOL: learning games (letters now; words next) -->
       <section class="app" id="school" hidden aria-label="School">
@@ -5567,6 +5648,39 @@ OTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTO
 .OTTTTTTTTTTTTTTTTTTTTTTTTTTTTO.
 ..OOTTTTTTTTTTTTTTTTTTTTTTTTOO..
 ....OOOOOOOOOOOOOOOOOOOOOOOO....`},
+appWords:{pal:{O:'#0A4A44',L:'#C6FBF1',M:'#45D3C1',B:'#25B7A6',T:'#138577',S:'#FFFFFF',k:'#3B2B20',r:'#D8404A',R:'#FF9AA0',w:'#FFFDF6'}, rows:`
+....OOOOOOOOOOOOOOOOOOOOOOOO....
+..OOLLLLLLLLLLLLLLLLLLLLLLLLOO..
+.OLLMMMMMMMMMMMMMMMMMMMMMMMMLLO.
+.OLSSSMMMMMMMMMMMMMMMMMMMMMMMMO.
+OLMSMMMMMMMMMMMMMMMMMMMMMMMMMMLO
+OLMMMMMkkkkkkkkkkkkkkkkkkMMMMMMO
+OLMMMMkwwwwwwwwwwwwwwwwwwkMMMMMO
+OLMMMMkwwwwwwwwwwwwwwwwwwkMMMMMO
+OLMMMkwwwwwwwwwwwwwwwwwwwwkMMMMO
+OLMBkwwwwwwkkwwwwwwkkwwwwwwkMBBO
+OLBBkwwwwwwkkwwwwwwkkwwwwwwkBBBO
+OLBBkwwwwwwkkwwwwwwkkwwwwwwkBBBO
+OLBBkwwwwwwwwwwwwwwwwwwwwwwkBBBO
+OLBBkwwwwwwkkkkkkkkkkwwwwwwkBBBO
+OLBBkwwwwwkrrrrrrrrrrkwwwwwkBBBO
+OLBBkwwwwwwkrrrrrrrrkwwwwwwkBBBO
+OLBBkwwwwwwwkrrrrrrkwwwwwwwkBBBO
+OLBBkwwwwwwwwkRRRRkwwwwwwwwkBBBO
+OLBBBkwwwwwwwwkkkkwwwwwwwwkBBBBO
+OLBBBBkwwwwwwwwwwwwwwwwwwkBBBBBO
+OLBBBBkwwwwwwwwwwwwwwwwwwkBBBBBO
+OLBBBBBkkwwwwwwkkkkkkkkkkBBBBBBO
+OLBBBBBBkwwwwwkBBBBBBBBBBBBBBBBO
+OLBBBBBBkwwwwkBBBBBBBBBBBBBBBBBO
+OLBBBBBBkwwwkBBBBBBBBBBBBBBBBBBO
+OLBBBBBBBkkkBBBBBBBBBBBBBBBBBBBO
+OLBBBBBBBBBBBBBBBBBBBBBBBBBBBBBO
+OTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTO
+.OTTTTTTTTTTTTTTTTTTTTTTTTTTTTO.
+.OTTTTTTTTTTTTTTTTTTTTTTTTTTTTO.
+..OOTTTTTTTTTTTTTTTTTTTTTTTTOO..
+....OOOOOOOOOOOOOOOOOOOOOOOO....`},
 /* The toy's own icon for Add to Home Screen (npm run icons makes the PNGs from it) */
 appIcon:{pal:{A:'#7FCDF0',B:'#A9DDF5',C:'#CFEFFF',G:'#7CC96B',H:'#5DB35A',w:'#FFFFFF',c:'#FF6F5E',d:'#D24A3D',l:'#FF9C8F',o:'#5A1A14',q:'#8E2A20',s:'#9ADDF7',S:'#CFEFFF',g:'#7CC96B',m:'#C2611F',f:'#F8C764',k:'#1E1410',p:'#FF9E8E',n:'#6B3A1E',y:'#FFC83D',Y:'#FFF0A0'}, rows:`
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -6313,6 +6427,8 @@ const BGS = [
   ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])],
   ['.db-a', BG.dbSide('#A6E39A', '#6CC46A', '#3E9447')], ['.db-b', BG.dbSide('#A9DDF7', '#5BB8E8', '#2F86C4')], ['.db-mid', BG.sand],
   ['#stScene', BG.snack], ['#asScene', BG.snack], ['.st-foods', BG.picnic],
+  ['#words', BG.stripey(['#D8FBF4', '#B4F2E6', '#8FE6D6', '#6FD8C6'], '#E8FFFA')], ['#sayit', BG.grad(['#FFFBEF', '#FFF4D8', '#FFECC0'])], ['#readygo', BG.sky], ['#morebubbles', BG.grad(['#EAF9FF', '#D2F0FD', '#BAE6FA'])], ['#peekaboo', BG.grad(['#FFF0F4', '#FFE0E8', '#FFD0DC'])],
+  ['.g-sayit', BG.grad(['#FFFBEF', '#FFF0CC', '#FFE4A6'])], ['.g-readygo', BG.lawn], ['.g-more-b', BG.grad(['#EAF9FF', '#D2F0FD', '#BAE6FA'])], ['.g-peek', BG.grad(['#FFF0F4', '#FFE0E8', '#FFD0DC'])],
   ['#school', BG.stripey(['#FFF0B8', '#FFE28A', '#FFD466', '#FFC746'], '#FFF6D2')], ['.g-abc', BG.grad(['#FFF6D2', '#FFE8A3', '#FFDB7A'])], ['.g-abcsnack', BG.grad(['#E4F6FF', '#C9ECFF', '#ADE0FF'])], ['.g-cat', BG.grad(['#EAF9DD', '#D8F2C4', '#C6EAAE'])],
   ['#cpScene', BG.place('garden')], ['.cp-leaves', BG.grad(['#F6FBEA', '#EAF5D6', '#DDEFC4'])],
   ['#abczoo', BG.grad(['#FFF8DC', '#FFF0BE', '#FFE7A0', '#FFDE85'])], ['#letterpath', BG.grad(['#EAF9DD', '#D8F2C4', '#C6EAAE', '#B4E09A'])], ['#numzoo', BG.grad(['#E4FBF3', '#CDF3E6', '#B6EAD8', '#A0E0CB'])], ['.ad-ground', BG.grad(['#8FD16A', '#83C962', '#79C25A'])], ['#adStage', BG.grad(['#A9DDFF', '#B9E4FF', '#C9EBFF', '#D9F2FF', '#E6F7FF'])], ['.ad-tray', BG.grad(['#79C25A', '#6FB851', '#66AE49'])], ['.ad-tools', BG.grad(['#66AE49', '#5FA643'])], ['#dpScene', BG.snack], ['.g-deliv', BG.grad(['#EAF7FF', '#D8F2FF', '#C2E8FF'])], ['.g-picnic', BG.grad(['#FFF4E0', '#FFE9C4', '#FFDCA4'])], ['#breakTime', BG.grad(['#33427F', '#2A386F', '#212D5E', '#18224C'])], ['#nsScene', BG.snack], ['.g-num', BG.grad(['#E4FBF3', '#C9F2E4', '#A8E6D2'])], ['.g-numsnack', BG.grad(['#FFF1E4', '#FFE1C9', '#FFD0AA'])], ['.lp-lesson', BG.grad(['#FFF8DC', '#FFF0BE', '#FFE7A0', '#FFDE85'])], ['.g-path', BG.grad(['#EAF9DD', '#D2F0BE', '#B4E09A'])],
@@ -6437,6 +6553,7 @@ const VOICE = [
   {k:'names', on:false, t:'Animal names', d:'Names the animals in the games: after each sound in Wild Tap, a hatched egg, what each Snack Time animal wants, a finished painting.'},
   {k:'camera', on:false, t:'Camera and Photos', d:'Names the animals in view and in each picture.'},
   {k:'school', on:true, need:true, t:'School', d:'Letters, words and counting in the School games. Always on: the lessons ask out loud.'},
+  {k:'words', on:true, need:true, t:'First Words', d:'Slow, clear first words to say together. Always on: the words are the game.'},
   {k:'numbers', on:false, t:'Keypad numbers', d:'Says each number you press.'},
   {k:'music', on:false, t:'Music', d:'Names the instruments and songs.'}
 ];
@@ -6466,9 +6583,10 @@ const renderStages = () => document.documentElement.classList.toggle('step-only'
 renderStages();
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
-const ACCESS_APPS = ['school','games','camera','photos','music','phone'];
+const ACCESS_APPS = ['school','words','games','camera','photos','music','phone'];
 const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
-  today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school'};
+  today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school',
+  sayit:'words', readygo:'words', morebubbles:'words', peekaboo:'words'};
 const savedAccess = store.obj('access');
 let access = {v:2, mode:['full','school','custom'].includes(savedAccess.mode) ? savedAccess.mode : 'full',
   apps:Object.fromEntries(ACCESS_APPS.map(k => [k, savedAccess.apps?.[k] !== false])),
@@ -7424,7 +7542,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','dinobuddies','snacktime','paintpals','balltrail','starflight','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','dinobuddies','snacktime','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -7462,7 +7580,7 @@ function returnToActivityMenu(menu, event){
 function enterApp(name){
   Today.follow(name);
   if (!appAllowed(name)) return;
-  if (name === 'home'){ if (incomingDue) later(() => maybeRing(), 3500); }
+  if (name === 'home'){ const f = $('#friends'); if (f.children.length) f.appendChild(f.firstElementChild); if (incomingDue) later(() => maybeRing(), 3500); }
   if (name === 'phone'){ showPhoneTab('contacts', true); say(APP_SAY.phone, 0, 'menus'); }
   if (name === 'camera'){ startCamera(); say(CAM_SAY[cam.mode] || APP_SAY.camera, 0, 'menus'); }
   if (name === 'photos'){ openPhotos(); }
@@ -7482,6 +7600,8 @@ function enterApp(name){
   if (name === 'fireflies') FireflyFestival.enter();
   if (name === 'tadasafari') TaDa.enter();
   if (name === 'bathtime') BathTime.enter();
+  if (name === 'words') FirstWords.menu();
+  if (ACCESS_GROUP[name] === 'words') FirstWords.enter(name);
   if (name === 'goodnight') GoodnightBarn.enter();
   if (name === 'dinobuddies') DinoBuddies.enter();
   if (name === 'snacktime') SnackTime.enter();
@@ -7520,6 +7640,7 @@ function leaveApp(name){
   if (name === 'fireflies') FireflyFestival.leave();
   if (name === 'tadasafari') TaDa.leave();
   if (name === 'bathtime') BathTime.leave();
+  if (ACCESS_GROUP[name] === 'words') FirstWords.leave();
   if (name === 'goodnight') GoodnightBarn.leave();
   if (name === 'dinobuddies') DinoBuddies.leave();
   if (name === 'snacktime') SnackTime.leave();
@@ -7542,7 +7663,7 @@ tap($('#homeBtn'), () => {
   go('home');
   if (inCall) (call.state === 'ringing' ? decline() : hangUp());
 });
-const TILE_ICON = {phone:ICON.phone, camera:ICON.camera, photos:ICON.photos, music:ICON.music, games:ICON.controller, school:ART.appSchool};
+const TILE_ICON = {phone:ICON.phone, camera:ICON.camera, photos:ICON.photos, music:ICON.music, games:ICON.controller, school:ART.appSchool, words:ART.appWords};
 $$('.appicon').forEach(b => {
   b.querySelector('.tile').innerHTML = TILE_ICON[b.dataset.app];
   tap(b, () => { FX.pop(); retrigger(b, 'go'); go(b.dataset.app, b.querySelector('.tile')); }, {bump:false});
@@ -9576,7 +9697,7 @@ SCHOOL.forEach(g => {
   activityCards.set(g.id, b);
   tapInScroll(b, event => openActivity(g.id, b, event), {bump:false});
 });
-$$('.sc-back:not(.game-back)').forEach(b => { b.innerHTML = ICON.grid; tap(b, event => { FX.boop(); returnToActivityMenu('school', event); }); });
+$$('.sc-back:not(.game-back, .words-back)').forEach(b => { b.innerHTML = ICON.grid; tap(b, event => { FX.boop(); returnToActivityMenu('school', event); }); });
 $$('.game-back').forEach(b => { put(b, ICON.grid); tap(b, event => { FX.boop(); returnToActivityMenu('games', event); }); });   // every regular game: back to the Games menu
 const SCHOOL_SAY = {school:'School! What do you want to learn?', abczoo:'ABC Zoo! Tap a letter!', abcsnack:'ABC Snack! The animals want letter cookies!'};
 const cap = w => w[0].toUpperCase() + w.slice(1);
@@ -14199,6 +14320,137 @@ const BathTime = (() => {
   };
 })();
 
+/* ---------- First Words: four small apps for saying first words together, for the youngest.
+   Each is one short routine, the same every time: hear the word (slowly, twice), then a quiet wait with a soft glow (the
+   child's turn: a word, a sound, a look or a tap), then the fun part whether or not anything was said, with the word
+   once more. No questions, no wrong answers, no score, nothing stored, and the microphone is never used.
+     Say It          one picture at a time: four words, each twice, then four new ones; the arrow goes on
+     Ready, Set, Go! the wait comes before "Go!"
+     More Bubbles    big bubbles to pop, "All gone!", then the wait comes after "More?"
+     Peekaboo        the wait comes before "Peekaboo!"
+   The voice is speaker "t" (the narrator, slower). epoch cancels anything from a moment that was left. ---------- */
+const fwCar = () => btArt('fw-car', () => { const P = new Pix(40, 26); P.poly([[9, 11], [14, 2], [27, 2], [33, 11]], 'r').rect(2, 10, 36, 10, 'r').ell(3, 15, 2.5, 5, 'r').ell(37, 15, 2.5, 5, 'r').shade('r', 'R', 'l', 2)
+  .poly([[12.5, 10], [15.5, 4], [20, 4], [20, 10]], 'w').poly([[21.5, 10], [21.5, 4], [26, 4], [30, 10]], 'w').rect(37, 12, 2, 3, 'y').rect(1, 12, 2, 3, 'R');
+  [10, 30].forEach(x => P.ell(x, 20, 5, 5, 'k').ell(x, 20, 2.3, 2.3, 's')); return P.outline('o').canvas({r:'#F0524F', R:'#B8303A', l:'#FF9A92', w:'#CDEFFF', y:'#FFE04A', k:'#33303C', s:'#D8DCE6', o:'#4A1620'}); });
+const fwBaby = () => btArt('fw-baby', () => { const P = new Pix(36, 36); P.ell(18, 18.5, 14, 14, 'f').shade('f', 'F', null, 2).ell(3.5, 20, 2.5, 3.2, 'F').ell(32.5, 20, 2.5, 3.2, 'F').ell(4.4, 20, 1.6, 2.2, 'f').ell(31.6, 20, 1.6, 2.2, 'f').tube(17, 5, 23, 1, 21, 7, 1.1, .7, 'h').ell(18, 5.4, 4, 1.6, 'h')
+  .rect(11, 16, 3, 4, 'k').rect(22, 16, 3, 4, 'k').set(11, 16, 'w').set(22, 16, 'w').ell(9, 23, 2.6, 1.8, 'p').ell(27, 23, 2.6, 1.8, 'p').rect(17, 20, 2, 1, 'F').ell(18, 25, 4, 3, 'm').rect(13, 21, 10, 3, 'f').rect(17, 20, 2, 1, 'F').rect(16, 24, 2, 1, 'w');
+  return P.outline('o').canvas({f:'#FFD3AE', F:'#EDB288', h:'#8A5230', k:'#33241C', w:'#FFFFFF', p:'#FF9E9E', m:'#C8414E', o:'#6A3E22'}); });
+const fwShoe = () => btArt('fw-shoe', () => { const P = new Pix(36, 26); P.rect(3, 3, 13, 16, 'b').ell(24, 16, 10, 7, 'b').rect(3, 12, 22, 8, 'b').ell(9.5, 3.5, 6.5, 2, 'n').shade('b', 'B', 'l', 2).rect(2, 20, 32, 4, 'w').ell(30, 17, 4.5, 4, 'w').rect(2, 23, 32, 1, 's');
+  [[14, 8], [17, 10], [20, 11]].forEach(([x, y]) => P.line(x - 2, y + 2, x + 2, y, 'w')); return P.outline('o').canvas({b:'#3D8FE0', B:'#2566B0', l:'#8CC8FF', n:'#1E3E6E', w:'#FFFFFF', s:'#C8D2DE', o:'#1A2E50'}); });
+const fwCup = () => btArt('fw-cup', () => { const P = new Pix(32, 28); P.ell(23, 13, 7, 8, 'b').ell(23, 13, 3.6, 4.6, 0).poly([[2, 4], [23, 4], [20, 26], [5, 26]], 'b').shade('b', 'B', 'l', 2).ell(12.5, 4.5, 10.5, 2.6, 'l').ell(12.5, 4.8, 8.4, 1.6, 'm').ell(12, 15, 3, 3, 'w');
+  return P.outline('o').canvas({b:'#5CC9B5', B:'#349A88', l:'#A8EFE0', m:'#1E6A5E', w:'#FFE04A', o:'#14463E'}); });
+const fwBalloon = () => btArt('fw-balloon', () => { const P = new Pix(28, 40); P.ell(14, 13, 12, 12.5, 'r').poly([[11, 28], [14, 24], [17, 28]], 'r').shade('r', 'R', 'l', 2).ell(9, 8, 2, 3, 'w').outline('o').line(14, 29, 12, 33, 'k').line(12, 33, 15, 36, 'k').line(15, 36, 14, 39, 'k');
+  return P.canvas({r:'#F2505A', R:'#C23440', l:'#FF9AA0', w:'#FFFFFF', k:'#5A4A3E', o:'#5A1A22'}); });
+const fwQuilt = c => btArt('fw-quilt' + c, () => { const P = new Pix(42, 37); P.rect(1, 3, 40, 33, 'a'); for (let i = 0; i < 7; i++) P.ell(4 + i*5.7, 3.4, 3.2, 2.4, 'a');
+  P.each(0, 0, 41, 36, (x, y) => { if (P.get(x, y) !== code('a')) return; const u = Math.floor((x - 1)/8), v = Math.floor((y + 4)/8), i = (x - 1) % 8, j = (y + 4) % 8; if ((u + v) % 2) P.set(x, y, 'b'); if ((u + v) % 2 && Math.hypot(i - 3.5, j - 3.5) < 2.2) P.set(x, y, 'w'); if (!i || !j) P.set(x, y, 'c'); });
+  return P.outline('o').canvas({a:c, b:lit(c, .35), c:dim(c, .14), w:'#FFFDF6', o:dim(c, .55)}); });
+const FirstWords = (() => {
+  const WAIT = 4500, VOICE_T = 't';   // how long the child's turn lasts (ms): long enough to feel like a pause
+  const HELLO = 'First Words!';
+  /* w: the word as said twice; yay: what's said with the fun part; a: what the picture does; x: its sound */
+  const beep = () => { tone(440, 440, .16, 'square', .07); tone(440, 440, .24, 'square', .07, .26); return .5; };
+  const SETS = [
+    [{k:'cow', w:'Moo!', yay:'Moo, moo!', a:'hop', x:'moo', art:() => animalPic('cow')}, {k:'sheep', w:'Baa!', yay:'Baa, baa!', a:'hop', x:'baa', art:() => animalPic('sheep')},
+      {k:'dog', w:'Woof!', yay:'Woof, woof!', a:'hop', x:'woof', art:() => animalPic('dog')}, {k:'duck', w:'Quack!', yay:'Quack, quack!', a:'hop', x:'quack', art:() => animalPic('duck')}],
+    [{k:'ball', w:'Ball!', yay:'Ball! Bounce, bounce!', a:'bounce', x:'boing', art:() => schoolPic('ball')}, {k:'bubble', w:'Pop!', yay:'Pop, pop, pop!', a:'pop', x:'pop', art:() => btBubble()},
+      {k:'car', w:'Beep!', yay:'Beep, beep!', a:'drive', x:beep, art:() => fwCar()}, {k:'boat', w:'Boat!', yay:'Boat! Splash, splash!', a:'rock', x:'splash', art:() => btBoat()}],
+    [{k:'balloon', w:'Up!', yay:'Up, up, up!', a:'up', x:() => { tone(300, 900, .9, 'sine', .14); }, art:() => fwBalloon()}, {k:'bear', w:'Hi!', yay:'Hi, bear!', a:'rock', x:'pop', art:() => animalPic('bear')},
+      {k:'puppy', w:'Bye-bye!', yay:'Bye-bye, dog!', a:'bye', x:'swoosh', art:() => animalPic('dog')}, {k:'cup', w:'Uh-oh!', yay:'Uh-oh! It fell!', a:'fall', x:() => { tone(500, 160, .3, 'triangle', .2); noise(.12, 'lowpass', 900, 300, .25, .32); }, art:() => fwCup()}],
+    [{k:'milk', w:'Milk!', yay:'Milk! Yum, yum!', a:'eat', x:'pop', art:() => schoolPic('milk')}, {k:'banana', w:'Banana!', yay:'Banana! Yum, yum!', a:'eat', x:'munch', art:() => schoolPic('banana')},
+      {k:'cookie', w:'Cookie!', yay:'Cookie! Yum, yum!', a:'eat', x:'crunch', art:() => tdFood('cookie')}, {k:'apple', w:'Apple!', yay:'Apple! Yum, yum!', a:'eat', x:'crunch', art:() => schoolPic('apple')}],
+    [{k:'baby', w:'Baby!', yay:'Hi, baby!', a:'rock', x:'pop', art:() => fwBaby()}, {k:'shoe', w:'Shoe!', yay:'Shoe! Shoe on!', a:'hop', x:'pop', art:() => fwShoe()},
+      {k:'book', w:'Book!', yay:'Book! Open the book!', a:'hop', x:'swoosh', art:() => schoolPic('book')}, {k:'moon', w:'Night-night!', yay:'Night-night, moon!', a:'sleep', x:() => { [523, 440, 349].forEach((f, i) => tone(f, f, .5, 'sine', .12, i*.3)); }, art:() => gbMoon()}]
+  ];
+  const TOYS = [{k:'car', n:'Car', x:beep, art:() => fwCar()}, {k:'ball', n:'Ball', x:'boing', art:() => schoolPic('ball')}, {k:'rocket', n:'Rocket', up:true, x:() => { noise(1.2, 'bandpass', 500, 2600, .3); }, art:() => schoolPic('rocket')},
+    {k:'boat', n:'Boat', x:'splash', art:() => btBoat()}];
+  const READY = 'Ready.', SET = 'Set.', GO = 'Go! Go, go, go!', AGAIN = 'Again?';
+  const BUBBLES = 'Bubbles!', POP = 'Pop!', GONE = 'All gone!', MORE = 'More?', MOREB = 'More! More bubbles!';
+  const SPOTS = [[27, 24], [70, 18], [48, 48], [20, 74], [76, 74]];
+  const PALS = [{k:'dog', x:'woof', c:'#8A6FD1'}, {k:'cat', x:'meow', c:'#F0708A'}, {k:'cow', x:'moo', c:'#4FA3E6'}, {k:'duck', x:'quack', c:'#7CC96B'}, {k:'pig', x:'oink', c:'#FFA94D'}, {k:'bear', x:'grunt', c:'#4FBFAA'}, {k:'lion', x:'roar', c:'#8A6FD1'}, {k:'bunny', x:'squeak', c:'#F0708A'}];
+  const WHERE = p => `Where's the ${p.k}?`, BOO = p => `Peekaboo! Hi, ${p.k}!`;
+  const say_ = $('#fwSay'), next = $('#fwNext'), goEl = $('#fwGo'), toy = $('.fw-toy', goEl), field = $('#fwBubbles'), wand = $('#fwWand'), peek = $('#fwPeek'), hide = $('.fw-peek', peek);
+  let id = null, phase = 'off', epoch = 0, turnT = 0, word = null, order = [], set = 0, ti = 0, pi = 0, rounds = 0;
+  const STAGE = {sayit:say_, readygo:goEl, morebubbles:field, peekaboo:peek};
+  const snd = x => typeof x === 'string' ? FX[x](0) : x();
+  const talk = (text, fn) => { const e = epoch; say(text, VOICE_T, 'words', () => { if (e === epoch && fn) fn(); }); };
+  const soon = (fn, ms) => { const e = epoch; return later(() => { if (e === epoch && $('#settings').hidden && $('#parentGate').hidden) fn(); }, ms); };   // (nothing goes on behind Settings: again() starts the round over)
+  const mix = list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ACTS = ['in', 'a-hop', 'a-bounce', 'a-pop', 'a-drive', 'a-rock', 'a-up', 'a-bye', 'a-fall', 'a-eat', 'a-sleep'];
+  const act = (pic, a) => { pic.classList.remove(...ACTS); retrigger(pic, a); };
+  /* the child's turn: quiet, a soft glow; a tap, or a while, and the fun part comes */
+  function hear(){ phase = 'hear'; STAGE[id].classList.add('fw-hear'); turnT = soon(fun, WAIT); }
+  function fun(){ unLater(turnT); turnT = 0; STAGE[id].classList.remove('fw-hear'); rounds++; hush(); FUN[id](); }
+  function fresh(){ epoch++; unLater(turnT); turnT = 0; hush(); Object.values(STAGE).forEach(x => x.classList.remove('fw-hear')); phase = 'say'; }
+  /* ----- Say It ----- */
+  function showWord(on){
+    fresh(); next.hidden = true;
+    if (on || !word){ if (!order.length){ const four = SETS[set++ % SETS.length], a = mix(four); let b = mix(four); if (b[0] === a[3]) b = b.reverse(); order = [...a, ...b]; } word = order.shift(); }
+    const pic = $('.fw-pic', say_); $('.fw-art', pic).innerHTML = word.art(); say_.setAttribute('aria-label', word.w); act(pic, 'in');
+    soon(() => talk(word.w, () => soon(() => talk(word.w, hear), 900)), 350);
+  }
+  function funWord(){ phase = 'fun'; act($('.fw-pic', say_), 'a-' + word.a); snd(word.x); talk(word.yay, () => { phase = 'rest'; next.hidden = false; }); }
+  tap(say_, () => { if (phase === 'hear') fun(); else if (phase === 'rest'){ hush(); funWord(); } }, {bump:false, throttle:500});
+  put(next, ART.right); tap(next, () => { if (phase !== 'rest') return; FX.pop(); showWord(true); }, {throttle:700});
+  /* ----- Ready, Set, Go! ----- */
+  const T = () => TOYS[ti % TOYS.length];
+  function park(){ toy.className = 'fw-toy'; toy.innerHTML = T().art(); goEl.setAttribute('aria-label', T().n); retrigger(toy, 'in'); }
+  function count(){ fresh(); toy.classList.remove('in'); talk(READY, () => soon(() => talk(SET, () => soon(hear, 200)), 450)); }
+  function funGo(){
+    phase = 'fun'; toy.classList.remove('in'); toy.classList.toggle('up', !!T().up); retrigger(toy, 'go'); talk(GO); snd(T().x);
+    soon(() => { ti++; park(); soon(() => { phase = 'say'; talk(AGAIN, () => { phase = 'rest'; }); }, 900); }, 2600);
+  }
+  tap(goEl, () => { if (phase === 'hear') fun(); else if (phase === 'rest'){ FX.pop(); count(); } }, {bump:false, throttle:500});
+  /* ----- More Bubbles ----- */
+  function blow(first){
+    fresh(); $$('.fw-pop', field).forEach(b => b.remove()); wand.hidden = true; phase = 'fun';
+    mix(SPOTS).forEach(([x, y], i) => soon(() => {
+      const b = document.createElement('button'); b.className = 'fw-pop'; b.setAttribute('aria-label', 'Bubble'); b.style.cssText = `--x:${x}%;--y:${y}%;--d:${-i*.7}s`; b.innerHTML = btBubble(); field.appendChild(b); tone(500 + i*60, 760 + i*60, .12, 'sine', .1);
+      tap(b, () => { if (b.classList.contains('gone')) return; b.classList.add('gone'); b.disabled = true; FX.pop(); hush(); const left = $$('.fw-pop:not(.gone)', field).length;
+        if (left || $$('.fw-pop', field).length < SPOTS.length){ talk(POP); return; }
+        phase = 'say'; talk(POP, () => soon(() => talk(GONE, () => { $$('.fw-pop', field).forEach(z => z.remove()); wand.hidden = false; act($('.fw-pic', wand), 'in'); soon(() => talk(MORE, hear), 700); }), 300)); }, {bump:false});
+    }, i*260));
+    talk(first ? BUBBLES : MOREB);
+  }
+  $('.fw-art', wand).innerHTML = btBottle();
+  tap(wand, () => { if (phase === 'hear') fun(); }, {bump:false, throttle:500});
+  /* ----- Peekaboo ----- */
+  function cover(){
+    fresh(); const p = PALS[pi % PALS.length], pic = $('.fw-pic', peek), q = $('.fw-quilt', peek);
+    q.style.transition = 'none'; hide.classList.remove('open'); q.innerHTML = fwQuilt(p.c); void q.offsetWidth; q.style.transition = '';
+    pic.classList.remove(...ACTS); $('.fw-art', pic).innerHTML = animalPic(p.k); peek.setAttribute('aria-label', 'Peekaboo');
+    soon(() => talk(WHERE(p), () => soon(hear, 200)), 400);
+  }
+  function funPeek(){ const p = PALS[pi % PALS.length]; phase = 'fun'; hide.classList.add('open'); FX.swoosh(); act($('.fw-pic', peek), 'a-hop');
+    talk(BOO(p), () => { snd(p.x); act($('.fw-pic', peek), 'a-hop'); soon(() => { phase = 'rest'; }, 1200); }); }
+  tap(peek, () => { if (phase === 'hear') fun(); else if (phase === 'rest'){ pi++; FX.pop(); cover(); } }, {bump:false, throttle:500});
+
+  const FUN = {sayit:funWord, readygo:funGo, morebubbles:() => blow(false), peekaboo:funPeek};
+  const START = {sayit:() => showWord(false), readygo:() => { park(); count(); }, morebubbles:() => blow(true), peekaboo:cover};
+  /* back from Settings or the background (both stop the voice): this round starts over */
+  const again = () => { if (id && id === current) START[id](); };
+  resumeHooks.push(again);
+  document.addEventListener('visibilitychange', () => { if (!id) return; if (document.visibilityState === 'visible') again(); else fresh(); });
+  QUIET.when('sayit', () => phase === 'rest', say_);   // (a quiet while: the word once more, at most twice)
+
+  [{id:'sayit', n:'Say It', cls:'g-sayit', art:() => `<span class="art big">${animalPic('cow')}</span><span class="art">${schoolPic('ball')}</span>`},
+    {id:'readygo', n:'Ready, Set, Go!', cls:'g-readygo', art:() => `<span class="art big">${fwCar()}</span>`},
+    {id:'morebubbles', n:'More Bubbles', cls:'g-more-b', art:() => `<span class="art">${btBubble()}</span><span class="art big">${btBottle()}</span><span class="art">${btBubble()}</span>`},
+    {id:'peekaboo', n:'Peekaboo', cls:'g-peek', art:() => `<span class="art big">${animalPic('bunny')}</span>`}].forEach(g => {
+    const b = document.createElement('button'); b.className = 'gamecard ' + g.cls; b.setAttribute('aria-label', g.n);
+    b.innerHTML = `<span class="gtext"><span class="gname">${g.n}</span></span><span class="gart">${g.art()}</span>`;
+    $('#wordsList').appendChild(b); activityCards.set(g.id, b);
+    tapInScroll(b, event => openActivity(g.id, b, event), {bump:false});
+  });
+  $$('.words-back').forEach(b => { put(b, ICON.grid); tap(b, event => { FX.boop(); returnToActivityMenu('words', event); }); });
+  return {
+    menu(){ say(HELLO, VOICE_T, 'menus'); },
+    enter(k){ id = k; rounds = 0; if (k === 'sayit'){ word = null; order = []; } START[k](); },
+    leave(){ fresh(); id = null; phase = 'off'; },
+    state: () => ({id, phase, word:word && word.k, rounds, toy:T().k, pal:PALS[pi % PALS.length].k, bubbles:$$('.fw-pop:not(.gone)', field).length}),
+    lines: () => [HELLO, ...SETS.flat().flatMap(x => [x.w, x.yay]), READY, SET, GO, AGAIN, BUBBLES, POP, GONE, MORE, MOREB, ...PALS.flatMap(p => [WHERE(p), BOO(p)])]
+  };
+})();
+
 /* ---------- Goodnight Barn: "Put the cow to bed!" Tap that friend's window: a yawn, the blanket, the light goes out.
    When everyone is asleep the stars come out with a lullaby; the sun wakes them all, and new friends come for the next night.
    Nothing to lose and no timer: a wrong window gets a soft "uh-uh" (and a glow on the right one after two). ---------- */
@@ -15968,7 +16220,7 @@ function setAccessMode(mode){
 $$('[data-access]').forEach(b => tapInScroll(b, () => setAccessMode(b.dataset.access)));
 ACCESS_APPS.forEach(k => {
   const b = document.createElement('button'); b.className = 'vopt'; b.dataset.allow = k; b.setAttribute('role', 'checkbox');
-  b.innerHTML = '<span class="vbox">' + ART.check + '</span><span class="vtxt"><b>' + k[0].toUpperCase() + k.slice(1) + '</b></span>';
+  b.innerHTML = '<span class="vbox">' + ART.check + '</span><span class="vtxt"><b>' + (k === 'words' ? 'First Words' : k[0].toUpperCase() + k.slice(1)) + '</b></span>';
   tapInScroll(b, () => {
     if (access.mode !== 'custom') return;
     const apps = {...access.apps, [k]:!access.apps[k]};
@@ -16078,7 +16330,7 @@ const PLAY = (() => {
    only if all are there, and the service worker is installed, does Settings say "Ready offline". */
 const OFFLINE = (() => {
   const CACHE = 'toy-phone-v3';   // the cache in sw.js (keep the two names the same; tests/offline-ready.cjs checks)
-  const PARTS = {school:'School', games:'Games', camera:'Camera', photos:'Photos', music:'Music', phone:'Phone'};
+  const PARTS = {school:'School', words:'First Words', games:'Games', camera:'Camera', photos:'Photos', music:'Music', phone:'Phone'};
   const st = {phase:'idle', done:0, total:0, failed:[], missing:null, worker:null, all:false, checked:0, error:null};
   let job = null, checkVersion = 0, checkAfterSave = false;
   const supported = () => { try{ return 'caches' in window && 'serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !/claude\.ai|claudeusercontent/.test(location.hostname); }catch(e){ return false; } };
@@ -16088,8 +16340,8 @@ const OFFLINE = (() => {
       ...Object.values(SOUND_FILES).filter(u => !/^(data:|blob:|https?:|\/)/.test(u))]);
     if (VB.map){
       const L = areaLines(), want = parts(all);
-      ['home', ...want].forEach(a => (L[a] || []).forEach(t => { const ss = sentences(t); [ss.join(' '), ...ss].forEach(x => { const v = VB.map['n|' + x]; if (v) set.add('assets/voice/' + v[0]); }); }));
-      if (want.includes('phone')) Object.entries(VB.map).forEach(([k, v]) => { if (!k.startsWith('n|')) set.add('assets/voice/' + v[0]); });   // the animals' own voices
+      ['home', ...want].forEach(a => (L[a] || []).forEach(t => { const ss = sentences(t); [ss.join(' '), ...ss].forEach(x => { const v = VB.map[(a === 'words' ? 't|' : 'n|') + x]; if (v) set.add('assets/voice/' + v[0]); }); }));
+      if (want.includes('phone')) Object.entries(VB.map).forEach(([k, v]) => { if (!/^[nt]\|/.test(k)) set.add('assets/voice/' + v[0]); });   // the animals' own voices
     }
     return [...set];
   }
@@ -16811,14 +17063,16 @@ function areaLines(){
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
     games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...FireflyFestival.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
-    school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()]
+    school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()],
+    words:FirstWords.lines()   // (in the slow voice, speaker "t")
   };
 }
 function voiceLines(){
-  const N = Object.values(areaLines()).flat();
+  const {words, ...areas} = areaLines(), N = Object.values(areas).flat();
   /* the narrator records whole lines and their sentences (for lines put together at play time); animals record whole lines */
   const out = new Map(), put1 = (who, x) => out.set(who + '|' + x, {who, s:x});
   N.forEach(t => { const ss = sentences(t); put1('n', ss.join(' ')); ss.forEach(x => put1('n', x)); });
+  words.forEach(t => put1('t', sentences(t).join(' ')));
   ANIMALS.forEach(c => [...callLines(c), sp(c) + '!'].forEach(t => put1(c.id, sentences(t).join(' '))));
   return [...out.values()];
 }
@@ -16858,7 +17112,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,
