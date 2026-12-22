@@ -28,7 +28,12 @@ assert.deepEqual(spelled, [], 'every recorded word can be said, not spelled');
       await open('abczoo'); await apart('#abczoo .az-letters', '#abczoo .az-word', 'the letters leave the word uncovered'); await apart('#abczoo .az-show', '#abczoo .az-grid', 'the letter and picture are beside the buttons');
       await open('tracks'); const last = await box('#ctSteps .ct-step:last-child'), app = await box('#tracks'); assert.ok(last.b <= app.b + 1, `${at}: every train of the row is on the screen`);
       await open('delivery'); await apart('#adRoute', '#adWorld [data-place="tree"]', 'the stars leave the tree uncovered');
-      assert.match(await page.locator('#delivery .ad-tools').evaluate(el => getComputedStyle(el).backgroundImage), /url|gradient/, `${at}: the grass goes down to the bottom of the screen`);
+      // what is really on the screen: green all the way along the bottom, and (sideways) in the two bottom corners beside the tools
+      const ad = await box('#delivery'), shot = (await page.screenshot({clip:{x:ad.l, y:ad.b - 26, width:ad.w, height:12}})).toString('base64');
+      const greens = await page.evaluate(async src => { const im = new Image(); im.src = 'data:image/png;base64,' + src; await im.decode();
+        const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+        return [.05, .2, .8, .95].map(f => { const [r, g, b] = x.getImageData(Math.round(im.width*f), im.height >> 1, 1, 1).data; return g > r + 20 && g > b + 20; }); }, shot);
+      assert.deepEqual(greens, [true, true, true, true], `${at}: the grass goes down to the bottom of the screen, from side to side`);
       await open('wardrobe'); await page.locator('#wwList .ww-need').first().waitFor();
       const need = await box('#wwList .ww-need'); assert.ok(need.w >= 22 && need.h >= 22 && need.w > need.h*.5, `${at}: the clothes on the list can be seen ${JSON.stringify(need)}`);
       assert.deepEqual(errors, [], at + ': no page errors'); await context.close();

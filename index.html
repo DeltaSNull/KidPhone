@@ -511,6 +511,8 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .pgrid{flex:1; min-height:0; overflow-y:auto; touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
   display:grid; grid-template-columns:repeat(auto-fill,minmax(102px,1fr)); gap:14px; align-content:start; padding:6px 4px 14px}
 .pic{aspect-ratio:1; padding:0; touch-action:pan-y}
+@media (orientation:portrait){ .pgrid:not(:has(> :nth-child(7))){grid-template-columns:repeat(2, minmax(0, 1fr))} }   /* a small album: big pictures, two across */
+@media (orientation:landscape){ .pgrid:not(:has(> :nth-child(7))){grid-template-columns:repeat(auto-fill, minmax(150px, 1fr))} }
 .pic img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
 .pempty{flex:1; display:grid; place-items:center}
 .bigcam{width:min(52vw,40vh,200px); aspect-ratio:1; display:grid; place-items:center; animation:breathe 1.6s steps(4) infinite}
@@ -524,8 +526,8 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .vbtn .px{width:44%; height:44%; margin-top:-6px}
 #vGrid{grid-area:grid} #vPrev{grid-area:prev} #vNext{grid-area:next}
 @media (orientation:landscape){ #vGrid{align-self:start} #vPrev{align-self:end} }
-.vstage{position:relative; grid-area:stage; min-height:0; min-width:0; display:grid; place-items:center; touch-action:none}
-.vstage img{max-width:100%; max-height:100%; display:block; pointer-events:none}
+.vstage{position:relative; grid-area:stage; min-height:0; min-width:0; display:grid; place-items:center; touch-action:none; container-type:size}
+.vstage img{width:min(100cqw, 100cqh*var(--r, 1)); height:min(100cqh, 100cqw/var(--r, 1)); object-fit:cover; display:block; pointer-events:none}   /* (as big as fits; --r is the picture's own shape) */
 .vstage img.in-l{animation:inL .28s ease-out} .vstage img.in-r{animation:inR .28s ease-out} .vstage img.hop{animation:hop .45s}
 @keyframes inL{from{transform:translateX(-40%); opacity:0}}
 @keyframes inR{from{transform:translateX(40%); opacity:0}}
@@ -703,8 +705,10 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .wt-pad{position:relative; display:grid; place-items:center; min-height:0; --fr:var(--f-glass)}
 .wt-art{font-size:clamp(52px,12vh,116px); line-height:1; display:grid; place-items:center; pointer-events:none}
 .wt-art .px{width:1.15em; height:1.15em; display:block}
+@media (orientation:landscape){ .wt-art{font-size:clamp(52px,20vh,116px)} }
 .wt-pad.go .wt-art{animation:wt-bounce .7s cubic-bezier(.3,1.6,.5,1)}
-.wt-word{position:absolute; top:2%; left:50%; translate:-50% 0; color:var(--ink); font-size:clamp(20px,5.5vw,30px); padding:0 6px; white-space:nowrap; opacity:0; pointer-events:none; z-index:2}
+.wt-word{position:absolute; bottom:3%; left:50%; translate:-50% 0; color:var(--ink); font-size:clamp(20px,5.5vw,30px); padding:0 6px; white-space:nowrap; opacity:0; pointer-events:none; z-index:2}
+@media (orientation:landscape){ .wt-word{left:auto; right:3%; translate:none; font-size:clamp(17px,5vh,24px)} }   /* (beside the animal, never on its face) */
 .wt-pad.go .wt-word{animation:wt-pop 1.6s ease-out}
 @keyframes wt-bounce{0%{transform:scale(1)}30%{transform:scale(1.3) translateY(-8%)}55%{transform:scale(.92)}100%{transform:scale(1)}}
 @keyframes wt-pop{0%{opacity:0; transform:scale(.4) translateY(10px)}15%{opacity:1; transform:scale(1.1)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0; transform:translateY(-14px)}}
@@ -720,6 +724,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .wt-choices.n2 .wt-choice{flex-basis:min(100%,340px)}
 @media (orientation:landscape){ .wt-choice{flex-basis:calc(25% - 12px); height:calc(100% - 8px)} .wt-choices.n2 .wt-choice{flex-basis:calc(40% - 8px)} }
 .wt-choice .wt-art{font-size:clamp(60px,13vh,128px)}
+@media (orientation:landscape){ .wt-choice .wt-art{font-size:clamp(60px,26vh,140px)} }
 .wt-choice.no{animation:wt-wiggle .45s}
 .wt-choice.yes{--fr:var(--f-lit); animation:wt-bounce .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes wt-wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
@@ -729,7 +734,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 #wt-egg{background:#BFE9FF}
 .wt-nest{flex:1; display:grid; place-items:center; position:relative; min-height:0}
 .wt-eggwrap{position:relative; width:min(56vw,30vh,260px); aspect-ratio:3/4; max-width:100%}
-@media (orientation:landscape){ .wt-eggwrap{width:min(28vw,27vh,200px)} }
+@media (orientation:landscape){ .wt-eggwrap{width:min(28vw,33vh,220px)} }
 .wt-shell{position:absolute; inset:0; background:center/100% 100% no-repeat; transition:transform .6s cubic-bezier(.3,1.4,.5,1), opacity .6s}
 .wt-cracks{position:absolute; inset:0; pointer-events:none; background:center/100% 100% no-repeat}
 .wt-eggwrap.wob{animation:wt-wob .4s}
@@ -1050,9 +1055,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .bt-room .px{display:block; width:100%; height:100%; pointer-events:none}
 .bt-back,.bt-water{left:5%; width:90%; aspect-ratio:100/14; bottom:33.5%; z-index:2; pointer-events:none}
 .bt-water{z-index:3; clip-path:inset(90% 0 0 0); transition:clip-path .8s ease-out}
-.bt-front{left:5%; width:90%; aspect-ratio:100/30; bottom:3%; z-index:6; pointer-events:none}
+.bt-front{left:5%; width:90%; aspect-ratio:100/36; bottom:3%; z-index:6; pointer-events:none}
 .bt-tap{left:77%; width:17%; aspect-ratio:22/18; bottom:52%; z-index:1}
-.bt-stream{left:78.4%; width:2.6%; bottom:40%; height:13.5%; z-index:3; pointer-events:none; opacity:0; transition:opacity .2s;
+.bt-stream{left:79.2%; width:2.6%; bottom:40%; height:13.5%; z-index:3; pointer-events:none; opacity:0; transition:opacity .2s;
   background:repeating-linear-gradient(180deg, #6EC3EC 0 7px, #A9DDF6 7px 10px); background-size:100% 20px}
 .bt-stream.on{opacity:1; animation:bt-flow .25s linear infinite}
 @keyframes bt-flow{to{background-position:0 20px}}
@@ -1083,7 +1088,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .bt-foam.gone{animation:bt-gone .6s ease-in forwards}
 @keyframes bt-pop{from{scale:0}}
 @keyframes bt-gone{to{scale:.3; opacity:0; translate:0 60%}}
-.bt-bubbles{left:5%; width:90%; bottom:33%; height:20%; z-index:5; pointer-events:none; transition:opacity 1.6s}
+.bt-bubbles{left:9%; width:82%; bottom:33%; height:20%; z-index:5; pointer-events:none; transition:opacity 1.6s}
 .bt-bubbles.gone{opacity:0}
 .bt-bubbles span{position:absolute; left:var(--x); bottom:var(--y); width:var(--s); aspect-ratio:1; animation:bt-pop .4s cubic-bezier(.3,1.6,.5,1) both}
 .bt-wrap{position:absolute; left:-2%; width:104%; bottom:-6%; aspect-ratio:46/20; z-index:2; pointer-events:none; animation:bt-wrapup .6s cubic-bezier(.3,1.3,.5,1) both}
@@ -1474,12 +1479,12 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
 /* Animal Doctor: the patient on the exam table in the middle, its worry bubble beside it, the doctor's tools below (on the
    right sideways) */
-.app.dr{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "tray"; overflow:hidden; background:#DFF4EE}
+.app.dr{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "tray"; overflow:hidden; background:#DFF4EE var(--dr-wall) repeat}
 @media (orientation:landscape){ .app.dr{grid-template-rows:auto minmax(0,1fr); grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"btn room row" "btn room tray"} }
 .dr-stages{position:absolute; left:80px; top:8px; z-index:5; width:64px; height:64px} .dr-stages .px{width:66%; height:66%}
 .dr .ss-row{grid-area:row; margin:0 80px 0 152px; gap:4px} .dr .ss-slot{width:28px; height:28px; border-width:2px 2px 4px}
 @media (orientation:landscape){ .dr-stages{left:8px; top:80px} .dr .lesson-replay{left:8px; right:auto; top:152px} .dr .ss-row{margin:8px 0 0; gap:3px; align-self:start; flex-direction:row} .dr .ss-slot{width:26px; height:26px} }
-.dr-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden; background:var(--dr-wall) repeat}
+.dr-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden}
 .dr-sign{position:absolute; left:5%; top:4%; width:min(16cqw, 18cqh); aspect-ratio:1; pointer-events:none} .dr-sign .px{width:100%; height:100%; display:block}
 .dr-table{position:absolute; left:6%; right:6%; bottom:10%; height:18%; background:linear-gradient(#FFFFFF 0 22%, #E4ECF2 22% 30%, #8EB4CC 30% 36%, #6E9AB8 36%); border:3px solid #3A5568; border-bottom-width:5px}
 .dr-table::before,.dr-table::after{content:''; position:absolute; bottom:-60%; width:6%; height:60%; background:#3A5568}
@@ -1522,10 +1527,10 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .dr-progress i{width:12px; height:12px; border:2px solid #3A5568; border-radius:50%; background:#FFFDF6}
 .dr-progress i.filled{background:#5CBCC9; border-color:#285D78}
 .dr-progress[hidden]{display:none}
-.st-map.dr-map{grid-template-columns:repeat(2, minmax(0, 1fr))}
-@media (orientation:landscape){ .st-map.dr-map{grid-template-columns:repeat(5, minmax(0, 1fr)); padding:12px 12px 10px 84px} }
+.st-map.dr-map{grid-template-columns:repeat(6, minmax(0, 1fr))} .dr-pick{grid-column:span 3} .dr-pick:nth-child(5):last-child{grid-column:2 / span 4}   /* (five pictures: two, two and one in the middle; sideways three and two) */
+@media (orientation:landscape){ .st-map.dr-map{padding:12px 12px 10px 84px} .dr-pick{grid-column:span 2} .dr-pick:nth-child(4):nth-last-child(2){grid-column:2 / span 2} .dr-pick:nth-child(5):last-child{grid-column:4 / span 2} }
 .st-place.dr-pick{flex-direction:column; align-items:center; justify-content:center; gap:6%; padding:0; background-color:#FFFDF6}
-.dr-pick-tools{display:flex; justify-content:center; flex-wrap:wrap; gap:2px; width:90%; pointer-events:none} .dr-pick-tools .px{width:min(30%, 44px); height:auto; aspect-ratio:1; display:block}
+.dr-pick-tools{display:flex; justify-content:center; flex-wrap:wrap; gap:2px; width:90%; pointer-events:none} .dr-pick-tools .px{width:min(32%, 72px, 13vh); height:auto; aspect-ratio:1; display:block}
 .g-doctor{background:#D6F2EA}
 .g-doctor .gart{align-items:center; gap:2px}
 .g-doctor .gart .art .px{width:auto; height:1em}
@@ -1539,12 +1544,12 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 
 /* Weather Wardrobe: the window (today's weather) and the clothes list on top, the animal on its rug, the wardrobe below
    (on the right sideways); "outside" covers the room while the animal plays */
-.app.ww{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "tray"; overflow:hidden; background:#FFF1DE}
+.app.ww{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "tray"; overflow:hidden; background:#FFF1DE var(--ww-wall) repeat}
 @media (orientation:landscape){ .app.ww{grid-template-rows:auto minmax(0,1fr); grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"btn room row" "btn room tray"} }
 .ww-days{position:absolute; left:80px; top:8px; z-index:5; width:64px; height:64px} .ww-days .px{width:66%; height:66%}
 .ww .ss-row{grid-area:row; margin:0 80px 0 152px; gap:4px} .ww .ss-slot{width:28px; height:28px; border-width:2px 2px 4px}
 @media (orientation:landscape){ .ww-days{left:8px; top:80px} .ww .lesson-replay{left:8px; right:auto; top:152px} .ww .ss-row{margin:8px 0 0; gap:3px; align-self:start; flex-direction:row} .ww .ss-slot{width:26px; height:26px} }
-.ww-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden; background:var(--ww-wall) repeat}
+.ww-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden}
 .ww-rug{position:absolute; left:50%; bottom:4%; width:min(74cqw, 64cqh); aspect-ratio:4/1; translate:-50% 0; border-radius:50%; background:#E8689A; box-shadow:inset 0 0 0 6px #F4A0BE, inset 0 0 0 9px #E8689A, inset 0 0 0 12px #FFD23F}
 .ww-top{position:absolute; left:4%; right:4%; top:3%; height:34%; display:flex; justify-content:center; align-items:stretch; gap:4%}
 .ww-window.wig{animation:wig .4s}
@@ -1581,7 +1586,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .ww-on.off{animation:ww-off .8s ease-in forwards}
 .ww-tray{grid-area:tray; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:5px; padding:4px 6px; container-type:inline-size}
 .ww-item{flex:none; width:clamp(48px, min(calc((100cqw - 40px) / 5), 8.4vh), 66px); height:clamp(48px, min(calc((100cqw - 40px) / 5), 8.4vh), 66px); padding:0; display:grid; place-items:center}
-@media (orientation:landscape){ .ww-tray{display:grid; grid-template-columns:repeat(3, auto); gap:5px; padding:4px 8px; container-type:normal} .ww-item{width:clamp(44px, 13vh, 56px); height:clamp(44px, 13vh, 56px)} }
+@media (orientation:landscape){ .ww-tray{display:grid; grid-template-columns:repeat(3, auto); gap:5px; padding:4px 8px; container-type:normal} .ww-item{width:clamp(44px, 13vh, 56px); height:clamp(44px, 13vh, 56px)} .ww-tray:has(> :nth-child(4):last-child){grid-template-columns:repeat(2, auto); gap:8px} }   /* (four sit two by two) */
 .ww-item .px{width:100%; height:100%; pointer-events:none}
 .ww-item.worn{opacity:.4} .ww-item.hint,.ww-item.guide{--fr:var(--f-sun); animation:ct-pulse 1s ease-in-out 3} .ww-item.guide{animation-iteration-count:infinite} .ww-item.wig{animation:wig .4s}
 .ww-item.new{animation:hop .5s 3}
@@ -1607,13 +1612,13 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .g-wardrobe{background:#FFE6F0}
 /* My Pet: the room (wall, window, rug) with the pet on the rug and what it wants in a thought bubble; four care buttons
    below (on the right sideways); the pet picker covers the room. --pw is the pet's size: everything around it follows. */
-.app.mp{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "care"; overflow:hidden; background:#FCE9D2}
-@media (orientation:landscape){ .app.mp{grid-template-rows:minmax(0,1fr); grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"btn room care"} }
+.app.mp{display:grid; grid-template-rows:72px minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); grid-template-areas:"row" "room" "care"; overflow:hidden; background:repeating-linear-gradient(90deg, #FBE3C4 0 22px, #F7D6AE 22px 44px)}   /* (the wall and the floor fill the whole screen) */
+@media (orientation:landscape){ .app.mp{grid-template-rows:minmax(0,1fr); grid-template-columns:72px minmax(0,1fr) auto; grid-template-areas:"btn room care"; background:linear-gradient(transparent 60%, #C98D52 60% 61.5%, #E3B07A 61.5%), repeating-linear-gradient(90deg, #FBE3C4 0 22px, #F7D6AE 22px 44px)} }
 .mp-swap{position:absolute; left:80px; top:8px; z-index:5; width:64px; height:64px} .mp-swap .px{width:72%; height:72%}
 @media (orientation:landscape){ .mp-swap{left:8px; top:80px} .mp .lesson-replay{left:8px; right:auto; top:152px} }
 .mp.picking .mp-swap,.mp.picking .mp-care{visibility:hidden}
-.mp-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; --pw:min(58cqw, 50cqh);
-  background:linear-gradient(transparent 60%, #C98D52 60% 61.5%, #E3B07A 61.5%), repeating-linear-gradient(90deg, #FBE3C4 0 22px, #F7D6AE 22px 44px)}
+.mp-room{grid-area:room; position:relative; min-width:0; min-height:0; container-type:size; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; --pw:min(58cqw, 50cqh);}
+@media (orientation:portrait){ .app.mp::before{content:''; grid-area:room; margin:0 -40px; background:linear-gradient(transparent 60%, #C98D52 60% 61.5%, #E3B07A 61.5%)} .app.mp::after{content:''; grid-area:care; margin:0 -40px -40px; background:#E3B07A} .mp-care{position:relative} }
 .mp-window{position:absolute; left:7%; top:8%; width:min(26cqw, 24cqh); aspect-ratio:1; border:5px solid #8A5A2E; border-bottom-width:8px; box-shadow:inset 0 0 0 3px #FFFFFF; background:linear-gradient(#7CCBF4, #CBEFFF); transition:background .6s}
 .mp-window::before,.mp-window::after{content:''; position:absolute; background:#8A5A2E} .mp-window::before{left:50%; top:0; bottom:0; width:5px; translate:-50% 0} .mp-window::after{top:50%; left:0; right:0; height:5px; translate:0 -50%}
 .mp-room.night .mp-window{background:radial-gradient(circle at 70% 30%, #FFF6C8 0 12%, transparent 13%), linear-gradient(#1C2550, #34407A)}
@@ -1917,7 +1922,9 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 #adOrder .px{width:100%;height:100%} .ad-tools button:disabled{opacity:.4}
 .ad-parcel .ad-small{width:40%;height:40%}.ad-item .ad-small,.ad-float .ad-small{width:58%;height:58%;margin:21%}
 .ad-finish{gap:12px}.ad-finish .art{width:110px;height:110px}
-@media (orientation:landscape){#delivery{grid-template-rows:minmax(0,1fr) 60px}.ad-tools{grid-column:1/-1;padding:0 80px 4px}.ad-tray{padding-bottom:0}.ad-replay{right:112px}}
+/* sideways the garden fills the whole screen: the parcels and the check stand on its grass, not on strips of another green */
+@media (orientation:landscape){#delivery{grid-template-rows:minmax(0,1fr) 60px}.ad-stage{grid-area:1/1/-1/-1;padding:8px 100px 60px 80px}.ad-ground{bottom:-100vh}
+  .ad-tray{grid-area:1/2;z-index:1;padding-bottom:0;background:none!important}.ad-tools{grid-area:2/1/auto/-1;z-index:1;padding:0 80px 4px;background:none!important}.ad-replay{right:112px}}
 
 /* ---------- School: Dino Picnic. Snacks scattered on the blanket; tap them onto the dino's plate (a jumble, no boxes) ---------- */
 .dp-plate{flex:none; align-self:center; position:relative; width:min(86%, 330px); height:clamp(70px, 12vh, 100px); margin:0 0 8px;
@@ -3414,7 +3421,7 @@ leopard:{pal:{o:'#4A2A12',b:'#EDB54E',d:'#CC8F2E',l:'#FFD98A',c:'#FFF0C8',n:'#6B
 ...ooooooo.ooooo...........obbdo
 ...........................oddo.
 ............................oo..`},
-turtle:{pal:{o:'#1E3A1A',s:'#3E9447',S:'#2E7438',l:'#5DB35A',P:'#79C96A',r:'#2A6430',h:'#A8D46A',H:'#86B84E',k:'#1E1410',g:'#FFFFFF',p:'#FF9E8E'}, rows:`
+turtle:{pal:{h:'#A8D46A',H:'#84B44C',j:'#CBEB95',s:'#3E9447',S:'#2E7438',l:'#6CC268',d:'#2A6430',e:'#86D47C',r:'#C99A4E',R:'#E8C47A',k:'#1E1410',w:'#FFFFFF',c:'#FF9E8E',o:'#1E3A1A'}, rows:`
 ................................
 ................................
 ................................
@@ -3423,26 +3430,26 @@ turtle:{pal:{o:'#1E3A1A',s:'#3E9447',S:'#2E7438',l:'#5DB35A',P:'#79C96A',r:'#2A6
 ................................
 ................................
 ................................
-................................
-................................
-................................
-................................
-............oooooooooo..........
-..........oolllllllllSoo........
-.........ollsssssssssslSo.......
-........olssPPPPssssssssSo......
-..oooooolssPssssPssssssssSo.....
-.ohhhhhHssPssssssPssssssssSo....
-ohhgkhhhHsPssssssPsssssPPssSo...
-ohhkkhhhHssPssssPssssssPssPSo...
-ohhhhhhhHssssssssssssssPssPSo...
-oHkhhhphHssssssssssssssssssSo...
-.oHkkHHHrrrrrrrrrrrrrrrrrrrrro..
-..ooorrrrrrrrrrrrrrrrrrrrrrrro..
-.....oooooooooooooooooooooooo...
-................................
-................................
-................................
+.....oo.........................
+...oojHoo......oooooooo.........
+..ojjhhjHo...oolllllllSoo.......
+.ojhhhhhhHo.ollsssssssslSo......
+ojhhwkhhhhHolsssssddsssssSo.....
+ojhhkkhhhhHlssssseeedsssssSo....
+ojhhkkhhhhlsssssdeeeddsssssSo...
+oHhhhhhhhhlssssssddddssssssSo...
+.okhhhcchlssdddsssddsssdddssSo..
+..okkhhhhlseeeddssssssdeeedsSo..
+...ooHhhlsseeeddssssssdeeedssSo.
+.....oHhlssdddddssdddsdddddssSo.
+......oHssssdddssssssssdddsssSo.
+.......oRRRRRRRRRRRRRRRRRRRRRRRo
+.......orrrrrrrrrrrrrrrrrrrrrrro
+........ooojhhhHHHoooojhhHooooo.
+..........ojhhhHHHo..ojhhHo.....
+..........ohhhhHHHo..ohhhHo.....
+..........oHHHHooo...oHHHHo.....
+...........oooo.......oooo......
 ................................
 ................................
 ................................
@@ -4042,15 +4049,15 @@ octopus:{pal:{o:'#3A1A4A',b:'#B987E3',d:'#9461C4',l:'#D7B8F2',w:'#FFFFFF',k:'#1E
 ...oo.oddo...oddo.....oddo.ooo..
 ......oddo...oddo.....odddo.....`},
 whale:{pal:{o:'#14304A',b:'#4A9BE8',d:'#2F76BD',l:'#7EC0FF',c:'#D2EBFF',w:'#9FD8FF',k:'#1E1410',g:'#FFFFFF',p:'#FF9E8E'}, rows:`
-......o...o.....................
-.....owo.owo....................
-......owowo.....................
-.......owo......................
-.......owo......................
-........o.......................
-................................
-................................
-................................
+.........oo....oo...............
+........owwoooowwo..............
+.......owwwwwwwwwwo.............
+......owwooowwooowwo............
+.......oo..owwo..oo.............
+...........owwo.................
+...........owwo.................
+...........owwo.................
+...........owwo.................
 ..........ooooooooo.........oo..
 .......ooolllllllldooo.....oldo.
 .....oolllbbbbbbbbblldoo..olbbdo
@@ -5950,40 +5957,72 @@ check:{pal:{o:'#1E4A20',g:'#3BBF5C',l:'#8EE59E'}, rows:`
 ..oggggo....
 ...oggo.....
 ....oo......`},
-kidA:{pal:{o:'#3B2B20',s:'#FFCB9A',h:'#7A4A28',k:'#2A1A12',t:'#FF9F43',p:'#4A5A8A'}, rows:`
-...oooooo...
-..ohhhhhho..
-.ohhhhhhhho.
-.ohhsssshho.
-.ohssssssho.
-.ohskssksho.
-.ohssssssho.
-..osssssso..
-..oossssoo..
-.otttttttto.
-.otttttttto.
-.otttttttto.
-..otttttto..
-..oppooppo..
-..oppooppo..
-...oo..oo...`},
-kidB:{pal:{o:'#3B2B20',s:'#FFCB9A',h:'#7A4A28',k:'#2A1A12',t:'#3D8FE0',p:'#4A5A8A'}, rows:`
-...oooooo...
-..ohhhhhho..
-.ohhhhhhhho.
-.ohhsssshho.
-.ohssssssho.
-.ohskssksho.
-.ohssssssho.
-..osssssso..
-..oossssoo..
-.otttttttto.
-.otttttttto.
-.otttttttto.
-..otttttto..
-..oppooppo..
-..oppooppo..
-...oo..oo...`},
+kidA:{pal:{o:'#4A2A1C',s:'#FFD0A3',S:'#EDAB7C',c:'#FF9E8E',k:'#2A1A12',w:'#FFFFFF',m:'#C4543C',p:'#4A6FB5',P:'#36538C',f:'#E8553E',F:'#FFFFFF',h:'#8A5430',H:'#6B3E22',j:'#B07748',t:'#FF9F43',T:'#DB7A22',l:'#FFC27D'}, rows:`
+...........ooHo.........
+........ooojjHoo........
+......oojjjhhhjHoo......
+.....ojjhhhhhhhhjHo.....
+....ojhhhhhhhhhhhhHo....
+...ohhhhhhhhhhhhhhhHo...
+...ohHHHhhHHhhHHHhhHo...
+..ohHsssHHssHHsssHHhHo..
+..ohHsssssssssssssshHo..
+..ohHsssssssssssssshHo..
+.osHHssswksssswksssHHSo.
+.osssssskksssskksssssSo.
+.oSSsssskksssskksssssSo.
+..ooSccssssssssssccSsSo.
+....oSssssmssmssssSossSo
+.....oSssssmmssssSooSSSo
+......oSSssssssSSoottTo.
+.......ooSSSSSSoootttTo.
+......oollllllllltttTo..
+....oolltttttttttttTo...
+...olltttttttttttTTo....
+...ottttwwwwwwwwToo.....
+..otttTtttttttttTo......
+..oTTToTttttttttTo......
+.ossSo.oTTTTTTTTo.......
+.oSSSo.opppPPppPo.......
+..ooo..oppPooppPo.......
+.......oppPooppPo.......
+.......oPPPooPPPo.......
+......offffooffffo......
+......oFFFFooFFFFo......
+.......oooo..oooo.......`},
+kidB:{pal:{o:'#2E1A14',s:'#E3A877',S:'#C98755',c:'#F08A74',k:'#2A1A12',w:'#FFFFFF',m:'#C4543C',p:'#7A8AA0',P:'#5D6B80',f:'#3BBF5C',F:'#FFFFFF',h:'#3F2C25',H:'#2A1B16',j:'#6A4B3E',t:'#3D8FE0',T:'#2A6BB0',l:'#7DB8F5',y:'#FFD93F'}, rows:`
+......oooojjjHoooo......
+.....ojjjjhhhhjjjHo.....
+....ojhhhhhhhhhhhhHo....
+....ojhhhhhhhhhhhhHo....
+...ojhhhhhhhhhhhhhhHo...
+..ojhhhhhhhhhhhhhhhhHo..
+.ojhhhhhHHHHHHHHhhhhhHo.
+.oHhhhhHssssssssHhhhhHo.
+..ojhhHssssssssssHhhHo..
+.ojhhHssssssssssssjhhHo.
+.ohhhHsswksssswksshhhHo.
+.oHHHHsskksssskkssHHHHo.
+.osssssskksssskkssssSSo.
+.ossSccssssssssssccSoo..
+ossSoSssssmmmmssssSo....
+oSSSooSssssmmssssSo.....
+.ollTooSSssssssSSo......
+.oTttToooSSSSSSoo.......
+..oTttlllllllllToo......
+...oTtttttttttttlToo....
+....oTTttttyytttttlTo...
+.....ooltyyyyyyttttTo...
+......olttyyyytttTttTo..
+......oTttyyyyttToTTTo..
+.......oTTTTTTTTo.ossSo.
+.......opppPPppPo.oSSSo.
+.......oppPooppPo..ooo..
+.......oppPooppPo.......
+.......oPPPooPPPo.......
+......offffooffffo......
+......oFFFFooFFFFo......
+.......oooo..oooo.......`},
 signal:{pal:{k:'#3B2B20'}, rows:`
 ..........kk
 ..........kk
@@ -6303,10 +6342,14 @@ const BG = {
     if (k === 'dino'){ const p = new Paper(w, h).ramp(['#6B5BB8', '#8670CC', '#9C82DD'], 0, hz).ramp(['#5A8A42', '#4F7A3A', '#2F5A28'], hz, h);
       const P = new Pix(40, 22); P.poly([[0, 22], [16, 3], [24, 3], [40, 22]], 'b').ell(20, 3, 4.6, 1.4, 'r').shade('b', 'd', null, 2).outline('o'); return p.put(P.canvas({b:'#4A3A7A', d:'#3A2C62', r:'#FF7A3D', o:'#2A1E4A'}), w*.06, hz - 21); }
     const p = new Paper(w, h).ramp(['#FFD58A', '#FFC57A', '#FFB56B'], 0, hz).ramp(['#E8A945', '#D9983A', '#C98A30'], hz, h);
-    return p.put(sunArt(Math.max(6, Math.round(w*.07))), w*.7, h*.03); },
+    return p.put(sunArt(Math.max(6, Math.round(Math.min(w*.07, h*.09)))), w*.7, h*.03); },
   wtEgg(w, h){ const p = new Paper(w, h).ramp(['#A9DDF5', '#BFE9FF', '#D4F1FF'], 0, h*.6).ramp(['#9ED67E', '#8BCB6C', '#77BB5A'], h*.6, h);
-    const P = new Pix(w*.6, h*.16); P.ell(P.w/2, P.h/2, P.w/2 - 1, P.h/2 - 1, 'n').speck('n', 'N', P.w*P.h/12, 2).speck('n', 'l', P.w*P.h/16, 4).outline('o');
-    return p.put(P.canvas({n:'#C98A4E', N:'#A86E38', l:'#E0A870', o:'#6A4422'}), w*.2, h*.62); },
+    const nw = Math.round(Math.min(w*.62, h*.72)), nh = Math.round(h*.17), P = new Pix(nw, nh);   // a twiggy nest, never wider than the egg needs
+    P.ell(nw/2, nh/2, nw/2 - 1, nh/2 - 1, 'n').shade('n', 'N', null, 2);
+    for (let i = 0; i < nw*nh/22; i++){ const x = sr(i*3.1)*nw, y = sr(i*7.7 + 2)*nh, a = (sr(i*5.9) - .5)*.9, L = 3 + sr(i*2.3)*5;
+      for (let k = 0; k < L; k++) if (P.get(x + k, y + k*a)) P.set(x + k, y + k*a, i % 3 ? i % 3 > 1 ? 'l' : 'd' : 'N'); }
+    P.ell(nw/2, nh*.36, nw*.36, nh*.2, 'd').outline('o');
+    return p.put(P.canvas({n:'#C98A4E', N:'#A86E38', l:'#E3B27C', d:'#8A5728', o:'#5A3818'}), (w - nw)/2, h*.62); },
   bubbles(w, h){ return new Paper(w, h).ramp(['#4FB3F0', '#3A95D8', '#2A7FC4', '#1E6FB8']).dots((x, y) => sr(x*7 + y*13) < .004 ? '#8FD3FF' : null); },
   wild(w, h){ const p = new Paper(w, h).ramp(['#FFD58A', '#FFC57A', '#FFB56B'], 0, h*.5).ramp(['#E8A945', '#C98A30'], h*.5, h);
     return p.put(sunArt(Math.max(5, Math.round(h*.12))), w*.74, h*.06); },
@@ -6382,8 +6425,8 @@ const BG = {
   splish(w, h){ const g = Math.floor(h*.56), p = new Paper(w, h).ramp(['#8FD3F5', '#B6E4F8', '#D6F2FF'], 0, g), s = sunArt(Math.max(6, Math.round(Math.min(w, h)*.06))), fh = Math.max(7, Math.round(h*.06));
     p.put(s, w - s.width - 4, Math.max(18, h*.1)).put(cloudArt(.45), w*.08, h*.16);
     return p.put(hillArt(w, h - g, x => 3 + 2*Math.sin(x*.05 + 1), ['#B8E89A', '#9AD97C', '#86CC68', '#72BE56'], 31), 0, g).put(SCENERY.fence(w, fh, true), 0, g - fh + 3); },
-  bath(w, h){   // a tiled bathroom wall over a checked floor
-    const floor = Math.floor(h*.82), t = Math.max(7, Math.round(Math.min(w, h)*.08)), p = new Paper(w, h).ramp(['#E4F5FA', '#CDEBF4'], 0, floor);
+  bath(w, h){   // a tiled bathroom wall over a checked floor (on a tall phone it rises to the tub's feet)
+    const floor = Math.floor(h > w ? Math.min(h*.82, h*.5 + 13 + w*.3) : h*.82), t = Math.max(7, Math.round(Math.min(w, h)*.08)), p = new Paper(w, h).ramp(['#E4F5FA', '#CDEBF4'], 0, floor);
     return p.dots((x, y) => y < floor ? ((x % t === 0 || y % t === 0) ? '#B3DAE8' : null) : y < floor + 2 ? '#8FC3D6' :
       ((Math.floor(x/t) + Math.floor((y - floor)/t)) % 2 ? '#F2E2C6' : '#E3CCA6'));
   },
@@ -8704,6 +8747,7 @@ tap($('#vPrev'), () => { FX.swoosh(); showPhoto(vIdx - 1, -1); });
 tap($('#vNext'), () => { FX.swoosh(); showPhoto(vIdx + 1, 1); });
 let swipe = null;
 const vstage = $('#vstage');
+$('#vimg').addEventListener('load', e => { const i = e.target; if (i.naturalWidth && i.naturalHeight) i.style.setProperty('--r', i.naturalWidth/i.naturalHeight); });
 vstage.addEventListener('pointerdown', e => { e.preventDefault(); keepAwake(); if (!swipe) swipe = {id:e.pointerId, x:e.clientX}; });
 vstage.addEventListener('pointermove', e => { if (swipe && e.pointerId === swipe.id) $('#vimg').style.transform = `translateX(${(e.clientX - swipe.x)*.8}px) rotate(${(e.clientX - swipe.x)*.02}deg)`; });
 vstage.addEventListener('pointerup', e => {
@@ -9238,9 +9282,11 @@ const SCHOOL_PIX = {
     P.each(0, 0, 32, 16, (x, y) => { if (P.get(x, y) && Math.floor((Math.atan2(y - 17, x - 16) + Math.PI)/(Math.PI/5)) % 2) P.set(x, y, 'y'); });
     P.rect(15, 15, 2, 12, 'k').tube(16, 27, 16, 31, 12, 28, .9, .9, 'k').rect(15, 2, 2, 3, 'k'); P.shade('r', 'R', null, 1).shade('y', 'Y', null, 1).outline('o'); },
     {r:'#F0524F', R:'#B8322F', y:'#FFC83D', Y:'#D99A1E', k:'#5A4A3E', o:'#3B2B20'}],
-  yoyo:[P => { P.line(16, 1, 16, 10, 'k').ell(16, 2, 2, 2, 'k').ell(16, 2, .9, .9, '.'); P.ell(16, 19, 11, 11, 'r'); P.rect(5, 18, 22, 2, 'R'); P.ell(16, 19, 3, 3, 'w');
-    P.shade('r', 'd', 'l', 2); P.outline('o'); },
-    {k:'#5A4A3E', r:'#3D8FE0', R:'#2A6BB8', d:'#2C5E9E', l:'#82CBFF', w:'#FFFDF6', o:'#163E70'}],
+  yoyo:[P => {  // string up to a finger loop, two halves, a star
+  P.rect(16,5,1,6,'k').ell(16.5,3.4,3,3,'k').ell(16.5,3.4,1.7,1.7,'.');
+  P.ell(16.5,20,11,11,'r').shade('r','R','l',2).ell(16.5,20,7.4,7.4,'y').shade('y','Y','',1);
+  P.poly([[16.5,14.5],[18.2,18.2],[22.2,18.7],[19.2,21.3],[20.1,25.3],[16.5,23.2],[12.9,25.3],[13.8,21.3],[10.8,18.7],[14.8,18.2]],'w').outline('o','k');},
+    {k:'#8A6A4A',r:'#E8475A',R:'#B52A40',l:'#FF8F98',y:'#FFD24A',Y:'#E0A92A',w:'#FFFFFF',o:'#5A1424'}],
   sun:[P => { for (let i=0;i<8;i++){ const a = i*Math.PI/4 + Math.PI/8, c = Math.cos(a), s = Math.sin(a); P.tube(16 + c*9, 16 + s*9, 16 + c*12, 16 + s*12, 16 + c*14.5, 16 + s*14.5, 2, .8, 'r'); }
     P.ell(16, 16, 10, 10, 'y'); P.shade('y', 'Y', 'l', 2); P.rect(12, 13, 2, 3, 'k').rect(19, 13, 2, 3, 'k').rect(10, 17, 2, 1, 'p').rect(21, 17, 2, 1, 'p');
     P.set(13, 19, 'k').rect(14, 20, 5, 1, 'k').set(19, 19, 'k'); P.outline('o'); },
@@ -9324,13 +9370,11 @@ const SCHOOL_PIX = {
     P.shade('r', 'R', 'l', 2); [[-5, 3], [0, -4], [4, 3]].forEach(([u, w]) => { const x = 15 + u*Math.cos(.85), y = 18 - u*Math.sin(.85); P.line(x - w*.5, y - w*.6, x + w*.5, y + w*.6, 'R'); });
     [[-1.3, 0, 'a'], [-.7, 2, 'b'], [-1.9, -2, 'c']].forEach(([r, d, c]) => P.shape(23 + d, 6 - Math.abs(d)*.3, r, 8, (u, v) => (u/6)**2 + (v/1.9)**2 <= 1 && u > -1, c)); P.outline('o'); },
     {r:'#FF8A2E', R:'#D2601A', l:'#FFB066', a:'#5CB85C', b:'#7CC96B', c:'#3E9447', o:'#5A2A0A'}],
-  fern:[P => { const cx = 16, by = 29;   // five fronds from one root, like the ferns in dino valley
-    for (let i=0;i<5;i++){ const a = -1.1 + i*.55, ux = Math.sin(a), uy = -Math.cos(a);
-      for (let k=1;k<8;k++){ const t = k/8, x = cx + ux*24*t, y = by + uy*24*t, L = 4.4*(1 - t*.7);
-        [1, -1].forEach(sd => P.shape(x + uy*sd*L*.55, y - ux*sd*L*.55, a + sd*1.2, L + 1, (u, v) => (u/(L*.5))**2 + (v/(L*.9))**2 <= 1, i % 2 ? 'a' : 'b')); }
-      P.line(cx, by, cx + ux*25, by + uy*25, 'v'); }
-    P.outline('o'); },
-    {a:'#3F9447', b:'#5DB35A', v:'#2E7A33', o:'#173A16'}],
+  fern:[P => {  // one tall frond: pairs of leaflets, long at the bottom and short at the top, and a curled tip
+  [[25,9],[21,12.5],[17,12],[13,10],[9,7],[6,4]].forEach(([y,L],i)=>{for(let k=1;k<=L;k++){const up=Math.round(k*.38),fat=k<L-1?2:1;P.rect(15-k,y-up,1,fat,'b').rect(16+k,y-up,1,fat,'a');}});
+  P.shade('a','A','l',1).shade('b','B','l',1);
+  P.rect(15,5,2,26,'v').tube(16,6,16,1.5,19.5,2.5,1,.9,'v').tube(19.5,2.5,21,4.5,18.8,4.8,.8,.6,'v').outline('o'); },
+    {a:'#6CC25A',A:'#4FA548',l:'#A3E288',b:'#5FB652',B:'#45963C',v:'#C2DE7A',o:'#1E4A24'}],
   box:[P => { P.poly([[3,12],[16,16],[16,30],[3,26]], 'b').poly([[16,16],[29,12],[29,26],[16,30]], 'B'); P.poly([[3,12],[16,8],[29,12],[16,16]], 'd');
     P.poly([[3,12],[0,7],[13,4],[16,8]], 'l').poly([[29,12],[32,7],[19,4],[16,8]], 'l'); P.line(16, 16, 16, 30, 'D'); P.line(8, 19, 12, 20, 'D'); P.outline('o'); },
     {b:'#D8A866', B:'#B07A3E', d:'#7A4A1E', l:'#E8C080', D:'#7A4A1E', o:'#3B2314'}],
@@ -9430,8 +9474,8 @@ const SCHOOL_PIX = {
   ribs:[P => { [8, 13, 18, 23].forEach(x => P.rect(x, 3, 3, 9, 'w').ell(x + 1.5, 3, 2.2, 2, 'w')); P.shade('w', 'W', null, 1);
     P.ell(16.5, 19, 13, 9, 'm'); P.shade('m', 'M', 'l', 2); [9, 14, 19, 24].forEach(x => P.line(x, 13, x - 1, 26, 'M')); P.outline('o'); },
     {w:'#FFFDF6', W:'#D9CDB6', m:'#B5562E', M:'#7E3418', l:'#D9804E', o:'#4A1A0C'}],
-  sausage:[P => { P.tube(4, 22, 14, 8, 28, 18, 4, 4, 's'); P.shade('s', 'S', 'l', 2); P.ell(3, 23.5, 1.4, 1.4, 'S').ell(29.5, 17.5, 1.4, 1.4, 'S'); P.outline('o'); },
-    {s:'#D9634A', S:'#A3402E', l:'#F29A80', o:'#5A1E12'}],
+  sausage:[P => { P.tube(5,20,16,8,27,20,4.2,4.2,'s').shade('s','S','l',2);[[9,14],[16,11.5],[23,14]].forEach(([x,y])=>P.line(x-1.5,y+2.5,x+1.5,y-1.5,'d'));P.rect(2,23,2,2,'t').rect(28,23,2,2,'t').outline('o');},
+    {s:'#D8653F',S:'#AC4327',l:'#F59A72',d:'#8E3018',t:'#E8B08A',o:'#5A1C10'}],
   ham:[P => { P.rect(24, 4, 3, 9, 'w').ell(25.5, 4, 2.6, 2.2, 'w').ell(22, 5, 2.2, 2, 'w'); P.shade('w', 'W', null, 1);
     P.ell(14, 20, 11.5, 10, 'h').ell(21, 13, 5, 5, 'h'); P.shade('h', 'H', 'l', 2);
     for (let i=0;i<4;i++){ P.line(6 + i*4, 14, 14 + i*4, 28, 'H'); P.line(18 - i*4, 12, 8 - i*1, 26, 'H'); } P.outline('o'); },
@@ -9457,13 +9501,21 @@ const SCHOOL_PIX = {
   sweetpotato:[P => { P.shape(16, 17, -.35, 15, (u, v) => (u/13)**2 + (v/(5.6 - Math.abs(u)*.12))**2 <= 1, 'p'); P.shade('p', 'P', 'l', 2);
     P.line(26, 10, 30, 7, 'P'); [[10, 16], [15, 15], [19, 19], [13, 20]].forEach(([x, y]) => P.set(x, y, 'P').set(x + 1, y, 'P')); P.outline('o'); },
     {p:'#C0526E', P:'#8A3048', l:'#E87A92', o:'#4A1424'}],
-  cricket:[P => { P.line(9, 14, 2, 5, 'k').line(10, 13, 6, 3, 'k'); P.ell(18, 18, 9, 4.5, 'g').ell(9, 17, 4, 3.6, 'g'); P.shade('g', 'G', 'l', 1);
-    P.tube(20, 19, 27, 10, 29, 22, 1.4, 1, 'G').line(14, 21, 12, 26, 'G').line(18, 22, 18, 27, 'G'); P.ell(18, 16, 7, 2, 'w'); P.set(8, 16, 'k').set(8, 17, 'k'); P.outline('o'); },
-    {g:'#7CC04A', G:'#4E8A2A', l:'#A8E07A', w:'#B8E89A', k:'#1E2A14', o:'#1E3A10'}],
-  beetle:[P => { [[10, 20, 5, 26], [14, 22, 12, 28], [20, 22, 22, 28], [24, 20, 28, 25]].forEach(([a, b, c, d]) => P.line(a, b, c, d, 'k'));
-    P.ell(16, 19, 10, 8, 'b'); P.shade('b', 'B', 'l', 2); P.ell(7, 17, 4, 3.5, 'k').line(5, 14, 2, 10, 'k').line(6, 14, 5, 9, 'k');
-    P.line(17, 11, 17, 27, 'B'); P.ell(12, 15, 2, 1.4, 'w'); P.outline('o'); },
-    {b:'#3DA8C8', B:'#1E6E8A', l:'#7ED6EE', k:'#1E2430', w:'#D6F4FF', o:'#0E2A3A'}],
+  cricket:[P => {  // big folded back leg, long feelers
+  P.tube(9,13,8,5,16,3,.6,.5,'k').tube(7,13,4,6,8,1,.6,.5,'k');
+  P.line(12,22,10,28,'G').line(13,22,11,28,'G').line(16,22,16,28,'G').line(17,22,17,28,'G');
+  P.shape(18,18,.06,14,(u,v)=>(u/11)**2+(v/4.6)**2<=1,'g').ell(8,17,5,4.8,'g').shade('g','G','l',1);
+  P.shape(20,15.6,.1,11,(u,v)=>(u/9)**2+(v/2.4)**2<=1,'v');
+  P.tube(20,20,24,15,27,9,2.6,1.3,'g').tube(27,9,28,18,29,27,.9,.8,'G').rect(28,27,3,1,'G');
+  P.rect(5,15,2,3,'k').set(5,15,'w').set(8,19,'c').set(9,19,'c').line(4,20,6,21,'k').outline('o');},
+    {g:'#7CCB45',G:'#4F9A2C',l:'#B6EC7E',v:'#A6E070',k:'#2A3A18',w:'#FFFFFF',c:'#FF9E8E',o:'#234212'}],
+  beetle:[P => {  // a round, friendly beetle from the side-top: spotted shell, face to the left
+  [[12,24,10,28],[17,25,17,29],[23,24,25,28]].forEach(([a,b,c,d])=>P.line(a,b,c,d,'k').line(a+1,b,c+1,d,'k'));
+  P.line(6,12,3,7,'k').line(9,11,9,6,'k').rect(2,6,2,2,'k').rect(8,5,2,2,'k');
+  P.shape(19.5,24,0,14,(u,v)=>v<=0&&(u/11)**2+(v/14)**2<=1,'b').shade('b','B','l',2);P.ell(8,18.5,6.2,6,'n').shade('n','N','m',1);
+  P.line(20,10,20,23,'B');P.rect(15,12,3,2,'h');[[17,18],[25,16],[25,21]].forEach(([x,y])=>P.ell(x,y,1.6,1.6,'B'));
+  P.rect(4,15,3,4,'w').rect(9,15,3,4,'w').rect(4,16,2,3,'k').rect(9,16,2,3,'k').set(4,16,'w').set(9,16,'w').line(6,21,7,22,'c').line(8,22,9,21,'c').outline('o');},
+    {k:'#22313F',n:'#4A6072',N:'#33475A',m:'#7690A4',b:'#36A8CC',B:'#1F7698',l:'#8FE0F2',h:'#E8FBFF',w:'#FFFFFF',c:'#FFB3A6',o:'#142230'}],
   clam:[P => { P.shape(16, 26, 0, 16, (u, v) => v <= 0 && Math.hypot(u, v*1.15) <= 14, 'c'); P.rect(11, 25, 10, 4, 'c'); P.shade('c', 'C', 'l', 1);
     for (let i=-3;i<=3;i++) P.line(16, 26, 16 + i*4, 26 - Math.sqrt(Math.max(0, 196 - (i*4)**2))/1.15, 'C'); P.ell(16, 27, 5, 2, 'p'); P.outline('o'); },
     {c:'#F7D6C8', C:'#D49A8A', l:'#FFF0E8', p:'#F2A0A8', o:'#6A3A30'}],
@@ -9480,17 +9532,18 @@ const SCHOOL_PIX = {
   oats:[P => { P.poly([[5, 14], [27, 14], [24, 29], [8, 29]], 'w'); P.shade('w', 'W', 'l', 1); P.rect(5, 18, 22, 2, 'B').rect(6, 24, 20, 2, 'B');
     P.ell(16, 13, 11, 4.5, 'g'); for (let i=0;i<16;i++) P.set(7 + sr(i*2.3)*18, 10 + sr(i*4.1)*5, 'G'); P.outline('o'); },
     {w:'#B07A42', W:'#7A4E26', l:'#D49A60', B:'#5A3A1E', g:'#F0D27A', G:'#C9A44A', o:'#3A2410'}],
-  clover:[P => { P.tube(16, 18, 17, 25, 21, 30, 1, 1, 'G'); [[-Math.PI/2, 0], [Math.PI/6, 0], [5*Math.PI/6, 0]].forEach(([a]) => {
-      const x = 16 + Math.cos(a)*6.5, y = 15 + Math.sin(a)*6.5; P.ell(x + Math.cos(a + Math.PI/2)*2.5, y + Math.sin(a + Math.PI/2)*2.5, 4.5, 4.5, 'g').ell(x - Math.cos(a + Math.PI/2)*2.5, y - Math.sin(a + Math.PI/2)*2.5, 4.5, 4.5, 'g'); });
-    P.shade('g', 'G', 'l', 2); P.outline('o'); },
-    {g:'#5CC05A', G:'#3A8A3A', l:'#9BE08A', o:'#1E4A1E'}],
+  clover:[P => {  // three heart leaves with a pale mark
+  P.tube(16,18,17,24,21,29,1.3,1.1,'t');
+  [[0,-1],[-1,.55],[1,.55]].forEach(([dx,dy])=>{const a=Math.atan2(dy,dx),x=16+dx*(dx?6.4:0),y=16.5+dy*(dx?6:6.6);P.shape(x,y,a+Math.PI/2,9,(u,v)=>{const X=Math.abs(u)/5.4,Y=-v/5.4;return (X*X+(Y+.05-.75*Math.sqrt(X))**2)<=.92;},'g');});
+  P.ell(16,16.5,2.2,2.2,'g').shade('g','G','l',1).outline('o');
+  [[16,9],[9,19],[23,19]].forEach(([x,y])=>P.rect(x-1,y,2,1,'p').set(x-2,y+1,'p').set(x+1,y+1,'p'));},
+    {g:'#4DB85A',G:'#2F8F42',l:'#8CE08A',p:'#BDF0B4',t:'#3C9A48',o:'#174A24'}],
   cabbage:[P => { P.ell(16, 17, 13, 12, 'g'); P.shade('g', 'G', 'l', 2); P.ell(16, 15, 8, 7, 'L'); P.shade('L', 'g', null, 1);
     P.tube(16, 28, 15, 18, 16, 8, .6, .6, 'w').tube(16, 22, 10, 18, 6, 14, .5, .5, 'w').tube(16, 22, 22, 18, 26, 14, .5, .5, 'w'); P.outline('o'); },
     {g:'#8CCB6A', G:'#5A9A42', l:'#B8E89A', L:'#C8F0A8', w:'#E8F8D6', o:'#2A4A1A'}],
-  eucalyptus:[P => { P.tube(5, 29, 14, 18, 26, 4, 1, .7, 'b');
-    [[9, 22, -.9], [13, 17, .9], [17, 13, -.9], [21, 9, .9], [24, 5, -.5]].forEach(([x, y, a]) => P.shape(x + Math.cos(a - 1.2)*5, y + Math.sin(a - 1.2)*5, a - 1.2, 7, (u, v) => (u/6)**2 + (v/2.2)**2 <= 1, 'g'));
-    P.shade('g', 'G', 'l', 1); P.outline('o'); },
-    {g:'#8ABFA8', G:'#5A8A78', l:'#B8E0D0', b:'#8A5A3A', o:'#24402E'}],
+  eucalyptus:[P => { P.tube(5,29,13,20,25,8,1.1,.7,'b');
+  [[8,20,-2.0],[15,23,.35],[13,13,-2.0],[21,17,.35],[19,7,-2.0],[26,10,.2],[26,5,-.95]].forEach(([x,y,a])=>P.shape(x,y,a,6,(u,v)=>(u/5.2)**2+(v/2.5)**2<=1,'g'));P.shade('g','G','l',1).outline('o');},
+    {g:'#8ABFA8',G:'#5A8A78',l:'#C2E8D8',b:'#8A5A3A',o:'#24402E'}],
   grapes:[P => { P.rect(15, 2, 2, 6, 'b'); P.shape(22, 6, -.4, 7, (u, v) => (u/5.5)**2 + (v/2.6)**2 <= 1, 'g');
     [[10, 10], [15, 10], [20, 10], [12.5, 14.5], [17.5, 14.5], [22, 14.5], [10, 19], [15, 19], [20, 19], [12.5, 23.5], [17.5, 23.5], [15, 28]].forEach(([x, y]) => P.ell(x, y, 2.9, 2.9, 'p'));
     P.shade('p', 'P', 'l', 1); P.outline('o'); },
@@ -9499,9 +9552,11 @@ const SCHOOL_PIX = {
     for (let i=0;i<12;i++){ const a = i*Math.PI/6; P.shape(16 + Math.cos(a)*8, 13 + Math.sin(a)*8, a, 6, (u, v) => (u/4.6)**2 + (v/2.2)**2 <= 1, 'y'); }
     P.shade('y', 'Y', null, 1); P.ell(16, 13, 6, 6, 'c'); P.speck('c', 'C', 30, 4); P.outline('o'); },
     {y:'#FFD23F', Y:'#E8A21E', c:'#7A4A22', C:'#5A3014', g:'#5CC05A', o:'#4A2A0C'}],
-  dates:[P => { [[10, 19, -.5], [17, 14, .2], [22, 21, .7]].forEach(([x, y, a]) => P.shape(x, y, a, 8, (u, v) => (u/7)**2 + (v/3.6)**2 <= 1, 'd'));
-    P.shade('d', 'D', 'l', 1); [[8, 18], [15, 13], [21, 21]].forEach(([x, y]) => P.line(x, y, x + 3, y + 1, 'D')); P.outline('o'); },
-    {d:'#9A5A2E', D:'#6A3418', l:'#C8844E', o:'#3A1A0A'}],
+  dates:[P => {  // three shiny dates on a stalk with a leaf
+  P.tube(16,2,16,6,9,12,1,.8,'t').tube(16,2,17,7,16,13,1,.8,'t').tube(16,2,17,6,24,12,1,.8,'t').shape(22,5,-.35,8,(u,v)=>(u/6)**2+(v/2.1)**2<=1,'g').line(17,5,26,3,'G');
+  [[8.5,19,.18],[24,19,-.18],[16,22,0]].forEach(([x,y,a])=>{P.shape(x,y,a,9,(u,v)=>(u/4.6)**2+(v/7.4)**2<=1,'d').outline('o').rect(x-2.6,y-4,2,4,'h').rect(x-2.6,y-5,1,1,'h').ell(x,y-6.6,1.8,1.1,'y');});
+  P.shade('d','D','',2).outline('o');},
+    {t:'#B98A4A',g:'#6CBF4B',G:'#3F8A35',d:'#A5521F',D:'#7A3713',h:'#E79A5A',y:'#E9C27A',o:'#3E1C0C'}],
   cherries:[P => { P.tube(11, 21, 13, 10, 19, 4, .6, .6, 'b').tube(22, 22, 21, 11, 19, 4, .6, .6, 'b'); P.shape(23, 5, .3, 7, (u, v) => (u/5)**2 + (v/2.3)**2 <= 1, 'g');
     P.ell(10, 23, 5.5, 5.5, 'r').ell(22, 24, 5.5, 5.5, 'r'); P.shade('r', 'R', 'l', 2); P.set(8, 21, 'w').set(20, 22, 'w'); P.outline('o'); },
     {r:'#E8344C', R:'#A81E34', l:'#FF7088', w:'#FFFFFF', b:'#5E8A2E', g:'#5CC05A', o:'#4A0A18'}],
@@ -11918,12 +11973,21 @@ const btFriend = k => btArt('friend-' + k, () => { const P = new Pix(46, 38);   
 const btFeet = k => btArt('feet-' + k, () => { const P = new Pix(20, 15);   // two feet up out of the water at the tub's far end
   [5.5, 14.5].forEach(x => { P.ell(x, 8, 4.3, 6.8, 'f').ell(x, 9.5, 2.6, 3.4, 'p'); [-2.2, 0, 2.2].forEach(d => P.ell(x + d, 3.6, 1, 1, 'p')); });
   P.outline('o'); return P.canvas(BT_COAT[k]); });
-const btTubBack = () => btArt('back', () => new Pix(100, 14).ell(50, 7, 49, 6.6, 'r').ell(50, 7.6, 46, 5.2, 'i').outline('o').canvas({r:'#FFFFFF', i:'#CFE2EA', o:'#5C7A8C'}), 4);
+const btTubBack = () => btArt('back', () => { const P = new Pix(100, 14);   // the far half of the rim, and the inside
+  P.ell(50,7,49,6.6,'r').ell(50,7.6,45.5,5,'i').shape(50,7.6,0,50,(u,v)=>(u/45.5)**2+(v/5)**2<=1&&v<-1.6-1.2*Math.cos(u/14),'d').outline('o');
+  return P.canvas({r:'#FFFFFF',i:'#DCEAF1',d:'#BFD5E1',o:'#5C7A8C'}); }, 4);
 const btTubWater = () => btArt('water', () => new Pix(100, 14).ell(50, 7.6, 46, 5.2, 'b').rect(28, 6, 12, 1, 'h').rect(58, 9, 9, 1, 'h').rect(42, 11, 7, 1, 'h').canvas({b:'#6EC3EC', h:'#C4ECFF'}), 4);
-const btTubFront = () => btArt('front', () => new Pix(100, 30).rect(2, 3, 96, 14, 'w').ell(50, 17, 48, 9, 'w').shade('w', 's', 'l', 2)
-  .ell(50, 3.5, 49, 3.2, 'r').ell(14, 27, 4, 3, 'g').ell(86, 27, 4, 3, 'g').outline('o').canvas({w:'#EEF5F9', s:'#C5DAE5', l:'#FFFFFF', r:'#FFFFFF', g:'#F2C14E', o:'#5C7A8C'}), 4);
-const btFaucet = () => btArt('faucet', () => new Pix(22, 18).rect(17, 3, 4, 12, 's').rect(6, 6, 12, 4, 's').rect(4, 6, 4, 9, 's').rect(4, 14, 4, 1, 'd')
-  .rect(10, 1, 7, 2, 'k').rect(12, 3, 3, 3, 's').set(10, 1, 'r').set(16, 1, 'b').shade('s', 'd', 'l', 1).outline('o').canvas({s:'#C9D3DC', d:'#93A2B0', l:'#F2F6F9', k:'#E8EEF2', r:'#E8553E', b:'#4C9BE8', o:'#4E5D6A'}));
+const btTubFront = () => btArt('front', () => { const P = new Pix(100, 36);   // the near wall; its top edge is the near half of the rim
+  P.shape(50,1.2,0,60,(u,v)=>v>=0&&Math.abs(u/46.5)**2.8+Math.abs(v/28.5)**2.8<=1,'w').shade('w','s','',2);
+  P.each(0,0,99,35,(x,y)=>{if(P.get(x,y)!==119)return;const u=(x-50)/46.5;if(u<-.72&&u>-.86&&y>9&&y<21)P.set(x,y,'l');if(y>22&&y<25&&(x+y)%2)P.set(x,y,'s');if(y>=25)P.set(x,y,'s');});
+  P.shape(50,1.2,0,50,(u,v)=>v>=-.8&&(u/48)**2+(v/8.4)**2<=1,'q').shape(50,1.2,0,50,(u,v)=>v>=-2&&(u/49)**2+(v/6.8)**2<=1,'r');
+  P.shape(50,1.8,0,50,(u,v)=>(u/45.5)**2+(v/4.6)**2<=1,'.').rect(5,0,90,2,'.');
+  P.ell(16,30,4.4,3.6,'g').rect(12,32,3,2,'g').rect(17,32,3,2,'g').ell(84,30,4.4,3.6,'g').rect(80,32,3,2,'g').rect(85,32,3,2,'g').shade('g','G','y',1).outline('o');
+  return P.canvas({w:'#F1F7FB',s:'#CFE0EA',q:'#B9D0DD',l:'#FFFFFF',r:'#FFFFFF',g:'#F2C14E',G:'#C9922A',y:'#FFE38A',o:'#5C7A8C'}); }, 4);
+const btFaucet = () => btArt('faucet', () => { const P = new Pix(22, 18);   // a tap from the wall: a curved spout, a red handle
+  P.rect(18,5,3,9,'s').rect(9,7,10,4,'s').tube(10,9,4,9,4,13,2.1,1.9,'s').rect(2,13,5,2,'s').rect(12,4,3,3,'s').shade('s','d','l',1);
+  P.rect(9,2,9,2,'r').rect(8,1,2,4,'r').rect(17,1,2,4,'r').rect(9,1,1,1,'R').rect(12,1,3,3,'r').set(13,2,'w').outline('o');
+  return P.canvas({s:'#D3DDE6',d:'#93A2B0',l:'#FFFFFF',r:'#E8553E',R:'#FF9A86',w:'#FFFFFF',o:'#4E5D6A'}); });
 const btBubble = () => btArt('bubble', () => new Pix(12, 12).ell(6, 6, 5.2, 5.2, 'b').ell(6, 6, 3.8, 3.8, 'w').rect(3, 3, 2, 2, 'h').outline('o').canvas({b:'#D8F0FC', w:'#F4FBFF', h:'#FFFFFF', o:'#8CC9E8'}));
 const btFoam = () => btArt('foam', () => new Pix(18, 12).ell(5, 7, 4.5, 4, 'w').ell(10.5, 5, 5, 4.5, 'w').ell(14, 8, 3.5, 3.5, 'w').ell(8, 9, 4.5, 2.8, 'w')
   .shade('w', 's', '', 1).set(9, 3, 'h').set(4, 5, 'h').outline('o').canvas({w:'#FFFFFF', s:'#D9EEF8', h:'#BFE6FA', o:'#8CC9E8'}));

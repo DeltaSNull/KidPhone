@@ -408,10 +408,10 @@ about 1 dB of each other, and never a blast on headphones. A soft limiter rounds
 | Pterodactyl | a red-tailed hawk's scream, a little slower and lower (recording) |
 
 The camera scenes, Wild Tap and the games use the same sounds, plus recordings of a tiger's growl (also the leopard),
-a macaw, a frog, an owl (sped up: a great horned owl hoots too deep for a phone speaker), a cow, a dog, a cat, a duck,
-chicks (also the baby dinosaur) and a splash, and synthesized gorilla chest beats, a rhino's snort, a sloth and more.
-Ta-Da Safari's thirty animals each have a sound: the peacock, the wolves, the rooster, the woodpecker and the rattlesnake
-are recordings, the others are synthesized (some made up: nobody knows what a jellyfish says).
+a macaw, a frog, an owl (sped up: a great horned owl hoots too deep for a phone speaker), a cow, a pig, a sheep, a goat,
+a bee, a dog, a cat, a duck, chicks (also the baby dinosaur) and a splash, and synthesized gorilla chest beats, a rhino's snort, a sloth and more.
+Ta-Da Safari's thirty animals each have a sound: the peacock, the wolves, the rooster, the woodpecker, the rattlesnake,
+the donkey, the turkey, the kookaburra and the toucan are recordings, the others are synthesized (some made up: nobody knows what a jellyfish says).
 
 ## The voice
 
