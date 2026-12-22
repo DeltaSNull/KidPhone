@@ -47,6 +47,24 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   `__toyPhone.bath()`. Test tests/bath-time.cjs (portrait, landscape with Reduce Motion, short phone), 24 new narrator
   clips. Family check pending (can the youngest find hands vs tummy; is the routine too long?).
 
+- **R-61 Ta-Da Safari** (Claude, 2026-12-22, `claude/admiring-mendel-ffweeh`). Owner: a brand-new app in the spirit of
+  Snack Time, "a little more challenging", with a big variety of animals and foods, each with its sound, to show to the
+  family. The first Games card: a balloon flies to one of six places (shuffled); one of its five animals hides in one of three spots
+  and calls; found, fed, it does its trick and stays until the arrow; then "Who made that sound?" twice and a show.
+  Thirty new animals (48x48, each with a second drawing for its trick), thirty foods, six backgrounds (`BG.tada(place)`),
+  thirty synthesized calls in `FX` under the animals' own names, five replaced by Commons recordings (peacock, wolf,
+  rooster, woodpecker, rattlesnake). `TaDa` (before `BathTime`), art `tdPic(k, trick)` and `tdFood(k)`, screen
+  `#tadasafari`, classes and ids `tds-`/`#tds...` (`.td-` is Today's Adventure), card `g-tada`. Difficulty by how many were
+  fed this visit (`level()`): three foods, three, four, four, then memory, two foods, four in turn. The tray under the scene
+  is one place for whatever comes next: who was met here (and ? for the rest), the foods, the arrow, or the speaker.
+  `speak()` waits for a long call to end before talking (`say()` alone waits at most 1.5 s). `epoch` cancels anything from
+  a moment that was left. Registered with `QUIET`; stores nothing (the book's stars are in memory). Hooks
+  `__toyPhone.tada()` and `tadaFed(n)` (as if n were fed). Test tests/tada-safari.cjs (a whole place in portrait,
+  landscape with Reduce Motion, a short phone; `VIEW=390` runs one), 205 new narrator clips. To add an animal: a row in
+  `ALL`, a drawing, a food, an `FX` sound with its `FX_TRIM`, then `make_voices.py`. Real donkey, dolphin and polar bear
+  recordings (CC0) are on Commons; it refused the downloads that evening. Family check pending (is the hiding call
+  easy enough to place; do the memory and two-food wishes come too soon?).
+
 - Next candidates, in order: physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -204,9 +222,9 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   To try a test against a late zoom in Chromium, pause each `appIn` at its `animationstart` and play it 0.5 s later
   (an init script); that reproduced delivery-expanded's failure, and the size-checking tests otherwise passed. Chromium 159 can be fetched from Chrome for Testing
   (storage.googleapis.com) and run with `executablePath`; WebKit only in CI.
-- The Pages/offline suites run in two halves per engine side by side (`matrix.part`; about 23 minutes of WebKit tests
-  each), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
-  in the WebKit smoke job beside it) and ran the single 50-to-75-minute job out of time. A new suite goes in the lighter half.
+- The Pages/offline suites run in five parts per engine side by side (`matrix.part`; about 18 minutes of WebKit tests
+  each; two parts until 2026-12-22, which had grown to 45 minutes), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
+  in the WebKit smoke job beside it) and ran the single 50-to-75-minute job out of time. A new suite goes in the lightest part.
 - WebKit can't run in either model's container; CI is the WebKit check. Run the focused suites you touch plus the
   smoke test locally before pushing.
 - Tests should tap the way kids do (`page.touchscreen.tap`), not only keyboard Enter or synthetic clicks.
