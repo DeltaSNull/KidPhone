@@ -184,6 +184,10 @@ jobs:
         if: matrix.part == 3
         run: node tests/retry-crash.cjs tests/small-screens.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Home and the installed app's room
+        if: matrix.part == 3
+        run: node tests/retry-crash.cjs tests/home-screen.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: First Words
         if: matrix.part == 2
         run: node tests/retry-crash.cjs tests/first-words.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

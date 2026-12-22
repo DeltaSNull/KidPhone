@@ -26,6 +26,7 @@
     "test:train-tracks": "node tests/train-tracks.cjs",
     "test:cookie-shop": "node tests/cookie-shop.cjs",
     "test:firefly-festival": "node tests/firefly-festival.cjs",
+    "test:home-screen": "node tests/home-screen.cjs",
     "test:tada-safari": "node tests/tada-safari.cjs",
     "test:bath-time": "node tests/bath-time.cjs",
     "test:goodnight-barn": "node tests/goodnight-barn.cjs",

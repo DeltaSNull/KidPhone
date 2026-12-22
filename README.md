@@ -3,7 +3,7 @@
 **Play it:** https://deltasnull.github.io/KidPhone/
 
 A pretend phone for a 1.5-year-old and a 3.5-year-old, made to run on Dad's iPhone in Safari under
-Guided Access. It's one self-contained `index.html` (vanilla JS, no build step), drawn entirely in pixel art, with seven apps:
+Guided Access. It's one self-contained `index.html` (vanilla JS, no build step), drawn entirely in pixel art, with six apps on its Home screen:
 
 - **Phone**: animal and dinosaur contacts, a keypad with real touch-tones, and outgoing calls (ringback, then the
   animal answers, makes its call and chats every ~6 seconds until hang-up). Animals also call in every
@@ -18,7 +18,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
   the shot. Each scene has two hidden animals to find. 1×/2× zoom, and the last-photo thumbnail opens Photos.
   It also has **the phone's real camera** (see [The real camera](#the-real-camera)): photos with fun looks, and selfies in
   pixel-art animal costumes. A parent can switch it to pretend only.
-- **Photos**: the kids' pictures, newest first. Big arrows and swipe, and (if a parent turns it on) the voice names the animals.
+- **Photos** (inside Camera: tap the little picture beside the shutter; the camera button goes back): the kids' pictures, newest first. Big arrows and swipe, and (if a parent turns it on) the voice names the animals.
   A selfie in a costume makes that animal's sound when it comes up.
   Starts with 4 sample photos. Keeps the newest 60. There's no delete button for kids.
 - **Music**: a pentatonic xylophone, drum pads, an animal piano (every key is an animal sound in tune), and
@@ -566,6 +566,7 @@ Every picture is pixel art placed one pixel at a time: no emoji, no vector drawi
 Home-screen apps keep their own storage, so photos taken there don't show up in Safari's copy, and the reverse.
 Opened from the home screen, iOS lays the page out as if the status bar still took its own space, yet draws it from the
 top of the screen, which would leave a status-bar-high strip empty at the bottom; the toy notices and fills the screen.
+Either way, Home sizes its icons from the room it really has, so all six always fit.
 
 ## Parent settings
 
@@ -574,8 +575,8 @@ Hold the clock in the top-left corner for **3 seconds**. If **Parent PIN** is On
 ### App access and parent PIN
 
 - **School only:** launches directly into School; Home returns there. Phone, incoming calls, Games (including nested games), Camera, Photos, and Music are unavailable.
-- **Custom:** choose which of the seven apps are available. At least one must remain available. Disabled sections are hidden and blocked at navigation entry points.
-- **Full phone:** all seven apps are available, preserving the original experience.
+- **Custom:** choose which sections are available: the six on Home, and Photos on its own (with Camera off and Photos on, Home's camera icon becomes the album). At least one must remain available. Disabled sections are hidden and blocked at navigation entry points.
+- **Full phone:** everything is available, preserving the original experience.
 - **Parent PIN** is the first settings row and defaults to **Off**. School only and Custom work with just the hidden clock hold. Turn the switch **On** to create and confirm a four-digit PIN; **Change PIN** appears while protection is on. Canceling setup leaves it off.
 - Turn PIN protection **Off** inside unlocked settings to stop being asked. App restrictions remain in place. Its salted digest is kept locally so turning it back on can reuse the same PIN; turning it off clears failed-attempt delays. Existing configured PINs stay enabled when upgrading, until a parent switches them off.
 - Camera permissions are not requested while Camera is disabled, and motion only for what's allowed: the pretend camera (Camera allowed, *Move the phone*) or the tilt games (Games allowed, *Tilt and touch*). Neither is asked for in School only. Disabling Camera stops its stream; disabling Phone ends an active call.
@@ -738,6 +739,7 @@ node tests/navigation.cjs        # every game's Games button (on screen, off the
 node tests/snack-time.cjs        # Snack Time journey: 54 animals with 54 unique snacks, offers without look-alikes, "two" rounds, the farm parade and bus to the forest, the map (and Reduce Motion)
 node tests/social-play.cjs       # call hello game, Dino turns, Paint Pals extras and interruptions
 node tests/robustness.cjs        # wake lock let go, bad saved data, Settings relock, motion listener, a sound that fails once, the bundled font with every other site blocked
+node tests/home-screen.cjs         # Home and every other screen in an installed app's smaller room; Photos inside Camera
 node tests/photo-call-lifecycle.cjs # late family audio after Hang Up, clearing Photos mid-capture, full storage
 # also: refinement, play-refinement, audio-return, phone-game-review, camera-peek, break-preview, delivery-expanded
 # (each takes --webkit; CI runs them all in Chromium and WebKit)

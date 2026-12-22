@@ -143,7 +143,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
     await go('abcsnack'); check(await visible('#home'), 'disabled School also blocks its nested lessons');
     await go('music'); check(await visible('#music'), 'allowed Custom app works');
     await tap('#homeBtn'); await unlock('3690'); await tap('[data-access="full"]'); await tap('#doneBtn'); await tap('#homeBtn');
-    check(await page.locator('.appicon:visible').count() === 7, 'Full phone restores all apps');
+    check(await page.locator('.appicon:visible').count() === 6, 'Full phone restores all apps');
     // Calls must stop immediately when the parent restricts the app.
     await page.evaluate(() => window.__toyPhone.ringIn());
     await page.waitForFunction(() => window.__toyPhone.call() === 'ringing');
