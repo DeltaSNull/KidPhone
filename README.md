@@ -29,17 +29,20 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
 - **Games**: a controller icon that opens a game picker. Each card says who it's for: "1 player" with one little kid, or
   "1 or 2 players" with two (numbers are in the 8-bit digit font, so a 2 never reads as an 8). A game for 1 or 2 asks
   first, with two big buttons: one kid, or two kids. The last choice glows.
-  - *Ball Trail* (1 player): roll a ball around the hedges to the star ("Roll the ball to the star!"). The first maze
-    has one hedge, then two-hedge mazes take turns. A hedge just stops the ball (with a boop); each star found lights one
-    of five star slots, and the next maze starts by itself. Steering accelerates smoothly; a shaded pixel sphere rolls
-    its surface in both directions, only for actual movement (not while pushing against a hedge).
-  - *Star Flight* (1 player): six animal-food stages, alternating flying and ground animals: parrot/blueberries,
-    puppy/bones, eagle/fish, monkey/bananas, butterfly/flowers and panda/bamboo. Flying animals flap a simple pixel wing;
-    ground animals walk only side to side. Three difficulty tiers require 8, 10 and 12 matching foods, with faster falls,
-    sideways drift and other animals' food appearing later. A large animal/food cue and three difficulty stars show the
-    goal without reading. Incorrect food gets a gentle cue without costing lives or collected food; misses recycle.
-    Each completed stage previews the next animal. After all six, the animals repeat at the capped third tier. No scores
-    or difficulty are saved, so reopening starts gently. Existing Snack Time recordings name what each animal wants.
+  - *Ball Trail* (1 player): roll a ball through a hedge garden to the star ("Roll the ball to the star!"). The garden fills
+    the screen, upright or sideways. Five mazes, each a little more to think about (round a corner, along the lanes, steps,
+    gates, a zigzag), mirrored by chance, so no two games are the same. Stepping stones show the way in the first two;
+    after that only when the star hasn't been reached for a while. A hedge just stops the ball (with a boop). At the star a
+    surprise pops out: one of Ta-Da Safari's fifty animals, with its sound and its name ("It's a platypus!"); a tap shows its
+    trick. It moves into one of the five boxes, and the next maze starts by itself; at the end all five are there. A shaded
+    pixel sphere rolls its surface in both directions, only for actual movement (not while pushing against a hedge).
+  - *Star Flight* (1 player): six animals, each in a place of its own: a parrot over the pine woods (blueberries), a puppy in
+    the park (bones), an eagle in the mountains (fish), a monkey in the jungle (bananas), a butterfly among tall flowers
+    (flowers) and a panda in a bamboo grove (bamboo). Flying animals beat their wings and lean as they climb; the others run
+    along the ground, side to side. 8, 10 and 12 matching foods, with faster falls, sideways drift and other animals' food
+    appearing later. The narrator says who wants what (the speaker button says it again), a big card shows it with all six
+    animals in a row, and the foods still to catch are the only thing on top. The wrong food gets a gentle cue without
+    costing anything. No scores or difficulty are saved, so reopening starts gently.
     Both steer the same two ways: hold a finger on the field and the ball or parrot heads for it, or tip the phone.
     Tilt works once a grown-up has allowed motion (the getting-ready card, or *Tilt games* in settings); the games never
     ask Safari themselves, so no question pops up during play. Tilt counts from how the phone is held when a round
