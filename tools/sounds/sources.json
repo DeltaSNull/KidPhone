@@ -289,5 +289,12 @@
   "end": 5.55,
   "hp": 350,
   "note": "a keel-billed toucan croaking, three times"
+ },
+ "pelican": {
+  "file": "File:Baby pelican.ogg",
+  "start": 0.55,
+  "end": 2.02,
+  "hp": 300,
+  "note": "a pelican chick calling (Ta-Da Safari)"
  }
 }
