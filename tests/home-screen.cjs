@@ -63,6 +63,13 @@ const check = (ok, message) => { assert.ok(ok, message); console.log('ok  ' + me
       const {page, done} = await open(440, 894, {top:62, foot:34, late, screenH:956}); await page.waitForTimeout(late + 300);
       const r = await page.evaluate(() => [document.documentElement.getBoundingClientRect().height, document.querySelector('#device').getBoundingClientRect().bottom]);
       check(r[0] === 956 && r[1] === 956 - 34, `installed, laid out 62px short${late ? ', the status bar known late' : ''}: the toy goes down to the home bar ${r}`);
+      if (!late){   // (behind the notch and the home bar it goes on in the case's own colors: no band)
+        await page.setViewportSize({width:440, height:956}); await page.waitForTimeout(400);
+        const shot = (await page.screenshot()).toString('base64'), px = await page.evaluate(async b => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'), k = i.width/440; c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+          return [10, 70, 900, 940].map(y => [...g.getImageData(Math.round(430*k), Math.round(y*k), 1, 1).data].slice(0, 3)); }, shot);
+        const far = (p, q) => Math.max(...p.map((v, i) => Math.abs(v - q[i])));
+        check(far(px[2], px[3]) <= 4 && far(px[0], px[1]) <= 14, `and no band of another color at the bottom or the top ${JSON.stringify(px)}`);
+      }
       await done();
     }));
 
