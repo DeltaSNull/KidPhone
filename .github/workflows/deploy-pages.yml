@@ -180,6 +180,10 @@ jobs:
         if: matrix.part == 1
         run: node tests/retry-crash.cjs tests/tada-safari.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Small screens and spelled-out words
+        if: matrix.part == 3
+        run: node tests/retry-crash.cjs tests/small-screens.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Bath Time
         if: matrix.part == 4
         run: node tests/retry-crash.cjs tests/bath-time.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

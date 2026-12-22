@@ -44,6 +44,20 @@ and clips nothing uses any more are deleted. `npm test` checks that every line t
 and 123 (in the counting games' names) → "One, two, three". A written "Mmm" goes in as a continuous /m/ sound.
 A single M in the letter activities still uses the letter name.
 
+**Fixed pronunciations** (`FIXES`): the speech front end reads some real words wrong, so the right sound is put in after
+it: Dino ("deeno"), Hooray ("HOR-ay"), Use as a verb ("yoos"), iguana, pterodactyl, savanna, kookaburra, raspberry,
+safari, snowman, orangutan, buddies, tummies, Hmm, Woof, Harrumph, Ptooey. Each entry is the word, what the front end
+makes of it and what it should be; recording stops if the wrong form isn't there any more. Raise `FIXES_VERSION` when an
+entry changes, or phones keep the old clip.
+
+**Shh**: a word without a vowel is spelled out ("S, H, H"), and the model can't hold an *sh* by itself. `hush()` makes it
+from breath noise with the spectrum of the narrator's own *sh*. Any other word without a vowel stops the recorder until it
+has a rule, and tests/small-screens.cjs checks the recorded lines for one.
+
+**Finding them**: every clip was transcribed (`--check` does this; a stronger recognizer, NVIDIA's Parakeet through
+sherpa-onnx, was used for the 2026-12-22 review) and every word's phonemes compared with the CMU dictionary. A
+recognizer alone isn't enough: it mishears many one-word clips that are fine.
+
 ## Letter names and sounds
 
 **Names**: a letter on its own ("Find the B!", "That's Q!", "This is s.") goes to the model as the exact phonemes of
