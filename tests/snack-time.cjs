@@ -43,7 +43,7 @@ let allTwos = 0;
       const context = await browser.newContext({viewport, hasTouch:true, isMobile:true, reducedMotion});
       await context.route('**/assets/family/family.json', r => r.fulfill({json:{contacts:[]}}));
       await context.addInitScript(() => {
-        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:'pick', voice:{names:true}}));
+        localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', tilt:'off', stages:sessionStorage.getItem('stages') || 'pick', voice:{names:true}}));
         let s = 12345; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;   // (the same animals every run)
       });
       const page = await context.newPage(), errors = [];
@@ -133,6 +133,25 @@ let allTwos = 0;
       st = await ready();
       check(!(await snack()).map && st.place === 'seaside' && places[3].animals.includes(st.animal) && await page.locator('#snacktime').getAttribute('data-place') === 'seaside',
         `${tag}: tapping the seaside goes there (the ${st.animal})`);
+      // step by step (how it comes): the map shows everyone, shadows until they're fed; only a place with shadows can be picked,
+      // one trip at a time; the button closes it, and the same animal is still hungry
+      await page.evaluate(() => window.__toyPhone.go('home'));
+      await page.evaluate(() => sessionStorage.setItem('stages', 'step'));
+      await page.reload(); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
+      await page.touchscreen.tap(viewport.width/2, viewport.height/3); await page.evaluate(() => window.__toyPhone.go('snacktime'));
+      const mapTap = async () => { await page.waitForTimeout(750); await touch('#stMapBtn'); };   // (the button takes one tap in .7 s)
+      const map = () => page.$$eval('#stMap .st-place', bs => bs.map(b => ({k:b.dataset.place, n:b.querySelectorAll('.px:not(.st-place-star .px)').length, shadows:b.querySelectorAll('.shadow').length,
+        fits:[...b.querySelectorAll('.st-place-who .px')].every(i => { const r = i.getBoundingClientRect(), q = b.getBoundingClientRect(); return r.left >= q.left - 1 && r.right <= q.right + 1 && r.top >= q.top - 1 && r.bottom <= q.bottom + 1; })})));
+      const feedOne = async () => { const had = (await snack()).fed; for (let k = 0; k < 6 && (await snack()).fed === had; k++){ const w = await ready(); await touch(`#stFoods [data-food="${w.want}"]`); await page.waitForTimeout(900); } };
+      st = await ready(); await feedOne(); st = await ready(); const fedFirst = (await snack()).full, waiting = st.animal;
+      await mapTap(); let m = await map();
+      check(m.length === 7 && m.every((c, i) => c.n === places[i].animals.length && c.fits) && m.reduce((t, c) => t + c.shadows, 0) === places.flatMap(p => p.animals).length - 1, `${tag}: step by step, the map shows all ${places.flatMap(p => p.animals).length} animals, shadows until they're fed (${fedFirst.join()})`);
+      await touch('#stMap [data-place="farm"]'); check((await snack()).map, `${tag}: tapping the place he's at goes nowhere`);
+      await mapTap(); st = await ready(); check(!(await snack()).map && st.place === 'farm' && st.animal === waiting, `${tag}: the button closes it, and the ${waiting} is still hungry`);
+      await mapTap(); await touch('#stMap [data-place="dino"]'); st = await ready(); check(st.place === 'dino', `${tag}: a place with shadows can be visited`);
+      await mapTap(); await touch('#stMap [data-place="forest"]'); await page.waitForTimeout(300); check((await snack()).map && (await snack()).place === 'dino', `${tag}: but not another one before a snack there`);
+      await mapTap(); await feedOne(); await ready(); await mapTap(); await touch('#stMap [data-place="farm"]'); st = await ready();
+      check(st.place === 'farm' && !fedFirst.includes(st.animal) && st.left === places[0].animals.length - 1, `${tag}: then on; the farm picks up with the ones still hungry`);
       check(errors.length === 0, `${tag}: no JavaScript errors ${errors.join('; ')}`);
       await context.close();
     }

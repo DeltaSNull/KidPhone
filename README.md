@@ -53,8 +53,10 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     drum!" The animal then stays to be shown off (tap it to see the trick again) until the green arrow. It grows a little
     harder: three foods, then four, then a wish to remember (tap the bubble to peek) and two foods at once. After a
     place's five animals, "Who made that sound?" twice, and a show with all five. The book button has all thirty at any
-    time: tap one and it comes to eat and do its trick. A tap on the balloon lands it at once. A wrong answer only gets a
-    soft "uh-uh"; no timer, nothing to lose, and nothing is saved (the book's stars last until the toy is closed).
+    time, shadows until they've been met. Tapping a shadow flies to where it hides (one trip at a time: meet that one
+    first), and the safari goes on from there until nobody is a shadow ("Wow! You found all thirty animals!"); tapping
+    one already met says its name and plays its sound, there in the book. A tap on the balloon lands it at once. A wrong answer only gets a
+    soft "uh-uh"; no timer, nothing to lose, and nothing is saved (the book fills until the toy is closed, then it's all shadows again).
   - *Wild Tap Safari* (1 player): Safari, Zoo and Dino sound boards, Find It, egg hatching and bubble popping.
     Inside, an arrow steps back to the Wild Tap menu.
   - *Match Up* (1 player): the flip-two memory game. Two the same stay up, two different turn back. A 3x3 board (with a
@@ -79,8 +81,8 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     lead nowhere, then a full grid where every piece turns and some are already right, one, two, then three passengers,
     up to a 6 x 5 grid with long twisty routes. Four puzzles finish a place ("Off to the forest!"); after Dino Land, "You
     drove the train all the way! Wow!" and round again at the hardest. Stuck (twelve taps that don't help, or twenty
-    quiet seconds): one wrong piece of the route glows ("Try turning this one!"). The map picks any place (stars on the
-    ones finished this visit); the berry speaker says the goal again. Puzzles are made fresh each time, always solvable;
+    quiet seconds): one wrong piece of the route glows ("Try turning this one!"). The map shows every place (stars on the
+    ones finished this visit; with Game stages on Pick any stage, a tap goes there); the berry speaker says the goal again. Puzzles are made fresh each time, always solvable;
     no timer, nothing to lose, nothing saved.
   - *Cookie Shop* (1 player): an animal comes to the counter thinking of a cookie, and the narrator says the order ("A pink
     star cookie! With three candies!"). The child makes it: taps a shape, a frosting, the candy jar once per candy (the
@@ -91,7 +93,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     order grows big beside it. Five stages, each adding one thing: three shapes; then three frostings ("Now with
     frosting!"); then one to three candies; then sprinkles, a square, five colours and plain, up to five candies; then
     memory ("Now remember the cookie!"): the bubble closes once the order has been said, and a tap peeks. The cookie button
-    picks any stage (stars on the ones done this visit); the berry speaker says the order again. Serving before the
+    shows every stage (stars on the ones done this visit); the berry speaker says the order again. Serving before the
     narrator has finished stops the talking, so the customer's answer is heard. No timer, nothing to lose, nothing saved.
   - *Animal Kitchen* (1 player): a hungry animal comes to the kitchen ("The bunny wants carrot soup!") and a picture
     recipe card shows each step: a food to put in, a food with a knife to chop, the egg to crack, the spoon, the stove,
@@ -105,14 +107,14 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     stove and oven (carrot soup, apple crumble, honey porridge, warm honey milk, pea soup), counting ("Add four
     blueberries!": strawberry pancakes, blueberry muffins, a mango smoothie, banana bread, cherry pie, berry crumble, corn
     muffins), and six where the narrator only asks "What goes in next?" so the card is what tells you (cheese pizza,
-    pumpkin pie, fish stew, veggie noodles, an omelette, pepper pizza). The dish button picks
-    any dish (stars on the ones made this visit); the berry speaker says the step again. No timer, nothing to lose,
+    pumpkin pie, fish stew, veggie noodles, an omelette, pepper pizza). The dish button shows
+    every dish (stars on the ones made this visit); the berry speaker says the step again. No timer, nothing to lose,
     nothing saved.
   - *Animal Doctor* (1 player): pick a tool, then tap anywhere on the animal. The first patient highlights the soap
     and then the animal, with a spoken prompt for each tap. Care for germs, scrapes, fevers, thorns, runny noses and
     sore paws. Progress dots count repeated touches with the ice pack, tweezers and tissue. The stethoscope plays a
     heartbeat, and the X-ray shows a paw before it gets a wrap. After five happy patients, a toy pops up. The clipboard
-    picks a stage and the berry speaker repeats the current clue. Five stages build up to two or three troubles at once.
+    shows every stage's tools and the berry speaker repeats the current clue. Five stages build up to two or three troubles at once.
   - *Weather Wardrobe* (1 player): an animal wants to play outside ("The puppy wants to play outside!"). Look out of the
     window: sunny, raining, snowing or windy, said aloud too. Tap things in the wardrobe to dress it: a sun hat,
     sunglasses and a swim ring for the sun; a raincoat, boots and an umbrella for the rain; a warm hat, a scarf, a warm
@@ -121,8 +123,8 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     Something that doesn't fit jumps on and falls off ("Sunglasses? Silly!" "It's snowing!"); after two, the next thing
     glows and is named. Dressed: "All ready! Let's go outside!" and it plays outside (a swim in the sea, puddle jumping, a
     snowman, the kite flying up), then joins the row of happy friends. Four stages: sun and rain; snow; wind; then the card
-    shows only question marks and the window is the clue ("Now you choose!"). The first friend shows where to tap. Stage
-    picker, berry speaker; no timer, nothing to lose, nothing saved.
+    shows only question marks and the window is the clue ("Now you choose!"). The first friend shows where to tap. A button
+    to see every stage's weather, berry speaker; no timer, nothing to lose, nothing saved.
   - *My Pet* (1 player): a pet of your own to look after. The first time, pick one: a puppy, a kitty, a bunny or a
     chick ("Pick a pet!"); the paw button picks again. It lives in a little room and, now and then, a thought bubble
     and its voice say what it wants ("Puppy is hungry!", "...wants a bath!", "...wants to play!", "...is sleepy!").
@@ -157,8 +159,10 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     "One more!", the second the meal; only ever two of something you can count (never two milk). Every fifth animal is a
     little party. When everyone at a place is fed, they all march past in a picnic parade ("Everyone on the farm is
     full!"; with Reduce Motion they stand in a row), then a bus drives on to the next place ("Off to the forest!"). The map
-    button beside the Games button shows every place as a picture card ("Where shall we go?"); a star marks the places
-    finished this visit (nothing is saved). The bubble shows the food, so the game works with the voice off (with Animal
+    button beside the Games button shows every place as a picture card with everyone who lives there, shadows until
+    they're fed ("Where shall we go?"). Tapping a place with shadows goes there (one trip at a time: feed someone first),
+    and the journey goes on from it until nobody is a shadow; the button closes the map again, and the same animal is
+    still hungry. A star marks the places finished (nothing is saved). The bubble shows the food, so the game works with the voice off (with Animal
     names on, it also says "The panda wants some bamboo!").
     54 animals, every one with its own snack, none shared:
     - Farm: cow and grass, pig and pumpkin, chick and corn, duck and peas, horse and oats, sheep and clover, goat and
@@ -587,9 +591,11 @@ turned off in settings): no card.
 - No volume setting: the toy plays at full level and the phone's own volume buttons set how loud it is
 - Sound when the phone is on silent (on by default)
 - **Game stages**: Step by step (the default) or Pick any stage. Step by step, the games that build up (Train Tracks,
-  Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival) have no map or stage
-  button, so they start easy and move on by themselves (Firefly Festival's lanterns lead into its switch puzzles), and
-  Animal Delivery offers its harder rounds only after a finished route. Pick any stage brings the maps and pickers back
+  Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival) start easy and move on
+  by themselves (Firefly Festival's lanterns lead into its switch puzzles), and Animal Delivery offers its harder rounds
+  only after a finished route. Their map and picture buttons are for looking: every place, cookie, dish, tool or weather at
+  a glance, a tap only hops, and the green arrow goes back to the very same moment. Snack Time, which has no levels, lets
+  a place with shadows be picked. Pick any stage lets the maps and pickers jump
 - **ABC Snack**: Grows (the default), or fixed at Big letters or Little letters, with the current stage and the
   letters the child knows (picked right by name on the first try three times)
 - **123 Snack**: Count myself (the default: the child decides how many and taps the check) or Help count (the boxes
@@ -711,7 +717,7 @@ node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice w
 node tests/my-pet.cjs            # My Pet: the card, picking a pet (kept), each wish answered with real taps (bites, bubbles, three throws, bed and waking), switching mid-way, the speaker, swapping pets, leaving tidies up
 node tests/play-together.cjs     # Play Together: the last card, a new order, every kind of picture tapped (name, copy-me, in/out, one to four apples, turns, open/closed, the same), the arrows both ways, no stars or reminders, nothing stored
 node tests/today-adventure.cjs   # Today's Adventure: the card first, the path, each kind of stop won in its game, the School button back to the path, the ending and its away-from-the-phone line, resuming, nothing stored
-node tests/game-stages.cjs       # Game stages: step by step by default (no map or stage button; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
+node tests/game-stages.cjs       # Game stages: step by step by default (maps and pickers only for looking; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
 node tests/stories-together.cjs  # Story Time read-together (pages wait for the arrow, no questions) and Feelings' reactions and two right helps
 node tests/offline-ready.cjs     # Settings' offline status: switched-on apps first, retries and Try again, Save everything, verified before "Ready offline"
 node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving all 34 activities stops timers/voice/sound/animation
