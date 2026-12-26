@@ -181,6 +181,17 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
       watermelon, leopard and meat, camel and dates, kangaroo and sweet potato.
     - Dino Land: T. rex and ham, long neck and pinecone, triceratops and fern, stegosaurus and raspberry, pterodactyl and
       squid, and a little dragon who wants a hot pepper.
+  - *Shark Reef* (1 player): Four underwater adventures, from a sunny reef to the prehistoric sea.
+    Hold a finger on the water, tap a fish to chase it, use the arrow keys or tip the phone when tilt is enabled.
+    There are no walls, no timer and nothing to lose. Pop wobbling bubbles to rescue 12 ocean friends (*dolphin, pufferfish,
+    jellyfish, seahorse, walrus, narwhal, seal, whale, octopus, crab, turtle, penguin*) who swim behind your shark in a
+    pod parade, chomp shimmering reef fish and golden dart-fish counted out loud, brush past swaying kelp, bounce on
+    jellyfish, open the clam for extra bubbles, and tap the **Sonar** fin button to send out a glowing ring that highlights
+    the fish and brings friends closer. Once everyone is rescued and the fish are munched, three taps open the sunken treasure chest for a
+    poppable bubble party and a green arrow to the next zone and shark: *Sunny Reef* (Reef Shark), *Kelp Forest*
+    (Hammerhead), *Glow Deep* (Whale Shark), and *Ancient Sea* (prehistoric Megalodon with stone arches and ammonites).
+    The Reef Log button beside Games shows all four sharks. Friends appear as silhouettes until rescued.
+    Browse the log in step-by-step mode or jump to a dive with *Pick any stage*. Progress lasts until the page reloads.
   - *Dino Buddies* (1 or 2 players): the split-screen game for both boys. Every tap on either half flies a treat into one
     shared egg. With 1 player, one big dino fills the screen and the egg needs fewer treats (16 instead of 24).
     The hatched family is remembered between visits. In the sand strip by the nest, off both kids' sides: the Games
@@ -627,7 +638,7 @@ turned off in settings): no card.
   Pretend (no real camera), with a note on whether the camera is allowed and how to allow it
 - **Pretend camera**: Move the phone (the default: the scenes follow the phone; tapping it is what lets Safari ask
   about motion) or Drag only, with a note on whether motion is working
-- **Tilt games**: Tilt and touch (the default: Ball Trail and Star Flight steer by tipping the phone as well as by a
+- **Tilt games**: Tilt and touch (the default: Shark Reef, Ball Trail and Star Flight steer by tipping the phone as well as by a
   finger; tapping it is what lets Safari ask about motion) or Touch only, with a note on whether motion is working
 - **Voice**: a checkbox for each place the talking voice can speak. Animal sounds and music always play (in School, as
   *School sounds* says). School and Wild Tap's Find It ask their questions out loud, so those two are always on.
@@ -666,7 +677,7 @@ The automated test runs in Chromium, so these need a person and the phone:
 - [ ] Guided Access session: nothing leads out of the page
 - [ ] Portrait and landscape
 - [ ] Two kids tapping at once
-- [ ] Ball Trail and Star Flight on a real iPhone: steer by tilt after allowing motion on the getting-ready card (and after tapping Tilt and touch in settings), held at a comfortable angle, in both landscapes, after lock/unlock, and with Guided Access Motion on; with motion denied and with Touch only, a finger still steers. Try with Camera disabled and Games allowed. Watch whether the children can steer comfortably and whether the speed suits them.
+- [ ] Shark Reef, Ball Trail and Star Flight on a real iPhone: steer by tilt after allowing motion on the getting-ready card (and after tapping Tilt and touch in settings), held at a comfortable angle, in both landscapes, after lock/unlock, and with Guided Access Motion on; with motion denied and with Touch only, a finger still steers. Try with Camera disabled and Games allowed. Watch whether the children can steer comfortably and whether the speed suits them.
 - [ ] The real camera (settings: Camera: Both): Safari's question comes when you pick it, Allow sticks, the back and
       front cameras show, the costumes line up with a face at arm's length, photos save and survive a reload, and the
       animal sounds keep playing while the camera is on
@@ -719,7 +730,8 @@ The automated test runs in Chromium, so these need a person and the phone:
 npm install        # Playwright, ESLint and the two pixel fonts
 npm run lint       # ESLint: duplicate keys, unused variables, undefined names (CI runs it first)
 npm test           # iPhone portrait 390×844, landscape 844×390, and 390×664 (Safari with bars)
-npm run test:motion # Ball Trail and Star Flight: finger and tilt steering, hedges, star slots, rounds, motion permission, Touch only, three layouts
+node tests/shark-reef.cjs # four phone layouts, Reef Log, rescue, chest and celebration
+npm run test:motion # Shark Reef, Ball Trail and Star Flight: finger and tilt steering, hedges, star slots, rounds, motion permission, Touch only, three layouts
 npm run test:motion:webkit # the same motion checks in WebKit
 npm run test:parents # parent PIN, restrictions, camera/call shutdown, and offline persistence
 npm run test:delivery # object/location choices, nine-stop route, mirrored garden, and cleanup

@@ -143,6 +143,17 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   `BG.bamboo` is new. The 8/10/12 foods stay (owner's feedback). **All scenes:** `Paper.flat()` lets the sky's last color run
   on under the hills (a thin blue strip used to show in their dips), and Train Tracks' scene fills the screen.
 
+- **R-70 Shark Reef** (Gemini and Codex, 2026-12-26, `codex/shark-reef`, [PR #69](https://github.com/DeltaSNull/KidPhone/pull/69)).
+  The twentieth Games card sits between Snack Time and Dino Buddies. In `SharkReef` (`#sharkreef`), hold to swim,
+  tap a fish to chase it, steer with arrows or use tilt if already allowed. Rescue twelve friends across four dives.
+  Sonar highlights remaining targets. Three taps on the glowing chest start a bubble party and reveal the next dive.
+  The Reef Log pauses play. Only Pick any stage allows jumps. No progress storage or new permissions.
+  Uses existing recordings in `areaLines().games`. Species-specific narration is optional.
+  Chromium checked all four layouts in `tests/shark-reef.cjs` and both opening permission labels on main and this
+  branch (Chromium builds 1248 and 1255). See the PR checks for lint, smoke, motion, navigation, Home, small screens
+  and WebKit. The [main workflow](https://github.com/DeltaSNull/KidPhone/actions/workflows/deploy-pages.yml)
+  gates the Pages release after merge. Physical tilt, sound and family play remain open under R-04, G-04 and T-09.
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -172,7 +183,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
