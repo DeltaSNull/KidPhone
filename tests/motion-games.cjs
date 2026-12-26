@@ -70,7 +70,16 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       check(asked >= 1, `${tag}: when the toy opens it checks for Safari's earlier yes to motion (no question without a tap)`);
       await go('games');
       const cards = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(JSON.stringify(cards) === JSON.stringify(['Ta-Da Safari', 'Wild Tap', 'Match Up', 'Splish Splash', 'Hide and Seek', 'Train Tracks', 'Cookie Shop', 'Animal Kitchen', 'Animal Doctor', 'Weather Wardrobe', 'My Pet', 'Firefly Festival', 'Bath Time', 'Goodnight Barn', 'Snack Time', 'Dino Buddies', 'Paint Pals', 'Ball Trail', 'Star Flight']), `${tag}: the two tilt games are last in the Games list ${JSON.stringify(cards)}`);
+      check(JSON.stringify(cards) === JSON.stringify(['Ta-Da Safari', 'Wild Tap', 'Match Up', 'Splish Splash', 'Hide and Seek', 'Train Tracks', 'Cookie Shop', 'Animal Kitchen', 'Animal Doctor', 'Weather Wardrobe', 'My Pet', 'Firefly Festival', 'Bath Time', 'Goodnight Barn', 'Snack Time', 'Shark Reef', 'Dino Buddies', 'Paint Pals', 'Ball Trail', 'Star Flight']), `${tag}: the Games list includes Shark Reef in order ${JSON.stringify(cards)}`);
+
+      // Shark Reef uses the same grown-up permission as Ball Trail and Star Flight.
+      const reef = () => page.evaluate(() => window.__toyPhone.sharkReef());
+      await go('sharkreef');
+      const start = await reef();
+      await sensor(0, 0); await sensor(0, 18); await run(600);
+      check(start.tilt && (await reef()).x > start.x + 5 && await page.evaluate(() => window.permissionCount) === asked, `${tag}: tilt steers the shark without a permission request`);
+      await go('games');
+      check(!(await reef()).tilt, `${tag}: leaving the reef stops the motion listener`);
 
       // --- Ball Trail
       await go('balltrail');
@@ -214,10 +223,15 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       await hold('balltrail', 15, 80, 1000);
       check((await state()).y > st.y + 5 && await page.evaluate(() => window.permissionCount) === before, `${tag}: a finger still steers, and nothing asks Safari`);
 
+      await go('sharkreef');
+      check(!(await reef()).tilt && await page.evaluate(() => window.permissionCount) === before, `${tag}: denied motion stays off in Shark Reef`);
+
       // --- Touch only (settings): no tilt even with motion allowed
       await page.evaluate(() => { sessionStorage.removeItem('test.perm'); sessionStorage.setItem('test.tilt', 'off'); });
       await open(); await go('balltrail');
       check(!(await state()).tilt && await page.evaluate(() => window.permissionCount) === 0, `${tag}: Touch only: no tilt, and motion is never asked for`);
+      await go('sharkreef');
+      check(!(await reef()).tilt && await page.evaluate(() => window.permissionCount) === 0, `${tag}: Touch only also disables Shark Reef tilt`);
       await page.evaluate(() => sessionStorage.clear());
 
       check(errors.length === 0, `${tag}: no JavaScript errors ${errors.join('; ')}`);

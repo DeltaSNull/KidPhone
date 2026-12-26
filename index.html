@@ -1162,6 +1162,100 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .gb-win.hint{animation:gb-glow 1.1s ease-in-out infinite}
 @keyframes gb-glow{50%{filter:drop-shadow(0 0 10px #FFF59A) brightness(1.15)}}
 @media (prefers-reduced-motion:reduce){.gb-stars span,.gb-z i,.gb-sun,.gb-win.hint{animation:none !important}}
+/* ---------- Game: Shark Reef (one player, touch or tilt): free-swim underwater reef with sonar, pod rescue & treasure ---------- */
+.g-shark{background:#52C5EE}
+.g-shark .gart{align-items:center; gap:2px}
+.app.shrk{display:grid; grid-template-rows:74px minmax(0,1fr); grid-template-columns:minmax(0,1fr); padding:0; gap:0; overflow:hidden; background:#3DAFE6; --sr-accent:#7BF0FF}
+@media (orientation:landscape){ .app.shrk{grid-template-rows:minmax(0,1fr); grid-template-columns:76px minmax(0,1fr)} }
+.sr-bar{position:relative; z-index:15; display:flex; align-items:center; gap:8px; padding:6px 8px; pointer-events:none}
+.sr-bar > *{pointer-events:auto}
+.sr-bar .game-back,.sr-bar .sr-logbtn,.sr-bar .lesson-replay{position:static; flex:none; margin:0}
+.sr-logbtn{width:60px; height:60px} .sr-logbtn .px{width:62%; height:62%}
+.sr-bar .lesson-replay{margin-left:auto; width:60px; height:60px}
+@media (orientation:landscape){ .sr-bar{flex-direction:column; align-items:center; justify-content:flex-start; padding:6px; gap:8px} .sr-bar .lesson-replay{margin-left:0} }
+.sr-stage{position:relative; min-width:0; min-height:0; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; container-type:size; background-color:#2D92D4; outline-offset:-4px}
+.sr-rays{position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.22;
+  background:repeating-linear-gradient(108deg, transparent 0 11%, #E8FBFF 11% 17%, transparent 17% 29%)}
+.sr-hud{position:absolute; top:6px; left:50%; translate:-50% 0; z-index:5; display:flex; align-items:center; gap:6px; max-width:calc(100% - 16px); padding:4px 8px 6px; border:3px solid #1C4A68; border-bottom-width:5px; background:#0F324FB8; pointer-events:none}
+.sr-hud-fish,.sr-hud-pod{display:flex; align-items:center; gap:2px}
+.sr-dot{width:clamp(18px, 5.2cqw, 26px); height:clamp(18px, 5.2cqw, 26px); display:grid; place-items:center; opacity:.4; filter:grayscale(1) brightness(1.45); transition:transform .25s}
+.sr-dot.got{opacity:1; filter:none; animation:hop .4s cubic-bezier(.3,1.6,.5,1)}
+.sr-dot .px{width:100%; height:100%; object-fit:contain}
+.sr-sep{width:2px; height:20px; background:#8AD8F555; flex:none}
+.sr-slot{width:clamp(22px, 6.2cqw, 30px); height:clamp(22px, 6.2cqw, 30px); display:grid; place-items:center; opacity:.44; filter:brightness(0) invert(.95)}
+.sr-slot.got{opacity:1; filter:none; animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.sr-slot.chest{opacity:.42; filter:grayscale(1)}
+.sr-slot.chest.ready{opacity:1; filter:drop-shadow(0 0 6px #FFE66D); animation:sr-bob 1s ease-in-out infinite}
+.sr-slot.chest.got{opacity:1; filter:none}
+.sr-slot .px{width:100%; height:100%; object-fit:contain}
+.sr-world{position:absolute; inset:0; z-index:2; pointer-events:none}
+.sr-kelp{position:absolute; bottom:-2px; width:calc(var(--u) * 10); height:calc(var(--u) * 32); translate:-50% 0; transform-origin:50% 100%; pointer-events:none; z-index:1; transition:transform .28s ease-out; animation:sr-sway 3.2s ease-in-out var(--d, 0s) infinite}
+.sr-kelp.bent{animation:none; transform:skewX(var(--bend, 22deg))}
+.sr-kelp .px{width:100%; height:100%; display:block; object-fit:fill}
+@keyframes sr-sway{0%,100%{transform:skewX(-6deg)} 50%{transform:skewX(6deg)}}
+.sr-amb{position:absolute; bottom:-12px; width:calc(var(--u) * var(--sz, 4)); height:calc(var(--u) * var(--sz, 4)); background:var(--bubble) center/100% 100% no-repeat; opacity:.55; pointer-events:none; z-index:1; animation:sr-rise var(--dur, 7s) linear var(--d, 0s) infinite}
+@keyframes sr-rise{0%{transform:translateY(0) translateX(0); opacity:0} 10%{opacity:.58} 85%{opacity:.5} 100%{transform:translateY(-120cqh) translateX(var(--drift, 12px)); opacity:0}}
+.sr-clam{position:absolute; bottom:calc(var(--u) * 2); width:calc(var(--u) * 17); height:calc(var(--u) * 14); translate:-50% 0; padding:0; border:0; background:none; pointer-events:auto; z-index:2; touch-action:manipulation}
+.sr-clam .px{width:100%; height:100%; display:block; object-fit:contain; pointer-events:none}
+.sr-clam.pop{animation:hop .4s cubic-bezier(.3,1.6,.5,1)}
+.sr-chest{position:absolute; bottom:calc(var(--u) * 1.5); width:calc(var(--u) * 24); height:calc(var(--u) * 22); translate:-50% 0; padding:0; border:0; background:none; pointer-events:auto; z-index:3; touch-action:manipulation; transition:transform .2s}
+.sr-chest .px{width:100%; height:100%; display:block; object-fit:contain; pointer-events:none}
+.sr-chest.ready{filter:drop-shadow(0 0 12px #FFE66D) drop-shadow(0 0 6px #FFA62B); animation:sr-bob 1.2s ease-in-out infinite}
+.sr-chest.shake{animation:wig .26s linear 2}
+.sr-chest.open{filter:drop-shadow(0 0 14px #FFF08A)}
+.sr-locks{position:absolute; left:50%; top:-18%; translate:-50% 0; display:flex; gap:4px; pointer-events:none}
+.sr-lock{width:10px; height:10px; border:2px solid #5A3A1A; background:#3A2616}
+.sr-lock.on{background:#FFE266; box-shadow:0 0 6px #FFE266}
+.sr-jelly{position:absolute; width:calc(var(--u) * 16); height:calc(var(--u) * 16); translate:-50% -50%; pointer-events:none; z-index:2; opacity:.95; animation:sr-bob 2.2s ease-in-out infinite}
+.sr-jelly.boing{animation:sr-boing .45s cubic-bezier(.3,1.6,.5,1)}
+.sr-jelly .px{width:100%; height:100%; display:block; object-fit:contain}
+@keyframes sr-boing{30%{transform:scale(1.28, .78)} 65%{transform:scale(.88, 1.18)}}
+@keyframes sr-bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6%)}}
+.sr-fish{position:absolute; width:calc(var(--u) * 12); height:calc(var(--u) * 9); translate:-50% -50%; pointer-events:none; z-index:3}
+.sr-fish.gold{width:calc(var(--u) * 13); height:calc(var(--u) * 10); filter:drop-shadow(0 0 7px #FFE86E)}
+.sr-fish.ping{filter:drop-shadow(0 0 8px #7BF0FF) drop-shadow(0 0 4px #FFFFFF)}
+.sr-fish .px{width:100%; height:100%; display:block; object-fit:contain; transform:scaleX(var(--fx, 1))}
+.sr-bub{position:absolute; width:calc(var(--u) * 20); height:calc(var(--u) * 20); translate:-50% -50%; padding:0; border:0; background:none; pointer-events:auto; z-index:4; touch-action:manipulation; display:grid; place-items:center}
+.sr-bub::before{content:''; position:absolute; inset:0; background:var(--bubble) center/100% 100% no-repeat; pointer-events:none}
+.sr-bub .px{width:62%; height:62%; object-fit:contain; pointer-events:none; filter:drop-shadow(0 2px 0 #1A406055)}
+.sr-bub.ping{filter:drop-shadow(0 0 12px #7BF0FF) drop-shadow(0 0 5px #FFFFFF); scale:1.12}
+.sr-bub.party{width:calc(var(--u) * 15); height:calc(var(--u) * 15); z-index:5}
+.sr-bub.party .px{width:54%; height:54%}
+.sr-pod{position:absolute; width:calc(var(--u) * 13); height:calc(var(--u) * 13); translate:-50% -50%; pointer-events:none; z-index:3; filter:drop-shadow(0 3px 0 #11304C66)}
+.sr-pod.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+.sr-pod .px{width:100%; height:100%; display:block; object-fit:contain; transform:scaleX(var(--fx, 1))}
+.sr-shark{position:absolute; width:calc(var(--u) * 28); height:calc(var(--u) * 28); translate:-50% -50%; pointer-events:none; z-index:4; filter:drop-shadow(0 5px 0 #0F2B4666)}
+.sr-shark-body{position:relative; display:block; width:100%; height:100%; transform:scaleX(var(--fx, -1)) rotate(var(--lean, 0deg))}
+.sr-shark-body .px{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; visibility:hidden}
+.sr-shark-body .f0{visibility:visible}
+.sr-shark-body.wag .f0{visibility:hidden}
+.sr-shark-body.wag .f1{visibility:visible}
+.sr-shark-body.chomp .f0,.sr-shark-body.chomp .f1{visibility:hidden}
+.sr-shark-body.chomp .fc{visibility:visible}
+.sr-shark.hop .sr-shark-body{animation:mg-cheer .45s 1}
+.sr-wave{position:absolute; width:calc(var(--u) * 16); height:calc(var(--u) * 16); translate:-50% -50%; border:4px solid #9BF4FF; border-radius:50%; pointer-events:none; z-index:3; animation:sr-sonar .95s ease-out forwards}
+@keyframes sr-sonar{0%{transform:scale(.4); opacity:.95} 100%{transform:scale(7.5); opacity:0}}
+.sr-pop{position:absolute; width:calc(var(--u) * 5); height:calc(var(--u) * 5); translate:-50% -50%; border-radius:50%; background:var(--c, #FFFFFF); pointer-events:none; z-index:6; animation:sr-burst .55s ease-out forwards}
+@keyframes sr-burst{0%{transform:translate(0, 0) scale(1); opacity:1} 100%{transform:translate(var(--dx), var(--dy)) scale(.15); opacity:0}}
+.sr-actions{position:absolute; right:10px; bottom:10px; z-index:6; display:flex; flex-direction:column; gap:8px}
+.sr-sonar,.sr-next{width:60px; height:60px; padding:0}
+.sr-sonar{--disc:var(--d-glass)}
+.sr-sonar .px,.sr-next .px{width:66%; height:66%; object-fit:contain; pointer-events:none; margin-top:-5%}
+.sr-next{--disc:var(--d-go); animation:sr-bob 1.1s ease-in-out infinite}
+.sr-bar .game-back{width:60px; height:60px}
+.sr-logbtn .px,.sr-bar .lesson-replay .px,.sr-bar .game-back .px{margin-top:-5%}
+.sr-log{position:absolute; inset:0; z-index:12; display:grid; align-content:start; justify-items:center; gap:12px; padding:82px 14px 20px; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; background:linear-gradient(180deg, #164A72FA, #0F3150FA)}
+@media (orientation:landscape){ .sr-log{padding:16px 20px 20px 88px} }
+.sr-log-sharks{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; width:min(100%, 520px)}
+.sr-log-friends{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; width:min(100%, 520px)}
+@media (orientation:landscape){ .sr-log-friends{grid-template-columns:repeat(6, minmax(0, 1fr)); width:min(100%, 660px)} }
+.sr-log-card{position:relative; display:grid; place-items:center; aspect-ratio:1/1; padding:6px; border:3px solid #2A6088; border-bottom-width:5px; background:#DDF6FF; touch-action:pan-y}
+.sr-log-card .px{width:92%; height:92%; object-fit:contain; pointer-events:none}
+.sr-log-card.shad{background:#1F5074}
+.sr-log-card.shad .px{filter:brightness(0) opacity(.42)}
+.sr-log-card.star::after{content:''; position:absolute; right:3px; top:3px; width:16px; height:16px; background:var(--sr-star, none) center/contain no-repeat}
+.sr-log-card.now{box-shadow:0 0 0 3px #FFE66D, 0 0 12px 3px #FFD23D}
+@media (prefers-reduced-motion:reduce){.sr-kelp,.sr-amb,.sr-jelly,.sr-chest.ready,.sr-slot.chest.ready,.sr-next{animation:none !important}}
 /* the Games card */
 .g-splash{background:#BDE8FA}
 .g-splash .gart{align-items:center}
@@ -2810,6 +2904,32 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         </div>
       </section>
 
+      <!-- GAME: Shark Reef (one player: free-swim underwater reef with sonar, pod rescue, Megalodon & treasure) -->
+      <section class="app shrk" id="sharkreef" hidden aria-label="Shark Reef">
+        <div class="sr-bar">
+          <button class="sc-back game-back" aria-label="Games"></button>
+          <button class="round sr-logbtn" id="srLogBtn" aria-label="Reef log" aria-expanded="false" aria-controls="srLog"></button>
+          <button class="round lesson-replay" id="srReplay" aria-label="Say it again"></button>
+        </div>
+        <div class="sr-stage" id="srStage" tabindex="0" aria-label="Shark Reef ocean. Hold to swim or use arrow keys. Space sends a sonar ping.">
+          <div class="sr-rays" aria-hidden="true"></div>
+          <div class="sr-hud" id="srHud" role="img" aria-label="Fish, friends and treasure">
+            <div class="sr-hud-fish" id="srHudFish"></div>
+            <span class="sr-sep" aria-hidden="true"></span>
+            <div class="sr-hud-pod" id="srHudPod"></div>
+          </div>
+          <div class="sr-world" id="srWorld"></div>
+          <div class="sr-actions">
+            <button class="round sr-sonar" id="srSonar" aria-label="Sonar ping"></button>
+            <button class="round sr-next" id="srNext" aria-label="Next dive" hidden></button>
+          </div>
+        </div>
+        <div class="sr-log" id="srLog" hidden role="group" aria-label="Reef log">
+          <div class="sr-log-sharks" id="srLogSharks"></div>
+          <div class="sr-log-friends" id="srLogFriends"></div>
+        </div>
+      </section>
+
       <!-- GAME: Firefly Festival (one player: light all the lanterns) -->
       <section class="app ff" id="fireflies" hidden aria-label="Firefly Festival">
         <button class="sc-back game-back" aria-label="Games"></button>
@@ -2972,7 +3092,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
             <span class="vhint">Step by step: Train Tracks, Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival, Animal Delivery and ABC Caterpillar start easy and move on by themselves, with no way to skip ahead. The map and picture buttons are for looking: the child can see everything, then goes on where the game was. (Snack Time has no levels: animals not fed yet are shadows, and tapping a place with shadows goes there.) Pick any stage: those buttons let the child jump to any place or level.</span></div>
           <div class="srow"><span>Tilt games</span>
             <div class="seg"><button class="sbtn" data-tilt="on">Tilt and touch</button><button class="sbtn" data-tilt="off">Touch only</button></div>
-            <span class="vhint">Ball Trail and Star Flight: tip the phone to steer, or hold a finger where to go. Tap Tilt and touch to answer Safari's motion question now, so it never pops up during play.</span>
+            <span class="vhint">Shark Reef, Ball Trail and Star Flight: tip the phone to steer, or hold a finger where to go. Tap Tilt and touch to answer Safari's motion question now, so it never pops up during play.</span>
             <span class="vhint" id="tiltNote"></span></div>
           <h3 class="ssub">School</h3>
           <div class="srow"><span>ABC Snack</span>
@@ -6461,6 +6581,31 @@ const BG = {
     p.dots((x, y) => y < ground*.55 && sr(x*3.1 + y*5.3) < .012 ? '#E8DDF5' : null);
     return p.put(hillArt(w, h - ground, x => 4 + 3*Math.sin(x*.07), ['#5E8A5A', '#4B7449', '#3B5F3B', '#335233'], 37), 0, ground);
   },
+  sharkReef: k => (w, h) => {   // four underwater zones: Sunny Reef, Kelp Forest, Glow Deep, and Ancient Sea (dino era)
+    const g = Math.floor(h*.79);
+    const PAL = {
+      reef:{sky:['#6DD6F5', '#3EAFE6', '#2886CA', '#2068AA'], sand:['#F5DF9F', '#E2C07A', '#CAA25A'], ridge:'#1B5B96', speck:'#FFF5D6', reefA:'#FF8082', reefB:'#D58BF0', reefC:'#FFD25A'},
+      kelp:{sky:['#64D4C9', '#35A39E', '#21757E', '#185966'], sand:['#D9CFA0', '#BDB07F', '#9E9062'], ridge:'#134857', speck:'#EAE2BE', reefA:'#42B27C', reefB:'#5BD4A0', reefC:'#8AE2BE'},
+      deep:{sky:['#558ED6', '#335EA8', '#223B7E', '#18295C'], sand:['#9BB0CE', '#7B90B4', '#5F7498'], ridge:'#132048', speck:'#9FF8FF', reefA:'#FF92D0', reefB:'#7DF0FF', reefC:'#C2A2FF'},
+      ancient:{sky:['#6CC8C4', '#3E96A4', '#296A7A', '#1E4C5C'], sand:['#EBC88C', '#CEA264', '#AD8044'], ridge:'#163A48', speck:'#FFE9BA', reefA:'#E08858', reefB:'#62B886', reefC:'#FFD066'}
+    }[k] || {sky:['#6DD6F5', '#3EAFE6', '#2886CA', '#2068AA'], sand:['#F5DF9F', '#E2C07A', '#CAA25A'], ridge:'#1B5B96', speck:'#FFF5D6', reefA:'#FF8082', reefB:'#D58BF0', reefC:'#FFD25A'};
+    const p = new Paper(w, h).ramp(PAL.sky, 0, g + 14).dots((x, y) => y < g*.09 && ((x + y*4) % 22) < 4 && bay(x, y) < .45 ? '#D8F6FF' : y < g*.75 && k === 'deep' && sr(x*5.7 + y*3.1) < .014 ? '#A8F6FF' : null);
+    // distant reef ridge, then undulating sandy ocean floor in front
+    p.put(hillArt(w, Math.max(12, h - g + 16), x => 7 + 4*Math.sin(x*.06 + (k === 'kelp' ? 1.5 : 0)) + 2.5*Math.cos(x*.13), [PAL.ridge, PAL.sky[3]], k === 'deep' ? 73 : 67), 0, g - 14);
+    p.put(hillArt(w, Math.max(8, h - g + 4), x => 2 + 2.2*Math.sin(x*.055 + (k === 'ancient' ? 1.2 : .4)), [PAL.speck, ...PAL.sand], k === 'deep' ? 79 : 71), 0, g - 2);
+    const P = new Pix(w, h);
+    if (k === 'ancient'){
+      // dino-era stone arch silhouette & spiral ammonite shells in the sand
+      [[.18, .22], [.82, .18]].forEach(([xf, tf]) => { const X = w*xf, H = h*tf; P.tube(X - H*.45, g + 3, X, g - H, X + H*.45, g + 3, 4.5, 4.5, 's'); });
+      [[.32, g + 7], [.72, g + 9]].forEach(([xf, Y]) => { const X = w*xf; P.ell(X, Y, 5, 4.4, 'c').ell(X + .5, Y, 2.6, 2.2, 'a').ell(X, Y, 1.2, 1.2, 'c'); });
+    } else {
+      // chunky branching pixel coral fans along the sandy reef edge
+      [[.08, .24, 'a'], [.17, .15, 'b'], [.84, .18, 'b'], [.94, .26, 'a'], [.73, .12, 'c']].forEach(([xf, tf, c]) => {
+        const X = w*xf, H = h*tf; [-.5, -.15, .25, .55].forEach(a => P.tube(X, g + 3, X + a*H*.32, g - H*.38, X + a*H*.72, g + 2 - H*(1 - Math.abs(a)*.42), 2.3, 1.4, c));
+      });
+    }
+    return p.put(P.canvas({a:PAL.reefA, b:PAL.reefB, c:PAL.reefC, s:PAL.ridge}), 0, 0);
+  },
   fireflies(w, h){
     const p = new Paper(w,h).ramp(['#242548','#443b6e','#6b507f']);
     const ground = Math.floor(h*.74), radius = Math.max(4,Math.round(Math.min(w,h)*.08));
@@ -6511,7 +6656,7 @@ const BGS = [
   ['.viewer', BG.grad(['#FFF6D2', '#FFEDAE', '#FFE59A', '#FFDF8A'])], ['#music', BG.grad(['#F0E8FF', '#DCCEFA', '#CAB8F6', '#BBA6F2'])], ['.stage', BG.stage],
   ['#games', BG.stripey(['#B0EBAA', '#8FDB8E', '#6CCB78', '#4FB86A'], '#C2F2BC')], ['.g-wild', BG.wild], ['.g-feed', BG.feed], ['.g-dino', BG.split], ['.g-paint', BG.paint],
   ['#wt-menu', BG.wtMenu], ['#wt-world', BG.wtWorld], ['#wt-find', BG.grad(['#FFDCE3', '#FFC7D2', '#FFB3C2'])], ['#matchup', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['.g-match', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['#splish', BG.splish], ['#hideseek', BG.hide], ['.g-hide', BG.grad(['#DDF5CF', '#C8EDB4', '#B3E39C'])], ['.g-tracks', BG.grad(['#FCEBC8', '#F6DDB0', '#EFCD94'])], ['#cookies', BG.grad(['#FFF1F5', '#FFE3EC', '#FFD3E0'])], ['.g-cookie', BG.grad(['#FFE8EF', '#FFD8E4', '#FFC8D8'])], ['.g-splash', BG.grad(['#D6F2FF', '#BDE8FA', '#A9DDF5'])], ['#wt-egg', BG.wtEgg], ['#wt-bubbles', BG.bubbles],
-  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])],
+  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
   ['.db-a', BG.dbSide('#A6E39A', '#6CC46A', '#3E9447')], ['.db-b', BG.dbSide('#A9DDF7', '#5BB8E8', '#2F86C4')], ['.db-mid', BG.sand],
   ['#stScene', BG.snack], ['#asScene', BG.snack], ['.st-foods', BG.picnic],
   ['#words', BG.stripey(['#D8FBF4', '#B4F2E6', '#8FE6D6', '#6FD8C6'], '#E8FFFA')], ['#sayit', BG.grad(['#FFFBEF', '#FFF4D8', '#FFECC0'])], ['#readygo', BG.sky], ['#morebubbles', BG.grad(['#EAF9FF', '#D2F0FD', '#BAE6FA'])], ['#peekaboo', BG.grad(['#FFF0F4', '#FFE0E8', '#FFD0DC'])],
@@ -6678,7 +6823,7 @@ renderStages();
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','words','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', dinobuddies:'games', snacktime:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
   today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school',
   sayit:'words', readygo:'words', morebubbles:'words', peekaboo:'words'};
 const savedAccess = store.obj('access');
@@ -7715,7 +7860,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','dinobuddies','snacktime','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -7778,6 +7923,7 @@ function enterApp(name){
   if (name === 'goodnight') GoodnightBarn.enter();
   if (name === 'dinobuddies') DinoBuddies.enter();
   if (name === 'snacktime') SnackTime.enter();
+  if (name === 'sharkreef') SharkReef.enter();
   if (name === 'paintpals') PaintPals.enter();
   if (['sorting','patterntrain','moresnacks','storytime','feelings'].includes(name)) SchoolAdventures.enter(name);
   if (name === 'school') say(SCHOOL_SAY.school, 0, 'menus');
@@ -7817,6 +7963,7 @@ function leaveApp(name){
   if (name === 'goodnight') GoodnightBarn.leave();
   if (name === 'dinobuddies') DinoBuddies.leave();
   if (name === 'snacktime') SnackTime.leave();
+  if (name === 'sharkreef') SharkReef.leave();
   if (name === 'paintpals') PaintPals.leave();
   if (name === 'abczoo') AbcZoo.leave();
   if (name === 'abcsnack') AbcSnack.leave();
@@ -12601,6 +12748,100 @@ const tdPuff = () => btArt('tds-puff', () => new Pix(18, 14).ell(6, 8, 5, 4.6, '
 const tdBall = c => btArt('tds-ball' + c, () => { const P = new Pix(16, 16); P.ell(8, 8, 7, 7, 'b').shade('b', 'B', 'l', 1).rect(5, 4, 2, 2, 'w').outline('o'); return P.canvas({b:c, B:dim(c, .2), l:lit(c, .4), w:'#FFFFFF', o:'#3A2430'}); }, 4);
 
 
+/* ---------- Shark Reef pixel art: four friendly sharks (two tail-wag frames + chomp), fish, clam, kelp, chest, sonar ---------- */
+const srSharkArt = (kind, alt = false, chomp = false) => btArt(`sr-shark-${kind}-${alt ? 1 : 0}-${chomp ? 'c' : 'n'}`, () => {
+  const P = new Pix(48, 48), ty = alt ? 4 : -4;
+  const PAL = {
+    reef:{b:'#7C99B8', B:'#557090', l:'#B6CEE4', w:'#F6FAFF', r:'#C63A4C', t:'#FF8292', c:'#FFABB5', k:'#1A2634', h:'#FFFFFF', o:'#203246'},
+    hammerhead:{b:'#46AEBA', B:'#2D7E8A', l:'#98E0E6', w:'#F2FDFF', r:'#C63A4C', t:'#FF8292', c:'#FFABB5', k:'#14343B', h:'#FFFFFF', o:'#184852'},
+    whaleshark:{b:'#5070AC', B:'#344E82', l:'#8CA9DC', w:'#F3F7FF', r:'#B83C5C', t:'#FF8AA4', c:'#FFAFC0', k:'#182644', h:'#FFFFFF', o:'#1E2E54'},
+    megalodon:{b:'#56887C', B:'#375F56', l:'#90C6B6', w:'#F7F3E6', r:'#C23646', t:'#FF7F8E', c:'#FFA8A2', k:'#1A2E2A', h:'#FFFFFF', o:'#203C36'}
+  }[kind];
+  // tail swish (alt shifts tip up/down), dorsal fin, rounded chunky body, belly, side fin
+  if (kind === 'megalodon'){
+    P.poly([[18, 15], [27, 1], [33, 17]], 'b').poly([[36, 25], [47, 11 + ty], [44, 26], [47, 39 + ty], [36, 31]], 'b');
+    P.ell(22, 26, 20, 14, 'b').ell(19, 34, 15, 6.5, 'w').shade('b', 'B', 'l', 2).poly([[23, 33], [35, 45], [29, 31]], 'B');
+    // subtle dino-like dorsal stripes
+    [[21, 14, 24, 21], [27, 15, 30, 22], [33, 18, 35, 24]].forEach(([x0, y0, x1, y1]) => P.line(x0, y0, x1, y1, 'B'));
+    [28, 31, 34].forEach(x => P.line(x, 22, x - 1, 29, 'B'));
+    tdEye(P, 13, 19, 3.1); P.line(10, 15, 16, 16, 'o');
+  } else if (kind === 'hammerhead'){
+    P.poly([[20, 14], [30, 2], [33, 17]], 'b').poly([[37, 25], [47, 12 + ty], [44, 26], [47, 39 + ty], [37, 31]], 'b');
+    P.ell(24, 26, 18, 11.5, 'b').ell(22, 32, 13, 5.5, 'w').shade('b', 'B', 'l', 2).poly([[24, 33], [34, 44], [30, 31]], 'B');
+    // wide T-shaped hammerhead bar in 3/4 view with eyes on the tips
+    P.tube(5, 16, 11, 22, 14, 27, 5, 5, 'b').ell(5, 16, 4.4, 4.2, 'b').ell(14, 27, 4.2, 4, 'l');
+    [27, 30, 33].forEach(x => P.line(x, 22, x - 1, 28, 'B'));
+    tdEye(P, 4.8, 15.5, 2.3); tdEye(P, 13.8, 25.5, 2.6);
+  } else if (kind === 'whaleshark'){
+    P.poly([[23, 16], [30, 7], [34, 17]], 'b').poly([[37, 25], [47, 14 + ty], [44, 26], [47, 38 + ty], [37, 31]], 'b');
+    P.ell(23, 26, 20, 13, 'b').ell(20, 33, 15, 6.2, 'w').shade('b', 'B', 'l', 2).poly([[24, 34], [35, 45], [30, 32]], 'B');
+    // starry cream polka dots across its back
+    [[18, 17], [23, 15], [29, 17], [21, 22], [27, 21], [33, 22], [25, 26], [31, 27], [36, 26]].forEach(([x, y]) => P.ell(x, y, 1.3, 1.2, 'w'));
+    tdEye(P, 11, 22, 2.8);
+  } else {
+    P.poly([[20, 14], [29, 2], [33, 16]], 'b').poly([[38, 25], [47, 12 + ty], [45, 26], [47, 38 + ty], [38, 31]], 'b');
+    P.ell(23, 26, 20, 13, 'b').ell(20, 33, 15, 6.5, 'w').shade('b', 'B', 'l', 2).poly([[24, 34], [35, 45], [30, 32]], 'B');
+    [28, 31, 34].forEach(x => P.line(x, 22, x - 1, 28, 'B'));
+    tdEye(P, 14, 19, 3);
+  }
+  if (chomp){
+    P.ell(12, 31, 9.5, 7, 'r').ell(13, 34, 6, 3, 't');
+    const teeth = kind === 'megalodon' ? 6 : 5;
+    for (let i = 0; i < teeth; i++) P.poly([[4 + i*3, 25.6 + Math.abs(i - 2.2)*.5], [7 + i*3, 25.6 + Math.abs(i - 2.2)*.5], [5.5 + i*3, 30.2]], 'h');
+    for (let i = 0; i < 4; i++) P.poly([[7 + i*3, 37.5], [10 + i*3, 37.5], [8.5 + i*3, 34]], 'h');
+  } else if (kind === 'whaleshark'){
+    P.line(3, 28, 10, 31, 'k').line(10, 31, 18, 30, 'k');
+  } else {
+    P.line(4, 28, 9, 31, 'k').line(9, 31, 20, 29, 'k');
+    [8, 12, 16].forEach(x => P.poly([[x, 30.4], [x + 3, 30.4], [x + 1.5, kind === 'megalodon' ? 35 : 33.8]], 'h'));
+  }
+  P.rect(18, 24, 3, 2, 'c').outline('o');
+  return P.canvas(PAL);
+}, 4);
+const srFishArt = (kind = 'coral') => btArt('sr-fish-' + kind, () => {
+  const P = new Pix(24, 18), PAL = {
+    coral:{b:'#FF8B4A', B:'#DC5E2E', l:'#FFC48E', s:'#FFFFFF', f:'#FFB648', k:'#2A1A14', h:'#FFFFFF', o:'#6E2B14'},
+    blue:{b:'#5CC8F5', B:'#3092CC', l:'#B6EAFF', s:'#FFE05A', f:'#FFD84A', k:'#142E48', h:'#FFFFFF', o:'#1C4872'},
+    gold:{b:'#FFD848', B:'#E09A1E', l:'#FFF5A8', s:'#FFFFFF', f:'#FFAA2A', k:'#3B2608', h:'#FFFFFF', o:'#6E4608'}
+  }[kind];
+  P.poly([[16, 9], [23, 3], [21, 9], [23, 15]], 'f').poly([[8, 5], [13, 1], [15, 6]], 'f').ell(10, 9, 8, 5.5, 'b').shade('b', 'B', 'l', 1);
+  P.rect(11, 5, 2, 8, 's').rect(6, 7, 2, 2, 'k').set(5, 7, 'h').outline('o');
+  return P.canvas(PAL);
+}, 4);
+const srChestArt = (open = false) => btArt('sr-chest-' + (open ? 'o' : 'c'), () => {
+  const P = new Pix(40, 36);
+  if (open){
+    P.rect(5, 6, 30, 12, 'w').rect(5, 6, 30, 3, 'W').rect(10, 6, 3, 12, 'y').rect(27, 6, 3, 12, 'y');
+    P.ell(20, 19, 13, 7, 'g').ell(12, 18, 4, 3.5, 'p').ell(26, 17, 4, 3.5, 'r').ell(19, 15, 3, 3, 'b');
+    P.rect(5, 18, 30, 15, 'w').rect(5, 22, 30, 11, 'W').rect(10, 18, 3, 15, 'y').rect(27, 18, 3, 15, 'y').rect(17, 17, 6, 6, 'y');
+  } else {
+    P.ell(20, 14, 15, 7, 'w').rect(5, 14, 30, 19, 'w').rect(5, 22, 30, 11, 'W').rect(5, 16, 30, 3, 'y').rect(10, 9, 3, 24, 'y').rect(27, 9, 3, 24, 'y').rect(17, 16, 6, 8, 'y').rect(19, 19, 2, 3, 'o');
+  }
+  return P.outline('o').canvas({w:'#A86A38', W:'#7D4A22', y:'#F6C844', g:'#FFE86E', p:'#FF9EC8', r:'#FF5A6A', b:'#7CE8FF', o:'#3B2010'});
+}, 4);
+const srClamArt = (open = false) => btArt('sr-clam-' + (open ? 'o' : 'c'), () => {
+  const P = new Pix(32, 26);
+  if (open){
+    P.ell(16, 10, 12, 8, 's').ell(16, 19, 13, 5, 'S').ell(16, 16, 5.5, 5, 'w').rect(14, 14, 2, 2, 'h');
+  } else {
+    P.ell(16, 15, 13, 9, 's').shade('s', 'S', 'l', 1); [10, 14, 18, 22].forEach(x => P.line(x, 8, 16, 22, 'S'));
+    P.rect(4, 18, 24, 2, 'o');
+  }
+  return P.outline('o').canvas({s:'#F5A4C2', S:'#D67498', l:'#FFD0E2', w:'#FFF8EE', h:'#FFFFFF', o:'#6E304A'});
+}, 4);
+const srPearlArt = () => btArt('sr-pearl', () => new Pix(16, 16).ell(8, 8, 6.2, 6.2, 'w').shade('w', 's', 'l', 1).rect(5, 5, 2, 2, 'h').outline('o').canvas({w:'#FFF8EE', s:'#D8E6F2', l:'#FFFFFF', h:'#FFFFFF', o:'#5A7490'}), 4);
+const srSonarArt = () => btArt('sr-sonar', () => {
+  const P = new Pix(28, 28);
+  P.poly([[3, 21], [11, 5], [16, 21]], 'b').rect(2, 20, 16, 3, 'w').line(19, 12, 22, 9, 'c').line(22, 9, 22, 17, 'c').line(24, 7, 26, 13, 'c').line(26, 13, 24, 19, 'c');
+  return P.outline('o').canvas({b:'#4B82B8', w:'#E8FBFF', c:'#5EE2F5', o:'#163E70'});
+}, 4);
+const srKelpArt = (tone = 'g') => btArt('sr-kelp-' + tone, () => {
+  const P = new Pix(20, 48);
+  P.tube(10, 47, 7, 30, 13, 14, 2, 1.5, 'd').tube(13, 14, 10, 6, 10, 2, 1.5, 1, 'd');
+  [[7, 37, -1], [11, 28, 1], [8, 19, -1], [12, 10, 1]].forEach(([x, y, s]) => P.ell(x + s*3, y, 4.4, 2.2, 'g').set(x + s*2, y - 1, 'l'));
+  return P.outline('o').canvas(tone === 'a' ? {g:'#5AA87A', d:'#3B7854', l:'#90D8A6', o:'#1E4632'} : {g:'#45B870', d:'#2D8852', l:'#82E49E', o:'#1A4A30'});
+}, 4);
+
 const GAMES = [
   {id:'tadasafari', n:'Ta-Da Safari', p:[1], cls:'g-tada', art:`<span class="art">${tdFood('cupcake')}</span><span class="art big">${tdPic('pufferfish', true)}</span><span class="art">${tdPic('chameleon', true)}</span>`},
   {id:'wildtap', n:'Wild Tap', p:[1], cls:'g-wild', art:`<span class="art">${ART.elephant}</span><span class="art big">${ART.lion}</span><span class="art">${ART.giraffe}</span>`},
@@ -12617,6 +12858,7 @@ const GAMES = [
   {id:'bathtime', n:'Bath Time', p:[1], cls:'g-bath', art:`<span class="art">${ssDuck()}</span><span class="art big">${btFriend('bear')}</span><span class="art">${btBubble()}</span>`},
   {id:'goodnight', n:'Goodnight Barn', p:[1], cls:'g-night', art:`<span class="art">${gbMoon()}</span><span class="art big">${animalPic('cow')}</span><span class="art">${ART.star}</span>`},
   {id:'snacktime', n:'Snack Time', p:[1], cls:'g-feed', art:`<span class="art">${ART.banana}</span><span class="art big">${ART.monkey}</span><span class="art">${ART.watermelon}</span>`},
+  {id:'sharkreef', n:'Shark Reef', p:[1], cls:'g-shark', art:`<span class="art">${srPearlArt()}</span><span class="art big">${srSharkArt('reef', false, false)}</span><span class="art">${tdPic('dolphin')}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', p:[1,2], cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
   {id:'paintpals', n:'Paint Pals', p:[1,2], cls:'g-paint', art:`<span class="art mid flip">${ppHalf('giraffe')}</span><span class="art sm">${ART.brush}</span><span class="art mid">${ppHalf('lion')}</span>`},
   {id:'balltrail', n:'Ball Trail', p:[1], cls:'g-roll', art:`<span class="art big">${schoolPic('ball')}</span><span class="art">${ART.star}</span>`},
@@ -15012,6 +15254,473 @@ const GoodnightBarn = (() => {
     leave(){ epoch++; busy = true; want = null; },
     state: () => ({night, pals:pals.map(s => s.a), want:want && want.a, asleep:[...asleep], sun:!sun.hidden, busy, isNight:root.classList.contains('night')}),
     lines: () => [HELLO, ASLEEP, SUN, MORNING, ...NIGHTS.flat().flatMap(s => [ASK(s), NIGHT(s)])]
+  };
+})();
+
+/* ---------- Shark Reef: free-swim underwater adventure with sonar, pod rescue, Megalodon & sunken treasure ---------- */
+const SharkReef = (() => {
+  const ZONES = [
+    {k:'reef', shark:'reef', bar:'#6DD6F5', fish:3, friends:3, gold:false, jellies:0, pick:['dolphin', 'pufferfish', 'crab']},
+    {k:'kelp', shark:'hammerhead', bar:'#64D4C9', fish:4, friends:3, gold:true, jellies:1, pick:['seahorse', 'turtle', 'octopus']},
+    {k:'deep', shark:'whaleshark', bar:'#558ED6', fish:5, friends:4, gold:true, jellies:2, pick:['jellyfish', 'narwhal', 'whale', 'seal']},
+    {k:'ancient', shark:'megalodon', bar:'#6CC8C4', fish:6, friends:4, gold:true, jellies:2, pick:['walrus', 'penguin', 'dolphin', 'octopus']}
+  ];
+  const FRIENDS = {
+    dolphin:{art:() => tdPic('dolphin'), call:'dolphin', say:"It's a dolphin!"},
+    pufferfish:{art:() => tdPic('pufferfish', true), call:'pufferfish', say:"It's a pufferfish!"},
+    jellyfish:{art:() => tdPic('jellyfish', true), call:'jellyfish', say:"It's a jellyfish!"},
+    seahorse:{art:() => tdPic('seahorse'), call:'seahorse', say:"It's a seahorse!"},
+    walrus:{art:() => tdPic('walrus'), call:'walrus', say:"It's a walrus!"},
+    narwhal:{art:() => tdPic('narwhal'), call:'narwhal', say:"It's a narwhal!"},
+    seal:{art:() => tdPic('seal'), call:'seal', say:"It's a seal!"},
+    whale:{art:() => ART.whale, call:'song', say:'A whale!'},
+    octopus:{art:() => ART.octopus, call:'bloop', say:'Octopus!'},
+    crab:{art:() => ART.crab, call:'pinch', say:'A crab!'},
+    turtle:{art:() => ART.turtle, call:'splash', say:'A turtle!'},
+    penguin:{art:() => ART.penguin, call:'bray', say:'A penguin!'}
+  };
+  const FRIEND_KEYS = Object.keys(FRIENDS);
+  const HELLO = "It's a shark!", OFF = 'Off to the ocean!', GOAL = 'Pop the bubbles!', TEETH = 'Look at all those teeth!';
+  const COUNT = ['One fish!', 'Two fish!', 'Three fish!', 'Four fish!', 'Five fish!', 'Six fish!'];
+  const CHEST_READY = 'Tap tap tap!', PARTY = 'Bubble party!', ONE_MORE = 'One more!', SWIM = 'A swim in the sea!';
+  const LOG_OPEN = 'My animal book! Who is still hiding?', LOG_ALL = 'My animal book! Look at all the animals!';
+  const PENT = [523, 587, 659, 784, 880, 1047, 1175];
+
+  const root = $('#sharkreef'), stage = $('#srStage'), world = $('#srWorld');
+  const hud = $('#srHud'), hudFish = $('#srHudFish'), hudPod = $('#srHudPod');
+  const sonarBtn = $('#srSonar'), nextBtn = $('#srNext'), replay = $('#srReplay');
+  const logBtn = $('#srLogBtn'), logEl = $('#srLog'), logSharks = $('#srLogSharks'), logFriends = $('#srLogFriends');
+
+  let active = false, epoch = 0, raf = 0, last = 0, u = 1, W = 100, H = 100, zoneIdx = 0, phase = 'swim', chase = null;
+  let fishGoal = 3, fishGot = 0, friendGoal = 3, chestTaps = 0, pingSeq = 0, popIdx = 0, sonarTimer = 0;
+  let sx = 24, sy = 44, vx = 0, vy = 0, fx = -1, wag = 0, chompT = 0, finger = null;
+  let trail = [], pod = [], fishes = [], bubbles = [], jellies = [], partyBubbles = [], kelps = [];
+  let sharkEl = null, sharkBody = null, clamEl = null, clamCD = 0, chestEl = null, locksEl = null;
+  let met = new Set(), cleared = new Set(), listening = false, raw = null, zero = null, angle = 0, live = 0, elapsed = 0;
+  const keys = new Set();
+
+  const zone = () => ZONES[zoneIdx % ZONES.length];
+  const tiltOK = () => tiltMotion() && !!window.DeviceOrientationEvent && (typeof DeviceOrientationEvent.requestPermission !== 'function' || AR.perm === 'granted');
+  const screenAngle = () => Number(screen.orientation?.angle ?? window.orientation ?? 0);
+  function sensor(e){
+    if (!Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
+    raw = [e.gamma, e.beta]; live = performance.now();
+    if (!zero || angle !== screenAngle()){ zero = raw.slice(); angle = screenAngle(); }
+  }
+  function listen(on){
+    if (on === listening) return;
+    listening = on; raw = zero = null;
+    window[on ? 'addEventListener' : 'removeEventListener']('deviceorientation', sensor);
+  }
+  const speed = () => 44 * Math.sqrt(Math.max(W, H) / 100);
+  const playing = () => active && logEl.hidden && !document.hidden && $('#settings').hidden && $('#parentGate').hidden && $('#breakTime').hidden && $('#call').hidden;
+  function release(){
+    keys.clear(); finger = chase = zero = null; vx = vy = 0;
+  }
+  function steer(t){
+    if (keys.size) return [(keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0), (keys.has('ArrowDown') ? 1 : 0) - (keys.has('ArrowUp') ? 1 : 0)];
+    const target = finger || chase;
+    if (target) return [clamp((target.x - sx) / 8, -1, 1), clamp((target.y - sy) / 8, -1, 1)];
+    if (!raw || !zero || t - live > 1500) return [0, 0];
+    const a = angle * Math.PI / 180, dx = raw[0] - zero[0], dy = raw[1] - zero[1];
+    const lean = n => Math.sign(n) * clamp((Math.abs(n) - 3) / 17, 0, 1);
+    return [lean(dx * Math.cos(a) + dy * Math.sin(a)), lean(dy * Math.cos(a) - dx * Math.sin(a))];
+  }
+  function measure(){
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return false;
+    const [ow, oh] = [W, H]; u = Math.min(w, h) / 100; W = w / u; H = h / u; stage.style.setProperty('--u', u + 'px');
+    return Math.abs(W - ow) > .5 || Math.abs(H - oh) > .5;
+  }
+  const placeAt = (el, x, y) => { el.style.left = (x / W * 100) + '%'; el.style.top = (y / H * 100) + '%'; };
+  const sfxPing = () => { tone(1320, 1260, .28, 'sine', .16); tone(1980, 1900, .18, 'sine', .07, .04); tone(1320, 1240, .24, 'sine', .07, .26); };
+  const sfxChomp = () => { noise(.09, 'bandpass', 1800, 900, .35); tone(500, 220, .14, 'triangle', .22); noise(.06, 'highpass', 3000, 2000, .12, .05); };
+  const sfxBubbleNote = () => { const f = PENT[popIdx++ % PENT.length]; tone(f * .8, f * 1.15, .11, 'sine', .24); };
+  const sfxChest = n => { const f = [523, 659, 784][n] || 784; tone(f, f * 1.2, .16, 'triangle', .22); tone(f * 2, f * 2, .12, 'sine', .08, .04); };
+  const sfxBoing = () => { tone(320, 620, .14, 'sine', .2); tone(620, 420, .18, 'sine', .16, .12); };
+
+  function burst(x, y, colors = ['#FFFFFF', '#9BF4FF', '#FFE66D'], count = 8){
+    for (let i = 0; i < count; i++){
+      const p = document.createElement('span'), a = (i / count) * Math.PI * 2 + Math.random() * .4, d = (8 + Math.random() * 10) * u;
+      p.className = 'sr-pop'; p.style.setProperty('--c', colors[i % colors.length]);
+      p.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px'); p.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
+      placeAt(p, x, y); world.appendChild(p); later(() => p.remove(), 600);
+    }
+  }
+  function renderHud(){
+    hudFish.innerHTML = Array.from({length:fishGoal}, (_, i) => `<span class="sr-dot${i < fishGot ? ' got' : ''}">${srFishArt(zone().gold && i === fishGoal - 1 ? 'gold' : 'coral')}</span>`).join('');
+    const slots = zone().pick.map(k => {
+      const has = pod.some(p => p.k === k);
+      return `<span class="sr-slot${has ? ' got' : ''}">${FRIENDS[k].art()}</span>`;
+    });
+    slots.push(`<span class="sr-slot chest${phase === 'chest' ? ' ready' : phase === 'party' ? ' got' : ''}">${srChestArt(phase === 'party')}</span>`);
+    hudPod.innerHTML = slots.join('');
+    hud.setAttribute('aria-label', `${fishGot} of ${fishGoal} fish, ${pod.length} of ${friendGoal} friends`);
+  }
+  function paintZone(){
+    const fn = BG.sharkReef(zone().k);
+    root.style.backgroundColor = zone().bar;
+    bgFor.set(stage, fn); paintBG(stage, fn, true);
+  }
+  function spawnFish(i){
+    const gold = zone().gold && i === fishGoal - 1;
+    const x = clamp(W * (.32 + ((i + .5) / fishGoal) * .56), 16, W - 16);
+    const y = clamp(H * (.51 + (i % 3) * .09), 26, H - 24);
+    const dir = i % 2 ? 1 : -1;
+    const node = document.createElement('div'); node.className = 'sr-fish' + (gold ? ' gold' : '');
+    node.innerHTML = srFishArt(gold ? 'gold' : i % 2 ? 'blue' : 'coral');
+    node.style.setProperty('--fx', dir > 0 ? -1 : 1);
+    world.appendChild(node);
+    const f = {x, y, baseY:y, vx:dir * (gold ? 18 : 9 + (i % 2) * 3), phase:i * 1.4, gold, eaten:false, node};
+    placeAt(node, x, y); fishes.push(f);
+  }
+  function spawnBubbleFriend(k, i, total){
+    const x = clamp(W * (.18 + ((i + .5) / total) * .68), 18, W - 18);
+    const y = clamp(H * (.28 + ((i % 2) ? .1 : .01)), 28, H - 36);
+    const b = document.createElement('button');
+    b.className = 'sr-bub'; b.dataset.friend = k; b.setAttribute('aria-label', k);
+    b.innerHTML = FRIENDS[k].art();
+    tap(b, e => { e.stopPropagation(); if (phase === 'swim' && !b.hidden) rescue(item); }, {bump:false});
+    world.appendChild(b);
+    const item = {k, x, y, baseY:y, phase:i * 2.1, saved:false, node:b};
+    placeAt(b, x, y); bubbles.push(item);
+  }
+  function spawnClamBubbles(){
+    if (clamCD > 0) return;
+    clamCD = 2.4; clamEl.innerHTML = srClamArt(true); retrigger(clamEl, 'pop');
+    FX.bloop();
+    const cx = Number(clamEl.dataset.x || 22), cy = H - 15;
+    for (let i = 0; i < 3; i++){
+      const b = document.createElement('button'); b.className = 'sr-bub party'; b.setAttribute('aria-label', 'Bubble');
+      b.innerHTML = srPearlArt();
+      const pb = {x:cx + (i - 1) * 7, y:cy - 2, vy:11 + i * 2, phase:i * 1.7, popped:false, node:b};
+      tap(b, e => { e.stopPropagation(); popPartyBubble(pb); }, {bump:false});
+      world.appendChild(b); placeAt(b, pb.x, pb.y); partyBubbles.push(pb);
+    }
+    const clam = clamEl;
+    later(() => { clam.innerHTML = srClamArt(false); }, 1500);
+  }
+  function popPartyBubble(pb){
+    if (pb.popped) return;
+    pb.popped = true; sfxBubbleNote(); burst(pb.x, pb.y, ['#FFFFFF', '#9BF4FF', '#FFC8E6'], 6);
+    pb.node.remove();
+  }
+  function rescue(item){
+    if (item.saved || phase !== 'swim') return;
+    item.saved = true; met.add(item.k); FX.pop(); burst(item.x, item.y, ['#FFFFFF', '#9BF4FF', '#FFE875'], 10);
+    item.node.remove();
+    const pNode = document.createElement('div'); pNode.className = 'sr-pod hop';
+    pNode.innerHTML = FRIENDS[item.k].art();
+    world.appendChild(pNode);
+    const entry = {k:item.k, x:item.x, y:item.y, node:pNode};
+    pod.push(entry); placeAt(pNode, entry.x, entry.y);
+    const fr = FRIENDS[item.k]; if (FX[fr.call]) FX[fr.call](0);
+    renderHud();
+    say(fr.say, 0, 'find');
+    checkDiveReady();
+  }
+  function eatFish(f){
+    if (f.eaten || phase !== 'swim') return;
+    f.eaten = true; fishGot++; chompT = .36; sfxChomp(); burst(f.x, f.y, f.gold ? ['#FFE86E', '#FFFFFF', '#FFB84A'] : ['#FFFFFF', '#9BF4FF'], 7);
+    f.node.remove(); renderHud();
+    if (chase === f) chase = null;
+    say(COUNT[fishGot - 1], 0, 'find');
+    checkDiveReady();
+  }
+  function checkDiveReady(){
+    if (phase !== 'swim' || fishGot < fishGoal || pod.length < friendGoal) return;
+    phase = 'chest';
+    chestEl.classList.add('ready'); locksEl.hidden = false; renderHud();
+    const e = epoch;
+    later(() => { if (e === epoch && playing() && phase === 'chest' && !chestTaps) say(CHEST_READY, 0, 'find'); }, 1700);
+  }
+  function tapChest(){
+    if (phase === 'swim'){ sonarPing(); retrigger(chestEl, 'shake'); return; }
+    if (phase !== 'chest') return;
+    chestTaps++; sfxChest(chestTaps - 1); retrigger(chestEl, 'shake'); burst(W * .5, H - 14, ['#FFE86E', '#FFFFFF', '#FF9EC8'], 7);
+    $$('.sr-lock', locksEl).forEach((el, i) => el.classList.toggle('on', i < chestTaps));
+    if (chestTaps < 3){
+      if (chestTaps === 2) say(ONE_MORE, 0, 'find');
+      return;
+    }
+    phase = 'party'; cleared.add(zone().k);
+    chestEl.classList.remove('ready'); chestEl.classList.add('open'); chestEl.innerHTML = srChestArt(true); locksEl.hidden = true;
+    FX.cheer(); FX.shark?.(); burst(W * .5, H - 16, ['#FFE86E', '#7BF0FF', '#FF9EC8', '#FFFFFF'], 18);
+    const e = epoch;
+    pod.forEach((p, i) => later(() => { if (e === epoch && playing()){ retrigger(p.node, 'hop'); if (i < 2 && FX[FRIENDS[p.k].call]) FX[FRIENDS[p.k].call](0); } }, 200 + i * 260));
+    for (let i = 0; i < 8; i++){
+      const b = document.createElement('button'); b.className = 'sr-bub party'; b.setAttribute('aria-label', 'Treasure bubble');
+      b.innerHTML = i % 2 ? ART.star : srPearlArt();
+      const pb = {x:clamp(W * (.18 + i * .09), 12, W - 12), y:H - 12 - (i % 3) * 6, vy:9 + (i % 3) * 3, phase:i * 1.1, popped:false, node:b};
+      tap(b, e => { e.stopPropagation(); popPartyBubble(pb); }, {bump:false});
+      world.appendChild(b); placeAt(b, pb.x, pb.y); partyBubbles.push(pb);
+    }
+    renderHud();
+    say(PARTY, 0, 'find', () => {
+      if (e === epoch && active && phase === 'party'){ sonarBtn.hidden = true; nextBtn.hidden = false; }
+    });
+    later(() => { if (e === epoch && active && phase === 'party'){ sonarBtn.hidden = true; nextBtn.hidden = false; } }, 1100);
+  }
+  function sonarPing(){
+    if (!active || !logEl.hidden) return;
+    pingSeq++; sfxPing(); retrigger(sharkEl, 'hop');
+    const wave = document.createElement('span'); wave.className = 'sr-wave'; placeAt(wave, sx, sy); world.appendChild(wave);
+    later(() => wave.remove(), 1000);
+    bubbles.forEach(b => { if (!b.saved) b.node.classList.add('ping'); });
+    fishes.forEach(f => { if (!f.eaten) f.node.classList.add('ping'); });
+    clearTimeout(sonarTimer);
+    sonarTimer = setTimeout(() => {
+      bubbles.forEach(b => b.node?.classList.remove('ping'));
+      fishes.forEach(f => f.node?.classList.remove('ping'));
+    }, 1800);
+    // Pull friends toward the shark vertically, keeping their columns distinct even after many pings.
+    bubbles.forEach(b => { if (!b.saved) b.baseY += (clamp(sy, H * .3, H * .6) - b.baseY) * .18; });
+  }
+  function buildDive(announce = true){
+    epoch++; release(); clearTimeout(sonarTimer); phase = 'swim'; chestTaps = 0; fishGot = 0; popIdx = 0; clamCD = 0;
+    fx = -1; wag = 0; chompT = 0; elapsed = 0;
+    pod = []; fishes = []; bubbles = []; jellies = []; partyBubbles = []; kelps = []; trail = [];
+    sonarBtn.hidden = false; nextBtn.hidden = true;
+    measure(); paintZone(); world.replaceChildren();
+    const z = zone(); fishGoal = z.fish; friendGoal = z.pick.length;
+    sx = Math.max(16, W * .18); sy = H * .6;
+    for (let i = 0; i < 60; i++) trail.push([sx - i * .35, sy]);
+    // ambient rising bubbles
+    for (let i = 0; i < 7; i++){
+      const a = document.createElement('span'); a.className = 'sr-amb';
+      a.style.left = (8 + i * 14) + '%'; a.style.setProperty('--sz', String(2.6 + (i % 3) * 1.4));
+      a.style.setProperty('--dur', (6 + (i % 4) * 1.6) + 's'); a.style.setProperty('--d', (-i * 1.3) + 's');
+      a.style.setProperty('--drift', (i % 2 ? 12 : -12) + 'px'); world.appendChild(a);
+    }
+    // swaying kelp stalks that bend as the shark swims past
+    [.11, .34, .68, .88].forEach((xf, i) => {
+      const k = document.createElement('div'); k.className = 'sr-kelp'; k.style.setProperty('--d', (-i * .7) + 's');
+      k.innerHTML = srKelpArt(z.k === 'ancient' ? 'a' : 'g'); world.appendChild(k);
+      const kx = W * xf; k.style.left = (xf * 100) + '%'; kelps.push({x:kx, node:k, bent:false});
+    });
+    // interactive bubble clam on the sandy floor
+    clamEl = document.createElement('button'); clamEl.className = 'sr-clam'; clamEl.setAttribute('aria-label', 'Open clam');
+    clamEl.innerHTML = srClamArt(false); clamEl.dataset.x = String(W * .24); clamEl.style.left = '24%';
+    tap(clamEl, e => { e.stopPropagation(); spawnClamBubbles(); }, {bump:false}); world.appendChild(clamEl);
+    // sunken treasure chest (opens after rescuing friends & eating fish)
+    chestEl = document.createElement('button'); chestEl.className = 'sr-chest'; chestEl.setAttribute('aria-label', 'Treasure chest');
+    chestEl.innerHTML = srChestArt(false); chestEl.style.left = '50%';
+    locksEl = document.createElement('div'); locksEl.className = 'sr-locks'; locksEl.hidden = true;
+    locksEl.innerHTML = '<span class="sr-lock"></span><span class="sr-lock"></span><span class="sr-lock"></span>';
+    chestEl.appendChild(locksEl);
+    tap(chestEl, e => { e.stopPropagation(); tapChest(); }, {bump:false}); world.appendChild(chestEl);
+    // bouncy jellyfish (kelp, deep, ancient)
+    for (let i = 0; i < z.jellies; i++){
+      const j = document.createElement('div'); j.className = 'sr-jelly'; j.innerHTML = tdPic('jellyfish', z.k === 'deep');
+      const je = {x:W * (i ? .72 : .42), y:H * (i ? .58 : .6), baseY:H * (i ? .58 : .6), cd:0, node:j};
+      placeAt(j, je.x, je.y); world.appendChild(j); jellies.push(je);
+    }
+    // fish & bubble-trapped sea friends
+    for (let i = 0; i < fishGoal; i++) spawnFish(i);
+    z.pick.forEach((k, i) => spawnBubbleFriend(k, i, z.pick.length));
+    // the player's shark (animated tail wag + open-mouth chomp frame)
+    sharkEl = document.createElement('div'); sharkEl.className = 'sr-shark';
+    sharkBody = document.createElement('span'); sharkBody.className = 'sr-shark-body';
+    sharkBody.innerHTML = srSharkArt(z.shark, false, false).replace('class="px"', 'class="px f0"') +
+      srSharkArt(z.shark, true, false).replace('class="px"', 'class="px f1"') +
+      srSharkArt(z.shark, false, true).replace('class="px"', 'class="px fc"');
+    sharkEl.appendChild(sharkBody); world.appendChild(sharkEl); placeAt(sharkEl, sx, sy); sharkBody.style.setProperty('--fx', fx);
+    renderHud();
+    if (announce){
+      const e = epoch, line = zoneIdx === 0 ? HELLO : z.k === 'ancient' ? TEETH : OFF;
+      say(line, 0, 'find', () => { if (e === epoch && playing() && phase === 'swim' && !pod.length && !fishGot) say(GOAL, 0, 'find'); });
+    }
+  }
+  function renderLog(){
+    const starUrl = 'url("' + (ART.star.match(/src="([^"]+)"/)?.[1] || '') + '")';
+    logEl.style.setProperty('--sr-star', starUrl);
+    logSharks.replaceChildren(...ZONES.map((z, i) => {
+      const b = document.createElement('button');
+      b.className = 'sr-log-card' + (cleared.has(z.k) ? ' star' : '') + (zoneIdx % ZONES.length === i ? ' now' : '');
+      b.setAttribute('aria-label', ['Reef shark', 'Hammerhead', 'Whale shark', 'Megalodon'][i]); b.innerHTML = srSharkArt(z.shark, false, false);
+      tapInScroll(b, () => {
+        if (lookOnly()){ FX.shark?.(); return; }
+        closeLog(); hush(); zoneIdx = i; buildDive(true); stage.focus({preventScroll:true});
+      }, {bump:false});
+      return b;
+    }));
+    logFriends.replaceChildren(...FRIEND_KEYS.map(k => {
+      const seen = met.has(k), b = document.createElement('button');
+      b.className = 'sr-log-card' + (seen ? '' : ' shad'); b.setAttribute('aria-label', k);
+      b.innerHTML = FRIENDS[k].art();
+      tapInScroll(b, () => {
+        if (!seen) return;
+        const fr = FRIENDS[k]; if (FX[fr.call]) FX[fr.call](0); hush(); say(fr.say, 0, 'find');
+      }, {bump:false});
+      return b;
+    }));
+  }
+  function closeLog(){
+    stage.inert = false; replay.hidden = false;
+    logEl.hidden = true; logBtn.setAttribute('aria-expanded', 'false');
+    mapFace(logBtn, false, schoolPic('book'));
+  }
+  function toggleLog(){
+    if (!logEl.hidden){ closeLog(); hush(); return; }
+    release(); stage.inert = true; replay.hidden = true; renderLog(); logEl.hidden = false; logBtn.setAttribute('aria-expanded', 'true');
+    mapFace(logBtn, true, schoolPic('book')); hush();
+    say(met.size >= FRIEND_KEYS.length ? LOG_ALL : LOG_OPEN, 0, 'find');
+  }
+  function frame(t){
+    if (!active){ raf = 0; return; }
+    const dt = clamp((t - last) / 1000, 0, .035); last = t;
+    const running = playing();
+    listen(running && tiltOK());
+    if (!running) release();
+    else {
+      elapsed += dt;
+      if (clamCD > 0) clamCD = Math.max(0, clamCD - dt);
+      const [ix, iy] = steer(t), smooth = 1 - Math.exp(-10 * dt), top = speed();
+      vx += (ix * top - vx) * smooth; vy += (iy * top - vy) * smooth;
+      sx = clamp(sx + vx * dt, 12, W - 12);
+      sy = clamp(sy + vy * dt, 18, H - 12);
+      if (Math.abs(vx) > 2.2) fx = vx > 0 ? -1 : 1;
+      const spd = Math.hypot(vx, vy);
+      wag += dt * (4 + spd * .18);
+      if (chompT > 0) chompT = Math.max(0, chompT - dt);
+      sharkBody.style.setProperty('--fx', fx);
+      sharkBody.style.setProperty('--lean', (clamp(vy / top, -1, 1) * (fx < 0 ? 18 : -18)).toFixed(1) + 'deg');
+      sharkBody.classList.toggle('wag', Math.sin(wag) < 0);
+      sharkBody.classList.toggle('chomp', chompT > 0);
+      placeAt(sharkEl, sx, sy);
+      // breadcrumb trail for the rescued pod to follow gracefully behind the shark
+      const head = trail[0];
+      if (!head || Math.hypot(sx - head[0], sy - head[1]) >= 1.2){ trail.unshift([sx, sy]); if (trail.length > 90) trail.pop(); }
+      pod.forEach((p, i) => {
+        const pt = trail[Math.min(trail.length - 1, (i + 1) * 11)] || [sx, sy];
+        const ox = p.x; p.x += (pt[0] - p.x) * (1 - Math.exp(-8 * dt)); p.y += (pt[1] - p.y) * (1 - Math.exp(-8 * dt));
+        if (Math.abs(p.x - ox) > .12) p.node.style.setProperty('--fx', p.x > ox ? -1 : 1);
+        placeAt(p.node, p.x, p.y);
+      });
+      // kelp bends aside when the shark brushes through
+      kelps.forEach(k => {
+        const near = Math.abs(sx - k.x) < 12 && sy > H - 36;
+        if (near !== k.bent){ k.bent = near; k.node.classList.toggle('bent', near); k.node.style.setProperty('--bend', (sx < k.x ? 26 : -26) + 'deg'); }
+      });
+      // clam triggers gently when swimming right past it
+      if (phase === 'swim' && elapsed > .6 && clamCD <= 0 && Math.hypot(sx - W * .24, sy - (H - 12)) < 13) spawnClamBubbles();
+      // bouncy jellyfish
+      jellies.forEach((j, i) => {
+        j.y = j.baseY + Math.sin(elapsed * 1.4 + i * 2) * 3.5;
+        if (j.cd > 0) j.cd = Math.max(0, j.cd - dt);
+        if (j.cd <= 0 && Math.hypot(sx - j.x, sy - j.y) < 14){ j.cd = 1.2; vy = -top * .95; sfxBoing(); retrigger(j.node, 'boing'); burst(j.x, j.y, ['#FF9CE6', '#9BF4FF'], 5); }
+        placeAt(j.node, j.x, j.y);
+      });
+      // swimming fish
+      fishes.forEach(f => {
+        if (f.eaten) return;
+        f.x += f.vx * dt;
+        if (f.x < 10){ f.x = 10; f.vx = Math.abs(f.vx); }
+        if (f.x > W - 10){ f.x = W - 10; f.vx = -Math.abs(f.vx); }
+        f.y = clamp(f.baseY + Math.sin(elapsed * (f.gold ? 3 : 1.7) + f.phase) * 4, 24, H - 20);
+        f.node.style.setProperty('--fx', f.vx > 0 ? -1 : 1);
+        placeAt(f.node, f.x, f.y);
+        if (elapsed > .5 && Math.hypot(sx - f.x, sy - f.y) < 15) eatFish(f);
+      });
+      // wobbling sea-friend bubbles
+      bubbles.forEach(b => {
+        if (b.saved) return;
+        b.y = clamp(b.baseY + Math.sin(elapsed * 1.2 + b.phase) * 3.2, 26, H - 28);
+        placeAt(b.node, b.x, b.y);
+        if (elapsed > .5 && Math.hypot(sx - b.x, sy - b.y) < 17) rescue(b);
+      });
+      // floating poppable bubbles (clam + treasure party)
+      partyBubbles.forEach(pb => {
+        if (pb.popped) return;
+        pb.y -= pb.vy * dt; pb.x += Math.sin(elapsed * 2 + pb.phase) * 4 * dt;
+        if (pb.y < -8){ pb.popped = true; pb.node.remove(); return; }
+        placeAt(pb.node, pb.x, pb.y);
+        if (Math.hypot(sx - pb.x, sy - pb.y) < 14) popPartyBubble(pb);
+      });
+      partyBubbles = partyBubbles.filter(pb => !pb.popped);
+      // swimming straight into the treasure chest also unlocks it!
+      if (phase === 'chest' && Math.hypot(sx - W * .5, sy - (H - 12)) < 16 && elapsed > .4 && chompT <= 0){ chompT = .45; tapChest(); }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function refit(){
+    if (!active) return;
+    const [ow, oh] = [W, H]; if (!measure()) return;
+    release();
+    trail.forEach(pt => { pt[0] *= W / ow; pt[1] *= H / oh; });
+    for (const p of [...pod, ...partyBubbles]){ p.x *= W / ow; p.y *= H / oh; }
+    sx = clamp(sx * W / ow, 12, W - 12); sy = clamp(sy * H / oh, 18, H - 12);
+    fishes.forEach(f => { f.x *= W / ow; f.baseY = clamp(f.baseY * H / oh, 22, H - 20); f.y = f.baseY; });
+    bubbles.forEach(b => { b.x = clamp(b.x * W / ow, 16, W - 16); b.baseY = clamp(b.baseY * H / oh, 22, H - 26); b.y = b.baseY; });
+    jellies.forEach(j => { j.x *= W / ow; j.baseY = clamp(j.baseY * H / oh, 24, H - 24); });
+    kelps.forEach(k => { k.x = parseFloat(k.node.style.left) / 100 * W; });
+    if (clamEl) clamEl.dataset.x = String(W * .24);
+    paintZone();
+  }
+  const point = e => {
+    const r = stage.getBoundingClientRect(), k = r.width / stage.offsetWidth || 1;
+    finger = {id:e.pointerId, x:(e.clientX - r.left) / k / u, y:(e.clientY - r.top) / k / u};
+  };
+  stage.addEventListener('pointerdown', e => {
+    if (!playing() || finger || e.target.closest('button')) return;
+    e.preventDefault(); keepAwake();
+    try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+    point(e); chase = null;
+  });
+  stage.addEventListener('pointermove', e => { if (finger?.id === e.pointerId) point(e); });
+  const endFinger = e => {
+    if (finger?.id !== e.pointerId) return;
+    // A short tap on a fish works too. Swim after that fish until caught or steered elsewhere.
+    if (e.type === 'pointerup') chase = fishes.find(f => !f.eaten && Math.hypot(f.x - finger.x, f.y - finger.y) < 10);
+    finger = zero = null;
+  };
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) stage.addEventListener(name, endFinger);
+  stage.addEventListener('keydown', e => {
+    if (!playing() || e.target !== stage) return;
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)){ e.preventDefault(); keepAwake(); chase = null; keys.add(e.key); }
+    else if (e.key === ' '){ e.preventDefault(); sonarPing(); }
+  });
+  stage.addEventListener('keyup', e => keys.delete(e.key));
+  stage.addEventListener('blur', () => keys.clear());
+  document.addEventListener('visibilitychange', () => { release(); listen(false); });
+  if (window.ResizeObserver) new ResizeObserver(refit).observe(stage);
+  else window.addEventListener('resize', refit);
+
+  put(replay, ART.ear); put(sonarBtn, srSonarArt()); put(nextBtn, ART.right); mapFace(logBtn, false, schoolPic('book'));
+  tap(replay, () => {
+    if (!playing()) return;
+    hush();
+    if (phase === 'party') say(PARTY, 0, 'find');
+    else if (phase === 'chest') say(chestTaps === 2 ? ONE_MORE : CHEST_READY, 0, 'find');
+    else if (pod.length < friendGoal) say(GOAL, 0, 'find');
+    else { sonarPing(); say(SWIM, 0, 'find'); }
+  }, {throttle:800});
+  tap(sonarBtn, sonarPing, {bump:false, throttle:450});
+  tap(nextBtn, () => { zoneIdx = (zoneIdx + 1) % ZONES.length; buildDive(true); }, {throttle:400});
+  tap(logBtn, toggleLog, {throttle:350});
+  QUIET.when('sharkreef', () => playing() && phase !== 'party', replay);
+
+  return {
+    enter(){
+      active = true; closeLog(); buildDive(true);
+      last = performance.now(); if (!raf) raf = requestAnimationFrame(frame);
+    },
+    leave(){
+      active = false; epoch++; listen(false); release();
+      clearTimeout(sonarTimer);
+      if (raf){ cancelAnimationFrame(raf); raf = 0; }
+      closeLog();
+    },
+    jump(i){ zoneIdx = Math.max(0, Math.min(ZONES.length - 1, Number(i) || 0)); if (active) buildDive(false); },
+    state: () => ({
+      active, tilt:listening, zone:zone().k, shark:zone().shark, zoneIdx, phase,
+      x:Math.round(sx * 10) / 10, y:Math.round(sy * 10) / 10, W:Math.round(W * 10) / 10, H:Math.round(H * 10) / 10,
+      fishGot, fishGoal, pod:pod.map(p => p.k), friendGoal, chestTaps, pingSeq,
+      met:[...met], cleared:[...cleared], logOpen:!logEl.hidden, next:!nextBtn.hidden,
+      fishes:fishes.filter(f => !f.eaten).map(f => ({x:Math.round(f.x), y:Math.round(f.y), gold:f.gold})),
+      bubbles:bubbles.filter(b => !b.saved).map(b => ({k:b.k, x:Math.round(b.x), y:Math.round(b.y)})),
+      partyBubbles:partyBubbles.filter(p => !p.popped).length
+    }),
+    lines: () => [HELLO, OFF, GOAL, TEETH, ...COUNT, CHEST_READY, PARTY, ONE_MORE, SWIM, LOG_OPEN, LOG_ALL, ...FRIEND_KEYS.map(k => FRIENDS[k].say)]
   };
 })();
 
@@ -17531,7 +18240,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...FireflyFestival.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...FireflyFestival.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()],
     words:FirstWords.lines()   // (in the slow voice, speaker "t")
   };
@@ -17581,7 +18290,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

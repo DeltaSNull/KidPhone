@@ -200,6 +200,10 @@ jobs:
         if: matrix.part == 4
         run: node tests/retry-crash.cjs tests/goodnight-barn.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Shark Reef
+        if: matrix.part == 4
+        run: node tests/retry-crash.cjs tests/shark-reef.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Cooperative play and interruption recovery
         if: matrix.part == 2
         run: |

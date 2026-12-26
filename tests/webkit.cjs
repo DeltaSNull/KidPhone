@@ -127,7 +127,7 @@ async function run(browser, base, name, viewport) {
   await home();
 
   await tap('[data-app="games"]');
-  check(await page.locator('#gameList .gamecard').count() === 19, 'Games shows all nineteen games');
+  check(await page.locator('#gameList .gamecard').count() === 20, 'Games shows all twenty games');
   await tap('.gamecard[aria-label="Wild Tap"]');
   check(await visible('#wt-menu'), 'Wild Tap opens');
   await home();
