@@ -204,6 +204,14 @@ jobs:
         if: matrix.part == 4
         run: node tests/retry-crash.cjs tests/shark-reef.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Turtle Tide
+        if: matrix.part == 4
+        run: node tests/retry-crash.cjs tests/turtle-tide.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
+      - name: Octo Climb
+        if: matrix.part == 4
+        run: node tests/retry-crash.cjs tests/octo-climb.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Cooperative play and interruption recovery
         if: matrix.part == 2
         run: |

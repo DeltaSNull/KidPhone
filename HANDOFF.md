@@ -154,6 +154,19 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   and WebKit. The [main workflow](https://github.com/DeltaSNull/KidPhone/actions/workflows/deploy-pages.yml)
   gates the Pages release after merge. Physical tilt, sound and family play remain open under R-04, G-04 and T-09.
 
+- **R-71 Turtle Tide and Octo Climb** (Claude, 2026-12-28, `claude/admiring-mendel-ffweeh`). Owner: a truly new sea animal game for
+  the 3½-year-old, "sort of challenging but also very engaging", old ideas, pictures and sounds not needed; from five ideas they
+  chose these two. Cards after Shark Reef. Both draw on one low-resolution canvas (`seaField`: 3 screen pixels to a cell,
+  the short side about 125 cells; `.app.sea` is the bar and the stage), with their small sounds on a bus (`seaSounds`) so the narrator
+  doesn't wait for sand and water. **`TurtleTide`** (`#turtletide`): `dug`, `solid` and `wet` are grids of cells; `flood()` runs the sea into
+  dug cells a ring at a time, `launch()` sends a nest's turtles along `seek()`'s way through the water. `BEACHES` are written
+  along (a) and across (b) the way to the sea, so each works both ways up and mirrored; after adding one, the test digs it.
+  Turning the phone carries the digging over (`build(old)`). **`OctoClimb`** (`#octoclimb`): the body hangs from its newest arm on a
+  spring (`move`), two arms hold at most and the last solid one never lets go, so there is no falling. `plan()` builds each climb from
+  the bell down with every hold in reach (`REACH`); the test measures 240 of them. Hats, holds and the head are `OC_*` art.
+  Register: `QUIET`, `lines()`. Nothing stored. Hooks `turtle()`, `turtleJump(i, mirror)`, `turtleWay(nest)`, `octo()`, `octoJump(i)`.
+  Family check pending (does a 3-year-old see that the river must join up; is reach by reach fun or fiddly; the sounds by ear).
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -183,7 +196,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
