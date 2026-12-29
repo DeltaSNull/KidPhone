@@ -196,6 +196,8 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   without (`field.hop` is where the path jumps). After it the ball ignores a finger still resting on the first hole (`rest`).
   **Star Flight:** the same six animals and 8/10/12 foods, but each moves its own way (`PETS[].mv`, `drive()`) and its food comes its own
   way (`way`, `drift()`). Fixed on the way: cards must be in their list before `tapInScroll` is called, or scrolling opens them.
+  **Puffer Puff** (the owner couldn't pop the top bubble): a "Big!" puff ran out of air before it, and a finger resting low sent the fish
+  the wrong way. `target()` gives every puff a bubble (the one pointed at, else the nearest) and air enough to reach it.
   Test tests/menus.cjs (CI part 6); most game tests updated. 11 new narrator clips. Family check pending: are the
   tunnel and the monkey's vine easy to get; do rubbing and rocking read without words; is the menu easier to find things in?
 

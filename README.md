@@ -208,7 +208,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     reach of the last. Tap a porthole and someone peeks out. No timer, nothing to lose, nothing saved.
   - *Puffer Puff* (1 player): hold a finger down and a pufferfish blows up in three steps ("Big! Bigger! Biggest!"); let go and
     it zooms about like a loose balloon, with a very rude noise. Four kinds of jobs, nine to start with and then more in a new
-    order: pop the bubbles, plug a leaky pipe with the right size, push up the lid of a treasure chest and hold it while a
+    order: pop the bubbles (it goes for the one the finger points at, or else the nearest, and always gets there), plug a leaky pipe with the right size, push up the lid of a treasure chest and hold it while a
     rubber duck or a toothbrush floats out, bounce a friend up to a ledge. It rests at each size, so there is time to let go. The
     wrong size only says so ("Too small! Puff up bigger!"). No timer, nothing to lose, nothing saved.
   - *Whale Spout* (1 player): a whale's water spout is an elevator. Hold a finger up in the sky: the whale swims under it and the

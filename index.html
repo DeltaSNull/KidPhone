@@ -16986,10 +16986,17 @@ const PufferPuff = (() => {
     else if (play && J.job === 'lift'){ sfx.clonk(); out = 0; if (n < 3) wrong(true); }
     else if (!n) little();
     sfx.rude(n); fish.st = 'zoom'; fish.t = [.3, .85, 1.4, 2.1][n]; fish.D = fish.t; fish.r0 = fish.r; const v = 105 + n*22; let a = -Math.PI/2 + (Math.random() - .5)*1.6;
-    if (J.job === 'pop' || !play){ const p = f || lastP, near = goals.filter(b => !b.got && b.x).sort((a, b) => Math.hypot(a.x - fish.x, a.y - fish.y) - Math.hypot(b.x - fish.x, b.y - fish.y))[0]; if (p && Math.hypot(p.x - fish.x, p.y - fish.y) > 20) a = Math.atan2(p.y - fish.y, p.x - fish.x); else if (near && J.job === 'pop') a = Math.atan2(near.y - fish.y, near.x - fish.x); }
+    const p = f || lastP, off = p && Math.hypot(p.x - fish.x, p.y - fish.y) > 20, to = off ? Math.atan2(p.y - fish.y, p.x - fish.x) : a; fish.to = play && J.job === 'pop' ? target(off ? to : null) : null;
+    if (fish.to){ a = Math.atan2(fish.to.y - fish.y, fish.to.x - fish.x); if (n) fish.t = fish.D = Math.max(fish.D, Math.hypot(fish.to.x - fish.x, fish.to.y - fish.y)/(v*.775)*1.25); } else if (!play) a = to;
     fish.a = a; fish.v = v;
   }
   let lastP = null;
+  /* the bubble a puff goes for: the one the finger points at, or else the nearest. Every puff has one, and air enough to get there. */
+  const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+  function target(way){
+    const left = goals.filter(q => !q.got).map(q => ({q, d:Math.hypot(q.x - fish.x, q.y - fish.y), a:way === null ? 9 : apart(Math.atan2(q.y - fish.y, q.x - fish.x), way)})), at = left.filter(b => b.a < .7).sort((a, b) => a.a - b.a)[0] || left.sort((a, b) => a.d - b.d)[0];
+    return at ? at.q : null;
+  }
   function little(){ tries++; if (tries > 1 && !speaking()) G.say(tries % 2 ? HOLD : LITTLE); if (tries > 2) hint = true; }
   function wrong(small){ tries++; G.say(small ? SMALL[J.job] : LARGE[J.job]); }
   function plug(q){
@@ -17022,7 +17029,8 @@ const PufferPuff = (() => {
   }
   function zoom(dt){
     const {w} = G.F, k = fish.t/fish.D; fish.t -= dt; let turn = Math.sin(G.T*17)*7 + Math.sin(G.T*7.3)*3;
-    if (J.job === 'pop'){ const near = goals.filter(q => !q.got).map(q => ({q, d:Math.hypot(q.x - fish.x, q.y - fish.y)})).sort((a, b) => a.d - b.d)[0]; if (near && near.d < 62){ let d = Math.atan2(near.q.y - fish.y, near.q.x - fish.x) - fish.a; d = Math.atan2(Math.sin(d), Math.cos(d)); turn = turn*.5 + clamp(d*9, -8, 8); } }
+    if (J.job === 'pop'){ if (fish.to && fish.to.got) fish.to = null; const near = goals.filter(q => !q.got).map(q => ({q, d:Math.hypot(q.x - fish.x, q.y - fish.y)})).sort((a, b) => a.d - b.d)[0], q = fish.to || (near && near.d < 62 ? near.q : null);
+      if (q){ let d = Math.atan2(q.y - fish.y, q.x - fish.x) - fish.a; d = Math.atan2(Math.sin(d), Math.cos(d)); turn = turn*.5 + clamp(d*9, -8, 8); } }
     fish.a += turn*dt; const v = fish.v*(.55 + .45*k); fish.x += Math.cos(fish.a)*v*dt; fish.y += Math.sin(fish.a)*v*dt; fish.r = SZ[0] + (fish.r0 - SZ[0])*Math.max(0, k);
     const r = fish.r; let hit = false; if (fish.x < r && Math.cos(fish.a) < 0 || fish.x > w - r && Math.cos(fish.a) > 0){ fish.a = Math.PI - fish.a; hit = true; } if (fish.y < r && Math.sin(fish.a) < 0 || fish.y > floor - r + 3 && Math.sin(fish.a) > 0){ fish.a = -fish.a; hit = true; } if (hit){ sfx.bump(); fish.wob = 1; } fish.x = clamp(fish.x, r, w - r); fish.y = clamp(fish.y, r, floor - r + 3);
     if (Math.random() < dt*50) G.bit({x:fish.x - Math.cos(fish.a)*(r + 4), y:fish.y - Math.sin(fish.a)*(r + 4), vx:-Math.cos(fish.a)*40, vy:-Math.sin(fish.a)*40 - 14, life:.7, r:1 + Math.floor(Math.random()*3)});

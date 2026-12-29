@@ -31,7 +31,9 @@ const GAMES = {
     await ready(); await down(.5, .6); await until(() => window.__toyPhone.puffer().fish.n === 3); await page.waitForTimeout(250); await shot('2-biggest'); s = await st();
     check(s.fish.r > 22 && await said('Big!') && await said('Bigger!'), `${tag}: held, it puffs up: "Big!", "Bigger!", and the biggest`);
     await up(); await page.waitForTimeout(200); s = await st(); check(s.fish.st === 'zoom', `${tag}: let go, it zooms off`); await shot('3-zoom');
-    for (let i = 0; i < 24 && (await st()).phase === 'play'; i++){ await ready(); const b = (await st()).goals.find(g => !g.got); if (b) await puff(2, b.x, b.y); }
+    /* the smallest real puff, the finger resting low, never on a bubble: each one still gets a bubble, however far up it is */
+    await ready(); await jump(0); const left = (await st()).all; let puffs = 0; for (; puffs < 24 && (await st()).phase === 'play'; puffs++){ await puff(1, .5, .93); await until(() => ['swim', 'wait'].includes(window.__toyPhone.puffer().fish.st)); }
+    check(puffs <= left && left === 5, `${tag}: a finger resting low and only "Big!": ${puffs} puffs for ${left} bubbles, the top one too`);
     await until(() => window.__toyPhone.puffer().next); check((await st()).got === 5, `${tag}: all the bubbles are popped`); await shot('4-party'); await t.next(1);
     for (let lv = 1; lv < s.levels; lv++){
       await jump(lv); s = await st(); let wrongs = 0;
@@ -43,7 +45,7 @@ const GAMES = {
       } else if (s.job === 'lift'){
         await ready(); await down(.5, .5); await until(() => window.__toyPhone.puffer().got === 1); await page.waitForTimeout(150); if (lv === 2) await shot('5-lift'); await up(); await page.waitForTimeout(400); s = await st(); wrongs = s.got === 1 && s.phase === 'play' ? 1 : 0;
         await ready(); await down(.5, .5); await until(() => window.__toyPhone.puffer().got === window.__toyPhone.puffer().all); await up();
-      } else { wrongs = 1; for (let i = 0; i < 30 && (await st()).phase === 'play'; i++){ await ready(); const b = (await st()).goals.find(g => !g.got); if (b) await puff(3, b.x, b.y); } }
+      } else { wrongs = 1; for (let i = 0; i < 30 && (await st()).phase === 'play'; i++){ await ready(); const open = (await st()).goals.map((g, k) => ({...g, k})).filter(g => !g.got), b = open.at(-1); if (!b) break; await puff(i % 2 ? 3 : 1, b.x, b.y); if (i % 2 === 0){ await until(() => ['swim', 'wait'].includes(window.__toyPhone.puffer().fish.st)); check((await st()).goals[b.k].got, `${tag}: it goes for the bubble the finger points at (${b.k + 1})`); } } }
       await until(() => ['soon', 'party'].includes(window.__toyPhone.puffer().phase)); s = await st();
       check(s.got === s.all && wrongs === 1, `${tag}: job ${lv + 1} (${s.job}): ${s.job === 'pop' ? 'all popped' : s.job === 'lift' ? 'letting go shuts the lid, what came out stays out; then all of it' : 'the wrong size only says so, the right ones do it'}`);
     }
