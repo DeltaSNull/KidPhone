@@ -206,6 +206,21 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     reach of the last. Tap a porthole and someone peeks out. No timer, nothing to lose, nothing saved.
     The Reef Log button beside Games shows all four sharks. Friends appear as silhouettes until rescued.
     Browse the log in step-by-step mode or jump to a dive with *Pick any stage*. Progress lasts until the page reloads.
+  - *Puffer Puff* (1 player): hold a finger down and a pufferfish blows up in three steps ("Big! Bigger! Biggest!"); let go and
+    it zooms about like a loose balloon, with a very rude noise. Four kinds of jobs, nine to start with and then more in a new
+    order: pop the bubbles, plug a leaky pipe with the right size, push up the lid of a treasure chest and hold it while a
+    rubber duck or a toothbrush floats out, bounce a friend up to a ledge. It rests at each size, so there is time to let go. The
+    wrong size only says so ("Too small! Puff up bigger!"). No timer, nothing to lose, nothing saved.
+  - *Whale Spout* (1 player): a whale's water spout is an elevator. Hold a finger up in the sky: the whale swims under it and the
+    spout lifts a wobbling penguin, seal, duck or polar bear, who leaps onto the iceberg or the boat when it's near. A cloud is
+    different: up through it, then let go and land on top. Swung about too fast, a rider falls off with a splash and climbs back
+    on (never on the first sea, and less easily after every fall). Later two ride at once. Eight seas, then more; balloons to pop
+    on the way; a fountain and a rainbow at the end. No timer, nothing to lose, nothing saved.
+  - *Crab Castle* (1 player): a crab walks along a log with a bucket of wet sand; tap to drop it on the castle. It lands with a
+    squish, the castle jiggles, and someone moves in ("A frog moved in!"). Off the edge it goes splat, and there is always more.
+    After the flag the tide comes: a crooked piece is washed off, with what's on it, to be stacked again (the second tide takes
+    nothing). A castle that stood is splashed down with taps, and everybody hops out. Six castles, taller and quicker, then more.
+    After two misses the crab slows down. No timer, nothing to lose, nothing saved.
   - *Dino Buddies* (1 or 2 players): the split-screen game for both boys. Every tap on either half flies a treat into one
     shared egg. With 1 player, one big dino fills the screen and the egg needs fewer treats (16 instead of 24).
     The hatched family is remembered between visits. In the sand strip by the nest, off both kids' sides: the Games
@@ -747,6 +762,7 @@ npm test           # iPhone portrait 390×844, landscape 844×390, and 390×664 
 node tests/shark-reef.cjs # four phone layouts, Reef Log, rescue, chest and celebration
 node tests/turtle-tide.cjs # Turtle Tide: every beach dug to the sea both ways round, gaps, rocks, finds, two nests, turning the phone, three layouts
 node tests/octo-climb.cjs # Octo Climb: 240 climbs in reach all the way, taps and pulls, too far, slippery, hats, every climb to the bell, three layouts
+node tests/sea-games.cjs # Puffer Puff, Whale Spout and Crab Castle (or name one: puffer, whale, crab): every level played to its end, wrong sizes, falls, splats and tides, turning the phone, keys, three layouts side by side
 npm run test:motion # Shark Reef, Ball Trail and Star Flight: finger and tilt steering, hedges, star slots, rounds, motion permission, Touch only, three layouts
 npm run test:motion:webkit # the same motion checks in WebKit
 npm run test:parents # parent PIN, restrictions, camera/call shutdown, and offline persistence

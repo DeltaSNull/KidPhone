@@ -167,6 +167,19 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   Register: `QUIET`, `lines()`. Nothing stored. Hooks `turtle()`, `turtleJump(i, mirror)`, `turtleWay(nest)`, `octo()`, `octoJump(i)`.
   Family check pending (does a 3-year-old see that the river must join up; is reach by reach fun or fiddly; the sounds by ear).
 
+- **R-72 Puffer Puff, Whale Spout and Crab Castle** (Claude, 2026-12-29, `claude/admiring-mendel-ffweeh`). Owner: more games with
+  new mechanics like R-71's; build the other three of the five ideas. Cards after Octo Climb. All three stand on **`seaGame(id, k, o)`**
+  (before `PufferPuff`): stage, bar, frames, fingers (a `Map`: held means any finger is down), bits, the wave between levels (`flip()` calls
+  `o.next()`, `start()`, `o.greet()`), `party()`, `QUIET`, and turning the phone (`o.build(true)` keeps what's done). A new game on it
+  gives `build, tick, paint, down, up, key, first, next, greet, again, idle`. Turtle Tide and Octo Climb came before it and have their own.
+  **`PufferPuff`** (`#pufferpuff`, `pp`): `puff()` grows through `SZ` and rests (`rest()`) at each size; `release()` asks the job (pop,
+  plug, lift, boing) if it fits. `ppFish(tint, R, look)` draws the fish at every radius 8 to 24. **`WhaleSpout`** (`#whalespout`, `ws`): a rider
+  is a spring over the spout (`step`, state 'ride'); how far it may swing is 14 cells plus some for every fall; `SEAS[].wob` 0 can't
+  fall. Sides: the rider leaps when near the edge and high enough; clouds: `q.over`, then coming down. **`CrabCastle`** (`#crabcastle`,
+  `cc`): `land()` decides stick, slide or splat; `strike()` is the tide (only `tides < 2` takes crooked pieces, |d| over .36 of the width
+  below); `knock()` splashes it down. Nothing stored. Hooks `puffer() whale() crab()` and `...Jump(i)`. CI has a **part 6** for the sea games.
+  Family check pending (holding and letting go at the right size; is the wobble fun or fiddly; the crab's speed; the sounds by ear).
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -196,7 +209,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
@@ -324,7 +337,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   To try a test against a late zoom in Chromium, pause each `appIn` at its `animationstart` and play it 0.5 s later
   (an init script); that reproduced delivery-expanded's failure, and the size-checking tests otherwise passed. Chromium 159 can be fetched from Chrome for Testing
   (storage.googleapis.com) and run with `executablePath`; WebKit only in CI.
-- The Pages/offline suites run in five parts per engine side by side (`matrix.part`; about 18 minutes of WebKit tests
+- The Pages/offline suites run in six parts per engine side by side (`matrix.part`; about 18 minutes of WebKit tests
   each; two parts until 2026-12-22, which had grown to 45 minutes), with Playwright's browsers cached. On 2026-11-24 installing WebKit took 24 and 29 minutes in that job (a minute
   in the WebKit smoke job beside it) and ran the single 50-to-75-minute job out of time. A new suite goes in the lightest part.
 - WebKit can't run in either model's container; CI is the WebKit check. Run the focused suites you touch plus the
