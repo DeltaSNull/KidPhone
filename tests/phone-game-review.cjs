@@ -46,7 +46,7 @@ const server=http.createServer((req,res)=>{
   if(!only||only==='hatch'){
    await go('dinobuddies');await players('dinobuddies');
    const initial=await page.evaluate(()=>window.__toyPhone.dino()),side=page.locator('.db-side').first();
-   for(let i=initial.fill;i<16;i++){await side.dispatchEvent('pointerdown',{pointerId:20+i,clientX:100,clientY:100});await page.waitForTimeout(130);}
+   for(let i=0;i<60&&!(await page.locator('#dbEgg.db-gone').count());i++){await side.dispatchEvent('pointerdown',{pointerId:20+i,clientX:100,clientY:100});await side.dispatchEvent('pointerup',{pointerId:20+i});await page.waitForTimeout(130);}
    await page.waitForFunction(()=>document.getElementById('dbEgg').classList.contains('db-gone'));
    await page.evaluate(()=>window.__toyPhone.go('home'));
    check(await page.evaluate(()=>window.__toyPhone.dino().family)===initial.family+1,'leaving a hatch keeps the earned baby immediately');

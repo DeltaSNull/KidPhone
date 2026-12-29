@@ -295,6 +295,10 @@ jobs:
         if: matrix.part == 5
         run: node tests/retry-crash.cjs tests/play-together.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Games and School menus, a switch for each game
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/menus.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Game stages and Settings tabs
         if: matrix.part == 5
         run: node tests/retry-crash.cjs tests/game-stages.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}

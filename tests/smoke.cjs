@@ -585,13 +585,15 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   // --- GAMES: the picker, then every game
   await tap('[data-app="games"]'); await sleep(600);
   check((await said()).some(s => /Pick a game/.test(s)), 'games speaks its prompt');
-  check(await page.locator('#gameList .gamecard').count() === 25, 'games list shows all twenty-five games');
-  const notes = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label') + ': ' + c.querySelector('.gplay').textContent.trim()));
-  check(JSON.stringify(notes) === JSON.stringify(['Ta-Da Safari: 1 player', 'Wild Tap: 1 player', 'Match Up: 1 player', 'Splish Splash: 1 player', 'Hide and Seek: 1 player', 'Train Tracks: 1 player', 'Cookie Shop: 1 player', 'Animal Kitchen: 1 player', 'Animal Doctor: 1 player', 'Weather Wardrobe: 1 player', 'My Pet: 1 player', 'Firefly Festival: 1 player', 'Bath Time: 1 player', 'Goodnight Barn: 1 player', 'Snack Time: 1 player', 'Shark Reef: 1 player', 'Turtle Tide: 1 player', 'Octo Climb: 1 player', 'Puffer Puff: 1 player', 'Whale Spout: 1 player', 'Crab Castle: 1 player', 'Dino Buddies: 1 or 2 players', 'Paint Pals: 1 or 2 players', 'Ball Trail: 1 player', 'Star Flight: 1 player']), `each game card says how many players ${JSON.stringify(notes)}`);
+  check(await page.locator('#gameList .gamecard').count() === 24, 'games list shows all twenty-four games');
+  const sets = await page.$$eval('#gameList .gset', gs => gs.map(g => g.querySelector('.ghead').textContent.trim() + ': ' + [...g.querySelectorAll('.gamecard')].map(c => c.getAttribute('aria-label')).join(', ')));
+  check(JSON.stringify(sets) === JSON.stringify(['Sea: Shark Reef, Turtle Tide, Octo Climb, Puffer Puff, Whale Spout, Crab Castle', 'Taking care: Animal Doctor, Weather Wardrobe, My Pet, Bath Time, Splish Splash, Goodnight Barn', 'Food: Snack Time, Cookie Shop, Animal Kitchen', 'Find and solve: Ta-Da Safari, Hide and Seek, Match Up, Train Tracks', 'Tap and move: Wild Tap, Dino Buddies, Paint Pals, Ball Trail, Star Flight']), `Games menu: five groups, each with its games ${JSON.stringify(sets)}`);
+  check(await page.$$eval('#gameList .ghead .gpic', ps => ps.every(p => p.querySelector('.px') && p.getBoundingClientRect().width > 20)), 'each group has a picture, for a child who does not read yet');
+  check(await page.evaluate(() => { window.__toyPhone.go('fireflies'); return document.querySelector('#fireflies').hidden; }), 'a game put away for now (Firefly Festival) cannot be opened'); await page.evaluate(() => window.__toyPhone.go('games')); await sleep(400);
   for (const card of await page.locator('#gameList .gamecard').all()) {
     await card.evaluate(b => b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'}));
     check(await card.evaluate(b => { const r=b.getBoundingClientRect(), p=b.closest('#gameList').getBoundingClientRect(); return r.top>=p.top-1&&r.bottom<=p.bottom+1&&r.left>=p.left-1&&r.right<=p.right+1; }), `Games menu: ${await card.getAttribute('aria-label')} is reachable by scrolling`);
-    check(await card.evaluate(b => {const box=b.getBoundingClientRect();return [...b.querySelectorAll('.gname,.gplay')].every(el=>{const range=document.createRange();range.selectNodeContents(el);return [...range.getClientRects()].every(r=>r.top>=box.top&&r.bottom<=box.bottom&&r.left>=box.left&&r.right<=box.right);});}), 'game title and player note fit their card');
+    check(await card.evaluate(b => { const box = b.getBoundingClientRect(), el = b.querySelector('.gname'), n = el.getBoundingClientRect(); return n.left >= box.left && n.right <= box.right && n.bottom <= box.bottom && el.scrollWidth <= el.clientWidth + 1; }), 'the title fits its card');
   }
   await page.locator('#gameList').evaluate(el => el.scrollTop=0);
   await shot('16-games');
@@ -640,7 +642,7 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   check(await visible('.db-a') && await visible('.db-b'), 'Dino Buddies opens with a side for each player');
   const da = await page.locator('.db-a').boundingBox(), db = await page.locator('.db-b').boundingBox();
   const inside = r => [r.x + r.width * (0.25 + 0.5 * Math.random()), r.y + r.height * (0.25 + 0.5 * Math.random())];
-  for (let i = 0; i < 13; i++) { await touch('touchStart', [inside(da), inside(db)]); await sleep(30); await touch('touchEnd', []); await sleep(150); }
+  for (let i = 0; i < 45 && !(await page.evaluate(() => document.querySelector('#dbEgg.db-gone'))); i++) { await touch('touchStart', [inside(da), inside(db)]); await sleep(30); await touch('touchEnd', []); await sleep(150); }
   await sleep(500);
   await shot('22-dinobuddies');
   await fits('dino buddies');
@@ -656,7 +658,7 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await tap('#dinobuddies .who-btn[data-n="1"]'); await sleep(300);
   check(await visible('.db-a') && !(await visible('.db-b')), 'Dino Buddies, 1 player: one side fills the screen');
   const famBefore = (await page.evaluate(() => window.__toyPhone.dino())).family;
-  for (let i = 0; i < 18; i++) { await tap('.db-a'); await sleep(40); }
+  for (let i = 0; i < 45 && !(await page.evaluate(() => document.querySelector('#dbEgg.db-gone'))); i++) { await tap('.db-a'); await sleep(90); }
   await sleep(900);
   await shot('22b-dinobuddies-solo');
   await fits('dino buddies, 1 player');
@@ -697,7 +699,7 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   const school = () => page.evaluate(() => window.__toyPhone.school());
   await tap('[data-app="school"]'); await sleep(600);
   check(await page.locator('#schoolList .gamecard').count() === 15, 'School shows Today\'s Adventure, its learning games and Play Together');
-  check((await page.$$eval('#schoolList .gamecard', bs => bs.map(b => b.getAttribute('aria-label')))).join() === 'Today\'s Adventure,ABC Zoo,123 Zoo,Letter Path,ABC Snack,ABC Caterpillar,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends,Play Together', 'School preserves the original order and adds the four new activities');
+  check((await page.$$eval('#schoolList .gamecard', bs => bs.map(b => b.getAttribute('aria-label')))).join() === 'Today\'s Adventure,ABC Zoo,Letter Path,ABC Snack,ABC Caterpillar,123 Zoo,123 Snack,Dino Picnic,More Snacks,Animal Delivery,Sorting Station,Pattern Train,Story Time,Feelings Friends,Play Together', 'School: letters, numbers, thinking, then stories, group by group');
   for (const card of await page.locator('#schoolList .gamecard').all()) {
     await card.evaluate(b => b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'}));
     check(await card.evaluate(b => { const r=b.getBoundingClientRect(), p=b.closest('#schoolList').getBoundingClientRect(); return r.top>=p.top-1&&r.bottom<=p.bottom+1&&r.left>=p.left-1&&r.right<=p.right+1; }), `School menu: ${await card.getAttribute('aria-label')} is reachable by scrolling`);

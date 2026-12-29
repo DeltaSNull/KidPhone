@@ -49,7 +49,6 @@ const check = (ok, msg) => { assert.ok(ok, msg); console.log('ok  ' + msg); };
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
       check(names.indexOf('Turtle Tide') === names.indexOf('Shark Reef') + 1, `${tag}: the card comes right after Shark Reef`);
       await page.locator('.gamecard.g-turtle').scrollIntoViewIfNeeded(); await page.waitForTimeout(200);
-      check(/1\s*player/.test(await page.locator('.gamecard.g-turtle .gplay').innerText()), `${tag}: the card says 1 player`);
       await touch('.gamecard.g-turtle'); await page.locator('#ttStage').waitFor({ state:'visible' }); await settled();
       let s = await st();
       check(s.active && s.beach === 0 && s.phase === 'dig' && s.all === 3 && s.home === 0, `${tag}: opens on the first beach, three turtles to bring home`);

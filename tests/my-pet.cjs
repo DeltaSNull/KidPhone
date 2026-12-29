@@ -56,7 +56,6 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       const cards = await page.$$eval('#gameList .gamecard', bs => bs.map(b => b.getAttribute('aria-label')));
       check(cards[cards.indexOf('Weather Wardrobe') + 1] === 'My Pet', `${tag}: My Pet follows Weather Wardrobe in Games`);
       await page.locator('#gameList .gamecard[aria-label="My Pet"]').evaluate(b => b.scrollIntoView({block:'nearest', behavior:'instant'})); await wait(300);
-      check(/1\s*player/.test(await page.locator('#gameList .gamecard[aria-label="My Pet"] .gplay').innerText()), `${tag}: the card says 1 player`);
       await touch('#gameList .gamecard[aria-label="My Pet"]'); await wait(800);
       let st = await pet();
       const pets = await page.$$eval('#mpPick .mp-pet', bs => bs.map(b => b.getAttribute('aria-label')));

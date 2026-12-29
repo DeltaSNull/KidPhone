@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
 });
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
 // each game's jump button, and the screen it's on
-const SKIPS = [['fireflies', '#ffLevels'], ['delivery', '#adChallenge']];
+const SKIPS = [['delivery', '#adChallenge']];
 // each look-only overview: its game, button, cards, how many, what it says; its state (without what a nudge or the words change); a move to make first
 const LOOKS = [['tracks', '#ctMapBtn', '#ctMap', 7, 'Look at all the places!', () => { const s = window.__toyPhone.tracks(); return [s.place, s.level, s.route, s.cells.map(c => c.turns), s.cells.map(c => c.ok)]; }, '.ct-cell.turn'],
   ['cookies', '#ckLevels', '#ckMap', 5, 'Look at all the cookies!', () => { const s = window.__toyPhone.cookies(); return [s.stage, s.inStage, s.order, s.cur]; }, '.ck-tool[data-shape]'],
@@ -82,19 +82,6 @@ const LOOKS = [['tracks', '#ctMapBtn', '#ctMap', 7, 'Look at all the places!', (
       check(await page.evaluate(() => { const f = document.getElementById('adFinish'); f.hidden = false; const shown = getComputedStyle(document.getElementById('adMore')).display !== 'none'; f.hidden = true; return shown; }),
         `${tag} delivery: the harder rounds are still offered after a finished route`);
 
-      // 2. step by step, the lanterns lead on to the switch puzzles
-      if (viewport.width < viewport.height){
-        await go('fireflies');
-        for (let round = 1; round <= 6; round++){
-          for (let i = 0; i < 6; i++){ const dark = page.locator('#fireflies .ff-lantern[data-lit="false"]'); if (!await dark.count()) break; await touch('#fireflies .ff-lantern[data-lit="false"]'); }
-          await page.locator('#ffNext').waitFor({state:'visible', timeout:5000});
-          if (round < 6) await touch('#ffNext');
-        }
-        check(await page.locator('#ffRestart').isHidden(), `${tag}: after the last lantern puzzle it's Next, not Play again`);
-        await touch('#ffNext');
-        check(await page.locator('#fireflies .ff-switch:visible').count() > 0, `${tag}: and Next starts the switch puzzles`);
-      }
-
       // 3. Settings: tabs, the last tab, arrows, the letters folded, no volume
       await go('home'); await hold();
       check(JSON.stringify(await openTab()) === '["settingsAccess"]' && await page.locator('#tabAccess').getAttribute('aria-selected') === 'true', `${tag}: Settings opens on Access, one tab at a time`);
@@ -132,13 +119,13 @@ const LOOKS = [['tracks', '#ctMapBtn', '#ctMap', 7, 'Look at all the places!', (
       check(JSON.stringify(await openTab()) === '["settingsSchool"]', `${tag}: Settings opens on the last tab used`);
       check(await page.locator('#pathGrid').isHidden(), `${tag}: with the letters folded again`);
       await touch('[data-stages="step"]'); await touch('#doneBtn');
-      await go('fireflies');
-      check(!(await shown('#ffLevels')) && (await saved()).stages === 'step', `${tag}: Step by step hides them again`);
+      await go('delivery');
+      check(!(await shown('#adChallenge')) && (await saved()).stages === 'step', `${tag}: Step by step hides them again`);
 
       // 5. an unknown saved value means step by step
       await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('toyphone.settings')); s.stages = 'everything'; localStorage.setItem('toyphone.settings', JSON.stringify(s)); });
-      await page.reload(); await page.waitForFunction(() => window.__toyPhone); await go('fireflies');
-      check(!(await shown('#ffLevels')), `${tag}: an unknown saved value is step by step`);
+      await page.reload(); await page.waitForFunction(() => window.__toyPhone); await go('delivery');
+      check(!(await shown('#adChallenge')), `${tag}: an unknown saved value is step by step`);
       check(errors.length === 0, `${tag}: no page errors ${errors.join(' | ')}`);
       await context.close();
     }

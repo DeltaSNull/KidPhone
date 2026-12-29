@@ -180,6 +180,25 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   below); `knock()` splashes it down. Nothing stored. Hooks `puffer() whale() crab()` and `...Jump(i)`. CI has a **part 6** for the sea games.
   Family check pending (holding and letting go at the right size; is the wobble fun or fiddly; the crab's speed; the sounds by ear).
 
+- **R-73 A tidier menu, Firefly Festival put away, and games made better** (Claude, 2026-12-29, `claude/admiring-mendel-ffweeh`).
+  From a cold-eyes review the owner asked for. The owner: put Firefly Festival away for now (too complicated for this age), then go
+  ahead with the rest.
+  **Menus:** `cardMenu(list, games, sets, face)` builds `GAME_SETS` and `SCHOOL_SETS` as `.gset` panels with a picture heading; a new game
+  needs its card in `GAMES` and its id in one set. `fitMenu()` hides empty groups and widens a last card on its own. No player note on the
+  cards. **Put away:** `SHELVED` (ids): no card, `appAllowed` says no, its lines are recorded but not saved for offline; its code, art
+  and test stay. To bring one back: take it out of `SHELVED`, add its card and its id. **Switches:** Settings, Games, *Choose the
+  games*: `access.off` (ids, in `toyphone.access`), at least one game stays on.
+  **Keeps its place** while the toy is open, stores nothing: the five sea games, Match Up, Ball Trail, Star Flight (`kept`).
+  **Match Up:** `BOARDS` 3, 4, 6, 8 pairs. **Cookie Shop:** bigger tools upright, two rows. **Goodnight Barn:** window, blanket (drag or
+  tap), light, with no wait for the voice; other friends answer taps meanwhile. **Bath Time:** hold the faucet, rub with a sponge (or
+  about five taps), a different friend each visit. **Dino Buddies:** `STEPS` warm, rock, crack for one or two players.
+  **Ball Trail:** `GARDENS` and `dig()` carve a new maze each time; mushrooms push, `field.holes` is a tunnel the maze can't be solved
+  without (`field.hop` is where the path jumps). After it the ball ignores a finger still resting on the first hole (`rest`).
+  **Star Flight:** the same six animals and 8/10/12 foods, but each moves its own way (`PETS[].mv`, `drive()`) and its food comes its own
+  way (`way`, `drift()`). Fixed on the way: cards must be in their list before `tapInScroll` is called, or scrolling opens them.
+  Test tests/menus.cjs (CI part 6); most game tests updated. 11 new narrator clips. Family check pending: are the
+  tunnel and the monkey's vine easy to get; do rubbing and rocking read without words; is the menu easier to find things in?
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -200,6 +219,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   the face only after the answer (R-21).
 - **Star Flight's long animal-food journey came from the owner's feedback** (PR #4: 8/10/12 foods per animal, six
   animals). Don't shorten it without asking; family testing (G-04) decides.
+- **Firefly Festival is put away** (2026-12-29: too complicated for this age). Don't bring it back without asking (R-73).
 - **Standing approval:** the owner allows publishing, merging and deploying changes that pass CI ("Always allow",
   "Proceed with what's necessary to make the changes live"). Ask before anything that would lose data or history.
 - **Never:** a real call (`tel:` links), `alert()`/`confirm()`, the family's clips or photos in the repo, copies of

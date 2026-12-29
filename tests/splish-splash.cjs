@@ -66,7 +66,7 @@ const CLEAN = ['Squeaky clean!', 'All clean!', 'Sparkly clean!', 'So shiny!'];
 
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[3] === 'Splish Splash', `${tag}: Splish Splash is fourth in the Games menu ${JSON.stringify(names)}`);
+      check(names.includes('Splish Splash'), `${tag}: Splish Splash is on the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Splish Splash"]');
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox();
       let n0 = (await said()).length;

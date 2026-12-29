@@ -113,9 +113,8 @@ const WELL = ['All better! Thank you, doctor!', 'Hooray! All better!', 'You are 
       // 1. the card and the first patient
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[8] === 'Animal Doctor', `${tag}: Animal Doctor is ninth in the Games menu ${JSON.stringify(names)}`);
+      check(names.includes('Animal Doctor'), `${tag}: Animal Doctor is on the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Animal Doctor"]');
-      check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();
       await page.touchscreen.tap(cb.x + cb.width/2, cb.y + cb.height/2);
       await page.waitForFunction(() => !document.querySelector('#doctor').hidden);

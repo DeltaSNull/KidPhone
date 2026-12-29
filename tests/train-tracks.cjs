@@ -88,9 +88,8 @@ const YAY = ['You did it!', 'Great driving!', 'The train made it!', 'Toot toot! 
       // 1. the card, and the first puzzle on the farm
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[5] === 'Train Tracks', `${tag}: Train Tracks is sixth in the Games menu ${JSON.stringify(names)}`);
+      check(names.includes('Train Tracks'), `${tag}: Train Tracks is on the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Train Tracks"]');
-      check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();
       await page.touchscreen.tap(cb.x + cb.width/2, cb.y + cb.height/2);
       await page.waitForFunction(() => !document.querySelector('#tracks').hidden);

@@ -26,20 +26,25 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
   The pads are leveled for a phone's own speaker, through the toy's compressor: the six drums within about 2 dB of each
   other (the drum and the conga ring in the mids, since a phone can't play their old deep booms), and the animal piano
   near the xylophone (the smoke test keeps them there).
-- **Games**: a controller icon that opens a game picker. Each card says who it's for: "1 player" with one little kid, or
-  "1 or 2 players" with two (numbers are in the 8-bit digit font, so a 2 never reads as an 8). A game for 1 or 2 asks
-  first, with two big buttons: one kid, or two kids. The last choice glows.
+- **Games**: a controller icon that opens a game picker: 24 games in five groups, each a colored panel with a picture on
+  top (*Sea*, *Taking care*, *Food*, *Find and solve*, *Tap and move*), two cards across, or four with the phone on its
+  side. A grown-up can take any game off the menu (Settings, Games, *Choose the games*). Coming back to a game goes on where
+  the child was, until the toy is closed. A game for 1 or 2 players asks first, with two big buttons: one kid, or two
+  kids. The last choice glows.
   - *Ball Trail* (1 player): roll a ball through a hedge garden to the star ("Roll the ball to the star!"). The garden fills
-    the screen, upright or sideways. Five mazes, each a little more to think about (round a corner, along the lanes, steps,
-    gates, a zigzag), mirrored by chance, so no two games are the same. Stepping stones show the way in the first two;
+    the screen, upright or sideways. Five mazes, each a little more to think about, dug anew every time: a first easy one,
+    one with mushrooms that bounce the ball away (boing!), one that can only be solved through a tunnel ("A tunnel! In you go!":
+    down one hole, up out of the other), a winding one, and one with everything. Stepping stones show the way in the first three;
     after that only when the star hasn't been reached for a while. A hedge just stops the ball (with a boop). At the star a
     surprise pops out: one of Ta-Da Safari's fifty animals, with its sound and its name ("It's a platypus!"); a tap shows its
     trick. It moves into one of the five boxes, and the next maze starts by itself; at the end all five are there. A shaded
     pixel sphere rolls its surface in both directions, only for actual movement (not while pushing against a hedge).
   - *Star Flight* (1 player): six animals, each in a place of its own: a parrot over the pine woods (blueberries), a puppy in
     the park (bones), an eagle in the mountains (fish), a monkey in the jungle (bananas), a butterfly among tall flowers
-    (flowers) and a panda in a bamboo grove (bamboo). Flying animals beat their wings and lean as they climb; the others run
-    along the ground, side to side. 8, 10 and 12 matching foods, with faster falls, sideways drift and other animals' food
+    (flowers) and a panda in a bamboo grove (bamboo). Each one gets about in its own way, so each is a new thing to do: the
+    parrot flies where the finger is; the puppy runs, and jumps when the finger is up high; the eagle glides on by itself
+    over a lake where fish leap out; the monkey swings on a vine; the butterfly flutters from flower to flower as they open;
+    the panda climbs, and hops from stalk to stalk. 8, 10 and 12 matching foods, with faster falls, sideways drift and other animals' food
     appearing later. The narrator says who wants what (the speaker button says it again), a big card shows it with all six
     animals in a row, and the foods still to catch are the only thing on top. The wrong food gets a gentle cue without
     costing anything. No scores or difficulty are saved, so reopening starts gently.
@@ -49,7 +54,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     starts, and again whenever a finger lets go, so any comfortable grip works, and it turns with the screen. There are
     no words on the kids' screen, no timer and nothing to lose, and only the Games button in the corner, off the field.
     The animal faces the way it moves.
-  - *Ta-Da Safari* (1 player, the first card): a balloon flies to one of ten places (the bug garden, the river, the
+  - *Ta-Da Safari* (1 player): a balloon flies to one of ten places (the bug garden, the river, the
     mountains, the dinosaur valley, the jungle, the ocean, the ice, the desert, the farm hills, the night woods). "Listen! Who is hiding?": a call comes from one of three hiding places, and
     out bursts one of fifty animals, most of them in no other game, each with its own sound and its own silly food ("It's a
     walrus! The walrus wants a popsicle!"). The right food gets its surprise trick: "Ta-da! It plays its tummy like a
@@ -62,8 +67,8 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     soft "uh-uh"; no timer, nothing to lose, and nothing is saved (the book fills until the toy is closed, then it's all shadows again).
   - *Wild Tap Safari* (1 player): Safari, Zoo and Dino sound boards, Find It, egg hatching and bubble popping.
     Inside, an arrow steps back to the Wild Tap menu.
-  - *Match Up* (1 player): the flip-two memory game. Two the same stay up, two different turn back. A 3x3 board (with a
-    star in the middle), then 4x4, then 5x5; every animal makes its own call as it turns over.
+  - *Match Up* (1 player): the flip-two memory game. Two the same stay up, two different turn back. Three pairs to start
+    with, then four (with a star in the middle), six and eight; every animal makes its own call as it turns over.
   - *Splish Splash* (1 player): an animal jumps in a mud puddle; rub it into foam, rinse it clean, and five clean friends
     make a bubble party.
   - *Hide and Seek* (1 player): "Here comes the zebra!" An animal walks in, makes its call (tap it and it calls again), "Watch!", and hides behind one
@@ -143,16 +148,11 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     goal again wherever there is a spoken goal (Snack Time's appears when *Animal names* is on, since that's when it
     talks); Home is always Home. Leaving a game stops it: its timers, voice and animations, and its sounds fade out
     instead of ringing on into the next screen.
-  - *Bath Time* (1 player): the whole bath, step by step: fill the tub, add bubbles, "In you go, Bear!", wash the part
-    the narrator names ("Wash the toes!"), toy time with a duck, a boat and a whale, rinse with the cup, pull the plug,
-    and the towel. Then a panda's bath, then a koala's.
+  - *Bath Time* (1 player): the whole bath, step by step: hold the faucet until the tub is full, add bubbles, "In you go, Bear!", rub
+    the part the narrator names with a sponge ("Wash the toes!"; taps work too, a few of them), toy time with a duck, a boat and a whale, rinse with the cup, pull the plug,
+    and the towel. Then the next friend: a bear, a panda and a koala take turns, and each visit starts with a different one.
   - *Goodnight Barn* (1 player): put the barn's four friends to bed by name ("Put the cow to bed!"); each one yawns,
-    pulls up its blanket and its light goes out; then the stars, a lullaby, and the sun wakes everyone for a new night.
-  - *Firefly Festival* (1 player): tap the dark lanterns to light them and make the fireflies dance. A firefly shows
-    the first tap. Six short rounds grow from one dark lantern to four. Older players can choose *Switches* for
-    linked puzzles. The little lanterns on each switch show which lights it will turn on or off. The hand gives
-    a hint, the berry speaker repeats the goal, and the green arrow moves on. The board stays put when you leave
-    the game and come back while KidPhone is open.
+    then the child pulls its blanket up and turns off its light (no step waits for the voice); then the stars, a lullaby, and the sun wakes everyone for a new night.
   - *Snack Time* (1 player): a picnic journey through seven places, each with its own scenery and hungry animals. A
     hungry animal walks in, thinking of a food in a thought bubble. Tap that food on the picnic blanket and it flies into
     the animal's mouth: munching, the animal's call, hearts and a sticker, then the next animal walks in. Two foods to
@@ -190,6 +190,8 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     the fish and brings friends closer. Once everyone is rescued and the fish are munched, three taps open the sunken treasure chest for a
     poppable bubble party and a green arrow to the next zone and shark: *Sunny Reef* (Reef Shark), *Kelp Forest*
     (Hammerhead), *Glow Deep* (Whale Shark), and *Ancient Sea* (prehistoric Megalodon with stone arches and ammonites).
+    The Reef Log button beside Games shows all four sharks. Friends appear as silhouettes until rescued.
+    Browse the log in step-by-step mode or jump to a dive with *Pick any stage*. Progress lasts until the page reloads.
   - *Turtle Tide* (1 player): baby turtles hatch at the top of a beach, and their mama waits in the sea. Dig a river in the
     sand with a finger ("Dig a river to the sea!"): as soon as it joins the sea the water rushes up it, into the nest, and
     floats the turtles home, counted as they arrive ("Three turtles!"). It can be dug from either end; where there's a gap the
@@ -204,8 +206,6 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     silly hats (a boot, a teapot, a sock) pile up on its head, and at the top it juggles them. Six climbs, each longer: then
     holds that swing on ropes, slippery ones that let go after a moment, and both. Holds are placed anew every time, always in
     reach of the last. Tap a porthole and someone peeks out. No timer, nothing to lose, nothing saved.
-    The Reef Log button beside Games shows all four sharks. Friends appear as silhouettes until rescued.
-    Browse the log in step-by-step mode or jump to a dive with *Pick any stage*. Progress lasts until the page reloads.
   - *Puffer Puff* (1 player): hold a finger down and a pufferfish blows up in three steps ("Big! Bigger! Biggest!"); let go and
     it zooms about like a loose balloon, with a very rude noise. Four kinds of jobs, nine to start with and then more in a new
     order: pop the bubbles, plug a leaky pipe with the right size, push up the lid of a treasure chest and hold it while a
@@ -222,7 +222,8 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     nothing). A castle that stood is splashed down with taps, and everybody hops out. Six castles, taller and quicker, then more.
     After two misses the crab slows down. No timer, nothing to lose, nothing saved.
   - *Dino Buddies* (1 or 2 players): the split-screen game for both boys. Every tap on either half flies a treat into one
-    shared egg. With 1 player, one big dino fills the screen and the egg needs fewer treats (16 instead of 24).
+    shared egg until it's warm; then the egg is rocked ("Rock the egg! Side to side!": swing a finger, or tap), then cracked open
+    with taps, a crack at a time. With 1 player, one big dino fills the screen and every step is shorter.
     The hatched family is remembered between visits. In the sand strip by the nest, off both kids' sides: the Games
     button, the berry speaker that repeats the goal, and the two-kids disc turns on taking turns (each side lights up when it's that child's turn).
   - *Paint Pals* (1 or 2 players): split screen again, with a coloring page of an animal on each half. Rubbing a finger over it
@@ -243,8 +244,9 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
 
 - **School**: learning games, made for a home-school morning. Letters are drawn in a school-print pixel alphabet (circles
   and sticks, the way children learn to write them: one-story a and g, a crossed t, a tailed q), each letter always in
-  its own color; numbers are drawn the same way. The School menu has *Today's Adventure* across the top, then its twelve
-  games as picture cards (two across, four in landscape), then *Play Together* for a toddler and a grown-up. A grid button in each game goes back to the School menu.
+  its own color; numbers are drawn the same way. The School menu has *Today's Adventure* across the top, then its
+  games as picture cards in four groups (*Letters*, *Numbers*, *Thinking*, *Stories and feelings*; two across, four in
+  landscape), with *Play Together* for a toddler and a grown-up at the end. A grid button in each game goes back to the School menu.
   - *Today's Adventure* (the card across the top): three short School games in a row, with a beginning, a path and an
     end. A friend (a kangaroo, penguin, monkey, frog, owl or panda) walks across a meadow to each stop: letters first
     (ABC Snack), then counting (123 Snack or Dino Picnic), then thinking or directions (Sorting Station, Pattern Train or
@@ -613,7 +615,7 @@ Either way, Home sizes its icons from the room it really has, so all six always 
 
 ## Parent settings
 
-Hold the clock in the top-left corner for **3 seconds**. If **Parent PIN** is On, enter it to open settings. A quick tap only wiggles the clock. Settings is in five tabs along the top, one shown at a time: **Access** (PIN, app access, play time, calls), **Sound** (silent switch, School sounds, voice), **Camera**, **Games** (game stages, tilt games, and School's ABC Snack, 123 Snack and Letter Path) and **More** (offline, photos, Try it). It opens on the last tab used since the toy started; the arrow keys move between tabs. With a keyboard, focus the clock and hold Enter or Space; with VoiceOver it's announced as "Parent settings: hold for 3 seconds" (double-tap and hold). While Settings or the PIN screen is open, the rest of the screen is out of reach, Escape closes it and focus returns to the clock; the PIN screen tells a screen reader how many digits are in. With **Reduce Motion** on, animations play once and flying snacks and treats jump straight to where they go.
+Hold the clock in the top-left corner for **3 seconds**. If **Parent PIN** is On, enter it to open settings. A quick tap only wiggles the clock. Settings is in five tabs along the top, one shown at a time: **Access** (PIN, app access, play time, calls), **Sound** (silent switch, School sounds, voice), **Camera**, **Games** (game stages, which games are on the menu, tilt games, and School's ABC Snack, 123 Snack and Letter Path) and **More** (offline, photos, Try it). It opens on the last tab used since the toy started; the arrow keys move between tabs. With a keyboard, focus the clock and hold Enter or Space; with VoiceOver it's announced as "Parent settings: hold for 3 seconds" (double-tap and hold). While Settings or the PIN screen is open, the rest of the screen is out of reach, Escape closes it and focus returns to the clock; the PIN screen tells a screen reader how many digits are in. With **Reduce Motion** on, animations play once and flying snacks and treats jump straight to where they go.
 
 ### App access and parent PIN
 
@@ -649,11 +651,13 @@ turned off in settings): no card.
 - No volume setting: the toy plays at full level and the phone's own volume buttons set how loud it is
 - Sound when the phone is on silent (on by default)
 - **Game stages**: Step by step (the default) or Pick any stage. Step by step, the games that build up (Train Tracks,
-  Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe, Firefly Festival) start easy and move on
-  by themselves (Firefly Festival's lanterns lead into its switch puzzles), and Animal Delivery offers its harder rounds
+  Snack Time, Cookie Shop, Animal Kitchen, Animal Doctor, Weather Wardrobe) start easy and move on
+  by themselves, and Animal Delivery offers its harder rounds
   only after a finished route. Their map and picture buttons are for looking: every place, cookie, dish, tool or weather at
   a glance, a tap only hops, and the green arrow goes back to the very same moment. Snack Time, which has no levels, lets
   a place with shadows be picked. Pick any stage lets the maps and pickers jump
+- **Games menu**: *Choose the games* unfolds a switch for each game. Off: its card leaves the menu and it can't be opened;
+  nothing it remembers is lost. At least one stays on (to hide them all, use Access, Custom)
 - **ABC Snack**: Grows (the default), or fixed at Big letters or Little letters, with the current stage and the
   letters the child knows (picked right by name on the first try three times)
 - **123 Snack**: Count myself (the default: the child decides how many and taps the check) or Help count (the boxes
@@ -779,10 +783,11 @@ node tests/audio-mix.cjs         # modelled: pads, rapid taps, overlaps, voice w
 node tests/my-pet.cjs            # My Pet: the card, picking a pet (kept), each wish answered with real taps (bites, bubbles, three throws, bed and waking), switching mid-way, the speaker, swapping pets, leaving tidies up
 node tests/play-together.cjs     # Play Together: the last card, a new order, every kind of picture tapped (name, copy-me, in/out, one to four apples, turns, open/closed, the same), the arrows both ways, no stars or reminders, nothing stored
 node tests/today-adventure.cjs   # Today's Adventure: the card first, the path, each kind of stop won in its game, the School button back to the path, the ending and its away-from-the-phone line, resuming, nothing stored
-node tests/game-stages.cjs       # Game stages: step by step by default (maps and pickers only for looking; Firefly's lanterns lead on), Pick any stage; Settings' tabs, the letters fold, no volume
+node tests/menus.cjs             # the grouped Games and School menus, a switch for each game, coming back to a game goes on where he was
+node tests/game-stages.cjs       # Game stages: step by step by default (maps and pickers only for looking), Pick any stage; Settings' tabs, the letters fold, no volume
 node tests/stories-together.cjs  # Story Time read-together (pages wait for the arrow, no questions) and Feelings' reactions and two right helps
 node tests/offline-ready.cjs     # Settings' offline status: switched-on apps first, retries and Try again, Save everything, verified before "Ready offline"
-node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving all 34 activities stops timers/voice/sound/animation
+node tests/navigation.cjs        # every game's Games button (on screen, off the play areas), replay buttons, and leaving every activity stops timers/voice/sound/animation
 node tests/snack-time.cjs        # Snack Time journey: 54 animals with 54 unique snacks, offers without look-alikes, "two" rounds, the farm parade and bus to the forest, the map (and Reduce Motion)
 node tests/social-play.cjs       # call hello game, Dino turns, Paint Pals extras and interruptions
 node tests/robustness.cjs        # wake lock let go, bad saved data, Settings relock, motion listener, a sound that fails once, the bundled font with every other site blocked

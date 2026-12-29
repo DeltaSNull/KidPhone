@@ -70,9 +70,8 @@ const YUM = ['Yum! Just right!', 'Mmm, delicious!', 'Thank you! Yummy!'];
       // 1. the card and the first customer
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[6] === 'Cookie Shop', `${tag}: Cookie Shop is seventh in the Games menu ${JSON.stringify(names)}`);
+      check(names.includes('Cookie Shop'), `${tag}: Cookie Shop is on the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Cookie Shop"]');
-      check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();
       await page.touchscreen.tap(cb.x + cb.width/2, cb.y + cb.height/2);
       await page.waitForFunction(() => !document.querySelector('#cookies').hidden);

@@ -1,4 +1,5 @@
-/* Ball Trail and Star Flight: steering by a held finger and by tilt, hedges, five-route garden and six-animal journey endings/replay,
+/* Ball Trail and Star Flight: steering by a held finger and by tilt, hedges, a garden of five new mazes (mushrooms, tunnels), six animals that
+   each move in their own way, both endings and replays, going on where he was,
    motion only after a grown-up allowed it (never asked from a game), Touch only, turning the screen, and cleanup.
    Run in Chromium, or with --webkit. The page's clock is faked, so a "hold for two seconds" takes no real time. */
 const assert = require('node:assert/strict');
@@ -35,8 +36,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
         localStorage.setItem('toyphone.settings', JSON.stringify({incoming:false, camera:'pretend', look:'drag', silent:false, tilt}));
         localStorage.setItem('toyphone.access', JSON.stringify({mode:'custom', apps:{games:true, school:true, camera:false, photos:false, music:false, phone:false}}));
         // Safari's motion question, as the toy sees it: counted, answered with whatever the test says
-        const chance = Math.random; window.luck = .9; Math.random = () => window.luck ?? chance();   // (.9: no maze is mirrored, .1: every one is, null: chance)
-        window.permissionCount = 0; window.permissionResult = sessionStorage.getItem('test.perm') || 'granted';
+                window.permissionCount = 0; window.permissionResult = sessionStorage.getItem('test.perm') || 'granted';
         window.DeviceOrientationEvent ||= class {};
         window.DeviceOrientationEvent.requestPermission = () => { window.permissionCount++; return Promise.resolve(window.permissionResult); };
       });
@@ -63,14 +63,16 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
         await page.mouse.down(); await run(ms); await page.mouse.up(); await run(50);
       };
       // roll the ball along the maze's own path, corner by corner
-      const follow = async () => { for (const [px, py] of (await state()).path.slice(1)){ for (let i = 0; i < 12; i++){ await hold('balltrail', px, py, 700); const q = await state(); if (q.done || Math.hypot(q.x - px, q.y - py) < 3) break; } } };
+      // (hop: where on the path the ball comes out of the tunnel. The finger rests on the first hole; the ball waits at the second)
+      const near = (q, p, d) => Math.hypot(q.x - p[0], q.y - p[1]) < d;
+      const follow = async () => { const {path, hop} = await state(); for (let k = 1; k < path.length; k++) for (let i = 0; i < 14; i++){ const q = await state(); if (q.done || near(q, path[k], k === hop ? 9 : 4) || (k === hop - 1 && near(q, path[hop], 9))) break; const [a, b] = path[k === hop ? k - 1 : k]; await hold('balltrail', a, b, 600); await run(k >= hop - 1 && k <= hop ? 700 : 0); } };
 
       await open();
       const asked = await page.evaluate(() => window.permissionCount);
       check(asked >= 1, `${tag}: when the toy opens it checks for Safari's earlier yes to motion (no question without a tap)`);
       await go('games');
       const cards = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(JSON.stringify(cards) === JSON.stringify(['Ta-Da Safari', 'Wild Tap', 'Match Up', 'Splish Splash', 'Hide and Seek', 'Train Tracks', 'Cookie Shop', 'Animal Kitchen', 'Animal Doctor', 'Weather Wardrobe', 'My Pet', 'Firefly Festival', 'Bath Time', 'Goodnight Barn', 'Snack Time', 'Shark Reef', 'Turtle Tide', 'Octo Climb', 'Puffer Puff', 'Whale Spout', 'Crab Castle', 'Dino Buddies', 'Paint Pals', 'Ball Trail', 'Star Flight']), `${tag}: the Games list includes Shark Reef in order ${JSON.stringify(cards)}`);
+      check(JSON.stringify(cards) === JSON.stringify(['Shark Reef', 'Turtle Tide', 'Octo Climb', 'Puffer Puff', 'Whale Spout', 'Crab Castle', 'Animal Doctor', 'Weather Wardrobe', 'My Pet', 'Bath Time', 'Splish Splash', 'Goodnight Barn', 'Snack Time', 'Cookie Shop', 'Animal Kitchen', 'Ta-Da Safari', 'Hide and Seek', 'Match Up', 'Train Tracks', 'Wild Tap', 'Dino Buddies', 'Paint Pals', 'Ball Trail', 'Star Flight']), `${tag}: the Games menu has its 24 games, group by group ${JSON.stringify(cards)}`);
 
       // Shark Reef uses the same grown-up permission as Ball Trail and Star Flight.
       const reef = () => page.evaluate(() => window.__toyPhone.sharkReef());
@@ -96,12 +98,13 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       // The texture must roll on front/back travel too, and stop when the ball stops.
       const texture = () => page.locator('#balltrail .mg-me canvas').evaluate(c=>c.toDataURL());
       const initialTexture = await texture();
-      await hold('balltrail',15,42,1000);
+      st = await state(); const from = [st.x, st.y];
+      await hold('balltrail',from[0],from[1]+12,1000);
       st = await state();
       check(Math.abs(st.rotation[0])>.1 && await texture() !== initialTexture, `${tag}: forward travel rotates the sphere about its horizontal axis`);
       const stoppedTexture = await texture();await run(300);
       check(await texture() === stoppedTexture, `${tag}: releasing touch stops motion and texture rolling together`);
-      await hold('balltrail',15,15,1000);
+      await hold('balltrail',from[0],from[1]-10,1000);
       check(await texture() !== stoppedTexture, `${tag}: backward travel rolls the texture back, not just slides`);
       await go('balltrail');
 
@@ -110,7 +113,8 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       await sensor(35, 0); await sensor(...tip); await run(400);
       check((await state())[c] > c0 + 2, `${tag}: tipping the phone rolls the ball that way`);
       for (let i = 0; i < 8; i++){ await sensor(...tip); await run(300); }
-      check(Math.abs((await state())[c] - 39) < 1, `${tag}: the hedge stops the ball ${JSON.stringify(await state())}`);
+      { const a = await state(); await sensor(...tip); await run(300); const b = await state(), edge = tall ? a.W : a.H, by = (l, t, w, h) => tall ? Math.abs(a.x + 6 - l) < 1.5 && a.y > t - 6 && a.y < t + h + 6 : Math.abs(a.y + 6 - t) < 1.5 && a.x > l - 6 && a.x < l + w + 6;
+        check(Math.abs(a[c] - b[c]) < .3 && (Math.abs(a[c] + 6 - edge) < 1 || a.walls.some(w => by(...w))), `${tag}: the hedge stops the ball ${JSON.stringify([a.x, a.y])}`); }
       const hedgeTexture=await texture();await sensor(...tip);await run(300);
       check(await texture()===hedgeTexture,`${tag}: pushing against a hedge does not spin a stationary ball`);
       // a finger lifted: tilt counts from how the phone is held now, so the same tip no longer rolls it
@@ -126,39 +130,42 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       check((await state()).x > st.x + 2, `${tag}: in landscape the tilt follows the screen`);
       await page.evaluate(() => { window.turn.angle = 0; });
 
-      // a held finger steers along every maze: as drawn first, then mirrored. The way is wide enough everywhere.
-      const wide = q => { let least = 99; q.path.slice(1).forEach((p, i) => { const a = q.path[i], n = Math.ceil(Math.hypot(p[0]-a[0], p[1]-a[1]));
+      // a held finger steers along every maze, in two gardens that are not the same. The way is wide enough everywhere.
+      const wide = q => { let least = 99; q.path.slice(1).forEach((p, i) => { if (i + 1 === q.hop) return; const a = q.path[i], n = Math.ceil(Math.hypot(p[0]-a[0], p[1]-a[1]));
         for (let k = 0; k <= n; k++){ const x = a[0] + (p[0]-a[0])*k/n, y = a[1] + (p[1]-a[1])*k/n; least = Math.min(least, x, y, q.W - x, q.H - y, ...q.walls.map(([l, t, w, h]) => Math.hypot(Math.max(l - x, 0, x - l - w), Math.max(t - y, 0, y - t - h)))); } }); return least; };
-      const all = await page.evaluate(() => window.__toyPhone.tada().animals.map(a => a.k)), kinds = [];
-      for (const luck of [.9, .1]){
-        await page.evaluate(l => { window.luck = l; }, luck); if (luck === .9) await go('balltrail');
+      const all = await page.evaluate(() => window.__toyPhone.tada().animals.map(a => a.k)), kinds = [], plans = [];
+      for (const garden of [1, 2]){
+        if (garden === 1) await go('balltrail');
         else { await page.locator('#balltrail .mg-replay').click(); await run(2300); check((await state()).round===0 && (await state()).got===0 && !(await state()).done, `${tag}: garden replay starts a fresh five-route journey`); }
-        await page.evaluate(() => { window.luck = null; });
         const said = () => page.evaluate(() => window.__toyPhone.voice().log.join(' | '));
-        if (luck === .9) check((await said()).includes('Roll the ball to the star!'), `${tag}: the game says what to do, with the usual voice settings`);
+        if (garden === 1) check((await said()).includes('Roll the ball to the star!'), `${tag}: the game says what to do, with the usual voice settings`);
         for (let r = 0; r < 5; r++){
-          st = await state(); kinds.push(st.maze + luck);
+          st = await state(); kinds.push(st.maze); plans.push(st.plan);
           check(st.round === r && !st.done && Math.hypot(st.x - st.path[0][0], st.y - st.path[0][1]) < .5, `${tag}: maze ${r+1} (${st.maze}) starts by itself ${JSON.stringify([st.round, st.done, st.x, st.y])}`);
           check(wide(st) >= 8, `${tag}: ${st.maze}: the ball has room all the way (${wide(st).toFixed(1)})`);
-          check(await page.locator('#balltrail .mg-route').count() === (r < 2 ? 1 : 0), `${tag}: the trail is shown for the first two mazes only`);
-          if (luck === .9 && r === 4) await page.screenshot({animations:'disabled', path:path.join(__dirname, 'screenshots', `motion-maze-${tag}.png`)});
-          if (luck === .9 && r === 2){ await run(15000); check(await page.locator('#balltrail .mg-route').count() === 1, `${tag}: after a while the trail comes to help`); }
+          check(await page.locator('#balltrail .mg-route').count() === (r < 3 ? 1 : 0), `${tag}: the trail is shown for the first three mazes only`);
+          if (garden === 1 && r === 4) await page.screenshot({animations:'disabled', path:path.join(__dirname, 'screenshots', `motion-maze-${tag}.png`)});
+          if (garden === 1 && r === 3){ await run(15000); check(await page.locator('#balltrail .mg-route').count() === 1, `${tag}: after a while the trail comes to help`); }
+          check(await page.locator('#balltrail .mg-shroom').count() === st.shrooms.length && await page.locator('#balltrail .mg-hole').count() === (st.holes ? 2 : 0) && !!st.holes === (r === 2 || r === 4) && (r !== 1 || st.shrooms.length > 0), `${tag}: ${st.maze}: ${st.shrooms.length} mushrooms, ${st.holes ? 'a tunnel' : 'no tunnel'}`);
+          if (r === 2 && garden === 1) check((await said()).includes('A tunnel! In you go!'), `${tag}: the first tunnel is pointed out`);
+          if (r === 1 && garden === 2){ await page.evaluate(() => window.__toyPhone.go('home')); await run(300); await go('balltrail'); st = await state(); check(st.round === 1 && st.got === 1 && await lit('balltrail') === 1, `${tag}: leaving and coming back goes on with the next maze, the star he had still there`); }
           await follow(); st = await state();
           check(st.done && st.got === r + 1 && await lit('balltrail') >= r, `${tag}: ${st.maze}: a finger rolls the ball to the star ${JSON.stringify([st.x, st.y, st.path])}`);
           await run(2100);
-          const pal = page.locator('#balltrail .mg-friend'), name = await pal.getAttribute('aria-label'), b = await pal.boundingBox(), area = await page.locator('#balltrail').boundingBox();
+          const pal = page.locator('#balltrail .mg-friend'); await pal.evaluate(e => Promise.all(e.getAnimations().map(a => a.finished.catch(() => {}))));
+          const name = await pal.getAttribute('aria-label'), b = await pal.boundingBox(), area = await page.locator('#balltrail').boundingBox();
           check(all.includes(st.friends[r]) && await lit('balltrail') === r + 1, `${tag}: one of the safari's animals pops out of the star (${name}) and goes in its box`);
           check(b.x >= area.x - 8 && b.y >= area.y - 8 && b.x + b.width <= area.x + area.width + 8 && b.y + b.height <= area.y + area.height + 8, `${tag}: all of it is on the screen ${JSON.stringify(b)}`);
-          if (r === 0 && luck === .9){ await run(1300); check(new RegExp(`It's an? ${name}!`).test(await said()), `${tag}: its name is said ${await said()}`);
+          if (r === 0 && garden === 1){ await run(1300); check(new RegExp(`It's an? ${name}!`).test(await said()), `${tag}: its name is said ${await said()}`);
             await pal.click(); await run(1500); check(await pal.count() === 1 && await pal.evaluate(e => e.matches('.back.hop')), `${tag}: a tap shows its trick and it stays a little longer`); }
           await run(5400);
         }
         await run(2000); st = await state();
         check(st.round===4 && st.got===5 && new Set(st.friends).size === 5, `${tag}: five-star garden remains finished until replay, with five different animals ${st.friends}`);
         check(await page.locator('#balltrail .mg-finish .mg-friends .px').count()===5, `${tag}: the ending shows the five animals`);
-        if (luck === .9) await page.screenshot({animations:'disabled',path:path.join(__dirname,'screenshots',`motion-garden-finish-${tag}.png`)});
+        if (garden === 1) await page.screenshot({animations:'disabled',path:path.join(__dirname,'screenshots',`motion-garden-finish-${tag}.png`)});
       }
-      check(new Set(kinds).size === 10, `${tag}: five kinds of maze, each both ways round ${kinds}`);
+      check(new Set(kinds).size === 5 && new Set(plans).size >= 8, `${tag}: five kinds of maze, dug new for the second garden ${new Set(plans).size}`);
       // the phone turned in the middle of a maze: the field takes the new shape, the ball isn't in a hedge, and the way is open
       await go('balltrail'); st = await state(); await hold('balltrail', ...st.path[1], 900);
       await page.setViewportSize({width:viewport.height, height:viewport.width}); await page.waitForTimeout(400); await run(200);
@@ -183,29 +190,41 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       check((await state()).tilt && (await state()).target===8 && await lit('starflight') === 0, `${tag}: the first animal needs eight blueberries, not five quick stars`);
       const poses=async()=>{const seen=new Set();for(let i=0;i<12;i++){await run(60);seen.add(await page.locator('#starflight .mg-body').evaluate(e=>[...e.querySelectorAll('.px')].map(p=>getComputedStyle(p).visibility).join()));}return seen;};
       check((await poses()).size===2, `${tag}: flying animals beat their wings (two pictures, one at a time)`);
+      const moves={parrot:'fly',dog:'run',eagle:'glide',monkey:'swing',butterfly:'flutter',panda:'climb'}, ways={parrot:'fall',dog:'fall',eagle:'leap',monkey:'fall',butterfly:'bloom',panda:'stalk'};
       const places=new Set(), campaign=[['parrot','blueberry',true,1,8],['dog','bone',false,1,8],['eagle','fish',true,2,10],['monkey','banana',false,2,10],['butterfly','flower',true,3,12],['panda','bamboo',false,3,12]];
       for(const [animal,food,flying,difficulty,target] of campaign){
         { const back = await page.locator('#starflight').evaluate(e => [e.dataset.habitat, e.style.backgroundImage.length]); check(back[0] && back[1] > 1000 && !places.has(back[0]), `${tag}: each animal has its own place ${back}`); places.add(back[0]); }
         st=await state();check(st.animal===animal&&st.food===food&&st.flying===flying&&st.level===difficulty&&st.target===target,`${tag}: stage ${st.round+1} is ${animal}/${food}, level ${difficulty}, goal ${target}`);
         if(animal==='parrot'||animal==='dog'||animal==='butterfly')await page.screenshot({animations:'disabled',path:path.join(__dirname,'screenshots',`motion-playing-${animal}-${tag}.png`)});
-        if(!flying){
-          const groundY=st.y;await hold('starflight',85,15,600);check(Math.abs((await state()).y-groundY)<.01,`${tag}: ${animal} touch steering stays on the ground`);
-          await sensor(35,0);await sensor(55,0);await run(500);check(Math.abs((await state()).y-groundY)<.01,`${tag}: ${animal} ignores forward/back tilt`);
-          const sideX=(await state()).x;await sensor(35,20);await run(200);check((await state()).x>sideX&&Math.abs((await state()).y-groundY)<.01,`${tag}: sideways tilt moves ${animal} along the ground`);
-          await sensor(35,0);await run(1600);check((await poses()).size===1,`${tag}: standing still, ${animal}'s legs are still`);
+        check(st.move===moves[animal]&&st.way===ways[animal],`${tag}: ${animal}: ${st.move}, its food: ${st.way}`);
+        for(let i=0;i<30&&(await state()).intro>0;i++)await run(100);   // (its hello first; it moves after that)
+        { const mid=[st.W/2,st.H/2], sel='starflight';
+          if(animal==='parrot'){await hold(sel,mid[0]-20,mid[1],500);const a=await state();await run(300);check(Math.abs((await state()).x-a.x)<.5,`${tag}: the parrot stops where the finger lets go`);}
+          if(animal==='dog'){
+            const ground=st.y;await hold(sel,st.x,st.H*.3,250);check((await state()).y<ground-8,`${tag}: a finger up high makes the puppy jump`);await run(1800);check(Math.abs((await state()).y-ground)<.01,`${tag}: and it lands again`);
+            await sensor(35,0);await sensor(55,0);await run(500);check(Math.abs((await state()).y-ground)<.01,`${tag}: it ignores forward/back tilt`);
+            await hold(sel,20,ground,900);await sensor(35,0);await run(60);const sideX=(await state()).x;await sensor(35,20);await run(200);check((await state()).x>sideX,`${tag}: sideways tilt runs it along`);
+            await sensor(35,0);await run(1600);check((await poses()).size===1,`${tag}: standing still, its legs are still`);}
+          // (how far it gets by itself, once the finger is off)
+          const coasts=async()=>{const a=await state();let far=0;for(let i=0;i<8;i++){await run(60);const b=await state();far=Math.max(far,Math.hypot(b.x-a.x,b.y-a.y));}return far;};
+          if(animal==='eagle'){await hold(sel,20,mid[1],350);check(await coasts()>.5,`${tag}: the eagle glides on when the finger lets go`);check(await page.locator('#starflight .mg-lake').count()===1,`${tag}: over the water the fish leap from`);}
+          if(animal==='monkey'){await hold(sel,25,mid[1],600);check(await coasts()>.5&&await page.locator('#starflight .mg-vine').count()===1,`${tag}: the monkey swings on under its vine ${JSON.stringify(await state())}`);}
+          if(animal==='butterfly'){await run(300);const a=await state();await run(900);const b=await state();check(b.y>a.y+1||a.y>a.H-13,`${tag}: the butterfly sinks slowly between flutters`);}
+          if(animal==='panda'){const n=await page.locator('#starflight .mg-stalk').count(), on=x=>Array.from({length:n},(_,i)=>st.W*(i+.5)/n).some(v=>Math.abs(v-x)<.5);check(n>=4&&on(st.x),`${tag}: the panda holds on to one of ${n} stalks`);let a;for(let i=0;i<5;i++){await hold(sel,st.W/n/2,st.y,900);a=await state();if(a.stalk===0)break;}await run(400);a=await state();check(a.stalk===0&&on(a.x),`${tag}: and hops from stalk to stalk ${JSON.stringify([n,st.x,a.x,a.stalk,a.W])}`);}
         }
         if(difficulty>1){
           let hit=false;
-          for(let i=0;i<100&&!hit;i++){st=await state();const bad=st.stars.find(s=>!s.good);await hold('starflight',bad.x,Math.max(6,Math.min(st.H-6,bad.y+4)),200);hit=(await state()).rejected>0;}
+          for(let i=0;i<100&&!hit;i++){st=await state();const bad=st.stars.find(s=>!s.good);if(bad.y<4||bad.y>st.H-4){await run(300);continue;}await hold('starflight',bad.x,Math.max(6,Math.min(st.H-6,bad.y+4)),200);hit=(await state()).rejected>0;}
           st=await state();check(hit&&st.got<target&&!st.done,`${tag}: another animal's food gives a gentle cue instead of ending the stage`);
         }
         for(let i=0;i<550&&!(await state()).done;i++){
-          st=await state();const near=st.stars.filter(s=>s.good).reduce((a,b)=>Math.hypot(st.x-a.x,st.y-a.y)<Math.hypot(st.x-b.x,st.y-b.y)?a:b);
+          st=await state();const seen=st.stars.filter(s=>s.good&&s.y>0&&s.y<st.H);if(!seen.length){await run(200);continue;}const near=seen.reduce((a,b)=>Math.hypot(st.x-a.x,st.y-a.y)<Math.hypot(st.x-b.x,st.y-b.y)?a:b);
           await hold('starflight',near.x,Math.max(6,Math.min(st.H-6,near.y+4)),200);
         }
         st=await state();check(st.done&&st.got===target&&await lit('starflight')===target,`${tag}: ${animal} stage completes only after ${target} matching foods`);
         if(animal==='parrot'||animal==='dog'||animal==='butterfly')await page.screenshot({animations:'disabled',path:path.join(__dirname,'screenshots',`motion-${animal}-${tag}.png`)});
-        if(animal!=='panda'){await run(1000);check(await page.locator('#starflight .mg-journey .visited').count()===st.round+1,`${tag}: only animals already helped are marked visited`);await run(4700);check(!(await state()).done&&(await state()).got===0,`${tag}: the next animal starts with an empty collection`);}
+        if(animal!=='panda'){await run(1000);check(await page.locator('#starflight .mg-journey .visited').count()===st.round+1,`${tag}: only animals already helped are marked visited`);await run(4300);check(!(await state()).done&&(await state()).got===0,`${tag}: the next animal starts with an empty collection`);}
+        if(animal==='parrot'){await page.evaluate(()=>window.__toyPhone.go('home'));await run(300);await page.evaluate(()=>window.__toyPhone.go('starflight'));await run(2500);check((await state()).animal==='dog',`${tag}: leaving and coming back goes on with the puppy`);}
       }
       await run(6000);
       check((await state()).animal==='panda' && (await state()).done && await page.locator('#starflight .mg-finish .mg-friends .px').count()===6,`${tag}: the six-animal ending stays for a deliberate replay`);
@@ -220,7 +239,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       const before = await page.evaluate(() => window.permissionCount);
       st = await state();
       check(!st.tilt, `${tag}: with motion not allowed, the game doesn't listen for tilt`);
-      await hold('balltrail', 15, 80, 1000);
+      await hold('balltrail', st.x, st.y + 12, 1000);
       check((await state()).y > st.y + 5 && await page.evaluate(() => window.permissionCount) === before, `${tag}: a finger still steers, and nothing asks Safari`);
 
       await go('sharkreef');

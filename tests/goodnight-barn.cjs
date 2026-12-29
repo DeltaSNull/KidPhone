@@ -70,11 +70,11 @@ const NAME = {cow:'cow', pig:'pig', sheep:'sheep', horse:'horse', duck:'duck', c
         check(!bad.length, `${tag}: ${label}: everything on screen, big enough and apart ${JSON.stringify(bad)}`);
       };
 
-      // the card, after Bath Time
+      // the card, after Splish Splash
       await touch('.dock-app[data-app="games"], [data-app="games"]').catch(async () => { await page.evaluate(() => window.__toyPhone.go('games')); });
       await until(() => !document.querySelector('#games').hidden);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[names.indexOf('Bath Time') + 1] === 'Goodnight Barn', `${tag}: Goodnight Barn comes after Bath Time ${JSON.stringify(names)}`);
+      check(names[names.indexOf('Splish Splash') + 1] === 'Goodnight Barn', `${tag}: Goodnight Barn comes after Splish Splash ${JSON.stringify(names)}`);
       let n = await logLen();
       await page.locator('#gameList .gamecard.g-night').scrollIntoViewIfNeeded(); await touch('#gameList .gamecard.g-night');
       await sayWait(HELLO, n);
@@ -97,7 +97,17 @@ const NAME = {cow:'cow', pig:'pig', sheep:'sheep', horse:'horse', duck:'duck', c
       for (let i = 0; i < 4; i++){
         s = await st();
         const who = s.want; n = await logLen();
-        await touch(`#gbWins [data-pal="${who}"]`);
+        const w = `#gbWins [data-pal="${who}"]`, step = async () => (await st()).step;
+        await touch(w); check(await step() === 'blanket', `${tag}: ${NAME[who]}: the blanket is ready at once`);
+        if (i === 0){ await sayWait('Pull up the blanket!', n); await layout('the blanket'); await shot('blanket'); }
+        if (i % 2 === 0){ const b = await page.locator(w).boundingBox(); await page.mouse.move(b.x + b.width/2, b.y + b.height*.8); await page.mouse.down(); await page.mouse.move(b.x + b.width/2, b.y + b.height*.4, {steps:4});
+          check(await step() === 'blanket' && await page.locator(w).evaluate(el => parseFloat(el.style.getPropertyValue('--pull')) > 5), `${tag}: the blanket comes along with the finger`); await page.mouse.up(); }
+        else await touch(w);   // (a tap is enough)
+        check(await step() === 'lamp' && !(await st()).asleep.includes(who), `${tag}: ${NAME[who]}: tucked in, and the light is next`);
+        if (i === 0) await sayWait('Switch off the light!', n); else await page.waitForTimeout(150);
+        await touch(w);
+        check((await st()).asleep.includes(who) && (await st()).busy, `${tag}: ${NAME[who]}: a tap turns the light off right away`);
+        { const other = (await st()).pals.find(a => !(s.asleep.includes(a) || a === who)); if (other){ await touch(`#gbWins [data-pal="${other}"]`); check(await page.locator(`#gbWins [data-pal="${other}"]`).evaluate(el => el.classList.contains('gb-hop')), `${tag}: while the voice says goodnight, another friend still answers a tap`); } }
         await sayWait(`Goodnight, ${NAME[who]}!`, n);
         check(await page.locator(`#gbWins [data-pal="${who}"]`).getAttribute('data-sleep') === 'true', `${tag}: "Goodnight, ${NAME[who]}!" and the ${NAME[who]} is asleep`);
         if (i === 0){

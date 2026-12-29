@@ -79,12 +79,13 @@ const HELLO = 'Ta-Da Safari! Up, up and away!', LISTEN = 'Listen! Who is hiding?
       const stored = () => page.evaluate(() => Object.keys(localStorage).sort().join());
       const full = viewport.width === 390;
 
-      // the card: first in Games
+      // the card: first of Find and solve
       await page.evaluate(() => window.__toyPhone.go('games'));
       await until(() => !document.querySelector('#games').hidden);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[0] === 'Ta-Da Safari' && names[1] === 'Wild Tap', `${tag}: Ta-Da Safari is the first card in Games`);
+      check(names.indexOf('Hide and Seek') === names.indexOf('Ta-Da Safari') + 1, `${tag}: Ta-Da Safari leads Find and solve, before Hide and Seek`);
       const before = await stored();
+      await page.locator('#gameList .gamecard[aria-label="Ta-Da Safari"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
       let n = await logLen();
       await touch('#gameList .gamecard.g-tada');
       await sayWait(HELLO, n); await sayWait('Off to the ', n);

@@ -22,11 +22,11 @@ const server = http.createServer((req, res) => {
 });
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
 // what the children play with in each game: the Games button must not sit on any of it
-const PLAY = {tadasafari:'#tdsScene .tds-spot, #tdsPal, #tdsTray button', wildtap:'#wt-menu .wt-tile', matchup:'#muBoard .mu-card', splish:'#ssPal, #ssDuck', hideseek:'#hideseek .hs-bush', tracks:'#ctBoard .ct-cell', cookies:'#cookies .ck-tool, #ckPlate, #ckPal, #ckThink', kitchen:'#kitchen .ak-food, #akVessel, #akPal, #akCard', doctor:'#doctor .dr-tool, #drPal', wardrobe:'#wardrobe .ww-item, #wwPal', fireflies:'.ff-switch, .ff-lantern', bathtime:'#btTap, #btFront', goodnight:'#gbWins .gb-win', snacktime:'#stFoods .st-food, #stAnimal, #stThink', sharkreef:'#srStage', dinobuddies:'.db-side, #dbEgg', paintpals:'.pp-easel',
+const PLAY = {tadasafari:'#tdsScene .tds-spot, #tdsPal, #tdsTray button', wildtap:'#wt-menu .wt-tile', matchup:'#muBoard .mu-card', splish:'#ssPal, #ssDuck', hideseek:'#hideseek .hs-bush', tracks:'#ctBoard .ct-cell', cookies:'#cookies .ck-tool, #ckPlate, #ckPal, #ckThink', kitchen:'#kitchen .ak-food, #akVessel, #akPal, #akCard', doctor:'#doctor .dr-tool, #drPal', wardrobe:'#wardrobe .ww-item, #wwPal', bathtime:'#btTap, #btFront', goodnight:'#gbWins .gb-win', snacktime:'#stFoods .st-food, #stAnimal, #stThink', sharkreef:'#srStage', dinobuddies:'.db-side, #dbEgg', paintpals:'.pp-easel',
   turtletide:'#ttStage', octoclimb:'#ocStage', pufferpuff:'#ppStage', whalespout:'#wsStage', crabcastle:'#ccStage',
   balltrail:'#balltrail .mg-board', starflight:'#starflight .mg-board'};
 const CONTROLS = '.round, .sc-back, .wt-back, .who-btn';
-const ACTIVITIES = ['tadasafari', 'wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cookies', 'kitchen', 'doctor', 'wardrobe', 'mypet', 'fireflies', 'bathtime', 'goodnight', 'snacktime', 'sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle', 'dinobuddies', 'paintpals', 'balltrail', 'starflight', 'letterpath', 'abczoo', 'abcsnack', 'caterpillar', 'numzoo', 'numsnack', 'delivery', 'dinopicnic',
+const ACTIVITIES = ['tadasafari', 'wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cookies', 'kitchen', 'doctor', 'wardrobe', 'mypet', 'bathtime', 'goodnight', 'snacktime', 'sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle', 'dinobuddies', 'paintpals', 'balltrail', 'starflight', 'letterpath', 'abczoo', 'abcsnack', 'caterpillar', 'numzoo', 'numsnack', 'delivery', 'dinopicnic',
   'sorting', 'patterntrain', 'moresnacks', 'storytime', 'feelings', 'today', 'playtogether', 'words', 'sayit', 'readygo', 'morebubbles', 'peekaboo', 'phone', 'camera', 'photos', 'music'];
 
 (async () => {
@@ -95,7 +95,7 @@ const ACTIVITIES = ['tadasafari', 'wildtap', 'matchup', 'splish', 'hideseek', 't
       check((await page.evaluate(() => window.__toyPhone.voice().log)).length > said, `${tag} snacktime: the speaker says what the animal wants again`);
 
       // Keyboard focus follows both menus in each direction.
-      for (const [menu, id, label] of [['games','fireflies','Firefly Festival'], ['games','dinobuddies','Dino Buddies'], ['school','sorting','Sorting Station']]){
+      for (const [menu, id, label] of [['games','bathtime','Bath Time'], ['games','dinobuddies','Dino Buddies'], ['school','sorting','Sorting Station']]){
         await page.evaluate(menu => window.__toyPhone.go(menu), menu);
         const card = page.locator(`#${menu}`).getByRole('button', {name:label, exact:true});
         const back = page.locator(`#${id} :is(.sc-back, .game-back)`);

@@ -134,7 +134,6 @@ async function run(browser, base, hook, vp){
   const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label'))), card = `.gamecard.${game.card}`;
   check(names.indexOf(game.name) === names.indexOf(game.after) + 1, `${tag}: the card comes right after ${game.after}`);
   await page.locator(card).scrollIntoViewIfNeeded(); await page.waitForTimeout(200); await t.shot('0-card');
-  check(/1\s*player/.test(await page.locator(card + ' .gplay').innerText()), `${tag}: the card says 1 player`);
   await touch(card); await page.locator(stage).waitFor({ state:'visible' }); await settled();
   const boxes = await page.evaluate(([id, k]) => { const app = document.getElementById(id).getBoundingClientRect(); return [`#${id} .game-back`, `#${k}Replay`, `#${k}Hud`, `#${k}Stage`].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left >= app.left - 1 && r.right <= app.right + 1 && r.top >= app.top - 1 && r.bottom <= app.bottom + 1, r.width]; }); }, [game.id, game.k]);
   check(boxes.every(b => b[0]) && boxes[0][1] >= 54 && boxes[1][1] >= 54, `${tag}: the buttons are on the screen and big enough`);

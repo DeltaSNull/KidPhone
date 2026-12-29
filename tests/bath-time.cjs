@@ -28,6 +28,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
 const SHOTS = process.env.SHOTS;
 const HELLO = "Bath time! Let's fill the tub.", SOAP = 'Now add the bubbles!', PLAY = 'Toy time!', RINSE = 'Now rinse with the cup!',
   PLUG = 'Squeaky clean! Pull the plug!', TOWEL = 'Towel time!', DONE = 'All clean! Bath time is done!';
+const ORDER = ['bear', 'panda', 'koala'];
 const PARTS = ['ears', 'nose', 'hands', 'tummy', 'toes'];
 const at = part => part === 'toes' ? '#btToes' : `#btPal .bt-zone[data-part="${part}"]`;
 
@@ -76,26 +77,31 @@ const at = part => part === 'toes' ? '#btToes' : `#btPal .bt-zone[data-part="${p
         check(!bad.length, `${tag}: ${label}: what can be tapped is on screen, big enough and apart ${JSON.stringify(bad)}`);
       };
 
-      // the card: after Firefly Festival, before Goodnight Barn
+      // the card: after My Pet, before Splish Splash
       await page.evaluate(() => window.__toyPhone.go('games'));
       await until(() => !document.querySelector('#games').hidden);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names.indexOf('Bath Time') === names.indexOf('Firefly Festival') + 1 && names.indexOf('Goodnight Barn') === names.indexOf('Bath Time') + 1, `${tag}: Bath Time comes after Firefly Festival and before Goodnight Barn ${JSON.stringify(names)}`);
+      check(names.indexOf('Bath Time') === names.indexOf('My Pet') + 1 && names.indexOf('Splish Splash') === names.indexOf('Bath Time') + 1, `${tag}: Bath Time comes after My Pet and before Splish Splash ${JSON.stringify(names)}`);
       let n = await logLen();
       await page.locator('#gameList .gamecard.g-bath').scrollIntoViewIfNeeded(); await touch('#gameList .gamecard.g-bath');
       await sayWait(HELLO, n); await ready('fill');
-      check(await page.locator('#btTap').evaluate(el => el.classList.contains('bt-cue')) && (await st()).friend === 'bear', `${tag}: "${HELLO}", the bear's bath, and the faucet glows`);
+      check(await page.locator('#btTap').evaluate(el => el.classList.contains('bt-cue')) && ORDER.includes((await st()).friend), `${tag}: "${HELLO}", a friend's bath, and the faucet glows`);
       await layout('filling', ['#btTap']); await shot('fill');
 
       // fill and bubbles
-      for (let i = 0; i < 3; i++) await touch('#btTap');
+      const first = (await st()).friend, Name = first[0].toUpperCase() + first.slice(1), then = ORDER[(ORDER.indexOf(first) + 1) % 3];
+      await touch('#btTap'); check((await st()).flowing, `${tag}: a tap on the faucet runs the water`);
+      await until(() => !window.__toyPhone.bath().flowing); const some = (await st()).level;
+      check(some > .1 && some < .6, `${tag}: and it stops by itself, a bit fuller (${some.toFixed(2)})`);
+      { const b = await page.locator('#btTap').boundingBox(); await page.mouse.move(b.x + b.width/2, b.y + b.height/2); await page.mouse.down(); await page.waitForTimeout(900);
+        check((await st()).flowing && (await st()).level > some + .15, `${tag}: a held finger keeps it running`); await until(() => window.__toyPhone.bath().step === 'soap'); await page.mouse.up(); }
       n = await logLen(); await sayWait(SOAP, 0); await ready('soap');
-      check((await st()).water === 'inset(18.0% 0px 0px 0px)' || /18(\.0)?%/.test((await st()).water), `${tag}: three turns of the faucet fill the tub (${(await st()).water}), then "${SOAP}"`);
+      check((await st()).water === 'inset(18.0% 0px 0px 0px)' || /18(\.0)?%/.test((await st()).water), `${tag}: the faucet fills the tub (${(await st()).water}), then "${SOAP}"`);
       await layout('the bubbles', ['#btTool']);
       for (let i = 0; i < 3; i++) await touch('#btTool');
-      await sayWait('In you go, Bear!', n); await ready('wash');
+      await sayWait(`In you go, ${Name}!`, n); await ready('wash');
       let s = await st();
-      check(s.bubbles === 12 && !s.tool, `${tag}: three squirts make the bubbles, the bottle goes, "In you go, Bear!"`);
+      check(s.bubbles === 12 && !s.tool, `${tag}: three squirts make the bubbles, the bottle goes, "In you go, ${Name}!"`);
       await sayWait(`Wash the ${s.want}!`, n);
       await layout('washing', ['#btPal .bt-zone', '#btToes']); await shot('wash');
 
@@ -113,7 +119,13 @@ const at = part => part === 'toes' ? '#btToes' : `#btPal .bt-zone[data-part="${p
       for (let i = 0; i < 4; i++){
         await until(() => { const b = window.__toyPhone.bath(); return b.step === 'wash' && !!b.want && !b.busy; });
         s = await st(); const before = s.suds; n = await logLen();
-        await touch(at(s.want)); washed.push(s.want);
+        const part = s.want, b = await page.locator(at(part)).first().boundingBox(), X = b.x + b.width/2, Y = b.y + b.height/2; washed.push(part);
+        if (i % 2){ let taps = 0; while ((await st()).want === part && taps < 12){ await touch(at(part)); taps++; await page.waitForTimeout(130); } check(taps >= 3 && taps <= 7, `${tag}: ${part}: taps wash it too (${taps})`); }
+        else {
+          await page.mouse.move(X, Y); await page.mouse.down(); check((await st()).sponge && (await st()).want === part, `${tag}: ${part}: a finger holds the sponge, and one touch is not enough`);
+          for (let k = 0; k < 60 && (await st()).want === part; k++) await page.mouse.move(X + (k % 2 ? 1 : -1)*b.width*.4, Y, {steps:4});
+          await page.mouse.up(); check((await st()).want !== part && !(await st()).sponge, `${tag}: ${part}: rubbing back and forth washes it`);
+        }
         await until(k => window.__toyPhone.bath().suds > k, before);
       }
       check(new Set(washed).size === 4 && washed.every(p => PARTS.includes(p)), `${tag}: four different parts asked and washed, each with suds ${JSON.stringify(washed)}`);
@@ -135,12 +147,12 @@ const at = part => part === 'toes' ? '#btToes' : `#btPal .bt-zone[data-part="${p
       check(/90(\.0)?%/.test((await st()).water) && !(await st()).plug, `${tag}: the plug empties the tub, then "${TOWEL}"`);
       await touch('#btTool');
       await sayWait(DONE, n); await until(() => window.__toyPhone.bath().tool === 'next' && !window.__toyPhone.bath().busy);
-      check(await page.locator('#btPal .bt-wrap').count() === 1, `${tag}: the towel goes round the bear, "${DONE}", and the next friend waits`);
+      check(await page.locator('#btPal .bt-wrap').count() === 1, `${tag}: the towel goes round the ${first}, "${DONE}", and the next friend waits`);
       await layout('done', ['#btTool']); await shot('done');
       n = await logLen(); await touch('#btTool');
       await sayWait(HELLO, n); await ready('fill');
       s = await st();
-      check(s.friend === 'panda' && s.bubbles === 0 && s.suds === 0 && await page.locator('#btPal .bt-wrap').count() === 0, `${tag}: the next friend: the panda's bath starts with an empty tub`);
+      check(s.friend === then && s.bubbles === 0 && s.suds === 0 && await page.locator('#btPal .bt-wrap').count() === 0, `${tag}: the next friend: the ${then}'s bath starts with an empty tub`);
 
       // leaving mid-bath: nothing asks behind the Home screen; coming back starts that bath over
       await touch('#btTap'); await touch('#btTap');
@@ -150,7 +162,7 @@ const at = part => part === 'toes' ? '#btToes' : `#btPal .bt-zone[data-part="${p
       n = await logLen(); await page.evaluate(() => window.__toyPhone.go('bathtime'));
       await sayWait(HELLO, n); await ready('fill');
       s = await st();
-      check(s.friend === 'panda' && s.n === 0 && /90(\.0)?%/.test(s.water), `${tag}: coming back starts the panda's bath over`);
+      check(s.friend === ORDER[(ORDER.indexOf(then) + 1) % 3] && s.level === 0 && /90(\.0)?%/.test(s.water), `${tag}: coming back starts a bath for a different friend, with an empty tub`);
 
       const missing = await page.evaluate(() => window.__toyPhone.voiceMissing());
       check(!missing.some(m => /bath|bubbles|Wash the|That's the|In you go|Toy time|cup|plug|Towel|All clean/i.test(JSON.stringify(m))), `${tag}: every Bath Time line is recorded ${JSON.stringify(missing).slice(0, 300)}`);
