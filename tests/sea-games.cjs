@@ -1,0 +1,158 @@
+/* Puffer Puff, Whale Spout and Crab Castle, played with a real finger (the mouse stands in where it has to stay down).
+   node tests/sea-games.cjs [puffer|whale|crab] [--webkit]    (no name: all three)
+   Every game: its card's place and "1 player", buttons on the screen, a hand that shows how, every level played to its end,
+   the green arrow, turning the phone halfway, keys, every line recorded, nothing stored, and no drawing once it's left.
+   - Puffer Puff: the three sizes are said as it grows; the wrong size does nothing but say so; letting go early keeps the treasure.
+   - Whale Spout: nobody falls on the first sea; shaking tips a rider off later, and it climbs back on; clouds from above only.
+   - Crab Castle: off the edge goes splat; a crooked castle loses its top to the first tide, never the second; taps splash it down.
+   Set SHOTS=<dir> to save screenshots, VIEW=390 to run one layout. */
+const assert = require('node:assert/strict');
+const { chromium, webkit } = require('playwright');
+const fs = require('node:fs'), path = require('node:path'), http = require('node:http');
+const ROOT = path.resolve(__dirname, '..'), SHOTS = process.env.SHOTS || '';
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive:true });
+const types = { '.html':'text/html', '.js':'text/javascript', '.json':'application/json', '.mp3':'audio/mpeg', '.png':'image/png', '.webmanifest':'application/manifest+json' };
+const server = http.createServer((req, res) => {
+  const pathname = new URL(req.url, 'http://localhost').pathname, file = path.join(ROOT, pathname === '/' ? 'index.html' : pathname);
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()){ res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type':types[path.extname(file)] || 'application/octet-stream' }); fs.createReadStream(file).pipe(res);
+});
+const check = (ok, msg) => { assert.ok(ok, msg); console.log('ok  ' + msg); };
+
+/* ----- each game: t has the page and a few hands ----- */
+const GAMES = {
+  puffer:{ id:'pufferpuff', k:'pp', card:'g-puffer', name:'Puffer Puff', after:'Octo Climb', async play(t){
+    const { page, st, jump, until, shot, said, tag, down, up, vp } = t;
+    const ready = () => until(() => { const s = window.__toyPhone.puffer(); return s.fish.st === 'wait' || s.phase !== 'play'; });
+    /* hold until it is n big, then let go */
+    const puff = async (n, x, y) => { await ready(); const s = await st(); if (s.phase !== 'play') return; await down(x ?? s.fish.x, y ?? s.fish.y); await until(n => { const f = window.__toyPhone.puffer().fish; return f.st === 'puff' && f.n >= n; }, n); await up(); };
+    let s = await st(); check(s.level === 0 && s.job === 'pop' && s.all === 5 && s.got === 0, `${tag}: opens with five bubbles to pop`);
+    await until(() => window.__toyPhone.puffer().hint); check(true, `${tag}: a hand shows where to hold`); await shot('1-hint');
+    await ready(); await down(.5, .6); await until(() => window.__toyPhone.puffer().fish.n === 3); await page.waitForTimeout(250); await shot('2-biggest'); s = await st();
+    check(s.fish.r > 22 && await said('Big!') && await said('Bigger!'), `${tag}: held, it puffs up: "Big!", "Bigger!", and the biggest`);
+    await up(); await page.waitForTimeout(200); s = await st(); check(s.fish.st === 'zoom', `${tag}: let go, it zooms off`); await shot('3-zoom');
+    for (let i = 0; i < 24 && (await st()).phase === 'play'; i++){ await ready(); const b = (await st()).goals.find(g => !g.got); if (b) await puff(2, b.x, b.y); }
+    await until(() => window.__toyPhone.puffer().next); check((await st()).got === 5, `${tag}: all the bubbles are popped`); await shot('4-party'); await t.next(1);
+    for (let lv = 1; lv < s.levels; lv++){
+      await jump(lv); s = await st(); let wrongs = 0;
+      if (s.job === 'plug' || s.job === 'boing') for (let i = 0; i < s.all; i++){
+        await ready(); const need = (await st()).need, off = need === 3 ? 2 : 3;
+        if (i === 0){ await puff(off); await until(() => !['puff', 'rest'].includes(window.__toyPhone.puffer().fish.st) ); const line = s.job === 'plug' ? (off < need ? 'Too small! Puff up bigger!' : 'Too big! Let go sooner!') : (off < need ? 'Not high enough! Puff up bigger!' : 'Too high! Let go sooner!');
+          await until(l => window.__toyPhone.voice().log.includes(l), line); s = await st(); wrongs += s.got === 0 ? 1 : 0; await until(() => window.__toyPhone.puffer().fish.st === 'wait'); }
+        const got = (await st()).got; await puff(need); if (lv < 4 && !i){ await page.waitForTimeout(350); await shot('5-' + s.job); } await until(g => window.__toyPhone.puffer().got > g, got);
+      } else if (s.job === 'lift'){
+        await ready(); await down(.5, .5); await until(() => window.__toyPhone.puffer().got === 1); await page.waitForTimeout(150); if (lv === 2) await shot('5-lift'); await up(); await page.waitForTimeout(400); s = await st(); wrongs = s.got === 1 && s.phase === 'play' ? 1 : 0;
+        await ready(); await down(.5, .5); await until(() => window.__toyPhone.puffer().got === window.__toyPhone.puffer().all); await up();
+      } else { wrongs = 1; for (let i = 0; i < 30 && (await st()).phase === 'play'; i++){ await ready(); const b = (await st()).goals.find(g => !g.got); if (b) await puff(3, b.x, b.y); } }
+      await until(() => ['soon', 'party'].includes(window.__toyPhone.puffer().phase)); s = await st();
+      check(s.got === s.all && wrongs === 1, `${tag}: job ${lv + 1} (${s.job}): ${s.job === 'pop' ? 'all popped' : s.job === 'lift' ? 'letting go shuts the lid, what came out stays out; then all of it' : 'the wrong size only says so, the right ones do it'}`);
+    }
+    await until(() => window.__toyPhone.puffer().next); await t.next(s.levels);
+    if (vp.width === 390){
+      await jump(7); await puff((await st()).need); await until(() => window.__toyPhone.puffer().got === 1); await t.turn(); s = await st(); check(s.got === 1 && s.level === 7 && s.w > s.h, `${tag}: turned, the plugged hole is still plugged`); await shot('6-turned');
+      await puff((await st()).need); await until(() => window.__toyPhone.puffer().got === 2); await t.turnBack(); await jump(0); await ready(); await page.locator('#ppStage').focus(); await page.keyboard.down(' '); await until(() => window.__toyPhone.puffer().fish.n === 1); await page.keyboard.up(' '); await until(() => window.__toyPhone.puffer().fish.st === 'zoom'); check(true, `${tag}: the space bar puffs too`);
+    }
+  } },
+
+  whale:{ id:'whalespout', k:'ws', card:'g-whale', name:'Whale Spout', after:'Puffer Puff', async play(t){
+    const { page, st, jump, until, shot, said, tag, down, move, up, vp } = t;
+    const aboard = () => until(() => { const s = window.__toyPhone.whale(); return s.phase !== 'play' || (s.crew.length && s.crew.every(r => r.st === 'ride')); });
+    const lift = async () => { await aboard(); const s = await st(); if (s.phase !== 'play') return; const q = s.goal, trip = s.trip, x = s.whale.x; await down(x, Math.max(.03, q.y - (q.k === 'cloud' ? .15 : .06)));
+      for (let i = 1; i <= 6; i++){ await move(x + (q.x - x)*i/6, Math.max(.03, q.y - (q.k === 'cloud' ? .15 : .06))); await page.waitForTimeout(90); }
+      if (q.k === 'cloud'){ await until(() => { const s = window.__toyPhone.whale(); return s.crew[0].y < s.goal.y - .05 && Math.abs(s.crew[0].x - s.goal.x) < .06; }); await up(); }
+      await until(n => { const s = window.__toyPhone.whale(); return s.trip > n || !s.crew.length; }, trip); await up(); };
+    let s = await st(); check(s.level === 0 && s.phase === 'play' && s.all === 2, `${tag}: opens on the first sea, two friends to lift`);
+    await aboard(); await until(() => window.__toyPhone.whale().hint); check(true, `${tag}: a friend hops on, and a hand shows the way up`); await shot('1-hint');
+    { const lo = s.whale.lo, hi = s.whale.hi; await down(lo, .5); for (let i = 0; i < 10; i++){ await move(i % 2 ? lo : hi, .75); await page.waitForTimeout(220); } await up(); s = await st(); check(s.falls === 0, `${tag}: on the first sea nobody can fall off`); }
+    await aboard(); s = await st(); if (s.trip === 0){ await down(s.whale.x, Math.max(.05, s.goal.y - .06)); await page.waitForTimeout(900); await shot('2-spout'); await up(); }
+    while ((await st()).phase === 'play') await lift();
+    await until(() => window.__toyPhone.whale().next); check((await st()).safe === 2 && await said('Penguin made it!'), `${tag}: both are up on the iceberg`); await page.waitForTimeout(900); await shot('3-party'); await t.next(1);
+    const spots = new Set();
+    for (let lv = 1; lv < s.levels; lv++){ await jump(lv); for (let i = 0; i < 20 && (await st()).phase === 'play'; i++){ await aboard(); const g = (await st()).goal; if (g) spots.add(g.k); if (lv === 5 && !i){ await shot('4-two'); } await lift(); } s = await st(); check(s.safe === s.all, `${tag}: sea ${lv + 1}: all ${s.all} are up${s.falls ? ` (after ${s.falls} splash${s.falls > 1 ? 'es' : ''})` : ''}`); }
+    check(spots.size === 3, `${tag}: icebergs, boats and clouds`); await until(() => window.__toyPhone.whale().next); await t.next(s.levels);
+    await jump(2); await aboard(); s = await st(); await down(s.goal.x, .9); await page.waitForTimeout(700); check((await st()).safe === 0, `${tag}: from below, a cloud is no floor`); await up();
+    await jump(4); await aboard(); await down(.5, .78); await page.waitForTimeout(500); for (let i = 0; i < 30 && !(await st()).falls; i++){ await move(i % 2 ? 0 : 1, .78); await page.waitForTimeout(500); } await shot('5-splash'); await up(); check((await st()).falls > 0 && await said('Whoops! Splash!'), `${tag}: shaken about, a friend falls off with a splash`);
+    await aboard(); check((await st()).phase === 'play', `${tag}: and climbs back on`);
+    if (vp.width === 390){
+      await jump(3); await lift(); await aboard(); await t.turn(); await aboard(); s = await st(); check(s.safe === 1 && s.trip === 1 && s.w > s.h, `${tag}: turned, who was up is still up`); await shot('6-turned'); await lift(); await until(() => window.__toyPhone.whale().safe === 2); await t.turnBack();
+      await jump(0); await aboard(); await page.locator('#wsStage').focus(); await page.keyboard.down('ArrowUp'); await until(() => window.__toyPhone.whale().whale.hh > 25); await page.keyboard.down('ArrowRight'); await until(() => window.__toyPhone.whale().safe === 1); await page.keyboard.up('ArrowRight'); await page.keyboard.up('ArrowUp'); check(true, `${tag}: the arrow keys work too`);
+    }
+  } },
+
+  crab:{ id:'crabcastle', k:'cc', card:'g-castle', name:'Crab Castle', after:'Whale Spout', async play(t){
+    const { page, st, jump, until, shot, said, tag, tapAt, vp } = t;
+    /* wait for the crab to be off by between a and b of what's under it, and drop */
+    const drop = async (a, b) => { await page.evaluate(([a, b]) => new Promise((yes, no) => { const t0 = performance.now(), stage = document.getElementById('ccStage'), go = () => { const s = window.__toyPhone.crab(), q = Math.abs(s.off)/s.tw; if (s.phase !== 'play') return yes(); if (s.load && q >= a && q <= b){ const r = stage.getBoundingClientRect(), o = { bubbles:true, cancelable:true, pointerId:7, pointerType:'touch', isPrimary:true, clientX:r.left + r.width/2, clientY:r.top + r.height*.6 }; stage.dispatchEvent(new PointerEvent('pointerdown', o)); stage.dispatchEvent(new PointerEvent('pointerup', o)); return yes(); } if (performance.now() - t0 > 20000) return no(new Error('the crab never got there: ' + JSON.stringify(s))); requestAnimationFrame(go); }; go(); }), [a, b]); await until(() => !window.__toyPhone.crab().falling); };
+    const stackUp = async () => { for (let i = 0; i < 12 && (await st()).phase === 'play'; i++) await drop(0, .1); };
+    let s = await st(); check(s.level === 0 && s.phase === 'play' && s.n === 3 && !s.stack.length, `${tag}: opens with three pieces to stack`);
+    await until(() => window.__toyPhone.crab().hint); check(true, `${tag}: a hand shows to tap`); await shot('1-hint');
+    await until(() => window.__toyPhone.crab().load && Math.abs(window.__toyPhone.crab().off) < 8); await tapAt(.5, .6); await until(() => window.__toyPhone.crab().stack.length === 1); s = await st(); check(s.stack[0].home, `${tag}: a tap drops the sand, it sticks, and a ${s.stack[0].home} moves in`);
+    await drop(.72, 9); s = await st(); check(s.stack.length === 1 && s.misses === 1 && await said('Splat! Try again!'), `${tag}: off the edge it goes splat, and there is more sand`);
+    await drop(0, .1); await page.waitForTimeout(500); await shot('2-stack'); await stackUp(); s = await st(); check(s.phase === 'tide' && s.flag && s.stack.length === 3, `${tag}: the flag goes on top`);
+    await until(() => window.__toyPhone.crab().wave); await page.waitForTimeout(2500); await shot('3-tide'); await until(() => window.__toyPhone.crab().next); check((await st()).stack.length === 3 && await said('It stood up! Hooray!'), `${tag}: a straight castle stands the tide`); await shot('4-party');
+    for (let i = 0; i < 12 && (await st()).stack.length; i++){ await tapAt(.5, Math.min(.95, (await st()).top + .03)); if (!i){ await page.waitForTimeout(180); await shot('5-knock'); } await page.waitForTimeout(420); }
+    s = await st(); check(!s.stack.length && s.out === 3 && !s.flag, `${tag}: taps splash it down, and all three hop out`); await t.next(1);
+    // crooked: the top goes with the first tide, the second is gentle
+    await jump(1); await drop(0, .1); await drop(0, .1); await drop(.4, .47); await stackUp(); s = await st(); check(s.phase === 'tide' && s.stack.length === 4, `${tag}: a crooked piece still sticks`); await until(() => window.__toyPhone.crab().phase === 'play', null, 12000); s = await st();
+    check(s.stack.length === 2 && s.tides === 1 && await said('Some fell down! Stack it up again!'), `${tag}: the tide takes it, and what was on it; the rest stands`);
+    await drop(.4, .47); await stackUp(); await until(() => window.__toyPhone.crab().phase === 'party', null, 12000); check((await st()).stack.length === 4, `${tag}: the second tide takes nothing`);
+    for (let lv = 2; lv < s.levels; lv++){ await jump(lv); await stackUp(); s = await st(); check(s.stack.length === s.n && s.top > .1, `${tag}: castle ${lv + 1}: ${s.n} pieces and a flag`); if (lv === s.levels - 1){ await until(() => window.__toyPhone.crab().next, null, 14000); check((await st()).stack.length === s.n, `${tag}: and it stands`); await shot('6-tall'); await t.next(s.levels); } }
+    if (vp.width === 390){
+      await jump(2); await drop(0, .1); await drop(0, .1); await t.turn(); s = await st(); check(s.stack.length === 2 && s.w > s.h && s.phase === 'play', `${tag}: turned, the castle is still there`); await drop(0, .1); check((await st()).stack.length === 3, `${tag}: and can be built on`); await shot('7-turned'); await t.turnBack();
+      await jump(0); await page.locator('#ccStage').focus(); await until(() => window.__toyPhone.crab().load && Math.abs(window.__toyPhone.crab().off) < 8); await page.keyboard.press(' '); await until(() => window.__toyPhone.crab().stack.length === 1); check(true, `${tag}: the space bar drops too`);
+    }
+  } }
+};
+
+async function run(browser, base, hook, vp){
+  const game = GAMES[hook], tag = `${game.name} ${vp.width}x${vp.height}${vp.reduce ? ' (reduce)' : ''}`;
+  const context = await browser.newContext({ viewport:{ width:vp.width, height:vp.height }, hasTouch:true, isMobile:true, reducedMotion:vp.reduce ? 'reduce' : 'no-preference' });
+  await context.route('**/assets/family/family.json', r => r.fulfill({ json:{ contacts:[] } }));
+  await context.addInitScript(() => {
+    localStorage.setItem('toyphone.settings', JSON.stringify({ incoming:false, camera:'pretend', look:'drag', tilt:'off' }));
+    window.__rafCount = 0; const orig = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = cb => orig(t => { window.__rafCount++; cb(t); });
+  });
+  const page = await context.newPage(), errors = [];
+  page.on('pageerror', e => { if (!/due to access control checks/.test(e.message)) errors.push(e.message); });
+  await page.goto(base); await page.waitForFunction(() => window.__toyPhone && window.__toyPhone.voice().loaded);
+  const stage = `#${game.k}Stage`, st = () => page.evaluate(h => window.__toyPhone[h](), hook), until = (fn, arg, ms = 20000) => page.waitForFunction(fn, arg, { timeout:ms });
+  const spot = async (x, y) => { const r = await page.locator(stage).boundingBox(); return [r.x + Math.min(.985, Math.max(.015, x))*r.width, r.y + Math.min(.985, Math.max(.015, y))*r.height]; };
+  const touch = async sel => { const b = await page.locator(sel).first().boundingBox(); await page.touchscreen.tap(b.x + b.width/2, b.y + b.height/2); };
+  const settled = () => page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.animationName === 'appIn').map(a => a.finished.catch(() => {}))));
+  const t = { page, st, until, tag, vp, tapAt:async (x, y) => page.touchscreen.tap(...await spot(x, y)),
+    jump:i => page.evaluate(([h, i]) => window.__toyPhone[h + 'Jump'](i), [hook, i]),
+    down:async (x, y) => { await page.mouse.move(...await spot(x, y)); await page.mouse.down(); }, move:async (x, y) => page.mouse.move(...await spot(x, y)), up:() => page.mouse.up(),
+    /* (a line waits for a loud sound to end, so give it a moment) */
+    said:line => page.waitForFunction(l => window.__toyPhone.voice().log.includes(l), line, { timeout:5000 }).then(() => true, () => false),
+    shot:async name => { if (SHOTS) await page.screenshot({ path:path.join(SHOTS, `${hook}-${vp.width}-${name}.png`) }); },
+    next:async lv => { await touch(`#${game.k}Next`); await until(([h, lv]) => { const s = window.__toyPhone[h](); return s.level === lv && s.phase === 'play'; }, [hook, lv]); check(!(await st()).next, `${tag}: the arrow and a wave bring number ${lv + 1}`); },
+    turn:async () => { await page.setViewportSize({ width:vp.height, height:vp.width }); await until(h => { const s = window.__toyPhone[h](); return s.w > s.h; }, hook); },
+    turnBack:async () => { await page.setViewportSize({ width:vp.width, height:vp.height }); await until(h => { const s = window.__toyPhone[h](); return s.h > s.w; }, hook); } };
+
+  await page.touchscreen.tap(vp.width/2, 18); await page.waitForTimeout(300);
+  await touch('[data-app="games"]'); await page.locator('#gameList').waitFor({ state:'visible' }); await settled();
+  const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label'))), card = `.gamecard.${game.card}`;
+  check(names.indexOf(game.name) === names.indexOf(game.after) + 1, `${tag}: the card comes right after ${game.after}`);
+  await page.locator(card).scrollIntoViewIfNeeded(); await page.waitForTimeout(200); await t.shot('0-card');
+  check(/1\s*player/.test(await page.locator(card + ' .gplay').innerText()), `${tag}: the card says 1 player`);
+  await touch(card); await page.locator(stage).waitFor({ state:'visible' }); await settled();
+  const boxes = await page.evaluate(([id, k]) => { const app = document.getElementById(id).getBoundingClientRect(); return [`#${id} .game-back`, `#${k}Replay`, `#${k}Hud`, `#${k}Stage`].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left >= app.left - 1 && r.right <= app.right + 1 && r.top >= app.top - 1 && r.bottom <= app.bottom + 1, r.width]; }); }, [game.id, game.k]);
+  check(boxes.every(b => b[0]) && boxes[0][1] >= 54 && boxes[1][1] >= 54, `${tag}: the buttons are on the screen and big enough`);
+  await game.play(t);
+  const missing = await page.evaluate(() => window.__toyPhone.voiceMissing()); check(process.env.NOVOICE || !missing.length, `${tag}: every line is recorded ${JSON.stringify(missing.slice(0, 4))}`);
+  await touch(`#${game.id} .game-back`); await page.waitForTimeout(500);
+  const r0 = await page.evaluate(() => window.__rafCount); await page.waitForTimeout(350); const r1 = await page.evaluate(() => window.__rafCount);
+  check(!(await st()).active && r1 === r0, `${tag}: leaving stops the drawing`);
+  check(!(await page.evaluate(() => Object.keys(localStorage).filter(k => /puff|whale|crab|castle/i.test(k)))).length, `${tag}: nothing is stored`);
+  assert.deepEqual(errors, [], `${tag}: no page errors`); await context.close();
+}
+
+(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const asked = process.argv.slice(2).filter(a => GAMES[a]), engine = process.argv.includes('--webkit') ? webkit : chromium, browser = await engine.launch(), base = `http://127.0.0.1:${server.address().port}/`;
+  try {
+    // one game at a time, its three layouts side by side (each in its own context)
+    for (const hook of asked.length ? asked : Object.keys(GAMES)) await Promise.all([{ width:390, height:844 }, { width:844, height:390, reduce:true }, { width:375, height:553 }].filter(vp => !process.env.VIEW || +process.env.VIEW === vp.width).map(vp => run(browser, base, hook, vp)));
+    console.log(`Sea games${asked.length ? ` (${asked.join(', ')})` : ''}, ${engine === webkit ? 'WebKit' : 'Chromium'}: all checks passed.`);
+  } finally { await browser.close(); server.close(); }
+})().catch(e => { console.error(e); process.exit(1); });

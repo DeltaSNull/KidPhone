@@ -85,7 +85,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # The browser suites, in five parts per engine that run side by side (about 18 minutes of WebKit tests each; the two
+  # The browser suites, in six parts per engine that run side by side (about 18 minutes of WebKit tests each; the two
   # halves they were until 2026-12-22 had grown to 45 minutes). One job for everything had grown to about 50 minutes, and on 2026-11-24 installing WebKit took 24 and 29 minutes on two runs
   # in a row (a minute in the WebKit smoke job beside it), which ran it out of time.
   pages:
@@ -96,7 +96,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        part: [1, 2, 3, 4, 5]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
 
@@ -205,12 +205,24 @@ jobs:
         run: node tests/retry-crash.cjs tests/shark-reef.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Turtle Tide
-        if: matrix.part == 4
+        if: matrix.part == 6
         run: node tests/retry-crash.cjs tests/turtle-tide.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Octo Climb
-        if: matrix.part == 4
+        if: matrix.part == 6
         run: node tests/retry-crash.cjs tests/octo-climb.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
+      - name: Puffer Puff
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/sea-games.cjs puffer ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
+      - name: Whale Spout
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/sea-games.cjs whale ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
+      - name: Crab Castle
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/sea-games.cjs crab ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Cooperative play and interruption recovery
         if: matrix.part == 2

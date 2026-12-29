@@ -1256,10 +1256,13 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sr-log-card.star::after{content:''; position:absolute; right:3px; top:3px; width:16px; height:16px; background:var(--sr-star, none) center/contain no-repeat}
 .sr-log-card.now{box-shadow:0 0 0 3px #FFE66D, 0 0 12px 3px #FFD23D}
 @media (prefers-reduced-motion:reduce){.sr-kelp,.sr-amb,.sr-jelly,.sr-chest.ready,.sr-slot.chest.ready,.sr-next{animation:none !important}}
-/* ---------- Games: Turtle Tide and Octo Climb (one player each): a bar with the buttons, and a stage drawn on one low-resolution canvas ---------- */
+/* ---------- Games: Turtle Tide, Octo Climb, Puffer Puff, Whale Spout and Crab Castle (one player each): a bar with the buttons, and a stage drawn on one low-resolution canvas ---------- */
 .g-turtle{background:#FFE3A1}
 .g-octo{background:#9FD6F2}
-.g-turtle .gart,.g-octo .gart{align-items:center; gap:2px}
+.g-puffer{background:#86E8DE}
+.g-whale{background:#A6DEFA}
+.g-castle{background:#FBE2A6}
+.g-turtle .gart,.g-octo .gart,.g-puffer .gart,.g-whale .gart,.g-castle .gart{align-items:center; gap:2px}
 .app.sea{display:grid; grid-template-rows:74px minmax(0,1fr); grid-template-columns:minmax(0,1fr); padding:0; gap:0; overflow:hidden; background:var(--sea-bar, #F2CF86)}
 #octoclimb{--sea-bar:#3F8FC4}
 .sea-bar{position:relative; z-index:5; display:flex; align-items:center; gap:8px; padding:6px 8px}
@@ -1269,6 +1272,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sea-slot{flex:none; width:30px; height:30px; display:grid; place-items:center; opacity:.4; filter:brightness(0)}
 .sea-slot.got{opacity:1; filter:none; animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
 .sea-slot .px{width:100%; height:100%; object-fit:contain}
+.sea-hud.many .sea-slot{width:21px; height:21px}
 .sea-stage{position:relative; min-width:0; min-height:0; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; outline-offset:-4px}
 .sea-cv{position:absolute; left:0; top:0; display:block; image-rendering:pixelated; pointer-events:none}
 .sea-next{position:absolute; right:12px; bottom:14px; z-index:6; width:76px; height:76px; padding:0; --disc:var(--d-go); animation:sr-bob 1.1s ease-in-out infinite}
@@ -2973,6 +2977,42 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         </div>
         <div class="sea-stage" id="ocStage" tabindex="0" aria-label="A sunken ship. Pull an octopus arm to a hold, or use the up and down arrow keys.">
           <button class="round sea-next" id="ocNext" aria-label="Next climb" hidden></button>
+        </div>
+      </section>
+
+      <!-- GAME: Puffer Puff (one player: puff up a pufferfish to the right size, and let go) -->
+      <section class="app sea" id="pufferpuff" hidden aria-label="Puffer Puff">
+        <div class="sea-bar">
+          <button class="sc-back game-back" aria-label="Games"></button>
+          <div class="sea-hud" id="ppHud" role="img" aria-label="Jobs done"></div>
+          <button class="round lesson-replay" id="ppReplay" aria-label="Say it again"></button>
+        </div>
+        <div class="sea-stage" id="ppStage" tabindex="0" aria-label="A pufferfish. Hold a finger down, or the space bar, to puff it up, and let go.">
+          <button class="round sea-next" id="ppNext" aria-label="Next job" hidden></button>
+        </div>
+      </section>
+
+      <!-- GAME: Whale Spout (one player: lift friends on a whale's water spout) -->
+      <section class="app sea" id="whalespout" hidden aria-label="Whale Spout">
+        <div class="sea-bar">
+          <button class="sc-back game-back" aria-label="Games"></button>
+          <div class="sea-hud" id="wsHud" role="img" aria-label="Friends up"></div>
+          <button class="round lesson-replay" id="wsReplay" aria-label="Say it again"></button>
+        </div>
+        <div class="sea-stage" id="wsStage" tabindex="0" aria-label="The sea and a whale. Hold a finger in the sky, or use the arrow keys, to lift a friend on the water spout.">
+          <button class="round sea-next" id="wsNext" aria-label="Next friends" hidden></button>
+        </div>
+      </section>
+
+      <!-- GAME: Crab Castle (one player: stack a sand castle, then see if it stands the tide) -->
+      <section class="app sea" id="crabcastle" hidden aria-label="Crab Castle">
+        <div class="sea-bar">
+          <button class="sc-back game-back" aria-label="Games"></button>
+          <div class="sea-hud" id="ccHud" role="img" aria-label="Sand pieces"></div>
+          <button class="round lesson-replay" id="ccReplay" aria-label="Say it again"></button>
+        </div>
+        <div class="sea-stage" id="ccStage" tabindex="0" aria-label="A beach. Tap, or press the space bar, to drop wet sand on the castle.">
+          <button class="round sea-next" id="ccNext" aria-label="Next castle" hidden></button>
         </div>
       </section>
 
@@ -6702,7 +6742,7 @@ const BGS = [
   ['.viewer', BG.grad(['#FFF6D2', '#FFEDAE', '#FFE59A', '#FFDF8A'])], ['#music', BG.grad(['#F0E8FF', '#DCCEFA', '#CAB8F6', '#BBA6F2'])], ['.stage', BG.stage],
   ['#games', BG.stripey(['#B0EBAA', '#8FDB8E', '#6CCB78', '#4FB86A'], '#C2F2BC')], ['.g-wild', BG.wild], ['.g-feed', BG.feed], ['.g-dino', BG.split], ['.g-paint', BG.paint],
   ['#wt-menu', BG.wtMenu], ['#wt-world', BG.wtWorld], ['#wt-find', BG.grad(['#FFDCE3', '#FFC7D2', '#FFB3C2'])], ['#matchup', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['.g-match', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['#splish', BG.splish], ['#hideseek', BG.hide], ['.g-hide', BG.grad(['#DDF5CF', '#C8EDB4', '#B3E39C'])], ['.g-tracks', BG.grad(['#FCEBC8', '#F6DDB0', '#EFCD94'])], ['#cookies', BG.grad(['#FFF1F5', '#FFE3EC', '#FFD3E0'])], ['.g-cookie', BG.grad(['#FFE8EF', '#FFD8E4', '#FFC8D8'])], ['.g-splash', BG.grad(['#D6F2FF', '#BDE8FA', '#A9DDF5'])], ['#wt-egg', BG.wtEgg], ['#wt-bubbles', BG.bubbles],
-  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
+  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-puffer', BG.grad(['#C9FBF0', '#86E8DE', '#4CCBD4'])], ['.g-whale', BG.grad(['#D8F4FF', '#A6DEFA', '#6CB8F0'])], ['.g-castle', BG.grad(['#BFEBFC', '#E4F6F4', '#FBE2A6'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
   ['.db-a', BG.dbSide('#A6E39A', '#6CC46A', '#3E9447')], ['.db-b', BG.dbSide('#A9DDF7', '#5BB8E8', '#2F86C4')], ['.db-mid', BG.sand],
   ['#stScene', BG.snack], ['#asScene', BG.snack], ['.st-foods', BG.picnic],
   ['#words', BG.stripey(['#D8FBF4', '#B4F2E6', '#8FE6D6', '#6FD8C6'], '#E8FFFA')], ['#sayit', BG.grad(['#FFFBEF', '#FFF4D8', '#FFECC0'])], ['#readygo', BG.sky], ['#morebubbles', BG.grad(['#EAF9FF', '#D2F0FD', '#BAE6FA'])], ['#peekaboo', BG.grad(['#FFF0F4', '#FFE0E8', '#FFD0DC'])],
@@ -6869,7 +6909,7 @@ renderStages();
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','words','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', pufferpuff:'games', whalespout:'games', crabcastle:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
   today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school',
   sayit:'words', readygo:'words', morebubbles:'words', peekaboo:'words'};
 const savedAccess = store.obj('access');
@@ -7906,7 +7946,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','pufferpuff','whalespout','crabcastle','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -7972,6 +8012,9 @@ function enterApp(name){
   if (name === 'sharkreef') SharkReef.enter();
   if (name === 'turtletide') TurtleTide.enter();
   if (name === 'octoclimb') OctoClimb.enter();
+  if (name === 'pufferpuff') PufferPuff.enter();
+  if (name === 'whalespout') WhaleSpout.enter();
+  if (name === 'crabcastle') CrabCastle.enter();
   if (name === 'paintpals') PaintPals.enter();
   if (['sorting','patterntrain','moresnacks','storytime','feelings'].includes(name)) SchoolAdventures.enter(name);
   if (name === 'school') say(SCHOOL_SAY.school, 0, 'menus');
@@ -8014,6 +8057,9 @@ function leaveApp(name){
   if (name === 'sharkreef') SharkReef.leave();
   if (name === 'turtletide') TurtleTide.leave();
   if (name === 'octoclimb') OctoClimb.leave();
+  if (name === 'pufferpuff') PufferPuff.leave();
+  if (name === 'whalespout') WhaleSpout.leave();
+  if (name === 'crabcastle') CrabCastle.leave();
   if (name === 'paintpals') PaintPals.leave();
   if (name === 'abczoo') AbcZoo.leave();
   if (name === 'abcsnack') AbcSnack.leave();
@@ -12872,6 +12918,91 @@ const ocWhole = (tone = 'pink') => btArt('oc-whole-' + tone, () => { const T = O
   [[14, 6, 36, 3, 24], [17, 10, 44, 6, 43], [21, 18, 42, 16, 45], [24, 25, 42, 27, 45], [28, 34, 44, 36, 43], [32, 44, 38, 45, 30]].forEach(([x, cx, cy, x1, y1]) => P.tube(x, 28, cx, cy, x1, y1, 3.4, 1.6, 'b'));
   P.shade('b', 'B', null, 1).outline('o'); const c = P.canvas(T), g = c.getContext('2d'); g.drawImage(ocHead(tone), 6, 1); g.fillStyle = '#2A1830'; g.fillRect(17, 16, 3, 4); g.fillRect(29, 16, 3, 4); return c; }, 4);
 
+/* ---------- Puffer Puff pixel art: the puffer is drawn for every size it can have ---------- */
+const PP_TONE = {
+  gold:{b:'#FFC93E', B:'#E8962A', l:'#FFE88E', s:'#C9702A', o:'#6E3A12'}, pink:{b:'#FF8FB0', B:'#DE5C88', l:'#FFC9DA', s:'#B83E6E', o:'#6E1E44'},
+  mint:{b:'#5FD6A8', B:'#34A684', l:'#B4F5D6', s:'#21806A', o:'#124A44'}, plum:{b:'#B48CF2', B:'#8558CC', l:'#DEC8FF', s:'#6A3EAE', o:'#361A66'}
+};
+const ppFish = (tint, R, look = 'open') => once(`pp-${tint}-${R}-${look}`, () => {
+  const T = PP_TONE[tint], n = Math.ceil(R*3.1) + 8, c = n/2, P = new Pix(n, n), fat = clamp((R - 8)/16, 0, 1), spike = 1.6 + fat*3.4, k = Math.round(9 + fat*7), wag = look === 'zoom' ? 1.5 : 0;
+  P.poly([[c - R*.8, c], [c - R*1.05 - 5.5, c - 5 - wag], [c - R*1.05 - 3, c], [c - R*1.05 - 5.5, c + 5 + wag]], 'f').poly([[c - R*.35, c - R*.8], [c - R*.1, c - R - 4 - fat*2], [c + R*.3, c - R*.85]], 'f');
+  for (let i = 0; i < k; i++){ const a = i/k*Math.PI*2 + .2, r = R*.93; if (Math.cos(a) < -.86) continue; P.poly([[c + Math.cos(a - .13)*r, c + Math.sin(a - .13)*r], [c + Math.cos(a)*(R + spike), c + Math.sin(a)*(R + spike)], [c + Math.cos(a + .13)*r, c + Math.sin(a + .13)*r]], 's'); }
+  P.ell(c, c, R, R, 'b').shade('b', 'B', 'l', fat > .5 ? 2 : 1); P.each(0, c, n, n, (x, y) => { const v = P.get(x, y); if ((v === code('b') || v === code('B') || v === code('l')) && y > c + R*.3 + Math.cos((x - c)/R*1.6)*R*.12) P.set(x, y, v === code('B') ? 'W' : 'w'); });
+  [[-.55, -.4], [-.25, -.68], [-.7, -.02], [.15, -.8]].forEach(([x, y]) => P.ell(c + x*R, c + y*R, Math.max(1, R*.1), Math.max(1, R*.09), 's'));
+  P.shape(c - R*.6, c + R*.2, .35, R*.4, (u, v) => (u/(R*.32))**2 + (v/(R*.18))**2 <= 1, 'f');
+  const e1 = c + R*.02, e2 = c + R*.62, ey = c - R*.22, er = Math.max(2.2, R*.235), mx = c + R*.33, my = c + R*.26;
+  if (look === 'strain') [e1, e2].forEach((x, i) => { const s = i ? -1 : 1; P.line(x - s*er*.8, ey - er*.7, x + s*er*.6, ey, 'k').line(x + s*er*.6, ey, x - s*er*.8, ey + er*.7, 'k'); });
+  else if (look === 'happy') [e1, e2].forEach(x => P.line(x - er*.8, ey + 1, x, ey - er*.7, 'k').line(x, ey - er*.7, x + er*.8, ey + 1, 'k'));
+  else [e1, e2].forEach(x => { P.ell(x, ey, er, er*1.08, 'h'); const q = Math.max(1, look === 'puff' ? er*.36 : er*.55); P.ell(x + er*.18, ey + .2, q, q*1.1, 'k'); });
+  P.ell(e1 - R*.16, my - R*.02, Math.max(1, R*.13), Math.max(1, R*.09), 'c').ell(e2 + R*.14, my - R*.02, Math.max(1, R*.11), Math.max(1, R*.09), 'c');
+  if (look === 'zoom') P.ell(mx, my + 1, Math.max(1.8, R*.17), Math.max(1.8, R*.2), 'k'); else if (look === 'puff' || look === 'strain') P.rect(mx - 1, my, 3, 1, 'k'); else P.line(mx - 2, my, mx, my + 1.5, 'k').line(mx, my + 1.5, mx + 2, my, 'k');
+  return P.outline('o').canvas({b:T.b, B:T.B, l:T.l, s:T.s, f:T.B, o:T.o, w:'#FFF8E8', W:'#E8D8C0', h:'#FFFFFF', k:'#2A1A24', c:'#FF7F8E'}); });
+/* only the drawn part of a picture, for the bar and the card */
+const trim = c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let a = c.width, b = c.height, e = 0, f = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y*c.width + x)*4 + 3]){ a = Math.min(a, x); e = Math.max(e, x); b = Math.min(b, y); f = Math.max(f, y); } const o = document.createElement('canvas'); o.width = e - a + 1; o.height = f - b + 1; o.getContext('2d').drawImage(c, -a, -b); return o; };
+const ppBubble = r => once('pp-bub' + r, () => { const P = new Pix(r*2 + 4, r*2 + 4), c = r + 2; P.ell(c, c, r, r, 'b').ell(c, c, r - 1.3, r - 1.3, 'i').ell(c - r*.4, c - r*.42, Math.max(1, r*.24), Math.max(1, r*.2), 'h').set(c + r*.5, c + r*.5, 'h'); return P.canvas({b:'#EAFDFF', i:'#C8F4FF5A', h:'#FFFFFF'}); });
+const PP_PAL = {   // the friends to bounce up, and the treasure
+  star:() => { const P = new Pix(21, 20); for (let i = 0; i < 5; i++){ const a = -Math.PI/2 + i*Math.PI*.4; P.tube(10.5, 10.5, 10.5 + Math.cos(a)*4, 10.5 + Math.sin(a)*4, 10.5 + Math.cos(a)*7.6, 10.5 + Math.sin(a)*7.6, 4, 1.7, 'a'); } return P.shade('a', 'A', 'l', 1).rect(7, 9, 2, 3, 'k').rect(12, 9, 2, 3, 'k').line(9, 13, 11, 13, 'k').outline('o').canvas({a:'#FF8A5C', A:'#D85A36', l:'#FFC4A0', k:'#3A1612', o:'#7A2A1A'}); },
+  horse:() => { const P = new Pix(17, 22); P.tube(8, 9, 11, 13, 8, 16, 4, 2.6, 'a').tube(8, 16, 5, 21, 10, 19, 2.2, 1.1, 'a').ell(8, 5.4, 4.4, 4, 'a').tube(9, 6, 13, 7, 15, 7.6, 1.9, 1.3, 'a').poly([[4, 6], [1, 9], [4, 12]], 'f').poly([[5, 2], [6, 0], [8, 2], [10, 0], [10, 3]], 'f'); return P.shade('a', 'A', 'l', 1).ell(9, 5, 1.7, 2, 'h').rect(9, 4, 1, 2, 'k').outline('o').canvas({a:'#FFD24A', A:'#E09A24', l:'#FFF0A0', f:'#FF8FA8', h:'#FFFFFF', k:'#2E1A12', o:'#754A0E'}); },
+  snail:() => { const P = new Pix(22, 18); P.tube(3, 15, 10, 16, 18, 14, 2, 2.4, 'g').tube(18, 14, 20, 11, 19, 6, 2, 1.5, 'g').ell(9, 8.6, 7, 6.6, 'a').shade('a', 'A', 'l', 1).tube(9, 9, 13, 8, 10, 5, .7, .7, 'A').tube(10, 5, 4, 5, 6, 11, .7, .7, 'A').ell(19, 4, 2, 2, 'h').set(19, 4, 'k').set(19, 3, 'k'); return P.outline('o').canvas({a:'#C98BF0', A:'#8F54C0', l:'#E9CCFF', g:'#FFE0A6', h:'#FFFFFF', k:'#2E1A22', o:'#4A2466'}); },
+  pearl:() => new Pix(17, 17).ell(8.5, 8.5, 6.6, 6.6, 'w').shade('w', 'W', null, 2).ell(6, 6, 1.8, 1.8, 'h').outline('o').canvas({w:'#FFF0F6', W:'#D9BFDC', h:'#FFFFFF', o:'#7A5A88'}),
+  duck:() => new Pix(21, 19).ell(9, 12.5, 7.6, 5, 'y').ell(13, 6, 4.6, 4.4, 'y').poly([[1, 12], [0, 6], [6, 10]], 'y').shade('y', 'Y', 'l', 1).rect(17, 6, 4, 2, 'r').rect(14, 4, 2, 2, 'k').ell(8, 12, 3.4, 2, 'Y').outline('o').canvas({y:'#FFDE3E', Y:'#E8A51E', l:'#FFF6A6', r:'#FF7A3A', k:'#2A1A12', o:'#75500C'}),
+  gem:() => new Pix(21, 18).poly([[4, 1], [17, 1], [21, 7], [10.5, 18], [0, 7]], 'b').poly([[7, 7], [14, 7], [10.5, 17]], 'l').rect(1, 6, 19, 1, 'B').line(7, 6, 4, 1, 'B').line(13, 6, 16, 1, 'B').rect(8, 2, 3, 2, 'h').outline('o').canvas({b:'#5FD8F6', B:'#2C9CCC', l:'#B8F4FF', h:'#FFFFFF', o:'#14506E'}),
+  key:() => new Pix(23, 14).ell(6, 7, 5.4, 5.4, 'y').ell(6, 7, 2.4, 2.4, 0).rect(11, 6, 11, 3, 'y').rect(17, 9, 2, 3, 'y').rect(20, 9, 2, 4, 'y').shade('y', 'Y', 'l', 1).outline('o').canvas({y:'#FFCE4A', Y:'#D8922A', l:'#FFF0A8', o:'#6A4210'}),
+  brush:() => new Pix(25, 13).rect(1, 7, 22, 3, 'b').rect(14, 2, 9, 5, 'w').rect(16, 2, 1, 5, 'u').rect(19, 2, 1, 5, 'u').rect(1, 7, 22, 1, 'l').outline('o').canvas({b:'#FF6F9C', l:'#FFB6CE', w:'#FFFFFF', u:'#8AD8F8', o:'#6A1E44'})
+};
+const ppPal = k => once('pp-pal-' + k, PP_PAL[k]);
+
+/* ---------- Whale Spout pixel art ---------- */
+const wsWhale = look => once('ws-whale-' + look, () => { const P = new Pix(60, 40);
+  P.tube(9, 26, 3, 28, 1.6, 33, 4.4, 2, 'f').tube(51, 26, 57, 28, 58.4, 33, 4.4, 2, 'f').ell(30, 21, 24, 17, 'b').shade('b', 'B', 'l', 2);
+  P.each(0, 24, 59, 39, (x, y) => { const v = P.get(x, y); if ((v === code('b') || v === code('B')) && y > 24 + ((x - 30)/24)**2*5) P.set(x, y, (x - 30) % 6 === 0 ? 'W' : 'w'); });
+  P.ell(30, 4.6, 5, 1.6, 'B'); [16, 44].forEach(x => look === 'happy' ? P.line(x - 3, 20, x, 17, 'k').line(x, 17, x + 3, 20, 'k').line(x - 3, 19, x, 16, 'k').line(x, 16, x + 3, 19, 'k') : look === 'shut' ? P.rect(x - 3, 19, 7, 2, 'k') : P.ell(x + .5, 18.5, 3.6, 4.2, 'h').ell(x + .5, 18.5, 2.3, 3, 'k').set(x - 1, 16, 'h').set(x, 16, 'h'));
+  P.ell(10.5, 24, 2.6, 1.6, 'c').ell(49.5, 24, 2.6, 1.6, 'c'); if (look === 'happy') P.ell(30, 25, 5, 4.4, 'm').rect(24, 20, 12, 4, 'b').ell(30, 28, 2.8, 1.4, 'c'); else P.line(24, 23, 27, 25, 'k').line(27, 25, 33, 25, 'k').line(33, 25, 36, 23, 'k');
+  return P.outline('o').canvas({b:'#4C8FE0', B:'#2F67B6', l:'#92C6FA', f:'#3E7ACC', w:'#EAF6FF', W:'#A9CBEA', h:'#FFFFFF', k:'#14213E', c:'#FF93A8', m:'#7A2440', o:'#173466'}); });
+const WS_RIDER = {
+  penguin:h => { const P = new Pix(19, 22); P.ell(9.5, 12, 7, 8.6, 'b').ell(9.5, 6.4, 5.8, 5.6, 'b').ell(9.5, 14, 4.8, 6, 'w').ell(7, 7, 2.4, 2.6, 'w').ell(12, 7, 2.4, 2.6, 'w').rect(5, 20, 4, 2, 'y').rect(10, 20, 4, 2, 'y'); if (h) P.tube(3, 11, 0, 8, 1, 4, 1.7, 1.1, 'b').tube(16, 11, 19, 8, 18, 4, 1.7, 1.1, 'b'); else P.ell(2.6, 13, 1.7, 4, 'b').ell(16.4, 13, 1.7, 4, 'b'); return P.rect(7, 6, 1, 2, 'k').rect(11, 6, 1, 2, 'k').poly([[8, 9], [11, 9], [9.5, 11.4]], 'y').outline('o').canvas({b:'#3E4A78', w:'#FFFFFF', y:'#FFB23A', k:'#141830', o:'#191E3E'}); },
+  seal:h => { const P = new Pix(23, 20); P.ell(11.5, 13.6, 8, 5.8, 'g').ell(11.5, 7, 6.4, 6, 'g').tube(4, 14, 1, h ? 9 : 17, 1.6, h ? 6 : 18, 2, 1.4, 'g').tube(19, 14, 22, h ? 9 : 17, 21.4, h ? 6 : 18, 2, 1.4, 'g').shade('g', 'G', 'l', 1).ell(11.5, 9.6, 3.4, 2.3, 'w').rect(10.5, 8, 2, 2, 'k').rect(8, 5, 2, 3, 'k').rect(13, 5, 2, 3, 'k').set(8, 5, 'h').set(13, 5, 'h'); return P.line(9, 11, 11, 11, 'k').line(12, 11, 14, 11, 'k').outline('o').canvas({g:'#A9B6CC', G:'#7C8AA8', l:'#DCE6F4', w:'#F4F8FF', h:'#FFFFFF', k:'#1E2436', o:'#3A4460'}); },
+  duck:h => { const P = new Pix(20, 20); P.ell(9.5, 13.4, 7.4, 5.6, 'y').ell(10, 6, 5, 5, 'y').shade('y', 'Y', 'l', 1); if (h) P.poly([[3, 13], [0, 6], [6, 10]], 'Y').poly([[16, 13], [19, 6], [13, 10]], 'Y'); else P.ell(5, 13, 2.4, 3, 'Y').ell(14.6, 13, 2.4, 3, 'Y'); return P.rect(8, 4, 1, 3, 'k').rect(12, 4, 1, 3, 'k').rect(8, 8, 5, 2, 'r').rect(9, 0, 2, 2, 'y').outline('o').canvas({y:'#FFE05A', Y:'#EDB22C', l:'#FFF6B4', r:'#FF8238', k:'#2A1A12', o:'#7A560E'}); },
+  bear:h => { const P = new Pix(22, 23); P.ell(11, 15.4, 7.6, 7, 'w').ell(5.6, 3.6, 2.6, 2.6, 'w').ell(16.4, 3.6, 2.6, 2.6, 'w').ell(11, 7.4, 7, 6, 'w').tube(5, 14, 1.6, h ? 11 : 16, 2, h ? 6 : 18, 2.2, 1.8, 'w').tube(17, 14, 20.4, h ? 11 : 16, 20, h ? 6 : 18, 2.2, 1.8, 'w').shade('w', 'W', null, 1).ell(11, 9.8, 2.8, 2, 'n').rect(10, 8, 2, 2, 'k').rect(7, 6, 2, 2, 'k').rect(13, 6, 2, 2, 'k'); return P.rect(6, 12, 10, 3, 'r').rect(13, 14, 3, 5, 'r').outline('o').canvas({w:'#FFFFFF', W:'#C9D8EA', n:'#E9EFF8', k:'#26304A', r:'#FF6A6A', o:'#51617E'}); }
+};
+const wsRider = (k, happy = false) => once(`ws-${k}-${happy ? 1 : 0}`, () => WS_RIDER[k](happy));
+const wsBalloon = c => once('ws-bal-' + c, () => new Pix(15, 27).ell(7.5, 7.5, 6, 7, 'b').shade('b', 'B', 'l', 1).ell(5.4, 5, 1.2, 1.6, 'h').poly([[6, 16], [9, 16], [7.5, 13]], 'B').line(7, 17, 6, 20, 's').line(6, 20, 8, 23, 's').line(8, 23, 7, 26, 's').outline('o', 's').canvas({b:c, B:dim(c, .22), l:lit(c, .4), h:'#FFFFFF', s:'#FFFFFF', o:dim(c, .6)}));
+const wsCloud = () => once('ws-cloud', () => { const P = new Pix(66, 26); [[12, 15, 10, 8], [25, 10, 11, 9], [40, 10, 11, 9], [54, 15, 10, 8]].forEach(q => P.ell(...q, 'w')); return P.rect(10, 12, 46, 11, 'w').shade('w', 'W', null, 3).outline('o').canvas({w:'#FFFFFF', W:'#D3E4F6', o:'#8FB2D6'}); });
+
+/* ---------- Crab Castle pixel art: a crab with a bucket, shapes of wet sand, and who moves in ---------- */
+const ccCrab = (f, look = 'open') => once(`cc-crab-${f}-${look}`, () => { const P = new Pix(38, 26);
+  [[9, 16], [11, 18], [13, 19], [25, 19], [27, 18], [29, 16]].forEach(([x, y], i) => { const s = i < 3 ? -1 : 1, up = (i + f) % 2; P.tube(x, y, x + s*4, y - 1 + up, x + s*(6 - i % 3), y + 5 - up*2, 1.3, .9, 'R'); });
+  const hi = look === 'happy'; P.tube(9, 13, 5, 12, 5, hi ? 6 : 9, 1.8, 1.5, 'r').tube(29, 13, 33, 12, 33, hi ? 6 : 9, 1.8, 1.5, 'r').ell(5, hi ? 4 : 7, 4, 3.4, 'r').ell(33, hi ? 4 : 7, 4, 3.4, 'r').poly([[5, hi ? -2 : 1], [8, hi ? 2 : 5], [5, hi ? 5 : 8]], 0).poly([[33, hi ? -2 : 1], [30, hi ? 2 : 5], [33, hi ? 5 : 8]], 0);
+  P.ell(19, 14.5, 11.5, 7.4, 'r').shade('r', 'R', 'l', 2).rect(14, 3, 2, 6, 'R').rect(22, 3, 2, 6, 'R'); [15, 23].forEach(x => { P.ell(x, 4, 3, 3.2, 'h'); if (hi) P.line(x - 2, 4, x, 3, 'k').line(x, 3, x + 1, 4, 'k'); else P.rect(x - 1, 3 + (look === 'down' ? 1 : 0), 2, 3, 'k'); });
+  P.ell(12.5, 14, 1.6, 1.1, 'c').ell(25.5, 14, 1.6, 1.1, 'c'); if (hi) P.ell(19, 14.6, 3, 2.6, 'k').rect(15, 11, 8, 3, 'r'); else P.line(16, 14, 18, 15, 'k').line(18, 15, 20, 15, 'k').line(20, 15, 22, 14, 'k');
+  return P.outline('o').canvas({r:'#FF6B4A', R:'#CC422C', l:'#FFA98C', h:'#FFFFFF', k:'#32140E', c:'#FFB3A0', o:'#6E1E14'}); });
+const CC_SHAPE = {   // wet sand out of different buckets: all are flat enough on top for the next one
+  tower:{w:34, h:18, d:P => P.poly([[2, 18], [4, 4], [30, 4], [32, 18]], 'a').rect(3, 0, 6, 6, 'a').rect(14, 0, 6, 6, 'a').rect(25, 0, 6, 6, 'a')},
+  drum:{w:30, h:17, d:P => P.rect(2, 1, 26, 16, 'a').rect(1, 1, 28, 4, 'a').rect(1, 13, 28, 4, 'a')},
+  slab:{w:46, h:12, d:P => P.rect(1, 2, 44, 10, 'a').rect(3, 0, 40, 12, 'a')},
+  cup:{w:25, h:17, d:P => P.poly([[1, 17], [5, 1], [20, 1], [24, 17]], 'a')},
+  dome:{w:36, h:17, d:P => P.ell(18, 15, 17, 14.4, 'a').rect(1, 13, 34, 4, 'a')},
+  star:{w:33, h:18, d:P => P.poly([[16.5, 0], [21, 6], [33, 6], [27, 12], [30, 18], [3, 18], [6, 12], [0, 6], [12, 6]], 'a')}
+};
+const ccPiece = (k, look) => once(`cc-${k}-${look}`, () => { const S = CC_SHAPE[k], C = CC_SAND[look], P = new Pix(S.w, S.h); S.d(P); P.shade('a', 'A', 'l', 2).speck('a', 's', 26, S.w).speck('a', 'l', 14, S.h + 3);
+  if (k === 'slab') [8, 18, 28, 38].forEach(x => P.ell(x, 6.4, 1.9, 1.7, 'p').set(x, 6, 'l')); if (k === 'drum') P.rect(2, 5, 26, 1, 'A').rect(2, 12, 26, 1, 'A');
+  const Q = new Pix(S.w + 2, S.h + 2); P.each(0, 0, S.w, S.h, (x, y) => { const v = P.get(x, y); if (v) Q.set(x + 1, y + 1, v); }); return Q.outline('o').canvas({a:C.b, A:C.B, l:C.l, s:C.s, p:'#FF9FB8', o:C.o}); });
+const CC_SAND = {day:{b:'#E9BC74', B:'#C48F4C', l:'#FBDDA2', s:'#D2A05C', o:'#7A5226'}, sunset:{b:'#EBAA78', B:'#C67C56', l:'#FFD2A4', s:'#D58E64', o:'#74402E'}, night:{b:'#A9A4D8', B:'#7C76B4', l:'#D2CEF6', s:'#8E88C4', o:'#38336A'}};
+const CC_HOME = {   // who moves in: a little face for the window
+  snail:() => new Pix(15, 13).ell(6, 8, 5, 4.6, 'a').ell(6, 8, 2.6, 2.4, 'A').ell(6, 8, 1, 1, 'a').tube(11, 11, 12, 8, 12, 5, 1.8, 1.4, 'g').ell(12, 3.6, 1.8, 1.8, 'h').set(12, 3, 'k').outline('o').canvas({a:'#F28FC0', A:'#B84E8E', g:'#FFE3AE', h:'#FFFFFF', k:'#2A1622', o:'#5A2044'}),
+  frog:() => new Pix(15, 13).ell(7.5, 8, 6, 4.4, 'a').ell(4, 3.6, 2.4, 2.4, 'a').ell(11, 3.6, 2.4, 2.4, 'a').ell(4, 3.6, 1.4, 1.4, 'h').ell(11, 3.6, 1.4, 1.4, 'h').set(4, 3, 'k').set(10, 3, 'k').line(4, 9, 7, 10, 'k').line(7, 10, 10, 9, 'k').outline('o').canvas({a:'#7ED957', h:'#FFFFFF', k:'#1A2A14', o:'#24561E'}),
+  mouse:() => new Pix(15, 13).ell(3.4, 4, 2.8, 2.8, 'a').ell(11.6, 4, 2.8, 2.8, 'a').ell(3.4, 4, 1.4, 1.4, 'p').ell(11.6, 4, 1.4, 1.4, 'p').ell(7.5, 8, 4.8, 4.2, 'a').rect(5, 6, 1, 2, 'k').rect(9, 6, 1, 2, 'k').rect(7, 9, 1, 1, 'p').outline('o').canvas({a:'#C6BCCB', p:'#FF9CB4', k:'#241A2A', o:'#53445E'}),
+  chick:() => new Pix(15, 13).ell(7.5, 7.4, 5.4, 5, 'a').rect(7, 0, 1, 3, 'a').rect(5, 5, 1, 2, 'k').rect(9, 5, 1, 2, 'k').poly([[6, 8], [9, 8], [7.5, 10.4]], 'r').outline('o').canvas({a:'#FFE25A', r:'#FF8238', k:'#2A1A12', o:'#7E5A10'}),
+  hermit:() => new Pix(15, 13).ell(7.5, 5, 5.6, 4.4, 'a').line(5, 2, 4, 7, 'A').line(9, 2, 10, 7, 'A').ell(7.5, 9.4, 4.4, 2.6, 'r').rect(5, 8, 2, 2, 'h').rect(8, 8, 2, 2, 'h').set(6, 8, 'k').set(8, 8, 'k').outline('o').canvas({a:'#6FD0E8', A:'#3A9CC0', r:'#FF8A5C', h:'#FFFFFF', k:'#2A1410', o:'#1E4E66'}),
+  turtle:() => new Pix(15, 13).ell(7.5, 11, 6.4, 3.6, 's').ell(7.5, 6, 4.2, 4, 'a').rect(5, 5, 1, 2, 'k').rect(9, 5, 1, 2, 'k').line(6, 8, 8, 8, 'k').outline('o').canvas({a:'#A6E56C', s:'#2FA88C', k:'#1A2A1E', o:'#1E5A48'})
+};
+const ccHome = k => once('cc-home-' + k, CC_HOME[k]);
+const ccFlag = f => once('cc-flag' + f, () => new Pix(24, 28).rect(4, 1, 2, 26, 'w').poly(f ? [[6, 2], [22, 5], [19, 9], [22, 13], [6, 14]] : [[6, 2], [23, 3], [20, 8], [23, 12], [6, 14]], 'r').shade('r', 'R', null, 1).ell(12, 8, 2.4, 2.4, 'y').rect(1, 25, 8, 3, 'w').outline('o').canvas({w:'#FFF3D6', r:'#FF5C74', R:'#CC3458', y:'#FFE05A', o:'#6A2236'}));
+
+/* pictures for the cards */
+const wsWholeCard = () => { const c = document.createElement('canvas'); c.width = 60; c.height = 72; const g = c.getContext('2d'); g.fillStyle = '#7FD4F8'; g.fillRect(24, 20, 12, 20); g.fillStyle = '#E4F9FF'; g.fillRect(27, 20, 6, 20); g.fillStyle = '#FFFFFF'; g.fillRect(20, 19, 20, 4); g.drawImage(wsRider('penguin', true), 20, -1); g.drawImage(wsWhale('open'), 0, 32); return c; };
+const ccWholeCard = () => { const c = document.createElement('canvas'); c.width = 48; c.height = 60; const g = c.getContext('2d'); g.drawImage(ccFlag(0), 20, 0); g.drawImage(ccPiece('drum', 'day'), 8, 25); g.drawImage(ccPiece('slab', 'day'), 0, 41); g.drawImage(ccHome('frog'), 16, 29); return c; };
+
 /* ---------- Shark Reef pixel art: four friendly sharks (two tail-wag frames + chomp), fish, clam, kelp, chest, sonar ---------- */
 const srSharkArt = (kind, alt = false, chomp = false) => btArt(`sr-shark-${kind}-${alt ? 1 : 0}-${chomp ? 'c' : 'n'}`, () => {
   const P = new Pix(48, 48), ty = alt ? 4 : -4;
@@ -12985,6 +13116,9 @@ const GAMES = [
   {id:'sharkreef', n:'Shark Reef', p:[1], cls:'g-shark', art:`<span class="art">${srPearlArt()}</span><span class="art big">${srSharkArt('reef', false, false)}</span><span class="art">${tdPic('dolphin')}</span>`},
   {id:'turtletide', n:'Turtle Tide', p:[1], cls:'g-turtle', art:`<span class="art">${ttPic('egg', 1)}</span><span class="art big">${ttPic('baby')}</span><span class="art">${ttPic('crab')}</span>`},
   {id:'octoclimb', n:'Octo Climb', p:[1], cls:'g-octo', art:`<span class="art big">${ocWhole()}</span><span class="art">${btArt('oc-hud-hat', () => ocHat('hat'), 4)}</span>`},
+  {id:'pufferpuff', n:'Puffer Puff', p:[1], cls:'g-puffer', art:`<span class="art">${btArt('pp-card-s', () => trim(ppFish('pink', 9)), 4)}</span><span class="art big">${btArt('pp-card-b', () => trim(ppFish('gold', 19, 'puff')), 4)}</span>`},
+  {id:'whalespout', n:'Whale Spout', p:[1], cls:'g-whale', art:`<span class="art big">${btArt('ws-card', wsWholeCard, 4)}</span><span class="art">${btArt('ws-card-b', () => wsBalloon('#FF5C74'), 4)}</span>`},
+  {id:'crabcastle', n:'Crab Castle', p:[1], cls:'g-castle', art:`<span class="art">${btArt('cc-card-c', () => ccCrab(0, 'happy'), 4)}</span><span class="art big">${btArt('cc-card', ccWholeCard, 4)}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', p:[1,2], cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
   {id:'paintpals', n:'Paint Pals', p:[1,2], cls:'g-paint', art:`<span class="art mid flip">${ppHalf('giraffe')}</span><span class="art sm">${ART.brush}</span><span class="art mid">${ppHalf('lion')}</span>`},
   {id:'balltrail', n:'Ball Trail', p:[1], cls:'g-roll', art:`<span class="art big">${schoolPic('ball')}</span><span class="art">${ART.star}</span>`},
@@ -16446,6 +16580,546 @@ const OctoClimb = (() => {
   };
 })();
 
+/* ---------- What Puffer Puff, Whale Spout and Crab Castle share ----------
+   seaGame: the stage and its buttons, the frames, fingers, little bits that fly, and the wave that brings the next level.
+   o: build(keep) lays a level out for the size of the screen (keep: the phone was turned, what's done stays done);
+   tick(dt), paint(); down(p), move(p), up() for the newest finger; key(name, down); again() for the speaker; next() makes
+   the next level; greet() says what it is; idle() says whether a nudge would fit now. */
+const seaGame = (id, k, o) => {
+  const root = $('#' + id), stage = $(`#${k}Stage`), hud = $(`#${k}Hud`), nextBtn = $(`#${k}Next`), replay = $(`#${k}Replay`), F = seaField(stage), snd = seaSounds(), hands = new Map();
+  let raf = 0, last = 0, wave = null;
+  const G = {root, stage, hud, nextBtn, F, snd, active:false, epoch:0, T:0, phase:'play', bits:[], idle:0,
+    playing: () => G.active && seaFront(),
+    later(fn, ms){ const e = G.epoch; later(() => { if (e === G.epoch && G.active) fn(); }, ms); },
+    say(line, then){ const e = G.epoch; say(line, 0, 'find', then && (() => { if (e === G.epoch && G.playing()) then(); })); },
+    finger: () => hands.size ? [...hands.values()].at(-1) : null,
+    bit(p){ if (G.bits.length < 220) G.bits.push({vx:0, vy:0, g:0, t:0, life:.5, s:2, c:'#FFFFFF', ...p}); },
+    burst(x, y, n, v, cols = ['#FFFFFF', '#FFF08A', '#FFC8E0'], g = 0, life = .5){ for (let i = 0; i < n; i++){ const a = i/n*Math.PI*2 + Math.random()*.4, q = v*(.7 + Math.random()*.5); G.bit({x, y, vx:Math.cos(a)*q, vy:Math.sin(a)*q, g, life, c:cols[i % cols.length]}); } },
+    slots(list, label){ hud.classList.toggle('many', list.length > 6); hud.innerHTML = list.map(([art, got]) => `<span class="sea-slot${got ? ' got' : ''}">${art}</span>`).join(''); hud.setAttribute('aria-label', label); },
+    start(){ G.epoch++; G.phase = 'play'; G.bits = []; G.idle = 0; nextBtn.hidden = true; o.build(false); },
+    party(line, wait = 2200){ G.phase = 'party'; hush(); chime(); G.later(() => G.say(line), 500); G.later(() => { if (G.phase === 'party') nextBtn.hidden = false; }, wait); },
+    paintBits(cam = 0){ const g = F.g; for (const p of G.bits){ if (p.r){ g.drawImage(ppBubble(p.r), Math.round(p.x + Math.sin(G.T*2.4 + p.vy)*2 - p.r - 2), Math.round(p.y - cam - p.r - 2)); continue; } g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y - cam), p.s, p.s); } },
+    hand(x, y, press){ const k = press === undefined ? Math.abs(Math.sin(G.T*3)) : press; F.g.drawImage(seaHand(), Math.round(x - 7 + (1 - k)*4), Math.round(y + 1 + (1 - k)*7)); },
+    ring(x, y, r, c, n = 16){ const g = F.g; g.fillStyle = c; for (let i = 0; i < n; i++){ const a = i/n*Math.PI*2 + G.T*.8; g.fillRect(Math.round(x + Math.cos(a)*r) - 1, Math.round(y + Math.sin(a)*r) - 1, 2, 2); } }
+  };
+  function chime(){ [523, 659, 784, 1047, 988, 1175].forEach((f, i) => { tone(f, f, .2, 'triangle', .16, i*.11); tone(f/2, f/2, .2, 'sine', .09, i*.11); }); }
+  function flip(){ const w = wave; if (!w || w.done) return; w.done = true; o.next(); G.start(); o.greet(); }
+  function frame(t){
+    if (!G.active){ raf = 0; return; }
+    raf = requestAnimationFrame(frame); const dt = clamp((t - last)/1000, 0, .05); last = t;
+    if (!G.playing()){ if (hands.size){ hands.clear(); o.up(true); } return; }
+    if (!F.w) return;
+    G.T += dt; G.idle += dt;
+    if (wave){ wave.t += dt; if (wave.t > .75) flip(); if (wave.t > 1.6) wave = null; }
+    if (!wave || wave.done) o.tick(dt);
+    for (const p of G.bits){ p.t += dt; p.vy += p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt; } G.bits = G.bits.filter(p => p.t < p.life);
+    o.paint(); if (wave) sweep(wave.t);
+  }
+  function sweep(t){   // the sea comes up over everything, and goes down on the next level
+    const g = F.g, k = t < .75 ? t/.75 : t < .85 ? 1 : 1 - (t - .85)/.75, y0 = F.h - (F.h + 16)*(k*k*(3 - 2*k)) + 4;
+    for (let x = 0; x < F.w; x += 2){ const y = Math.round(y0 + Math.sin(x*.09 + G.T*7)*4 + Math.sin(x*.21 - G.T*5)*2); g.fillStyle = '#4FC3EA'; g.fillRect(x, y, 2, F.h - y + 8); g.fillStyle = '#A9ECFA'; g.fillRect(x, y + 3, 2, 3); g.fillStyle = '#FFFFFF'; g.fillRect(x, y - 1, 2, 3); if (sr(x) < .3) g.fillRect(x, y + 10 + Math.floor(sr(x*3)*F.h), 2, 2); }
+  }
+  function onward(){ if (G.phase !== 'party' || wave) return; nextBtn.hidden = true; G.phase = 'away'; hush(); snd.play(() => { noise(.9, 'lowpass', 500, 2600, .4); noise(.9, 'lowpass', 2400, 400, .32, .8); }); wave = {t:0, done:false}; }
+  const at = e => { const [x, y] = F.at(e); return {x, y}; };
+  stage.addEventListener('pointerdown', e => {
+    if (!G.playing() || e.target.closest('button') || !F.w || wave) return;
+    e.preventDefault(); keepAwake(); try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+    const p = at(e); hands.set(e.pointerId, p); G.idle = 0; o.down(p);
+  });
+  stage.addEventListener('pointermove', e => { if (!hands.has(e.pointerId)) return; const p = at(e); Object.assign(hands.get(e.pointerId), p); G.idle = 0; if (o.move) o.move(p); });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) stage.addEventListener(name, e => { if (!hands.delete(e.pointerId)) return; G.idle = 0; if (!hands.size) o.up(name !== 'pointerup'); });
+  const keyed = down => e => { if (e.target !== stage || !G.playing() || wave || !o.key || !o.key(e.key, down, e.repeat)) return; e.preventDefault(); G.idle = 0; keepAwake(); };
+  stage.addEventListener('keydown', keyed(true)); stage.addEventListener('keyup', keyed(false)); stage.addEventListener('blur', () => { if (G.active && o.key) o.key('blur', false); });
+  function refit(){ if (!G.active || !F.fit()) return; if (hands.size){ hands.clear(); o.up(true); } if (wave){ flip(); wave = null; } else o.build(true); }
+  if (window.ResizeObserver) new ResizeObserver(refit).observe(stage); else window.addEventListener('resize', refit);
+  put(replay, ART.ear); put(nextBtn, ART.right);
+  tap(replay, () => { if (!G.playing() || wave) return; hush(); if (G.phase === 'party' && !nextBtn.hidden) G.say('Tap the arrow!'); else o.again(); }, {throttle:800});
+  tap(nextBtn, onward, {throttle:600});
+  QUIET.when(id, () => G.playing() && !hands.size && !wave && (G.phase === 'party' ? !nextBtn.hidden : o.idle()), replay);
+  G.enter = () => { G.active = true; F.fit(); o.first(); if (F.w) G.start(); o.greet(); last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
+  G.leave = () => { G.active = false; G.epoch++; hands.clear(); wave = null; nextBtn.hidden = true; snd.stop(); if (raf){ cancelAnimationFrame(raf); raf = 0; } };
+  G.jump = () => { if (!G.active) return; hands.clear(); wave = null; hush(); G.start(); };
+  return G;
+};
+
+/* ---------- Puffer Puff: hold a finger down and the pufferfish blows up; let go and it's a loose balloon ----------
+   It grows in three steps (big, bigger, biggest) and rests at each, so there is time to let go at the right one. Four kinds
+   of jobs: pop bubbles by zooming about, plug a leaky pipe with the right size, push up the lid of a treasure chest and hold
+   it, bounce a friend up to a ledge. The wrong size only means a rude noise, a silly flight and another try. */
+const PufferPuff = (() => {
+  const SZ = [8, 13, 18, 24], WORD = ['', 'Big!', 'Bigger!', 'Biggest!'], GROW = .45;
+  const JOBS = [{job:'pop', n:5, look:'reef'}, {job:'plug', need:[3], look:'blue'}, {job:'lift', n:2, look:'cave'}, {job:'boing', need:[3, 2], look:'reef'}, {job:'plug', need:[1, 3], look:'blue'},
+    {job:'pop', n:7, look:'cave'}, {job:'boing', need:[1, 3, 2], look:'reef'}, {job:'plug', need:[2, 1, 3], look:'blue'}, {job:'lift', n:4, look:'cave'}];
+  const LOOK = {
+    reef:{water:['#C6FBF0', '#7FE8E0', '#46C8D4', '#2C9CC0'], sand:['#FFE6B0', '#EBC384'], coral:['#FF7F9C', '#FFA65A', '#B884F0'], bar:'#46BFC8', rock:'#C98A78', dark:'#8E5A58', edge:'#5A3440'},
+    blue:{water:['#A8E4FF', '#62BFF5', '#3E92E0', '#3069BE'], sand:['#D8DCEE', '#AEB6D8'], coral:['#5FD6A8', '#FFD24A', '#FF8FB0'], bar:'#4A9FE4', rock:'#8E9CC8', dark:'#6070A2', edge:'#2E3A6A'},
+    cave:{water:['#D6B8F8', '#9A7FE2', '#6A5AC4', '#46409A'], sand:['#C9B4E8', '#9A86CA'], coral:['#5FE0E8', '#FF8FD0', '#FFC95A'], bar:'#8068D0', rock:'#8A74BC', dark:'#5E4C96', edge:'#2E2460'}
+  };
+  const HELLO = "It's a puffer fish!", HOLD = 'Hold your finger down to puff up!', LETGO = 'Now let go!', LITTLE = 'Hold it longer!';
+  const ASK = {pop:'Zoom around and pop the bubbles!', plug:'Oh no, a leak! Plug the hole!', lift:'Puff up to open the treasure! Hold on!', boing:'Bounce your friend up to the ledge!'};
+  const SMALL = {plug:'Too small! Puff up bigger!', boing:'Not high enough! Puff up bigger!', lift:'Keep holding!'}, LARGE = {plug:'Too big! Let go sooner!', boing:'Too high! Let go sooner!'};
+  const YES = {plug:'It fits!', boing:'Boing! Up you go!'}, DONE = {pop:'You popped them all!', plug:'No more leaks! Hooray!', lift:'You found the treasure!', boing:'Everybody is up! Hooray!'};
+  const LOOT = {pearl:'A shiny pearl!', duck:'A rubber duck!', gem:'A big diamond!', key:'An old key!', brush:'A toothbrush!'}, PALS = ['star', 'horse', 'snail'], TINTS = Object.keys(PP_TONE);
+  let level = 0, J = JOBS[0], K = LOOK.reef, back = null, goals = [], fish = null, stuck = [], pal = null, floor = 0, lid = 0, out = 0, seq = 0, tries = 0, told = 0, tint = 0, hint = false, airT = 0, deck = [], keyHeld = false, pops = 0;
+
+  const sfx = {
+    air(q){ G.snd.play(() => { tone(150 + q*260, 190 + q*300, .1, 'triangle', .12); noise(.09, 'bandpass', 900 + q*1300, 1300 + q*1500, .12); if (Math.random() < .3) tone(700 + q*500, 960 + q*600, .05, 'square', .025); }); },
+    step(n){ G.snd.play(() => { const f = [0, 330, 440, 587][n]; tone(f, f*1.5, .12, 'sine', .24); tone(f*2, f*2.2, .08, 'triangle', .08, .05); }); },
+    rude(n){ const d = [.22, .6, .95, 1.4][n]; G.snd.play(() => { vox({f0:[[0, 128 + n*14], [d*.3, 168], [d*.65, 118], [d, 62]], amp:[[0, 0], [.03, 1], [d*.75, .8], [d, 0]], form:[{f:420, q:2, g:1}, {f:1250, q:3, g:.6}], rough:.95, roughHz:27, noise:.3, jitter:20, vol:.34}); if (n) tone(1500, 420, d, 'triangle', .05); }); },
+    pop(i){ const f = 523*Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][i % 8]/12); G.snd.play(() => { tone(f*.6, f*1.8, .06, 'sine', .3); noise(.04, 'bandpass', 1800, 3000, .3); tone(f*1.5, f*1.5, .2, 'triangle', .13, .05); }); },
+    bump(){ G.snd.play(() => tone(260, 130, .1, 'triangle', .2)); },
+    cork(){ tone(300, 900, .07, 'sine', .3); noise(.04, 'bandpass', 1400, 2400, .3); [784, 1047].forEach((f, i) => tone(f, f, .16, 'triangle', .14, .1 + i*.09)); },
+    boing(n){ [0, .1, .19, .27].slice(0, n + 1).forEach((d, i) => tone(220 + n*50 + i*50, 620 + n*110 - i*60, .15, 'triangle', .22 - i*.04, d)); },
+    clonk(){ G.snd.play(() => { tone(190, 90, .14, 'triangle', .3); noise(.06, 'lowpass', 900, 300, .3); }); },
+    prize(){ [784, 988, 1319].forEach((f, i) => tone(f, f, .15, 'triangle', .15, i*.07)); }
+  };
+
+  /* ----- laying a job out ----- */
+  const rest = () => level < 2 ? .85 : level < 5 ? .75 : .62;
+  const cur = () => goals.find(q => !q.got);
+  const ledgeY = n => { const span = Math.min(floor - 18, 168); return floor - span*[0, .42, .7, 1][n]; };
+  function home(){
+    const {w} = G.F, q = cur(); if (J.job === 'plug' && q && G.phase === 'play') return {x:q.x, y:q.y};
+    if (J.job === 'lift' && G.phase === 'play') return {x:w/2, y:floor - 22 - lid/2}; if (J.job === 'boing' && G.phase === 'play') return {x:w/2, y:floor - fish.r};
+    return {x:w/2, y:J.job === 'plug' ? floor - 14 : G.F.h*.6};
+  }
+  function build(keep){
+    const {w, h} = G.F, tall = h > w; floor = h - 13; K = LOOK[J.look]; G.root.style.setProperty('--sea-bar', K.bar); lid = 0; airT = 0; keyHeld = false;
+    if (!keep){
+      stuck = []; out = tries = 0; hint = false; pops = 0;
+      if (J.job === 'pop') goals = Array.from({length:J.n}, (_, i) => ({i, r:[9, 7, 10, 8][i % 4], ph:i*1.7}));
+      if (J.job === 'plug') goals = J.need.map(need => ({need}));
+      if (J.job === 'lift') goals = Array.from({length:J.n}, () => ({k:Object.keys(LOOT)[seq++ % 5]}));
+      if (J.job === 'boing') goals = J.need.map((need, i) => ({need, k:PALS[i % 3], side:i % 2 ? -1 : 1}));
+    }
+    if (J.job === 'pop') goals.forEach((q, i) => { const a = i/goals.length*Math.PI*2 - Math.PI/2 + .3; q.x = w/2 + Math.cos(a)*(w/2 - 17)*(i % 2 ? .82 : 1); q.y = h*.47 + Math.sin(a)*(h*.47 - 19)*(i % 2 ? .78 : 1); });
+    if (J.job === 'plug'){ const L = tall ? h : w, sum = goals.reduce((s, q) => s + SZ[q.need]*2, 0), room = tall ? floor - 40 : L, gap = Math.min(34, (room - sum)/(goals.length + 1)); let a = (room - sum - gap*(goals.length - 1))/2; goals.forEach(q => { a += SZ[q.need]; q.x = tall ? w/2 : a; q.y = tall ? a + 2 : Math.min(h*.45, floor - 34); a += SZ[q.need] + gap; }); }
+    if (J.job === 'lift') goals.forEach((q, i) => { q.tx = w*(i + 1)/(goals.length + 1); q.ty = Math.max(16, h*.2) + (i % 2)*Math.min(26, h*.1); if (q.got){ q.x = q.tx; q.y = q.ty; } });
+    if (J.job === 'boing') goals.forEach(q => { q.y = ledgeY(q.need); q.x = w/2 + q.side*(w > 200 ? 62 : w/2 - 19); });
+    scenery(); if (!fish || !keep) fish = {x:-20, y:h*.5, r:SZ[0], st:'swim', t:0, a:0, vx:0, vy:0, n:0, face:1, wob:0}; else { fish.st = 'swim'; fish.r = SZ[0]; fish.t = 0; }
+    fish.x = clamp(fish.x, -20, w + 20); fish.y = clamp(fish.y, 10, floor); stuck.forEach(s => { s.x = s.q.x; s.y = s.q.y; }); pal = null; if (J.job === 'boing' && G.phase === 'play') seat(); renderHud();
+  }
+  const seat = () => { const q = cur(); pal = q ? {q, x:G.F.w/2, y:0, t:-1} : null; };
+  function renderHud(){
+    const art = {pop:() => btArt('pp-hud-bub', () => ppBubble(9), 4), plug:() => btArt('pp-hud-fish', () => trim(ppFish('gold', 10)), 4), lift:q => btArt('pp-hud-' + q.k, () => ppPal(q.k), 4), boing:q => btArt('pp-hud-' + q.k, () => ppPal(q.k), 4)}[J.job], got = J.job === 'pop' ? goals.filter(q => q.got).length : -1;
+    G.slots(goals.map((q, i) => [art(q), got >= 0 ? i < got : q.got]), `${goals.filter(q => q.got).length} of ${goals.length} ${{pop:'bubbles popped', plug:'holes plugged', lift:'treasures found', boing:'friends up'}[J.job]}`);
+  }
+  function scenery(){
+    const {w, h} = G.F, p = new Paper(w, h).ramp(K.water, 0, h); p.dots((x, y) => { const q = (x*.8 + y*.5 + level*17) % 52; return y < h*.7 && q < 8 && bay(x, y) < .3*(1 - y/(h*.7)) ? '#FFFFFF' : null; });
+    const P = new Pix(w, h); for (let x = 0; x < w; x++){ const y0 = Math.round(floor + 2 + Math.sin(x*.08 + level)*1.6); P.rect(x, y0, 1, h - y0, 's').set(x, y0, 'S'); if (sr(x*2.9 + level) < .25) P.set(x, y0 + 3 + sr(x)*7, 'S'); }
+    const bush = (x, s, c) => { for (let i = 0; i < 6; i++){ const a = -Math.PI*(.12 + .76*i/5), r = s*(.75 + sr(i*3.1 + x)*.4); P.tube(x, floor + 5, x + Math.cos(a)*r*.3, floor - r*.5, x + Math.cos(a)*r, floor + 2 + Math.sin(a)*r, 2.6, 1.6, c).ell(x + Math.cos(a)*r, floor + 2 + Math.sin(a)*r, 2.4, 2.4, c); } };
+    const fan = (x, s, c) => { for (let i = -3; i <= 3; i++) P.tube(x, floor + 5, x + i*s*.1, floor - s*.4, x + i*s*.24, floor - s*(1 - Math.abs(i)*.1), 1.8, 2.6, c); };
+    bush(w*.06, 20, '1'); fan(w*.95, 24, '2'); fan(w*.17, 13, '3'); if (w > 200){ bush(w*.8, 16, '3'); fan(w*.28, 18, '2'); } P.shade('1', '4', null, 1).shade('2', '5', null, 1).shade('3', '6', null, 1);
+    if (J.job === 'boing') goals.forEach(q => { const s = q.side, x0 = s > 0 ? q.x - 16 : -4, x1 = s > 0 ? w + 4 : q.x + 16, y = q.y; P.poly([[x0, y], [x1, y], [x1, y + 15], [q.x + s*6, y + 11]], 'r').rect(x0, y, x1 - x0, 4, 'g'); for (let x = Math.max(0, x0); x < x1; x += 5) P.set(x + 1, y + 4, 'g').set(x + 2, y + 4, 'g').set(x + 2, y + 5, 'g'); });
+    if (J.job === 'plug'){ const tall = h > w, q = goals[0], c = tall ? q.x : q.y, R = 32; if (tall){ P.rect(c - R, 0, R*2, floor - 34, 'm').rect(c - R, 0, 5, floor - 34, 'l').rect(c + R - 9, 0, 9, floor - 34, 'n').rect(c - R - 4, floor - 40, R*2 + 8, 8, 'n').rect(c - R - 4, 0, R*2 + 8, 5, 'n'); } else P.rect(0, c - R, w, R*2, 'm').rect(0, c - R, w, 5, 'l').rect(0, c + R - 9, w, 9, 'n').rect(6, c - R - 3, 8, R*2 + 6, 'n').rect(w - 14, c - R - 3, 8, R*2 + 6, 'n'); }
+    P.shade('r', 'R', null, 2).outline('o', 'sS'); const [a, b, c] = K.coral;
+    p.put(P.canvas({s:K.sand[0], S:K.sand[1], 1:a, 2:b, 3:c, 4:dim(a, .22), 5:dim(b, .22), 6:dim(c, .22), r:K.rock, R:K.dark, g:'#7ED86A', o:K.edge, m:'#FF9E5E', l:'#FFD0A0', n:'#D9703A'}), 0, 0); back = p.c;
+  }
+
+  /* ----- puffing, and letting go ----- */
+  const held = () => !!G.finger() || keyHeld;
+  function puff(dt){
+    fish.t += dt; const cyc = GROW + rest(), i = Math.min(3, Math.floor(fish.t/cyc)), k = i > 2 ? 1 : clamp((fish.t - i*cyc)/GROW, 0, 1), e = k*k*(3 - 2*k), n = i > 2 ? 3 : k > .5 ? i + 1 : i; fish.r = i > 2 ? SZ[3] : SZ[i] + (SZ[i + 1] - SZ[i])*e;
+    if (k < 1 && G.T - airT > .09){ airT = G.T; sfx.air(fish.r/24); }
+    if (n !== fish.n){ fish.n = n; sfx.step(n); fish.wob = 1; if (n && !(J.job === 'lift' && out)) G.say(n === 3 && level === 0 && !told ? LETGO : WORD[n]); if (n === 3) told = 1; }
+    if (J.job === 'lift' && G.phase === 'play' && fish.r > 22.5){ out += dt; if (out > .8){ out = .01; loot(); } }
+  }
+  function release(){
+    const n = fish.n, f = G.finger(); fish.n = 0; hint = false; if (fish.st !== 'puff') return; const q = cur(), play = G.phase === 'play';
+    if (play && J.job === 'plug'){ if (n === q.need){ plug(q); return; } if (n) wrong(n < q.need); else little(); }
+    else if (play && J.job === 'boing'){ launch(n); return; }
+    else if (play && J.job === 'lift'){ sfx.clonk(); out = 0; if (n < 3) wrong(true); }
+    else if (!n) little();
+    sfx.rude(n); fish.st = 'zoom'; fish.t = [.3, .85, 1.4, 2.1][n]; fish.D = fish.t; fish.r0 = fish.r; const v = 105 + n*22; let a = -Math.PI/2 + (Math.random() - .5)*1.6;
+    if (J.job === 'pop' || !play){ const p = f || lastP, near = goals.filter(b => !b.got && b.x).sort((a, b) => Math.hypot(a.x - fish.x, a.y - fish.y) - Math.hypot(b.x - fish.x, b.y - fish.y))[0]; if (p && Math.hypot(p.x - fish.x, p.y - fish.y) > 20) a = Math.atan2(p.y - fish.y, p.x - fish.x); else if (near && J.job === 'pop') a = Math.atan2(near.y - fish.y, near.x - fish.x); }
+    fish.a = a; fish.v = v;
+  }
+  let lastP = null;
+  function little(){ tries++; if (tries > 1 && !speaking()) G.say(tries % 2 ? HOLD : LITTLE); if (tries > 2) hint = true; }
+  function wrong(small){ tries++; G.say(small ? SMALL[J.job] : LARGE[J.job]); }
+  function plug(q){
+    q.got = true; tries = 0; const c = TINTS[tint % 4]; stuck.push({q, x:q.x, y:q.y, r:SZ[q.need], tint:c, t:G.T}); sfx.cork(); G.burst(q.x, q.y, 14, 70); renderHud(); tint++;
+    Object.assign(fish, {x:-18, y:G.F.h*.3, r:SZ[0], st:'swim', t:-.5}); if (cur()) G.say(YES.plug); else done();
+  }
+  function launch(n){
+    sfx.rude(Math.min(1, n)); sfx.boing(n); fish.st = 'rest'; fish.t = 0; fish.wob = 1.4; const q = pal.q, yes = n === q.need, top = floor - fish.r*2 - 6;
+    Object.assign(pal, {t:0, yes, y0:top, apex:n ? ledgeY(n) - 17 : top - 9, small:n < q.need, n});
+  }
+  function loot(){ const q = cur(); if (!q) return; q.got = true; q.fly = G.T; q.x = G.F.w/2; q.y = floor - 26; sfx.prize(); renderHud(); if (cur()) G.say(LOOT[q.k]); else { G.say(LOOT[q.k]); done(1500); } }
+  function done(wait = 0){ tries = 0; hint = false; const f = () => { G.party(DONE[J.job]); for (let i = 0; i < 26; i++) G.bit({x:Math.random()*G.F.w, y:G.F.h + 6 + Math.random()*50, vy:-46 - Math.random()*34, life:7, r:2 + i % 4}); }; if (wait){ G.phase = 'soon'; G.later(f, wait); } else f(); }
+
+  /* ----- every frame ----- */
+  function tick(dt){
+    const {w, h} = G.F; fish.wob = Math.max(0, fish.wob - dt*2.2); if (G.finger()) lastP = {...G.finger()};
+    if (fish.st === 'swim' || fish.st === 'wait'){
+      fish.t += dt; const p = home(); if (fish.t > 0){ fish.x += (p.x - fish.x)*(1 - Math.exp(-5*dt)); fish.y += (p.y + (fish.st === 'wait' && J.job !== 'boing' ? Math.sin(G.T*2.2)*1.2 : 0) - fish.y)*(1 - Math.exp(-5*dt)); } fish.a = 0; fish.r += (SZ[0] - fish.r)*(1 - Math.exp(-9*dt));
+      if (fish.t > 0 && Math.hypot(p.x - fish.x, p.y - fish.y) < 5) fish.st = 'wait'; if (fish.st === 'wait' && held() && G.phase !== 'soon' && !(pal && pal.t >= 0)){ fish.st = 'puff'; fish.t = 0; fish.n = 0; }
+    } else if (fish.st === 'puff'){
+      if (!held()) release(); else { puff(dt); const p = home(); fish.x += (p.x - fish.x)*.2; fish.y += (p.y - fish.y)*(J.job === 'boing' || J.job === 'lift' ? .5 : .2); }
+    } else if (fish.st === 'zoom') zoom(dt);
+    else if (fish.st === 'rest'){ fish.r += (SZ[0] - fish.r)*(1 - Math.exp(-14*dt)); fish.y = floor - fish.r; }
+    if (J.job === 'lift') lid += ((fish.st === 'puff' ? Math.max(0, fish.r*1.75 - 13) : 0) - lid)*(1 - Math.exp(-(fish.st === 'puff' ? 16 : 22)*dt));
+    if (J.job === 'pop') goals.forEach(q => { if (!q.got && level >= JOBS.length - 4) q.x += Math.sin(G.T*.8 + q.ph)*4*dt; });
+    if (J.job === 'plug') goals.forEach(q => { if (!q.got && Math.random() < dt*15) G.bit({x:q.x + (Math.random() - .5)*SZ[q.need], y:q.y + (Math.random() - .5)*SZ[q.need], vx:(Math.random() - .5)*46, vy:-22 - Math.random()*46, life:1.1, r:1 + Math.floor(Math.random()*3)}); });
+    if (pal) bounce(dt);
+    if (Math.random() < dt*.9) G.bit({x:Math.random()*w, y:h + 4, vy:-22 - Math.random()*14, life:12, r:1 + Math.floor(Math.random()*3)});
+    if (G.phase === 'play' && fish.st === 'wait' && !hint && G.idle > (level === 0 && !pops ? 2.2 : 9)) hint = true;
+  }
+  function zoom(dt){
+    const {w} = G.F, k = fish.t/fish.D; fish.t -= dt; let turn = Math.sin(G.T*17)*7 + Math.sin(G.T*7.3)*3;
+    if (J.job === 'pop'){ const near = goals.filter(q => !q.got).map(q => ({q, d:Math.hypot(q.x - fish.x, q.y - fish.y)})).sort((a, b) => a.d - b.d)[0]; if (near && near.d < 62){ let d = Math.atan2(near.q.y - fish.y, near.q.x - fish.x) - fish.a; d = Math.atan2(Math.sin(d), Math.cos(d)); turn = turn*.5 + clamp(d*9, -8, 8); } }
+    fish.a += turn*dt; const v = fish.v*(.55 + .45*k); fish.x += Math.cos(fish.a)*v*dt; fish.y += Math.sin(fish.a)*v*dt; fish.r = SZ[0] + (fish.r0 - SZ[0])*Math.max(0, k);
+    const r = fish.r; let hit = false; if (fish.x < r && Math.cos(fish.a) < 0 || fish.x > w - r && Math.cos(fish.a) > 0){ fish.a = Math.PI - fish.a; hit = true; } if (fish.y < r && Math.sin(fish.a) < 0 || fish.y > floor - r + 3 && Math.sin(fish.a) > 0){ fish.a = -fish.a; hit = true; } if (hit){ sfx.bump(); fish.wob = 1; } fish.x = clamp(fish.x, r, w - r); fish.y = clamp(fish.y, r, floor - r + 3);
+    if (Math.random() < dt*50) G.bit({x:fish.x - Math.cos(fish.a)*(r + 4), y:fish.y - Math.sin(fish.a)*(r + 4), vx:-Math.cos(fish.a)*40, vy:-Math.sin(fish.a)*40 - 14, life:.7, r:1 + Math.floor(Math.random()*3)});
+    if (J.job === 'pop') for (const q of goals) if (!q.got && Math.hypot(q.x - fish.x, q.y - fish.y) < q.r + r){ q.got = true; sfx.pop(pops++); G.burst(q.x, q.y, 10, 60, ['#FFFFFF', '#C8F4FF', '#FFF08A']); renderHud(); if (!cur()){ done(500); break; } }
+    if (fish.t <= 0){ fish.st = 'swim'; fish.t = 0; }
+  }
+  function bounce(dt){
+    const w = G.F.w, q = pal.q; if (pal.t < 0){ pal.x = fish.x; pal.y = fish.y - fish.r - 8; return; }
+    pal.t += dt; const up = .3 + pal.n*.1, dn = .34 + pal.n*.06, land = pal.yes ? q.y - 9 : floor - SZ[0]*2 - 8, u = Math.min(1, pal.t/up), d = clamp((pal.t - up)/dn, 0, 1), all = clamp(pal.t/(up + dn), 0, 1);
+    pal.y = d <= 0 ? pal.y0 + (pal.apex - pal.y0)*(1 - (1 - u)*(1 - u)) : pal.apex + (land - pal.apex)*d*d; pal.x = w/2 + (q.x - w/2)*(pal.yes ? all*all*(3 - 2*all) : Math.sin(all*Math.PI)*.3); pal.rot = (pal.yes ? all*Math.PI*2*q.side : Math.sin(all*Math.PI*3)*.5);
+    if (d < 1) return;
+    if (pal.yes){ q.got = true; tries = 0; sfx.prize(); G.burst(q.x, q.y - 9, 10, 55); renderHud(); if (cur()){ G.say(YES.boing); seat(); fish.st = 'swim'; fish.t = 0; } else { pal = null; fish.st = 'swim'; fish.t = 0; done(); } }
+    else { fish.wob = 1.2; sfx.boing(1); fish.st = 'swim'; fish.t = 0; pal.t = -1; pal.rot = 0; if (pal.n) wrong(pal.small); else little(); }
+  }
+
+  /* ----- drawing ----- */
+  function drawFish(f, c, look){
+    const R = Math.round(clamp(f.r, 8, 24)), z = f.wob > 0 ? Math.sin(G.T*30)*.1*f.wob : 0, big = f.st === 'puff' && f.n === 3 && !calm(), dx = big ? Math.sin(G.T*47)*.9 : 0, img = ppFish(c, R, look); let rot = 0, sx = 1;
+    if (f.st === 'zoom'){ rot = f.a; if (Math.cos(rot) < 0){ sx = -1; rot += Math.PI; } } else rot = f.st === 'wait' ? Math.sin(G.T*2)*.05 : 0;
+    G.F.pic(img, f.x + dx, f.y, rot, sx*(1 + z), 1 - z);
+  }
+  function paint(){
+    const g = G.F.g, {w} = G.F, play = G.phase === 'play', q = play && cur(); g.drawImage(back, 0, 0);
+    const look = fish.st === 'zoom' || fish.st === 'rest' ? 'zoom' : fish.st === 'puff' ? (fish.n > 2 ? 'strain' : fish.n ? 'puff' : 'open') : G.phase === 'party' ? 'happy' : (G.T % 3.4) < .12 ? 'happy' : 'open', c = TINTS[tint % 4];
+    if (J.job === 'plug'){
+      goals.forEach(p => { const r = SZ[p.need]; if (p.got) return; g.fillStyle = '#7A3A1E'; disc(p.x, p.y, r + 2); g.fillStyle = '#2A1830'; disc(p.x, p.y, r); g.fillStyle = '#4A3A66'; for (let i = 0; i < 4; i++) disc(p.x + Math.sin(G.T*3 + i*2)*r*.4, p.y + Math.cos(G.T*2.3 + i)*r*.4, Math.max(1, r*.16)); });
+      if (q){ const r = SZ[q.need], fit = fish.st === 'puff' && fish.n === q.need; G.ring(q.x, q.y, r + 5 + (fit ? Math.sin(G.T*16) : 0), fit ? '#FFF08A' : '#FFFFFF', 18); }
+      stuck.forEach(s => { const t = G.T - s.t, z = Math.sin(t*26)*.16*Math.exp(-t*4); G.F.pic(ppFish(s.tint, s.r, 'happy'), s.x, s.y + (G.phase === 'party' ? Math.abs(Math.sin(G.T*4 + s.r))*-2 : 0), 0, 1 + z, 1 - z); });
+    }
+    if (J.job === 'pop') goals.forEach(p => { if (!p.got) G.F.pic(ppBubble(p.r), p.x + Math.sin(G.T*1.3 + p.ph)*2, p.y + Math.cos(G.T*1.1 + p.ph)*2); });
+    if (J.job === 'boing' && q) G.ring(q.x, q.y - 9, 12 + (fish.n === q.need ? Math.sin(G.T*16) : 0), fish.st === 'puff' && fish.n === q.need ? '#FFF08A' : '#FFFFFF');
+    if (J.job === 'boing') goals.forEach((p, i) => { if (p.got) G.F.pic(ppPal(p.k), p.x, p.y - 9 - (G.phase === 'party' ? Math.abs(Math.sin(G.T*5 + i))*6 : 0)); });
+    if (J.job === 'boing' && fish.st === 'puff' && fish.n && q){ const y0 = floor - fish.r*2 - 16, y1 = ledgeY(fish.n) - 14; g.fillStyle = fish.n === q.need ? '#FFF08A' : '#FFFFFFC0'; for (let y = y0; y > y1; y -= 6) g.fillRect(Math.round(w/2 + (q.x - w/2)*((y0 - y)/(y0 - y1 || 1))**2*(fish.n === q.need ? 1 : .4)), Math.round(y), 2, 2); }
+    G.paintBits();
+    if (J.job === 'lift'){ chest(false); drawFish(fish, c, look); chest(true); goals.forEach((p, i) => { if (!p.got) return; const k = p.fly ? clamp((G.T - p.fly)/.8, 0, 1) : 1, e = 1 - (1 - k)*(1 - k); G.F.pic(ppPal(p.k), w/2 + (p.tx - w/2)*e, floor - 26 + (p.ty - floor + 26)*e + Math.sin(G.T*2 + i)*2*k, (1 - k)*5); if (k >= 1 && !(Math.floor(G.T*3 + i) % 4)) { g.fillStyle = '#FFFFFF'; g.fillRect(Math.round(p.tx + 9), Math.round(p.ty - 9), 2, 2); } }); }
+    else drawFish(fish, c, look);
+    if (pal) G.F.pic(ppPal(pal.q.k), pal.x, pal.y, pal.rot || 0);
+    if (hint && (fish.st === 'wait' || fish.st === 'swim')){ const t = G.T % 2.6; G.hand(fish.x + 2, fish.y + 4, t < 1.9 ? 1 : 0); if (t < 1.9) G.ring(fish.x, fish.y, 11 + t*8, '#FFF08A'); }
+  }
+  function disc(x, y, r){ const g = G.F.g; for (let j = Math.ceil(-r); j <= r; j++){ const q = Math.round(Math.sqrt(Math.max(0, r*r - j*j))); g.fillRect(Math.round(x) - q, Math.round(y) + j, q*2, 1); } }
+  function chest(front){
+    const x = G.F.w/2, y = floor - 22, back = once('pp-chest-b', () => new Pix(64, 14).rect(2, 2, 60, 12, 'k').outline('o').canvas({k:'#3A1C28', o:'#2A1018'}));
+    if (!front){ G.F.g.drawImage(back, Math.round(x - 32), y - 6); return; }
+    const base = once('pp-chest', () => { const P = new Pix(66, 28).rect(1, 1, 64, 26, 'w').shade('w', 'W', 'l', 2).rect(1, 9, 64, 1, 'W').rect(1, 18, 64, 1, 'W').rect(6, 1, 6, 26, 'y').rect(54, 1, 6, 26, 'y').rect(1, 1, 64, 3, 'y').rect(28, 1, 10, 11, 'y').rect(31, 5, 4, 4, 'o'); return P.outline('o').canvas({w:'#C2703A', W:'#8E4A28', l:'#E89A5C', y:'#FFD04A', o:'#4A2018'}); });
+    const top = once('pp-lid', () => { const P = new Pix(68, 20).rect(1, 9, 66, 10, 'w').ell(34, 10, 33, 9.4, 'w').shade('w', 'W', 'l', 2).rect(6, 4, 6, 15, 'y').rect(56, 4, 6, 15, 'y').rect(1, 16, 66, 3, 'y'); return P.outline('o').canvas({w:'#C2703A', W:'#8E4A28', l:'#E89A5C', y:'#FFD04A', o:'#4A2018'}); });
+    G.F.g.drawImage(base, Math.round(x - 33), y - 1); const shake = fish.n === 3 && fish.st === 'puff' ? Math.sin(G.T*22)*.03 : 0; G.F.pic(top, x, y - 9 - lid, shake);
+  }
+
+  const G = seaGame('pufferpuff', 'pp', {
+    build, tick, paint, down(p){ lastP = p; }, up(){},
+    key(k, down, again){ if (k === 'blur'){ keyHeld = false; return false; } if (![' ', 'Enter', 'ArrowUp'].includes(k)) return false; if (!again){ keyHeld = down; lastP = null; } return true; },
+    first(){ level = 0; J = JOBS[0]; told = 0; deck = []; fish = null; },
+    next(){ level++; if (level < JOBS.length) J = JOBS[level]; else { if (!deck.length) deck = shuffle(['pop', 'plug', 'boing', 'lift', 'plug', 'boing']); const job = deck.pop(); J = {job, n:job === 'pop' ? 8 : 4, need:shuffle([1, 2, 3]), look:rnd(Object.keys(LOOK))}; } },
+    greet(){ if (level === 0) G.say(HELLO, () => { if (!held() && fish.st !== 'zoom') G.say(HOLD); }); else G.say(ASK[J.job]); },
+    again(){ hint = true; G.say(level === 0 ? HOLD : ASK[J.job]); }, idle: () => fish && fish.st === 'wait'
+  });
+  return {
+    enter:G.enter, leave:G.leave, jump(i){ level = clamp(Number(i) || 0, 0, JOBS.length - 1); J = JOBS[level]; G.jump(); },
+    /* for the tests: places are fractions of the stage */
+    state(){ const {w, h} = G.F, q = goals.find(q => !q.got); return {active:G.active, level, job:J.job, phase:G.phase, w, h, fish:fish && {x:fish.x/w, y:fish.y/h, r:fish.r, n:fish.n, st:fish.st}, need:q ? q.need || (J.job === 'lift' ? 3 : 0) : null, got:goals.filter(q => q.got).length, all:goals.length,
+      goals:goals.map(q => ({x:q.x/w, y:q.y/h, need:q.need, got:!!q.got, r:q.r || SZ[q.need] || 0})), stuck:stuck.length, hint, next:!G.nextBtn.hidden, levels:JOBS.length}; },
+    lines: () => [HELLO, HOLD, LETGO, LITTLE, ...WORD.slice(1), ...Object.values(ASK), ...Object.values(SMALL), ...Object.values(LARGE), ...Object.values(YES), ...Object.values(DONE), ...Object.values(LOOT)]
+  };
+})();
+
+/* ---------- Whale Spout: a whale's water spout is an elevator ----------
+   Hold a finger up in the sky: the whale swims under it and its spout rises to it, with a rider wobbling on top. Close to
+   the ledge the rider leaps off by itself. A cloud is different: go up through it, then let go to land on top. Swinging
+   the whale about too fast tips a rider off: a big splash, and it climbs back on. Later two ride at once. */
+const WhaleSpout = (() => {
+  const RIDER = {penguin:'penguin', seal:'seal', duck:'duck', bear:'polar bear'}, PLACE = {berg:'iceberg', boat:'boat', cloud:'cloud'}, BALL = ['#FF5C74', '#FFC93E', '#5FD6A8', '#B48CF2'];
+  /* spots: s the side (-1 left, 1 right), y how high (a part of the sky); trips: who rides, to which spot; wob 0: nobody can fall off */
+  const SEAS = [
+    {look:'day', wob:0, spots:[{k:'berg', s:1, y:.42}], trips:[[['penguin'], 0], [['seal'], 0]]},
+    {look:'day', wob:1, spots:[{k:'berg', s:-1, y:.62}], trips:[[['duck'], 0], [['bear'], 0]]},
+    {look:'gold', wob:1, spots:[{k:'cloud', s:0, y:.52}], trips:[[['duck'], 0], [['penguin'], 0]]},
+    {look:'day', wob:1, spots:[{k:'berg', s:-1, y:.4}, {k:'berg', s:1, y:.76}], trips:[[['penguin'], 1], [['bear'], 0], [['seal'], 1]]},
+    {look:'gold', wob:2, spots:[{k:'boat', s:1, y:.36}, {k:'cloud', s:-.3, y:.7}], trips:[[['seal'], 0], [['duck'], 1], [['bear'], 0]]},
+    {look:'night', wob:1, spots:[{k:'berg', s:1, y:.5}], trips:[[['bear', 'duck'], 0], [['seal', 'penguin'], 0]]},
+    {look:'night', wob:2, spots:[{k:'boat', s:-1, y:.38}, {k:'cloud', s:.3, y:.66}], trips:[[['penguin'], 1], [['seal', 'duck'], 0], [['bear'], 1]]},
+    {look:'gold', wob:2, spots:[{k:'berg', s:-1, y:.72}, {k:'boat', s:1, y:.4}], trips:[[['bear', 'penguin'], 0], [['seal'], 1], [['duck'], 0]]}
+  ];
+  const LOOK = {
+    day:{sky:['#7CCBF6', '#A9E0FB', '#D6F3FF', '#F2FCFF'], sea:['#3FB4E6', '#2B8FD0', '#2270B4'], foam:'#FFFFFF', ice:'#F4FCFF', ice2:'#B4DDF2', ice3:'#8CC2E4', far:'#C4E8F6', bar:'#5DB8EC'},
+    gold:{sky:['#FF9E9A', '#FFBE94', '#FFDDA0', '#FFF2C4'], sea:['#5C9EDC', '#467CC4', '#3A60A6'], foam:'#FFF4DC', ice:'#FFF6F0', ice2:'#E4C6DC', ice3:'#BE9CCA', far:'#FFD2B4', bar:'#F09A98'},
+    night:{sky:['#262A66', '#3A4190', '#5A5CB4', '#8A7ED0'], sea:['#3E62B4', '#2E4994', '#243874'], foam:'#D8E6FF', ice:'#DCE6FF', ice2:'#98A8E0', ice3:'#6E7CC0', far:'#6A68BC', bar:'#4A4C9E'}
+  };
+  const HELLO = 'A whale with a water spout!', HOW = 'Hold your finger up in the sky!', TWO = 'Two at once! Careful!', FALL = 'Whoops! Splash!', AGAIN = 'Slowly! Wobble, wobble!', CLOUD = 'Up through the cloud, then let go!', ALL = 'Everybody made it! Hooray!', OVER = 'Now let go!';
+  const cap = s => s[0].toUpperCase() + s.slice(1), ask = (r, p) => `Take the ${RIDER[r]} up to the ${PLACE[p]}!`, made = r => `${cap(RIDER[r])} made it!`;
+  let level = 0, L = SEAS[0], K = LOOK.day, back = null, sea = 0, spots = [], trip = 0, crew = [], safe = [], loons = [], hint = false, falls = 0, fellSaid = -9, overSaid = -9, sprayT = 0, foam = 0, keys = new Set(), pops = 0, loonSeed = 0;
+  const whale = {x:60, v:0, hh:0, y:0}, aim = {x:60, y:0, on:false};
+
+  const sfx = {
+    spray(q){ G.snd.play(() => { noise(.17, 'bandpass', 900 + q*900, 1500 + q*1300, .13); if (Math.random() < .4) tone(500 + q*700, 760 + q*900, .06, 'sine', .035); }); },
+    leap(){ tone(420, 1100, .22, 'sine', .2); tone(840, 1700, .16, 'triangle', .07, .04); },
+    land(i){ [659, 784, 1047].forEach((f, j) => tone(f*(1 + i*.06), f*(1 + i*.06), .15, 'triangle', .16, j*.08)); },
+    splash(){ noise(.35, 'bandpass', 1600, 500, .4); tone(700, 190, .22, 'sine', .15); },
+    hop(){ G.snd.play(() => tone(330, 700, .1, 'sine', .18)); },
+    pop(i){ G.snd.play(() => { noise(.05, 'bandpass', 2200, 1500, .4); const f = 587*Math.pow(2, [0, 4, 7, 12][i % 4]/12); tone(f, f*1.02, .2, 'triangle', .14, .04); }); },
+    song(){ G.snd.play(() => { tone(190, 420, .5, 'sine', .22); tone(420, 260, .55, 'sine', .2, .46); }); }
+  };
+
+  /* ----- laying the sea out ----- */
+  function build(keep){
+    const {w, h} = G.F; K = LOOK[L.look]; G.root.style.setProperty('--sea-bar', K.bar); sea = h - Math.max(24, Math.round(h*.13));
+    const sky = sea - 30, bw = Math.round(clamp(w*.26, 33, 58));
+    spots = L.spots.map((q, i) => { const y = Math.round(sea - 8 - (sky - 8)*q.y); if (q.k === 'cloud') return {...q, i, x:w/2 + q.s*(w/2 - 34), y, hw:27}; const edge = q.s > 0 ? w - bw : bw; return {...q, i, x:q.s > 0 ? w - bw/2 : bw/2, y, edge, bw}; });
+    const lo = spots.find(q => q.s === -1), hi = spots.find(q => q.s === 1); whale.lo = lo ? lo.edge + 9 : 19; whale.hi = hi ? hi.edge - 9 : w - 19;
+    if (!keep){ trip = 0; safe = []; falls = 0; hint = false; whale.x = w/2; pops = 0; loonSeed = Math.random()*50; }
+    whale.x = clamp(whale.x, whale.lo, whale.hi); whale.v = whale.hh = 0; aim.on = false; keys.clear();
+    loons = Array.from({length:level ? 2 + level % 3 : 0}, (_, i) => { const x = whale.lo + (whale.hi - whale.lo)*(.15 + .7*sr(loonSeed + i*3.7)), y = sea - sky*(.3 + .62*sr(loonSeed + i*5.9 + 1)); return {x, y, c:BALL[i % 4], ph:i*2, got:!!(keep && loons[i]?.got)}; }).filter((b, i, a) => a.slice(0, i).every(o => Math.hypot(o.x - b.x, o.y - b.y) > 20) && spots.every(q => Math.hypot(q.x - b.x, q.y - b.y) > 34));
+    safe.forEach(r => perch(r)); scenery(); crew = []; if (G.phase === 'play' && trip < L.trips.length) board(); renderHud();
+  }
+  const goal = () => spots[L.trips[Math.min(trip, L.trips.length - 1)][1]];
+  function board(){   // the next riders swim in from the far side
+    const q = goal(), from = q.s > 0 ? -14 : q.s < 0 ? G.F.w + 14 : trip % 2 ? -14 : G.F.w + 14;
+    crew = L.trips[trip][0].map((k, i) => ({k, i, st:'swim', x:from + (from < 0 ? -1 : 1)*i*22, y:sea, vx:0, vy:0, t:0, rot:0}));
+  }
+  function perch(r){ const q = r.spot, peers = safe.filter(s => s.spot.i === q.i), i = peers.indexOf(r); r.spot = spots[q.i]; const n = Math.max(2, L.trips.filter(t => t[1] === q.i).reduce((s, t) => s + t[0].length, 0)), room = q.k === 'cloud' ? 34 : r.spot.bw - 19, x0 = q.k === 'cloud' ? r.spot.x - 17 : q.s > 0 ? r.spot.edge + 10 : r.spot.edge - 10; r.x = q.k === 'cloud' ? x0 + room*i/(n - 1) : x0 + q.s*room*(n - 1 - i)/(n - 1); r.y = r.spot.y; }
+  function renderHud(){ const list = L.trips.flatMap(t => t[0]), n = safe.length; G.slots(list.map((k, i) => [btArt('ws-hud-' + k, () => wsRider(k), 4), i < n]), `${n} of ${list.length} friends up`); }
+  function scenery(){
+    const {w, h} = G.F, p = new Paper(w, h).ramp(K.sky, 0, sea + 2); if (L.look === 'night') p.dots((x, y) => y < sea*.75 && sr(x*3.7 + y*9.1) < .006 ? '#FFFFFF' : null); p.ramp([K.sea[0], K.sea[0]], sea, h);
+    if (L.look !== 'night'){ const s = sunArt(8); p.put(s, w*.5 - s.width/2 + (L.spots[0].s === 0 ? -w*.3 : 0), 5); }
+    const P = new Pix(w, h); [[.18, 16, 10], [.42, 22, 7], [.7, 18, 12], [.9, 14, 8]].forEach(([q, a, b]) => P.poly([[w*q - a, sea + 2], [w*q - a*.3, sea - b], [w*q + a*.2, sea - b*.6], [w*q + a, sea + 2]], 'z'));
+    spots.forEach(q => {
+      if (q.k === 'berg'){ const s = q.s, e = q.edge, o = s > 0 ? w + 4 : -4, H = sea + 12 - q.y; P.poly([[e, q.y], [o, q.y - 2], [o, sea + 14], [e - s*5, sea + 14], [e + s*3, q.y + H*.62], [e - s*2, q.y + H*.36], [e + s*5, q.y + 13]], 'i');
+        for (let k = 0; k < 5; k++){ const y = q.y + 12 + k*H*.18, x = e + s*(9 + sr(k + level)*q.bw*.55); P.poly([[x, y], [x + s*11, y + 3], [x + s*5, y + 11]], k % 2 ? 'j' : 'J'); } P.rect(Math.min(e, o), q.y, Math.abs(o - e), 4, 'W'); for (let x = Math.min(e, o); x < Math.max(e, o); x += 4) P.rect(x, q.y + 4, 2, 1 + sr(x)*3, 'W'); }
+      if (q.k === 'boat'){ const s = q.s, e = q.edge, o = s > 0 ? w + 4 : -4, y = q.y, a = Math.min(e, o), n = Math.abs(o - e); P.poly([[e - s*3, y], [o, y], [o, sea + 14], [e + s*9, sea + 14], [e + s*4, sea - (sea - y)*.4]], 'r').rect(a, y + 7, n, 4, 'w').rect(s > 0 ? e - 4 : o, y - 1, n + 4, 4, 'n'); for (let k = 0; k < 2; k++) P.ell(e + s*(15 + k*18), y + 21, 4.4, 4.4, 'y').ell(e + s*(15 + k*18), y + 21, 2.6, 2.6, 'u'); }
+    });
+    P.shade('i', 'j', null, 2).shade('r', 'R', null, 2).outline('o', 'z');
+    p.put(P.canvas({z:K.far, i:K.ice, j:K.ice2, J:K.ice3, W:'#FFFFFF', r:'#F2605C', R:'#B83C4A', w:'#FFFFFF', n:'#B9774A', y:'#FFD04A', u:'#5A8CC0', o:mix(K.sea[2], '#101430', .45)}), 0, 0); back = p.c;
+  }
+
+  /* ----- riding ----- */
+  const topY = () => whale.y - 15 - whale.hh;   // the top of the spout
+  const riding = i => crew[i]?.st === 'ride', tall = r => wsRider(r.k).height - 3;   // (where the next one stands on this one's head)
+  function tick(dt){
+    const {w} = G.F, f = G.finger(), play = G.phase === 'play'; if (f) Object.assign(aim, {x:f.x, y:f.y, on:true}); else if (keys.size){ aim.on = keys.has('ArrowUp') || (aim.on && !keys.has('ArrowDown')); aim.x = clamp(aim.x + (keys.has('ArrowRight') ? 70 : keys.has('ArrowLeft') ? -70 : 0)*dt, 0, w); if (keys.has('ArrowUp')) aim.y -= 60*dt; aim.y = clamp(aim.y, 4, sea); } else aim.on = false;
+    const V = [52, 74, 78][L.wob], wx = clamp(aim.x, whale.lo, whale.hi), want = (aim.on || keys.size) ? clamp((wx - whale.x)*6, -V, V) : 0; whale.v += (want - whale.v)*(1 - Math.exp(-7*dt)); whale.x = clamp(whale.x + whale.v*dt, whale.lo, whale.hi); whale.y = sea - 5 + Math.sin(G.T*2)*1.3;
+    const aboard = crew.length ? crew.some(r => r.st === 'ride') : !play, hw = aim.on && aboard ? clamp(whale.y - 15 - aim.y - 2, 0, sea - 34) : G.phase === 'party' ? Math.min(sea - 44, 62 + Math.sin(G.T*2.4)*20) : 0; whale.hh += clamp((hw - whale.hh)*5, -74, 62)*dt;
+    if (whale.hh > 5 && G.T - sprayT > .13){ sprayT = G.T; sfx.spray(clamp(whale.hh/110, 0, 1)); }
+    if (whale.hh > 3 && Math.random() < dt*36) G.bit({x:whale.x + (Math.random() - .5)*12, y:topY() + 2, vx:(Math.random() - .5)*70, vy:-26 - Math.random()*26, g:210, life:.6, c:Math.random() < .5 ? '#FFFFFF' : '#BDEBFF'});
+    crew.forEach((r, i) => step(r, i, dt)); foam += dt;
+    for (const b of loons) if (!b.got && crew.some(r => r.st === 'ride' && Math.hypot(r.x - b.x, r.y - 9 - b.y) < 15)){ b.got = true; sfx.pop(pops++); G.burst(b.x, b.y, 10, 60, [b.c, '#FFFFFF']); }
+    if (play && crew.length && crew.every(r => r.st === 'ride')) arrive();
+    if (play && crew.length && crew.every(r => r.st === 'safe')){ crew = []; trip++; if (trip < L.trips.length) G.later(() => { board(); G.say(asking()); }, 1500); else { G.phase = 'soon'; G.later(() => { G.party(ALL); sfx.song(); }, 1300); } }
+    if (play && !hint && riding(0) && G.idle > (level === 0 && !trip ? 2.4 : 9)) hint = true; if (f) hint = false;
+  }
+  function step(r, i, dt){
+    r.t += dt; const base = i ? crew[i - 1] : null;
+    if (r.st === 'swim'){
+      const tx = whale.x, d = tx - r.x, near = 25; r.y = sea + 6 + Math.sin(G.T*7 + i)*1.4; r.rot = Math.sin(G.T*9)*.12; if (Math.abs(d) > near) r.x += Math.sign(d)*48*dt; else if (!base || base.st === 'ride'){ r.st = 'hop'; r.t = 0; r.x0 = r.x; r.y0 = r.y; sfx.hop(); }
+    } else if (r.st === 'hop'){
+      const k = Math.min(1, r.t/.42), ty = base ? base.y - tall(base) : topY(), tx = base ? base.x : whale.x; r.x = r.x0 + (tx - r.x0)*k; r.y = r.y0 + (ty - r.y0)*k - Math.sin(k*Math.PI)*16; r.rot = 0; if (k >= 1){ r.st = 'ride'; r.vx = whale.v; r.t = 0; G.idle = 0; }
+    } else if (r.st === 'ride'){
+      if (base && base.st !== 'ride'){ fall(r); return; }
+      const q = i ? 1.7 : 1, k = [90, 50, 44][L.wob]*q, c = [13, 5, 4.4][L.wob]*q, bx = base ? base.x : whale.x; r.vx += ((bx - r.x)*k - (r.vx - (base ? base.vx*.4 : 0))*c)*dt; r.x += r.vx*dt; const d = r.x - bx; r.rot = d*.045 + Math.sin(G.T*4 + i)*.05; r.y = (base ? base.y - tall(base) : topY()) + Math.abs(d)*.25 + Math.sin(G.T*11)*Math.min(1.2, whale.hh*.02);
+      if (!L.wob) r.x = bx + clamp(d, -8, 8); else if (Math.abs(d) > 14 + Math.min(falls, 5)*1.4 && r.t > .4) fall(r);   // (every fall makes the next one less likely)
+    } else if (r.st === 'fall'){
+      r.vy += 250*dt; r.x += r.vx*dt; r.y += r.vy*dt; r.rot += 7*dt*Math.sign(r.vx || 1); if (r.x < whale.lo - 6 || r.x > whale.hi + 6) r.vx *= -.4; r.x = clamp(r.x, whale.lo - 8, whale.hi + 8);
+      if (r.y > sea + 6){ r.st = 'under'; r.t = 0; r.rot = 0; sfx.splash(); G.burst(r.x, sea, 14, 80, ['#FFFFFF', '#BDEBFF', '#8AD4F6'], 220, .7); if (G.T - fellSaid > 3){ fellSaid = G.T; falls++; G.say(falls % 3 ? FALL : AGAIN); } }
+    } else if (r.st === 'under'){ r.y = sea + 6 + Math.sin(Math.min(1, r.t/.9)*Math.PI)*22; if (r.t > .9){ r.st = 'swim'; r.t = 0; } }
+    else if (r.st === 'leap'){
+      const k = clamp(r.t/.6, 0, 1); if (r.t > 0){ r.x = r.x0 + (r.tx - r.x0)*k; r.y = r.y0 + (r.ty - r.y0)*k - Math.sin(k*Math.PI)*17; r.rot = k*Math.PI*2*(r.tx > r.x0 ? 1 : -1); }
+      if (k >= 1){ r.st = 'safe'; r.rot = 0; r.y = r.ty; sfx.land(safe.indexOf(r)); G.burst(r.x, r.y - 6, 9, 50); renderHud(); if (r.i === crew.length - 1) G.say(made(r.k)); }
+    }
+  }
+  function fall(r){ r.st = 'fall'; r.t = 0; r.vx = clamp(r.vx*1.1, -60, 60); r.vy = -40; tone(900, 300, .4, 'sine', .14); }
+  function arrive(){   // close enough to leap, or over the cloud and coming down
+    const q = goal(), r = crew[0]; if (q.k === 'cloud'){
+      const over = Math.abs(r.x - q.x) < q.hw - 3; if (over && r.y < q.y - 5) q.over = true; if (!over) q.over = false; if (q.over && G.finger() && r.y < q.y - 8 && G.T - overSaid > 5 && !speaking()){ overSaid = G.T; G.say(OVER); }
+      if (q.over && r.y >= q.y - 4) leap(q); return; }
+    if (Math.abs(r.x - q.edge) < 21 && r.y < q.y + 2) leap(q);
+  }
+  function leap(q){ crew.forEach((r, i) => { const s = {spot:q}; Object.assign(r, s); safe.push(r); }); crew.forEach((r, i) => { const x = r.x, y = r.y; perch(r); Object.assign(r, {tx:r.x, ty:r.y, x0:x, y0:y, x, y, st:'leap', t:-i*.3}); }); q.over = false; sfx.leap(); hint = false; }
+
+  /* ----- drawing ----- */
+  function paint(){
+    const g = G.F.g, {w, h} = G.F, party = G.phase === 'party', q = G.phase === 'play' && crew.length ? goal() : null; g.drawImage(back, 0, 0);
+    if (party && whale.hh > 20){ const cx = Math.round(whale.x), cy = Math.round(sea), cols = ['#FF7F8E', '#FFB45A', '#FFE86A', '#7EE08A', '#6AC4FF', '#B89AFF']; cols.forEach((c, i) => { const r = Math.min(w*.46, sea*.8) - i*3; g.fillStyle = c; for (let a = 0; a <= 64; a++){ const t = Math.PI*a/64; g.globalAlpha = .75; g.fillRect(Math.round(cx - Math.cos(t)*r), Math.round(cy - Math.sin(t)*r), 3, 3); } }); g.globalAlpha = 1; }
+    loons.forEach(b => { if (!b.got) G.F.pic(wsBalloon(b.c), b.x, b.y + 6 + Math.sin(G.T*1.7 + b.ph)*2, Math.sin(G.T*1.3 + b.ph)*.08); });
+    /* the whale and its water */
+    const x = whale.x, y0 = whale.y - 13, y1 = topY(), rock = clamp(whale.v*.003, -.16, .16); G.F.pic(wsWhale(party ? 'happy' : crew.some(r => r.st === 'fall') ? 'shut' : (G.T % 4) < .12 ? 'shut' : 'open'), x, whale.y + 5, rock);
+    if (whale.hh > 1){ const n = Math.max(1, Math.round(y0 - y1)); for (let i = 0; i <= n; i++){ const y = Math.round(y0 - i), k = i/n, half = 4 + k*2.4 + Math.sin(i*.32 - G.T*16)*.8, cx = x + Math.sin(i*.09 - G.T*5)*Math.min(1.6, whale.hh*.02) - whale.v*.03*k*(1 - k)*4; g.fillStyle = '#7FD4F8'; g.fillRect(Math.round(cx - half) - 1, y, Math.round(half*2) + 2, 1); g.fillStyle = (i + Math.floor(G.T*46)) % 9 < 5 ? '#D8F6FF' : '#A9E8FF'; g.fillRect(Math.round(cx - half*.5), y, Math.round(half), 1); }
+      g.fillStyle = '#FFFFFF'; for (let i = -2; i <= 2; i++){ const a = Math.sin(G.T*13 + i*2)*1.4; disc(x + i*4.2, y1 + 2.5 + Math.abs(i)*1.4 + a, 3.2 - Math.abs(i)*.5); } }
+    spots.forEach(c => { if (c.k === 'cloud') G.F.pic(wsCloud(), c.x, c.y + 9 + Math.sin(G.T*.9)*.8); });
+    if (q){ const b = Math.sin(G.T*5)*2.5, ax = q.k === 'cloud' ? q.x : q.edge + q.s*13, ay = q.y - 25 + b; if (riding(0)) arrow(ax, ay); }
+    [...safe.filter(r => r.st === 'safe'), ...crew.filter(r => r.st !== 'safe')].forEach(r => { const up = r.st === 'safe', img = wsRider(r.k, up || r.st === 'leap' || r.st === 'fall'), hop = up ? Math.abs(Math.sin(G.T*(party ? 6 : 3) + r.x))*(party ? 5 : 1.4) : 0; G.F.pic(img, r.x, r.y - img.height/2 + 1 - hop, r.rot || 0); });
+    /* the sea in front */
+    const y2 = sea + 7; for (let i = 0; i < 3; i++){ g.fillStyle = K.sea[i]; g.globalAlpha = i ? 1 : .62; for (let X = 0; X < w; X += 2){ const y = Math.round(y2 + i*7 + Math.sin(X*.07 + foam*(1.6 + i*.5) + i*2)*1.7); g.fillRect(X, y, 2, i < 2 ? 8 : h - y); } } g.globalAlpha = 1; g.fillStyle = K.foam; for (let X = 0; X < w; X += 2) if ((X + Math.floor(foam*5)) % 22 < 9) g.fillRect(X, Math.round(y2 + Math.sin(X*.07 + foam*1.6)*1.7), 2, 1);
+    G.paintBits();
+    if (hint && q){ const t = (G.T*.42) % 1, k = clamp(t*1.5, 0, 1), tx = q.k === 'cloud' ? q.x : clamp(q.edge, whale.lo, whale.hi), ty = q.y - (q.k === 'cloud' ? 26 : 8); G.hand(whale.x + (tx - whale.x)*k, sea - 26 + (ty - sea + 26)*k, 1); }
+  }
+  function disc(x, y, r){ const g = G.F.g; for (let j = Math.ceil(-r); j <= r; j++){ const q = Math.round(Math.sqrt(Math.max(0, r*r - j*j))); g.fillRect(Math.round(x) - q, Math.round(y) + j, q*2 + 1, 1); } }
+  const arrow = (x, y) => G.F.pic(once('ws-arrow', () => new Pix(17, 16).rect(5, 1, 6, 7, 'y').poly([[1, 7], [15, 7], [8, 14.5]], 'y').outline('o').canvas({y:'#FFE04A', o:'#8A4A10'})), x, y);
+
+  const asking = () => { const t = L.trips[Math.min(trip, L.trips.length - 1)], k = L.spots[t[1]].k; return t[0].length > 1 ? TWO : k === 'cloud' ? CLOUD : ask(t[0][0], k); };
+  const G = seaGame('whalespout', 'ws', {
+    build, tick, paint, down(){ hint = false; }, up(){},
+    key(k, down){ if (k === 'blur'){ keys.clear(); return false; } if (!/^Arrow(Up|Down|Left|Right)$/.test(k)) return false; if (down){ if (!keys.size && !aim.on){ aim.x = whale.x; aim.y = topY(); } keys.add(k); } else keys.delete(k); return true; },
+    first(){ level = 0; L = SEAS[0]; whale.x = 60; },
+    next(){ level++; if (level < SEAS.length) L = SEAS[level]; else { const ks = Object.keys(RIDER), one = SEAS[3 + Math.floor(Math.random()*5)]; L = {...one, look:rnd(Object.keys(LOOK)), spots:one.spots.map(q => ({...q, s:-q.s})), trips:one.trips.map(t => [shuffle(ks).slice(0, t[0].length), t[1]])}; } },
+    greet(){ if (level === 0) G.say(HELLO, () => { if (!G.finger()) G.say(HOW); }); else G.say(asking()); },
+    again(){ hint = true; G.say(level === 0 && !trip ? HOW : asking()); }, idle: () => riding(0)
+  });
+  return {
+    enter:G.enter, leave:G.leave, jump(i){ level = clamp(Number(i) || 0, 0, SEAS.length - 1); L = SEAS[level]; G.jump(); },
+    state(){ const {w, h} = G.F, q = G.phase === 'play' && crew.length ? goal() : null; return {active:G.active, level, phase:G.phase, w, h, sea:sea/h, whale:{x:whale.x/w, hh:whale.hh, lo:whale.lo/w, hi:whale.hi/w}, trip, trips:L.trips.length, crew:crew.map(r => ({k:r.k, st:r.st, x:r.x/w, y:r.y/h})), safe:safe.length, all:L.trips.reduce((s, t) => s + t[0].length, 0),
+      goal:q && {k:q.k, x:(q.k === 'cloud' ? q.x : clamp(q.edge, whale.lo, whale.hi))/w, y:q.y/h}, wob:L.wob, loons:loons.map(b => ({x:b.x/w, y:b.y/h, got:b.got})), falls, hint, next:!G.nextBtn.hidden, levels:SEAS.length}; },
+    lines: () => [HELLO, HOW, TWO, FALL, AGAIN, CLOUD, ALL, OVER, ...Object.keys(RIDER).flatMap(r => [made(r), ask(r, 'berg'), ask(r, 'boat')])]
+  };
+})();
+
+/* ---------- Crab Castle: a crab walks along a log with a bucket of wet sand; tap to drop it on the castle ----------
+   A drop near the middle sticks with a squish, and someone moves in; off the edge it goes splat, and there is always more
+   sand. Then the flag, and the tide comes to test it: what was put on crooked falls (once; the second tide is gentle).
+   A castle that stood is splashed down by tapping it, and everybody hops out. */
+const CrabCastle = (() => {
+  const BEACH = [{n:3, v:24, look:'day', of:['tower', 'drum']}, {n:4, v:29, look:'day', of:['tower', 'drum', 'dome']}, {n:5, v:33, look:'sunset', of:['tower', 'slab', 'cup']}, {n:5, v:38, look:'day', of:['star', 'drum', 'dome', 'cup'], jig:1}, {n:6, v:41, look:'night', of:['tower', 'star', 'slab', 'cup'], jig:1}, {n:7, v:45, look:'sunset', of:['tower', 'star', 'cup', 'dome', 'drum'], jig:1}];
+  const LOOK = {
+    day:{sky:['#79CCF7', '#A8E2FC', '#D8F5FF'], sea:['#4CC0E8', '#2F9CD4'], sand:['#FBE2A6', '#F0CB84', '#DDB068'], bar:'#5CBDEE', mark:'#C99A56'},
+    sunset:{sky:['#F98A8E', '#FFB08A', '#FFDCA0'], sea:['#8A8CDC', '#6A6CC0'], sand:['#FFD0A0', '#EDAE80', '#D48E6A'], bar:'#F0928E', mark:'#B9704E'},
+    night:{sky:['#23265E', '#383E8C', '#5F5CB4'], sea:['#4A64C0', '#364A9C'], sand:['#B4AEE0', '#948EC8', '#7672AC'], bar:'#454A9A', mark:'#5E5A96'}
+  };
+  const HELLO = 'A crab with a bucket of sand!', GOAL = 'Tap to drop the sand on the castle!', MISS = 'Splat! Try again!', WAIT = 'Wait until the crab is over the castle!', PERFECT = 'Right on top!', FLAG = 'Now the flag! Put it on top!', TIDE = 'Here comes the tide! Will it stand?', STOOD = 'It stood up! Hooray!', FELL = 'Some fell down! Stack it up again!', KNOCK = 'Now splash it down! Tap the castle!', GONE = 'Splash! All gone!';
+  const HOMES = {snail:'A snail moved in!', frog:'A frog moved in!', mouse:'A mouse moved in!', chick:'A chick moved in!', hermit:'A hermit crab moved in!', turtle:'A baby turtle moved in!'}, BASE = 52;
+  let level = 0, B = BEACH[0], K = LOOK.day, back = null, ground = 0, mid = 0, stack = [], falling = null, loose = [], out = [], cam = 0, sway = 0, swayV = 0, wave = null, flag = null, misses = 0, tides = 0, load = null, empty = 0, seq = 0, kindSeq = 0, saidHome = -9, hint = false, hits = 0, spun = 0;
+  const crab = {x:40, v:1, f:0, jig:0, rest:0};
+
+  const sfx = {
+    step(){ G.snd.play(() => { noise(.02, 'highpass', 3600, 3000, .1); tone(900 + Math.random()*200, 800, .02, 'square', .018); }); },
+    drop(){ G.snd.play(() => tone(760, 300, .28, 'sine', .14)); },
+    squish(i, good){ const f = 294*Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][i % 8]/12); G.snd.play(() => { noise(.13, 'lowpass', 1300, 380, .42); tone(180, 80, .12, 'sine', .3); [f, f*1.5, ...(good ? [f*2] : [])].forEach((q, j) => tone(q, q, .2, 'triangle', .13, .05 + j*.07)); }); },
+    splat(){ noise(.2, 'lowpass', 1700, 260, .5); tone(260, 70, .18, 'triangle', .22); },
+    home(){ G.snd.play(() => { tone(620, 1100, .09, 'sine', .17); tone(1100, 1400, .09, 'sine', .12, .09); }); },
+    wave(){ G.snd.play(() => { noise(1.2, 'lowpass', 400, 2200, .42); noise(1, 'lowpass', 2200, 400, .36, 1.1); }); },
+    crash(){ noise(.45, 'bandpass', 900, 400, .5); noise(.3, 'highpass', 2600, 1800, .16, .05); tone(130, 60, .24, 'sine', .3); },
+    clack(){ [0, .12, .24, .42, .54].forEach(d => { noise(.025, 'highpass', 3200, 2600, .26, d); tone(1250, 1150, .03, 'square', .05, d); }); }
+  };
+
+  /* ----- a new beach ----- */
+  const high = () => stack.reduce((s, b) => s + b.h, 0), topY = () => ground - 5 - high();   // (5: the mound it stands on)
+  const under = () => stack.at(-1) || {x:mid, w:BASE};
+  function build(keep){
+    const {w, h} = G.F; K = LOOK[B.look]; G.root.style.setProperty('--sea-bar', K.bar); const dx = Math.round(w/2) - mid; mid = Math.round(w/2); ground = h - Math.max(15, Math.round(h*.08));
+    if (!keep){ stack = []; loose = []; out = []; falling = null; wave = null; flag = null; misses = tides = hits = 0; cam = sway = swayV = 0; empty = .3; hint = false; crab.x = mid - 38; crab.v = 1; load = next(); }
+    else { stack.forEach(b => b.x += dx); if (flag) flag.x += dx; crab.x = mid; falling = null; loose = []; out.forEach((r, i) => { r.x = r.tx = outX(i); r.y = ground; r.t = 9; }); if (wave){ wave = null; if (G.phase === 'tide') G.later(() => tide(), 300); } if (!load && G.phase === 'play') load = next(); empty = 0; }
+    scenery(); renderHud();
+  }
+  const next = () => stack.length >= B.n ? {flag:true, w:14, h:28} : (k => ({k, w:CC_SHAPE[k].w, h:CC_SHAPE[k].h - (k === 'slab' ? 0 : 1)}))(B.of[kindSeq++ % B.of.length]);
+  const hang = () => 33 - (G.F.h < 130 ? 3 : 0);   // where the middle of the load hangs, on the screen
+  function renderHud(){ const n = stack.length; G.slots([...Array.from({length:B.n}, (_, i) => [btArt('cc-hud-' + (stack[i]?.home || 'tower'), () => stack[i]?.home ? ccHome(stack[i].home) : ccPiece('tower', 'day'), 3), i < n]), [btArt('cc-hud-flag', () => ccFlag(0), 3), !!flag]], `${n} of ${B.n} pieces${flag ? ', and the flag' : ''}`); }
+  function scenery(){
+    const {w, h} = G.F, H = h + 260, off = 260, p = new Paper(w, H), hz = off + ground - 26;   // (the sky goes on above the screen, for a tall castle)
+    p.ramp(K.sky, 0, hz).ramp(K.sea, hz, hz + 18).ramp(K.sand, hz + 18, H); p.dots((x, y) => y >= hz && y < hz + 18 ? ((x*3 + y*11) % 31 < 2 ? '#FFFFFF' : null) : y > hz + 20 && sr(x*3.1 + y*7.3) < .02 ? K.mark : y < hz - 40 && B.look === 'night' && sr(x*4.1 + y*6.7) < .005 ? '#FFFFFF' : null);
+    if (B.look !== 'night') p.put(sunArt(9), w*.72, off + 38); for (let i = 0; i < 5; i++) if (B.look !== 'night') p.put(cloudArt(.5), (i*61 + level*23) % w - 12, off + ground - 84 - i*62);
+    const P = new Pix(w, 24); P.ell(mid, 15, BASE/2 + 8, 9, 'a').rect(0, 15, w, 9, 0).shade('a', 'A', null, 1); [[.08, 'p'], [.9, 'q'], [.2, 'q'], [.8, 'p']].forEach(([q, c], i) => P.ell(w*q, 18 + i % 2*3, 2.6, 1.8, c)); const C = CC_SAND[B.look]; p.put(P.canvas({a:C.b, A:C.B, p:'#FF9FB8', q:'#FFFFFF'}), 0, off + ground - 11); back = p.c;
+  }
+
+  /* ----- dropping ----- */
+  function drop(){
+    if (G.phase !== 'play' || !load || falling || empty > 0 || wave) return; hint = false; const y = cam + hang(); falling = {...load, x:crab.x, y, vy:20, rot:0}; load = null; sfx.drop();
+  }
+  function land(){
+    const f = falling, t = under(), d = f.x - t.x, y = topY(), ok = Math.abs(d) <= t.w*.5 + (misses > 2 ? 5 : 1); if (f.y + f.h/2 < y) return;
+    if (!ok){ if (Math.abs(d) < t.w/2 + f.w/2 - 2 && !f.slid){ f.slid = true; f.vx = Math.sign(d)*46; f.vy = -36; swayV += Math.sign(d)*1.6; f.rv = Math.sign(d)*5; } return; }
+    falling = null; const good = Math.abs(d) < 4.5; swayV += clamp(d*.16, -2.6, 2.6) + (good ? .3 : 0); misses = 0;
+    if (f.flag){ flag = {x:clamp(f.x, t.x - t.w/2 + 4, t.x + t.w/2 - 4), t:G.T}; sfx.squish(stack.length, true); G.burst(flag.x, y - 14, 12, 60); renderHud(); G.phase = 'tide'; G.later(tide, 1000); return; }
+    const ks = Object.keys(HOMES), b = {k:f.k, w:f.w, h:f.h, x:good ? t.x + d*.35 : f.x, sq:1, home:ks[seq++ % ks.length], t:G.T}; b.d = b.x - t.x; stack.push(b); sfx.squish(stack.length, good); empty = .75; load = next();
+    for (let i = 0; i < 9; i++) G.bit({x:f.x + (Math.random() - .5)*f.w, y, vx:(Math.random() - .5)*70, vy:-20 - Math.random()*40, g:240, life:.45, c:CC_SAND[B.look].l}); if (good) G.burst(b.x, y - b.h/2, 10, 62);
+    G.later(sfx.home, 260); renderHud(); if (load.flag) G.later(() => G.say(FLAG), 900); else if (G.T - saidHome > 2.2){ saidHome = G.T; if (good && stack.length % 3 === 0) G.say(PERFECT); else G.say(HOMES[b.home]); }
+  }
+  function splat(){
+    const f = falling; falling = null; misses++; sfx.splat(); for (let i = 0; i < 16; i++) G.bit({x:f.x, y:ground, vx:(Math.random() - .5)*130, vy:-30 - Math.random()*70, g:260, life:.6, c:i % 2 ? CC_SAND[B.look].b : CC_SAND[B.look].l, s:3});
+    if (f.flag) load = {flag:true, w:14, h:28}; else { load = next(); } empty = .7; if (misses === 3) hint = true; G.say(misses % 3 === 2 ? WAIT : MISS);
+  }
+
+  /* ----- the tide ----- */
+  function tide(){ if (G.phase !== 'tide') return; tides++; G.say(TIDE); wave = {x:G.F.w + 40, v:-(G.F.w + 100)/2.3, hit:false, big:1, wait:1.5}; G.later(sfx.wave, 1300); }
+  function topple(i){   // from block i up, everything tumbles; who lives there hops out
+    const gone = stack.splice(i), sh = shift; let y = topY(); gone.forEach((b, j) => { const cy = y - b.h/2; loose.push({k:b.k, x:b.x + sh(y), y:cy, vx:(b.d || .5 - Math.random())*2 + (Math.random() - .5)*50 - 30, vy:-50 - j*16 - Math.random()*30, rot:0, rv:(Math.random() - .5)*8}); if (b.home) leave(b.home, b.x, cy); y -= b.h; });
+    if (flag){ loose.push({flag:true, x:flag.x, y:y - 14, vx:-30, vy:-90, rot:0, rv:4}); flag = null; } sfx.crash(); renderHud();
+  }
+  const outX = i => { const s = i % 2 ? 1 : -1, k = Math.floor(i/2); return clamp(mid + s*(BASE/2 + 16 + k*13), 9, G.F.w - 9); };
+  function leave(k, x, y){ out.push({k, x, y, x0:x, y0:y, tx:outX(out.length), t:-out.length*.05}); }
+  function strike(){   // the wave is at the castle
+    sfx.crash(); G.burst(mid + 22, ground - 16, 20, 95, ['#FFFFFF', '#C8F2FF', '#8AD8F6'], 220, .7); swayV -= 3.4;
+    if (G.phase !== 'tide') return; let i = -1; stack.forEach((b, j) => { const t = j ? stack[j - 1].w : BASE; if (i < 0 && tides < 2 && Math.abs(b.d) > t*.36) i = j; });
+    if (i >= 0){ G.later(() => { topple(i); }, 250); G.later(() => { G.phase = 'play'; out = []; load = next(); empty = .3; G.say(FELL); }, 2300); }
+    else G.later(() => { sfx.clack(); G.phase = 'party'; G.party(STOOD, 2600); G.later(() => { if (stack.length) G.say(KNOCK); }, 3000); }, 1300);
+  }
+  function knock(p){   // the castle stood: every tap is a splash at that height
+    if (!stack.length || (wave && wave.x > mid) || G.T - spun < .35) return; spun = G.T; hits++; let y = ground - 5, i = stack.length - 1; for (let j = 0; j < stack.length; j++){ y -= stack[j].h; if (p.y + cam > y){ i = j; break; } } if (hits < 3 && B.n > 3) i = Math.max(i, stack.length - 2);
+    const hy = topY() + stack.slice(i).reduce((s, b) => s + b.h, 0) - stack[i].h/2; G.burst(stack[i].x, hy, 26, 120, ['#FFFFFF', '#C8F2FF', '#6FCBF2'], 200, .8); noise(.4, 'bandpass', 1700, 500, .4); topple(i);
+    if (!stack.length) G.later(() => { G.say(GONE); sfx.clack(); }, 700);
+  }
+
+  /* ----- every frame ----- */
+  const shift = y => { const q = Math.max(0, ground - y); return sway*q*(.35 + q*.0045)*.2; };   // how far the castle leans at a height
+  function tick(dt){
+    const {w, h} = G.F, span = Math.min(w/2 - 20, level ? 58 : 42), slow = misses > 3 ? .6 : misses > 1 ? .78 : 1;
+    if (G.phase === 'play' && !falling){ if (B.jig){ crab.jig -= dt; if (crab.jig < 0){ crab.jig = 1.4 + Math.random()*2; crab.rest = Math.random() < .5 ? .45 : 0; } } crab.rest = Math.max(0, crab.rest - dt); if (!crab.rest){ crab.x += crab.v*B.v*slow*dt; if (Math.abs(crab.x - mid) > span){ crab.v = crab.x > mid ? -1 : 1; } const f = Math.floor(crab.x/4); if (f !== crab.f){ crab.f = f; if (f % 2) sfx.step(); } } }
+    empty = Math.max(0, empty - dt); swayV += (-sway*70 - swayV*3.2)*dt; sway += swayV*dt; stack.forEach(b => { b.sq = Math.max(0, b.sq - dt*2.6); });
+    if (falling){ const f = falling; f.vy += 250*dt; f.y += f.vy*dt; if (f.slid){ f.x += f.vx*dt; f.rot += f.rv*dt; } if (!f.slid) land(); if (falling && f.y + f.h*.3 > ground + 2) splat(); }
+    loose.forEach(b => { b.vy += 260*dt; b.x += b.vx*dt; b.y += b.vy*dt; b.rot += b.rv*dt; if (b.y > ground - 3 && b.vy > 0){ b.done = true; for (let i = 0; i < 10; i++) G.bit({x:b.x, y:ground, vx:(Math.random() - .5)*120, vy:-20 - Math.random()*60, g:260, life:.5, c:i % 2 ? CC_SAND[B.look].b : CC_SAND[B.look].B, s:3}); G.snd.play(() => noise(.1, 'lowpass', 1100, 300, .3)); } }); loose = loose.filter(b => !b.done);
+    out.forEach(r => { r.t += dt; });
+    if (wave){ if (wave.wait > 0) wave.wait -= dt; else { wave.x += wave.v*dt; if (!wave.hit && wave.x < mid + 20){ wave.hit = true; strike(); } if (wave.x < -60) wave = null; } }
+    const top = topY() - (flag ? 22 : 0), tall = Math.min(0, top - Math.max(h*.5, 66)), want = G.phase === 'tide' && wave ? 0 : G.phase === 'party' || G.phase === 'tide' ? Math.min(0, top - Math.max(26, h*.24)) : tall; cam += (want - cam)*(1 - Math.exp(-(falling ? 1 : 3.4)*dt));
+    if (G.phase === 'play' && !hint && !falling && G.idle > (level === 0 && !stack.length ? 3 : 10)) hint = true;
+  }
+
+  /* ----- drawing ----- */
+  function paint(){
+    const g = G.F.g, {w, h} = G.F, c = Math.round(cam), party = G.phase === 'party'; g.drawImage(back, 0, 260 + Math.max(-260, c), w, h, 0, 0, w, h);
+    let y = ground - 5; stack.forEach((b, i) => { const img = ccPiece(b.k, B.look), z = b.sq > 0 ? Math.sin(b.sq*9)*.2*b.sq : 0, x = b.x + shift(y - b.h/2), cy = y - c - b.h/2 + (b.h*z)/2; G.F.pic(img, x, cy, sway*.03*(i + 1), 1 + z*.8, 1 - z); window_(b, x, cy, party); y -= b.h; });
+    if (flag){ const t = G.T - flag.t, z = Math.max(0, 1 - t*3)*8; G.F.pic(ccFlag(Math.floor(G.T*5) % 2), flag.x + 8 + shift(y), y - 13 - c - z, sway*.12); }
+    loose.forEach(b => G.F.pic(b.flag ? ccFlag(0) : ccPiece(b.k, B.look), b.x, b.y - c, b.rot));
+    out.forEach(r => { const k = clamp(r.t/.8, 0, 1), x = r.x0 === undefined ? r.x : r.x0 + (r.tx - r.x0)*k, y1 = r.y0 === undefined || k >= 1 ? ground - 4 : r.y0 + (ground - 4 - r.y0)*k*k - Math.sin(k*Math.PI)*20, hop = k >= 1 ? Math.abs(Math.sin(G.T*6 + r.tx))*5 : 0; G.F.pic(ccHome(r.k), x, y1 - hop - c, k < 1 ? k*6.28 : 0); });
+    if (falling) G.F.pic(falling.flag ? ccFlag(0) : ccPiece(falling.k, B.look), falling.x + (falling.flag ? 8 : 0), falling.y - c, falling.rot);
+    /* the log, the crab and its load */
+    const ly = 20; if (G.phase === 'play'){ g.drawImage(once('cc-log-' + w, () => new Pix(w + 12, 9).rect(0, 2, w + 12, 5, 'n').shade('n', 'N', 'l', 1).ell(w*.2, 4, 3, 1.4, 'N').ell(w*.7, 5, 4, 1.2, 'N').outline('o').canvas({n:'#B9814E', N:'#8A5A32', l:'#E0AE78', o:'#4A2C16'})), -6, ly);
+      const sway2 = Math.sin(G.T*5)*.8, hy = hang(); if (load && empty <= .25){ const q = 1 - empty*4; g.fillStyle = '#6A4A2A'; g.fillRect(Math.round(crab.x) - 8, ly - 2, 1, hy - ly); g.fillRect(Math.round(crab.x) + 8, ly - 2, 1, hy - ly); G.F.pic(load.flag ? ccFlag(Math.floor(G.T*4) % 2) : ccPiece(load.k, B.look), crab.x + (load.flag ? 8 : 0), hy + load.h*.32, sway2*.03, q, q); }
+      const lined = load && Math.abs(crab.x - under().x) < under().w*.3; if ((level < 2 || misses > 1) && load && empty <= 0){ g.fillStyle = lined ? '#FFF08A' : '#FFFFFFB0'; for (let Y = hy + load.h + 3 + (G.T*22 % 7); Y < topY() - c - 3; Y += 7) g.fillRect(Math.round(crab.x) - 1, Math.round(Y), 2, 3); }
+      G.F.pic(ccCrab(Math.abs(crab.f) % 2, load ? 'open' : 'down'), crab.x, ly - 7 + (crab.f % 2 ? 1 : 0), Math.sin(G.T*8)*.03); if (hint) G.hand(crab.x + 4, hy + 14, lined ? 1 : .2); }
+    else if (party || G.phase === 'tide'){ const cx = Math.max(24, mid - BASE/2 - 30 - (w > 200 ? 30 : 0)); G.F.pic(ccCrab(Math.floor(G.T*7) % 2, party ? 'happy' : 'open'), cx + (party ? Math.sin(G.T*5)*6 : 0), ground - 9 - c - (party ? Math.abs(Math.sin(G.T*6))*4 : 0)); }
+    if (wave && wave.wait <= 0) surf(wave.x, c);
+    G.paintBits(c);
+  }
+  function window_(b, x, y, party){   // a little window, and who lives there looks out
+    if (b.k === 'slab' && G.T - b.t > 0){ const q = clamp((G.T - b.t - .3)*4, 0, 1); if (q) G.F.pic(ccHome(b.home), x, y - 1 - (party ? Math.abs(Math.sin(G.T*6 + b.x))*2 : 0), 0, q); return; }
+    const g = G.F.g, q = clamp((G.T - b.t - .3)*4, 0, 1), C = CC_SAND[B.look], r = 8; g.fillStyle = C.o; for (let j = -6; j <= 6; j++){ const m = j < -1 ? Math.round(Math.sqrt(Math.max(0, r*r - (j + 1)*(j + 1)*2))) : r; g.fillRect(Math.round(x) - m, Math.round(y) + j + 1, m*2, 1); }
+    if (q) G.F.pic(ccHome(b.home), x, y + 1.5 + (1 - q)*8 - (party ? Math.abs(Math.sin(G.T*6 + b.t))*2.4 : Math.sin(G.T*2 + b.t)*.6), 0, 1);
+  }
+  function surf(x, c){
+    const g = G.F.g, {w, h} = G.F, H = Math.min(46, h*.4); for (let X = Math.max(0, Math.floor(x) - 6); X < Math.min(w, x + 150); X += 2){ const k = (X - x)/150, y = Math.round(ground - c + 8 - H*Math.max(0, k < .12 ? (k + .04)/.16 : 1 - (k - .12)/.88)*(1 + Math.sin(X*.2 + G.T*8)*.06)); g.fillStyle = '#3FB2E2E0'; g.fillRect(X, y, 2, h - y); g.fillStyle = '#A4ECFA'; g.fillRect(X, y + 2, 2, 3); g.fillStyle = '#FFFFFF'; g.fillRect(X, y - 1, 2, 3); if (k < .16) g.fillRect(X, y + 5 + (X*7 % 9), 2, 2); }
+  }
+
+  const G = seaGame('crabcastle', 'cc', {
+    build, tick, paint, down(p){ if (G.phase === 'party') knock(p); else drop(); }, up(){},
+    key(k, down, again){ if (![' ', 'Enter', 'ArrowDown'].includes(k)) return false; if (down && !again){ if (G.phase === 'party') knock({y:-999}); else drop(); } return true; },
+    first(){ level = 0; B = BEACH[0]; mid = 0; },
+    next(){ level++; B = level < BEACH.length ? BEACH[level] : {...BEACH[3 + level % 3], look:rnd(Object.keys(LOOK)), of:shuffle(Object.keys(CC_SHAPE))}; },
+    greet(){ if (level === 0) G.say(HELLO, () => { if (!stack.length && !falling) G.say(GOAL); }); else G.say(GOAL); },
+    again(){ hint = G.phase === 'play'; G.say(G.phase === 'party' ? KNOCK : G.phase === 'tide' ? TIDE : load?.flag ? FLAG : GOAL); }, idle: () => G.phase === 'play' && !falling
+  });
+  return {
+    enter:G.enter, leave:G.leave, jump(i){ level = clamp(Number(i) || 0, 0, BEACH.length - 1); B = BEACH[level]; G.jump(); },
+    state(){ const {w, h} = G.F, t = under(); return {active:G.active, level, phase:G.phase, w, h, crab:crab.x/w, dir:crab.v, off:mid ? crab.x - t.x : 0, tw:t.w, load:load && empty <= 0 && !falling ? (load.flag ? 'flag' : load.k) : null, falling:!!falling, stack:stack.map(b => ({k:b.k, d:b.d, home:b.home})), n:B.n, flag:!!flag, tides, wave:!!wave, loose:loose.length, out:out.length, misses, hint, top:(topY() - cam)/h, next:!G.nextBtn.hidden, levels:BEACH.length}; },
+    lines: () => [HELLO, GOAL, MISS, WAIT, PERFECT, FLAG, TIDE, STOOD, FELL, KNOCK, GONE, ...Object.values(HOMES)]
+  };
+})();
+
 const CookieShop = (() => {
   const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five'];
   const STAGES = [   // what each stage asks for, and how many happy customers move it on
@@ -18962,7 +19636,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...FireflyFestival.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...FireflyFestival.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PufferPuff.lines(), ...WhaleSpout.lines(), ...CrabCastle.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()],
     words:FirstWords.lines()   // (in the slow voice, speaker "t")
   };
@@ -19012,7 +19686,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), puffer: () => PufferPuff.state(), pufferJump: i => PufferPuff.jump(i), whale: () => WhaleSpout.state(), whaleJump: i => WhaleSpout.jump(i), crab: () => CrabCastle.state(), crabJump: i => CrabCastle.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

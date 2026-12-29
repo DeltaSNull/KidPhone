@@ -49,7 +49,7 @@ const check = (ok, msg) => { assert.ok(ok, msg); console.log('ok  ' + msg); };
       await page.touchscreen.tap(vp.width/2, 18); await page.waitForTimeout(300);
       await touch('[data-app="games"]'); await page.locator('#gameList').waitFor({ state:'visible' }); await settled();
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names.indexOf('Octo Climb') === names.indexOf('Turtle Tide') + 1 && names.indexOf('Dino Buddies') === names.indexOf('Octo Climb') + 1, `${tag}: the card sits between Turtle Tide and Dino Buddies`);
+      check(names.indexOf('Octo Climb') === names.indexOf('Turtle Tide') + 1, `${tag}: the card comes right after Turtle Tide`);
       await page.locator('.gamecard.g-octo').scrollIntoViewIfNeeded(); await page.waitForTimeout(200);
       check(/1\s*player/.test(await page.locator('.gamecard.g-octo .gplay').innerText()), `${tag}: the card says 1 player`);
       await touch('.gamecard.g-octo'); await page.locator('#ocStage').waitFor({ state:'visible' }); await settled();
