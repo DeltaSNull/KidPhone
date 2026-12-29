@@ -1,5 +1,5 @@
 /* Shark Reef, with real taps:
-   - it sits right after Snack Time and before Dino Buddies in Games ("1 player");
+   - it sits right after Snack Time and before Turtle Tide in Games ("1 player");
    - opening it shows Sunny Reef with the Reef Shark, fish, bubble-trapped sea friends, swaying kelp, clam and closed chest;
    - Sonar ping pulses targets and counts up; tapping/swimming rescues ocean friends into the trailing pod and eats fish with counting;
    - three taps on the unlocked treasure chest open the Bubble Party and reveal the green Dive Arrow;
@@ -74,7 +74,7 @@ const check = (ok, msg) => { assert.ok(ok, msg); console.log('ok  ' + msg); };
       await page.locator('[data-app="games"]').waitFor({ state:'visible' });
       await touch('[data-app="games"]'); await page.waitForTimeout(500);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names.indexOf('Shark Reef') === names.indexOf('Snack Time') + 1 && names.indexOf('Dino Buddies') === names.indexOf('Shark Reef') + 1, `${tag}: Shark Reef sits between Snack Time and Dino Buddies`);
+      check(names.indexOf('Shark Reef') === names.indexOf('Snack Time') + 1 && names.indexOf('Turtle Tide') === names.indexOf('Shark Reef') + 1, `${tag}: Shark Reef sits between Snack Time and Turtle Tide`);
       await page.locator('#gameList .gamecard.g-shark').scrollIntoViewIfNeeded();
       check(/1\s*player/.test(await page.locator('#gameList .gamecard.g-shark .gplay').innerText()), `${tag}: card says 1 player`);
       await touch('#gameList .gamecard.g-shark'); await page.locator('#srStage').waitFor({ state:'visible' });

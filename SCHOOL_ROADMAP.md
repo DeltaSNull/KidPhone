@@ -170,6 +170,7 @@ Use these as curriculum/design references, not as claims that app scores diagnos
 
 | Date | Change | Evidence |
 | --- | --- | --- |
+| 2026-12-28 | R-71 owner request: two new sea animal games for the 3½-year-old, picked from five ideas. Turtle Tide (dig a river in the sand and the sea floats the baby turtles home) and Octo Climb (stretch an octopus from hold to hold up a sunken ship). New pictures, sounds and 55 narrator clips. Family check pending. | tests/turtle-tide.cjs, tests/octo-climb.cjs (3 layouts each, Chromium); CI runs the rest |
 | 2026-12-26 | R-70 Shark Reef adds four underwater dives to Games. No new progress records. | [PR #69](https://github.com/DeltaSNull/KidPhone/pull/69), shark-reef and motion-games browser checks. Real phone and family trial remain open (R-04, G-04, T-09). |
 | 2026-12-22 | R-69 Ball Trail and Star Flight made new: both fill the screen; five kinds of maze, mirrored by chance, with a surprise animal at each star; six real places with animals that flap and run; both now talk by default. No blue strip under the hills in any scene. | tests/motion-games.cjs plays every maze both ways round in three layouts, turns the phone mid-maze, and flies all six animals |
 | 2026-12-22 | R-68 The case's color runs on behind the notch and the home bar (no lighter band), and CI retries a hung browser download, which had kept a finished version from being published. | tests/home-screen.cjs compares the colors (fails on the old ones); the retry tried with a stand-in that hangs |

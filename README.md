@@ -190,6 +190,20 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     the fish and brings friends closer. Once everyone is rescued and the fish are munched, three taps open the sunken treasure chest for a
     poppable bubble party and a green arrow to the next zone and shark: *Sunny Reef* (Reef Shark), *Kelp Forest*
     (Hammerhead), *Glow Deep* (Whale Shark), and *Ancient Sea* (prehistoric Megalodon with stone arches and ammonites).
+  - *Turtle Tide* (1 player): baby turtles hatch at the top of a beach, and their mama waits in the sea. Dig a river in the
+    sand with a finger ("Dig a river to the sea!"): as soon as it joins the sea the water rushes up it, into the nest, and
+    floats the turtles home, counted as they arrive ("Three turtles!"). It can be dug from either end; where there's a gap the
+    water stops and waits. Eight beaches grow step by step: a short dig, then round rocks and driftwood (which can't be dug),
+    a zigzag, two nests, three nests, by day, at sunset and at night, each mirrored half of the time; then they come round
+    again in a new order. Glints in the sand hide a seashell, a coin, a toy car. A crab hops out of the way ("Snip snip!").
+    A hand and paw prints show a way on the first beach and after a quiet while. The green arrow brings a big wave that
+    washes the sand smooth for the next beach. No timer, nothing to lose, nothing saved.
+  - *Octo Climb* (1 player): a stretchy octopus climbs a sunken ship to ring the bell in the crow's nest. Pull an arm to a
+    hold, or tap the hold: pop! It sticks, the wobbly body springs after it and turns the hold's color ("Purple!"). Too far,
+    and the arm only stretches and snaps back ("Try a closer one!"). It never falls: the last arm always holds. On the way, six
+    silly hats (a boot, a teapot, a sock) pile up on its head, and at the top it juggles them. Six climbs, each longer: then
+    holds that swing on ropes, slippery ones that let go after a moment, and both. Holds are placed anew every time, always in
+    reach of the last. Tap a porthole and someone peeks out. No timer, nothing to lose, nothing saved.
     The Reef Log button beside Games shows all four sharks. Friends appear as silhouettes until rescued.
     Browse the log in step-by-step mode or jump to a dive with *Pick any stage*. Progress lasts until the page reloads.
   - *Dino Buddies* (1 or 2 players): the split-screen game for both boys. Every tap on either half flies a treat into one
@@ -731,6 +745,8 @@ npm install        # Playwright, ESLint and the two pixel fonts
 npm run lint       # ESLint: duplicate keys, unused variables, undefined names (CI runs it first)
 npm test           # iPhone portrait 390×844, landscape 844×390, and 390×664 (Safari with bars)
 node tests/shark-reef.cjs # four phone layouts, Reef Log, rescue, chest and celebration
+node tests/turtle-tide.cjs # Turtle Tide: every beach dug to the sea both ways round, gaps, rocks, finds, two nests, turning the phone, three layouts
+node tests/octo-climb.cjs # Octo Climb: 240 climbs in reach all the way, taps and pulls, too far, slippery, hats, every climb to the bell, three layouts
 npm run test:motion # Shark Reef, Ball Trail and Star Flight: finger and tilt steering, hedges, star slots, rounds, motion permission, Touch only, three layouts
 npm run test:motion:webkit # the same motion checks in WebKit
 npm run test:parents # parent PIN, restrictions, camera/call shutdown, and offline persistence
