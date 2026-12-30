@@ -1283,13 +1283,14 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .sr-log-card.star::after{content:''; position:absolute; right:3px; top:3px; width:16px; height:16px; background:var(--sr-star, none) center/contain no-repeat}
 .sr-log-card.now{box-shadow:0 0 0 3px #FFE66D, 0 0 12px 3px #FFD23D}
 @media (prefers-reduced-motion:reduce){.sr-kelp,.sr-amb,.sr-jelly,.sr-chest.ready,.sr-slot.chest.ready,.sr-next{animation:none !important}}
-/* ---------- Games: Turtle Tide, Octo Climb, Puffer Puff, Whale Spout and Crab Castle (one player each): a bar with the buttons, and a stage drawn on one low-resolution canvas ---------- */
+/* ---------- Games: Turtle Tide, Octo Climb, Puffer Puff, Whale Spout, Crab Castle and Lobster Snip (one player each): a bar with the buttons, and a stage drawn on one low-resolution canvas ---------- */
 .g-turtle{background:#FFE3A1}
 .g-octo{background:#9FD6F2}
 .g-puffer{background:#86E8DE}
 .g-whale{background:#A6DEFA}
 .g-castle{background:#FBE2A6}
-.g-turtle .gart,.g-octo .gart,.g-puffer .gart,.g-whale .gart,.g-castle .gart{align-items:center; gap:2px}
+.g-lobster{background:#8FE0E4}
+.g-turtle .gart,.g-octo .gart,.g-puffer .gart,.g-whale .gart,.g-castle .gart,.g-lobster .gart{align-items:center; gap:2px}
 .app.sea{display:grid; grid-template-rows:74px minmax(0,1fr); grid-template-columns:minmax(0,1fr); padding:0; gap:0; overflow:hidden; background:var(--sea-bar, #F2CF86)}
 #octoclimb{--sea-bar:#3F8FC4}
 .sea-bar{position:relative; z-index:5; display:flex; align-items:center; gap:8px; padding:6px 8px}
@@ -3033,6 +3034,18 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         </div>
         <div class="sea-stage" id="ccStage" tabindex="0" aria-label="A beach. Tap, or press the space bar, to drop wet sand on the castle.">
           <button class="round sea-next" id="ccNext" aria-label="Next castle" hidden></button>
+        </div>
+      </section>
+
+      <!-- GAME: Lobster Snip (one player: snip the ropes, and baby lobsters drop into their shells) -->
+      <section class="app sea" id="lobstersnip" hidden aria-label="Lobster Snip">
+        <div class="sea-bar">
+          <button class="sc-back game-back" aria-label="Games"></button>
+          <div class="sea-hud" id="lbHud" role="img" aria-label="Babies home"></div>
+          <button class="round lesson-replay" id="lbReplay" aria-label="Say it again"></button>
+        </div>
+        <div class="sea-stage" id="lbStage" tabindex="0" aria-label="A lobster, and baby lobsters on ropes. Swipe across a rope to snip it, or pick one with the arrow keys and press the space bar.">
+          <button class="round sea-next" id="lbNext" aria-label="Next babies" hidden></button>
         </div>
       </section>
 
@@ -6767,7 +6780,7 @@ const BGS = [
   ['.viewer', BG.grad(['#FFF6D2', '#FFEDAE', '#FFE59A', '#FFDF8A'])], ['#music', BG.grad(['#F0E8FF', '#DCCEFA', '#CAB8F6', '#BBA6F2'])], ['.stage', BG.stage],
   ['#games', BG.stripey(['#B0EBAA', '#8FDB8E', '#6CCB78', '#4FB86A'], '#C2F2BC')], ['.g-wild', BG.wild], ['.g-feed', BG.feed], ['.g-dino', BG.split], ['.g-paint', BG.paint],
   ['#wt-menu', BG.wtMenu], ['#wt-world', BG.wtWorld], ['#wt-find', BG.grad(['#FFDCE3', '#FFC7D2', '#FFB3C2'])], ['#matchup', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['.g-match', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['#splish', BG.splish], ['#hideseek', BG.hide], ['.g-hide', BG.grad(['#DDF5CF', '#C8EDB4', '#B3E39C'])], ['.g-tracks', BG.grad(['#FCEBC8', '#F6DDB0', '#EFCD94'])], ['#cookies', BG.grad(['#FFF1F5', '#FFE3EC', '#FFD3E0'])], ['.g-cookie', BG.grad(['#FFE8EF', '#FFD8E4', '#FFC8D8'])], ['.g-splash', BG.grad(['#D6F2FF', '#BDE8FA', '#A9DDF5'])], ['#wt-egg', BG.wtEgg], ['#wt-bubbles', BG.bubbles],
-  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-puffer', BG.grad(['#C9FBF0', '#86E8DE', '#4CCBD4'])], ['.g-whale', BG.grad(['#D8F4FF', '#A6DEFA', '#6CB8F0'])], ['.g-castle', BG.grad(['#BFEBFC', '#E4F6F4', '#FBE2A6'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
+  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-puffer', BG.grad(['#C9FBF0', '#86E8DE', '#4CCBD4'])], ['.g-whale', BG.grad(['#D8F4FF', '#A6DEFA', '#6CB8F0'])], ['.g-castle', BG.grad(['#BFEBFC', '#E4F6F4', '#FBE2A6'])], ['.g-lobster', BG.grad(['#C4F6EE', '#8FE0E4', '#4FB6D4'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
   ['.db-a', BG.dbSide('#A6E39A', '#6CC46A', '#3E9447')], ['.db-b', BG.dbSide('#A9DDF7', '#5BB8E8', '#2F86C4')], ['.db-mid', BG.sand],
   ['#stScene', BG.snack], ['#asScene', BG.snack], ['.st-foods', BG.picnic],
   ['#words', BG.stripey(['#D8FBF4', '#B4F2E6', '#8FE6D6', '#6FD8C6'], '#E8FFFA')], ['#sayit', BG.grad(['#FFFBEF', '#FFF4D8', '#FFECC0'])], ['#readygo', BG.sky], ['#morebubbles', BG.grad(['#EAF9FF', '#D2F0FD', '#BAE6FA'])], ['#peekaboo', BG.grad(['#FFF0F4', '#FFE0E8', '#FFD0DC'])],
@@ -6934,7 +6947,7 @@ renderStages();
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','words','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', pufferpuff:'games', whalespout:'games', crabcastle:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', pufferpuff:'games', whalespout:'games', crabcastle:'games', lobstersnip:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
   today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school',
   sayit:'words', readygo:'words', morebubbles:'words', peekaboo:'words'};
 const savedAccess = store.obj('access');
@@ -7975,7 +7988,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','pufferpuff','whalespout','crabcastle','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','pufferpuff','whalespout','crabcastle','lobstersnip','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -8044,6 +8057,7 @@ function enterApp(name){
   if (name === 'pufferpuff') PufferPuff.enter();
   if (name === 'whalespout') WhaleSpout.enter();
   if (name === 'crabcastle') CrabCastle.enter();
+  if (name === 'lobstersnip') LobsterSnip.enter();
   if (name === 'paintpals') PaintPals.enter();
   if (['sorting','patterntrain','moresnacks','storytime','feelings'].includes(name)) SchoolAdventures.enter(name);
   if (name === 'school') say(SCHOOL_SAY.school, 0, 'menus');
@@ -8089,6 +8103,7 @@ function leaveApp(name){
   if (name === 'pufferpuff') PufferPuff.leave();
   if (name === 'whalespout') WhaleSpout.leave();
   if (name === 'crabcastle') CrabCastle.leave();
+  if (name === 'lobstersnip') LobsterSnip.leave();
   if (name === 'paintpals') PaintPals.leave();
   if (name === 'abczoo') AbcZoo.leave();
   if (name === 'abcsnack') AbcSnack.leave();
@@ -13164,6 +13179,40 @@ const ccFlag = f => once('cc-flag' + f, () => new Pix(24, 28).rect(4, 1, 2, 26, 
 const wsWholeCard = () => { const c = document.createElement('canvas'); c.width = 60; c.height = 72; const g = c.getContext('2d'); g.fillStyle = '#7FD4F8'; g.fillRect(24, 20, 12, 20); g.fillStyle = '#E4F9FF'; g.fillRect(27, 20, 6, 20); g.fillStyle = '#FFFFFF'; g.fillRect(20, 19, 20, 4); g.drawImage(wsRider('penguin', true), 20, -1); g.drawImage(wsWhale('open'), 0, 32); return c; };
 const ccWholeCard = () => { const c = document.createElement('canvas'); c.width = 48; c.height = 60; const g = c.getContext('2d'); g.drawImage(ccFlag(0), 20, 0); g.drawImage(ccPiece('drum', 'day'), 8, 25); g.drawImage(ccPiece('slab', 'day'), 0, 41); g.drawImage(ccHome('frog'), 16, 29); return c; };
 
+/* ---------- Lobster Snip pixel art: a big lobster with two claws, its babies, scallop shells and what else hangs down there ---------- */
+const LB_TONE = {red:{r:'#FF5B45', R:'#C9352F', l:'#FF9C84', o:'#5E1418'}, blue:{r:'#4F9BFF', R:'#2C68CC', l:'#A2CEFF', o:'#142C66'}, yellow:{r:'#FFCB3A', R:'#DC9420', l:'#FFEC9C', o:'#6A4210'}, pink:{r:'#FF8FC6', R:'#DA5B9C', l:'#FFC9E4', o:'#6E1E4C'}, purple:{r:'#B57BF0', R:'#8348C8', l:'#DDC0FF', o:'#3A1A6C'}};
+const lbBody = look => once('lb-body-' + look, () => { const P = new Pix(32, 38);   // from above, looking up; the claws are drawn on their own
+  [[11, 15, 3, 11], [10, 18, 1, 17], [10, 20, 2, 23], [21, 15, 29, 11], [22, 18, 31, 17], [22, 20, 30, 23]].forEach(q => P.tube(q[0], q[1], (q[0] + q[2])/2, q[3] - 2, q[2], q[3], 1, .7, 'R'));
+  P.tube(12, 11, 7, 9, 7, 3, 2, 1.7, 'r').tube(20, 11, 25, 9, 25, 3, 2, 1.7, 'r');
+  P.ell(10.6, 34, 2.7, 2.9, 'r').ell(21.4, 34, 2.7, 2.9, 'r').ell(16, 34.6, 2.8, 2.9, 'r').ell(16, 30, 4.2, 2.6, 'r').ell(16, 26.6, 5.2, 3, 'r').ell(16, 23, 6, 3.2, 'r').ell(16, 14.6, 7.2, 8, 'r').shade('r', 'R', 'l', 1);
+  P.rect(11, 22, 10, 1, 'R').rect(12, 25, 8, 1, 'R').rect(13, 28, 6, 1, 'R').rect(13, 31, 6, 1, 'R');
+  [11.6, 20.4].forEach((x, i) => { P.ell(x, 8, 3.1, 3.2, 'h'); if (look === 'happy') P.line(x - 2, 8, x - .4, 6.6, 'k').line(x - .4, 6.6, x + 1.4, 8, 'k'); else if (look === 'shut') P.rect(x - 2, 8, 4, 1, 'k'); else P.rect(x - (i ? 1.6 : .6), 6.6, 2, 3, 'k'); });
+  P.ell(10.6, 14.5, 1.6, 1.1, 'c').ell(21.4, 14.5, 1.6, 1.1, 'c').line(13, 14, 14, 15, 'k').line(14, 15, 18, 15, 'k').line(18, 15, 19, 14, 'k'); if (look === 'happy') P.rect(14, 15, 4, 2, 'k');
+  return P.outline('o').canvas({...LB_TONE.red, h:'#FFFFFF', k:'#2A0C10', c:'#FFB49E'}); });
+const lbClaw = (open, flip) => once(`lb-claw-${open}-${flip}`, () => { const P = new Pix(16, 19), X = x => flip ? 16 - x : x;   // the left one; flip: the right one
+  P.ell(X(8), 13, 4.8, 4.8, 'r'); if (open) P.tube(X(4.6), 10, X(1.4), 6, X(4.4), 2, 2.3, 1.1, 'r').tube(X(11), 10, X(14.6), 7, X(12), 2.6, 2.2, 1, 'r'); else P.tube(X(5.6), 10, X(4), 6, X(7.2), 2, 2.6, 1.2, 'r').tube(X(10.4), 10, X(12), 7, X(8.8), 2.6, 2.4, 1, 'r');
+  P.shade('r', 'R', 'l', 1); if (!open) P.line(X(8.2), 10, X(8.2), 4, 'o'); return P.outline('o').canvas(LB_TONE.red); });
+const lbBaby = (c, look = 'open') => once(`lb-baby-${c}-${look}`, () => { const P = new Pix(26, 29), up = look === 'happy' ? 2 : 0;
+  [[8, 15, 4, 17], [8, 17, 5, 20], [18, 15, 22, 17], [18, 17, 21, 20]].forEach(q => P.line(...q, 'R'));
+  P.tube(8, 13, 4, 14, 4, 10 - up, 1.3, 1.1, 'r').tube(18, 13, 22, 14, 22, 10 - up, 1.3, 1.1, 'r').ell(4, 7 - up, 3, 3.4, 'r').ell(22, 7 - up, 3, 3.4, 'r').poly([[4, 2 - up], [6, 4.6 - up], [4, 7 - up]], 0).poly([[22, 2 - up], [20, 4.6 - up], [22, 7 - up]], 0);
+  P.ell(9, 26, 2.3, 1.9, 'r').ell(17, 26, 2.3, 1.9, 'r').ell(13, 26.4, 2, 1.7, 'r').ell(13, 23.4, 2.9, 2, 'r').ell(13, 20.6, 4, 2.4, 'r').ell(13, 11.6, 6, 6.8, 'r').shade('r', 'R', 'l', 1); P.rect(10, 19, 6, 1, 'R').rect(11, 22, 4, 1, 'R').rect(11, 25, 4, 1, 'R').line(11, 5, 8, 1, 'R').line(15, 5, 18, 1, 'R');
+  [10.2, 15.8].forEach(x => { P.ell(x, 9.6, 2.5, 2.8, 'h'); if (look === 'happy') P.line(x - 1.6, 10, x - .2, 8.6, 'k').line(x - .2, 8.6, x + 1, 10, 'k'); else P.rect(x - .8, 8.6, 2, 3, 'k').set(x - .8, 8.6, 'h'); });
+  if (look === 'happy') P.rect(11, 13, 4, 2, 'k').rect(12, 15, 2, 1, 'k'); else if (look === 'oh') P.ell(13, 14.4, 1.5, 1.7, 'k'); else P.line(11, 14, 12, 15, 'k').line(12, 15, 14, 15, 'k').line(14, 15, 15, 14, 'k');
+  return P.outline('o').canvas({...LB_TONE[c], h:'#FFFFFF', k:'#1E1018'}); });
+const lbShell = (c, W, front) => once(`lb-shell-${c}-${W}-${front}`, () => { const H = 28, P = new Pix(W + 2, H), m = W/2 + 1;   // a scallop, open like a little bed
+  if (front) P.each(0, 17, W + 2, 27, (x, y) => { const d = (x + .5 - m)/(W/2), q = 17 + d*d*2 + (Math.floor(Math.abs(x + .5 - m)/4 + .5) % 2 ? .9 : 0); if (Math.abs(d) < 1 && y >= q && y < 17 + 9.6*Math.sqrt(1 - d*d)) P.set(x, y, Math.floor(Math.abs(x + .5 - m)/4 + .5) % 2 ? 'R' : 'r'); });
+  else { P.each(0, 0, W + 2, 22, (x, y) => { const dx = (x + .5 - m)/(W/2 - 1), dy = (y + .5 - 20)/18.6, a = Math.atan2(dy, dx), rib = Math.floor(a/Math.PI*9 + 20), r = Math.hypot(dx, dy); if (y < 21 && r < .94 + Math.abs(Math.sin(a*9))*.06) P.set(x, y, r > .84 ? 'l' : rib % 2 ? 'r' : 'R'); }); P.ell(m, 21, W*.42, 4.4, 'w'); }
+  const T = LB_TONE[c]; return P.outline('o').canvas({...T, r:lit(T.r, .12), w:'#FFF6EC'}); });
+const LB_JUNK = {
+  bell:() => new Pix(18, 19).ell(9, 7, 5, 5.6, 'a').poly([[4, 7], [14, 7], [16.4, 15], [1.6, 15]], 'a').ell(9, 16, 2.2, 1.8, 'b').rect(8, 0, 2, 2, 'b').shade('a', 'A', 'l', 2).outline('o').canvas({a:'#FFD04A', A:'#D8942A', l:'#FFF0A8', b:'#B06A28', o:'#5E3410'}),
+  anchor:() => new Pix(19, 20).ell(9.5, 3, 2.8, 2.8, 'a').ell(9.5, 3, 1.2, 1.2, 0).rect(8, 5, 3, 13, 'a').rect(5, 7, 9, 2, 'a').tube(2.4, 11, 3, 18, 9.5, 17.6, 1.4, 1.6, 'a').tube(16.6, 11, 16, 18, 9.5, 17.6, 1.4, 1.6, 'a').shade('a', 'A', 'l', 1).outline('o').canvas({a:'#8FA2BC', A:'#5E7090', l:'#CFDBEA', o:'#26324A'}),
+  horn:() => new Pix(24, 15).poly([[15, 5], [23, 0], [23, 13], [15, 8]], 'a').rect(2, 5, 14, 3, 'a').ell(8, 9.4, 5, 3.8, 'a').ell(8, 9.4, 2.8, 1.9, 0).rect(0, 4, 2, 5, 'A').rect(6, 2, 1, 3, 'A').rect(9, 2, 1, 3, 'A').shade('a', 'A', 'l', 1).outline('o').canvas({a:'#FFC83D', A:'#D08A20', l:'#FFF0A0', o:'#5E3A0C'}),
+  boot:() => new Pix(18, 19).poly([[4, 1], [11, 1], [11, 10], [16, 12], [16, 17], [3, 17]], 'a').rect(3, 0, 9, 3, 'b').rect(2, 16, 15, 2, 'b').shade('a', 'A', 'l', 2).ell(6.6, 8, 1.2, 1.2, 'A').outline('o').canvas({a:'#5FBF7A', A:'#3A8A56', l:'#A2E6B0', b:'#F4E2A0', o:'#1C4430'})
+};
+const lbJunk = k => once('lb-junk-' + k, LB_JUNK[k]);
+const lbBoat = () => once('lb-boat', () => new Pix(60, 26).poly([[2, 9], [58, 9], [50, 23], [10, 23]], 'r').rect(3, 13, 54, 3, 'w').rect(0, 7, 60, 4, 'n').shade('r', 'R', 'l', 2).outline('o').canvas({r:'#FF9A4A', R:'#C8642C', l:'#FFC78C', w:'#FFF6E6', n:'#A9683A', o:'#4A2414'}));
+const lbWhole = (look = 'happy') => { const c = document.createElement('canvas'); c.width = 36; c.height = 52; const g = c.getContext('2d'); g.drawImage(lbBody(look), 2, 14); g.drawImage(lbClaw(true, false), 0, 0); g.drawImage(lbClaw(true, true), 20, 0); return c; };
+
 /* ---------- Shark Reef pixel art: four friendly sharks (two tail-wag frames + chomp), fish, clam, kelp, chest, sonar ---------- */
 const srSharkArt = (kind, alt = false, chomp = false) => btArt(`sr-shark-${kind}-${alt ? 1 : 0}-${chomp ? 'c' : 'n'}`, () => {
   const P = new Pix(48, 48), ty = alt ? 4 : -4;
@@ -13279,6 +13328,7 @@ const GAMES = [
   {id:'pufferpuff', n:'Puffer Puff', cls:'g-puffer', art:`<span class="art">${btArt('pp-card-s', () => trim(ppFish('pink', 9)), 4)}</span><span class="art big">${btArt('pp-card-b', () => trim(ppFish('gold', 19, 'puff')), 4)}</span>`},
   {id:'whalespout', n:'Whale Spout', cls:'g-whale', art:`<span class="art big">${btArt('ws-card', wsWholeCard, 4)}</span><span class="art">${btArt('ws-card-b', () => wsBalloon('#FF5C74'), 4)}</span>`},
   {id:'crabcastle', n:'Crab Castle', cls:'g-castle', art:`<span class="art">${btArt('cc-card-c', () => ccCrab(0, 'happy'), 4)}</span><span class="art big">${btArt('cc-card', ccWholeCard, 4)}</span>`},
+  {id:'lobstersnip', n:'Lobster Snip', cls:'g-lobster', art:`<span class="art big">${btArt('lb-card', lbWhole, 4)}</span><span class="art">${btArt('lb-card-b', () => lbBaby('blue', 'happy'), 4)}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
   {id:'paintpals', n:'Paint Pals', cls:'g-paint', art:`<span class="art mid flip">${ppHalf('giraffe')}</span><span class="art sm">${ART.brush}</span><span class="art mid">${ppHalf('lion')}</span>`},
   {id:'balltrail', n:'Ball Trail', cls:'g-roll', art:`<span class="art big">${schoolPic('ball')}</span><span class="art">${ART.star}</span>`},
@@ -13287,7 +13337,7 @@ const GAMES = [
 const gLens = () => btArt('g-lens', () => { const P = new Pix(24, 24); P.tube(15, 15, 18, 18, 21.5, 21.5, 2, 2.2, 'h').ell(9.5, 9.5, 8.5, 8.5, 'r').ell(9.5, 9.5, 6, 6, 'w').ell(7.5, 7.5, 2, 2, 'l');
   return P.outline('o').canvas({h:'#C98A4E', r:'#FFC83D', w:'#BFE9FF', l:'#FFFFFF', o:'#5A3A1E'}); });
 const GAME_SETS = [
-  ['sea', 'Sea', () => ART.whale, ['sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle']],
+  ['sea', 'Sea', () => ART.whale, ['sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle', 'lobstersnip']],
   ['care', 'Taking care', () => ART.heart, ['doctor', 'wardrobe', 'mypet', 'bathtime', 'splish', 'goodnight']],
   ['food', 'Food', () => ART.strawberry, ['snacktime', 'cookies', 'kitchen']],
   ['find', 'Find and solve', gLens, ['tadasafari', 'hideseek', 'matchup', 'tracks']],
@@ -16834,7 +16884,7 @@ const OctoClimb = (() => {
   };
 })();
 
-/* ---------- What Puffer Puff, Whale Spout and Crab Castle share ----------
+/* ---------- What Puffer Puff, Whale Spout, Crab Castle and Lobster Snip share ----------
    seaGame: the stage and its buttons, the frames, fingers, little bits that fly, and the wave that brings the next level.
    o: build(keep) lays a level out for the size of the screen (keep: the phone was turned, what's done stays done);
    tick(dt), paint(); down(p), move(p), up() for the newest finger; key(name, down); again() for the speaker; next() makes
@@ -17380,6 +17430,243 @@ const CrabCastle = (() => {
     enter:G.enter, leave:G.leave, jump(i){ level = clamp(Number(i) || 0, 0, BEACH.length - 1); B = BEACH[level]; G.jump(); },
     state(){ const {w, h} = G.F, t = under(); return {active:G.active, level, phase:G.phase, w, h, crab:crab.x/w, dir:crab.v, off:mid ? crab.x - t.x : 0, tw:t.w, load:load && empty <= 0 && !falling ? (load.flag ? 'flag' : load.k) : null, falling:!!falling, stack:stack.map(b => ({k:b.k, d:b.d, home:b.home})), n:B.n, flag:!!flag, tides, wave:!!wave, loose:loose.length, out:out.length, misses, hint, top:(topY() - cam)/h, next:!G.nextBtn.hidden, levels:BEACH.length}; },
     lines: () => [HELLO, GOAL, MISS, WAIT, PERFECT, FLAG, TIDE, STOOD, FELL, KNOCK, GONE, ...Object.values(HOMES)]
+  };
+})();
+
+/* ---------- Lobster Snip: baby lobsters dangle on ropes; swipe across a rope and the big lobster snips it ----------
+   The ropes are real ones: a chain of points with a baby at the end, so it swings when it is poked or when one of two ropes
+   goes. A baby drops into the shell under it. Four things to find out: a rope is cut anywhere; a bubble tied down goes up;
+   of two or three ropes, the one over the right shell goes last; under a sailing boat you wait for the right moment.
+   One that lands beside its shell bounces, and a bubble brings it back up. Then everybody dances in a line. */
+const LobsterSnip = (() => {
+  const LEVELS = [
+    {job:'drop', of:['blue', 'purple', 'yellow'], look:'day'}, {job:'up', of:['yellow', 'blue', 'purple'], look:'day'}, {job:'pair', of:['purple', 'blue'], look:'kelp', junk:'bell'},
+    {job:'ship', of:['blue', 'yellow', 'purple'], look:'day'}, {job:'sort', of:['blue', 'purple', 'blue'], shells:['blue', 'purple'], look:'kelp', junk:'horn'}, {job:'up', of:['purple', 'yellow', 'blue', 'yellow', 'purple'], look:'night'},
+    {job:'sail', of:['yellow', 'blue', 'yellow'], shells:['blue', 'yellow'], look:'day'}, {job:'tri', of:['purple', 'blue', 'yellow', 'purple'], shells:['yellow', 'purple', 'blue'], look:'night'}
+  ];
+  const LOOK = {
+    day:{water:['#BDF6F2', '#7FE0EC', '#48BEE0', '#2E92CC'], sand:['#FFE7B4', '#ECC588'], weed:['#4CC98A', '#FF8FA8', '#FFB257'], sky:['#8AD4FA', '#D4F2FF'], bar:'#46B4D8', rope:['#F6DCA0', '#B98A4A']},
+    kelp:{water:['#D6F8C8', '#8FE3B4', '#4CBFA2', '#2C8E90'], sand:['#F3E6B4', '#D2BE84'], weed:['#3FA95E', '#7FCB4E', '#FF9A7A'], sky:['#8AD4FA', '#D4F2FF'], bar:'#46B49A', rope:['#F6DCA0', '#A87C42']},
+    night:{water:['#7F86E0', '#5C5EC8', '#4442A4', '#322E80'], sand:['#B9A8E4', '#8A78BE'], weed:['#4FD2C8', '#F08AD0', '#FFC45E'], sky:['#262A66', '#4A4EA4'], bar:'#4E4CB0', rope:['#FFE6B0', '#A07848']}
+  };
+  const HELLO = 'A lobster with great big claws!', HOW = 'Slide your finger across the rope!', MISS = 'Oops! Try again!', OTHER = 'Snip the other rope first!', LATER = 'Wait until it is over the shell!', ALL = 'All the babies are home! Hooray!', LINE = 'Everybody dance!', PARTY = 'Snip the streamers!';
+  const ASK = {drop:'Snip the ropes! Drop the babies into the shells!', up:'Snip the ropes! Send the babies up to the boat!', pair:'Two ropes! Which one first?', ship:'Wait until the baby is over the shell! Then snip!'};
+  const COUNT = ['', 'One baby!', 'Two babies!', 'Three babies!', 'Four babies!', 'Five babies!'], COLORS = ['blue', 'purple', 'yellow'], WANT = c => `Put the ${c} baby in the ${c} shell!`, WRONG = c => `That's the ${c} shell! Try again!`, RIGHT = c => `Right in the ${c} shell!`;
+  const FOUND = {bell:'You found a bell!', horn:'You found a trumpet!', anchor:'You found an anchor!', boot:'You found an old boot!'};
+  const STEP = 1/120, INK = '#4A3018';
+  let level = 0, L = LEVELS[0], K = LOOK.day, back = null, mid = 0, floor = 0, top = 9, surf = 0, len = 60, posts = [], shells = [], babes = [], todo = [], ropes = [], tails = [], junk = null, boat = null, home = 0, side = 1, misses = 0, hint = false, sel = null;
+  let jobs = [], stroke = new Set(), lastP = null, acc = 0, touched = -9, partyT = 0, pops = 0, snips = 0, deck = [], bossed = 0;
+  const lob = {x:60, y:60, bx:60, by:85, snip:0, rest:0, vx:0};
+  const beam = () => ['drop', 'pair', 'sort', 'tri'].includes(L.job), sails = () => L.job === 'ship' || L.job === 'sail';
+
+  const sfx = {
+    snip(){ G.snd.play(() => { noise(.025, 'highpass', 4200, 5200, .4); tone(2300, 1500, .03, 'square', .07); noise(.03, 'highpass', 5200, 3800, .42, .06); tone(1700, 2600, .04, 'square', .07, .06); }); },
+    clack(){ G.snd.play(() => [0, .09].forEach(d => { noise(.02, 'highpass', 3400, 2800, .24, d); tone(1300, 1100, .025, 'square', .05, d); })); },
+    fall(){ G.snd.play(() => tone(1180, 380, .55, 'sine', .13)); }, rise(){ G.snd.play(() => tone(380, 1240, .7, 'sine', .12)); },
+    land(i){ const f = 392*Math.pow(2, [0, 4, 7, 12, 16][i % 5]/12); [f, f*1.25, f*1.5].forEach((q, j) => tone(q, q, .17, 'triangle', .15, j*.07)); tone(200, 90, .12, 'sine', .22); },
+    boing(){ tone(240, 640, .16, 'triangle', .22); tone(300, 520, .14, 'triangle', .14, .17); },
+    giggle(){ G.snd.play(() => [0, .08, .16, .24].forEach((d, i) => tone(880 + (i % 2)*220, 1180 + (i % 2)*160, .06, 'sine', .13, d))); },
+    pop(i){ G.snd.play(() => { noise(.04, 'bandpass', 2000, 3000, .32); const f = 523*Math.pow(2, [0, 2, 4, 7, 9, 12, 14][i % 7]/12); tone(f, f, .2, 'triangle', .15, .03); }); },
+    bell(){ [784, 659].forEach((f, i) => { tone(f, f, .7, 'sine', .2, i*.36); tone(f*2.76, f*2.76, .3, 'sine', .06, i*.36); }); }, horn(){ [[523, .12], [523, .12], [784, .36]].forEach(([f, d], i) => tone(f, f*1.01, d, 'sawtooth', .1, [0, .16, .32][i], 6, 1800)); },
+    anchor(){ tone(150, 70, .3, 'triangle', .34); noise(.08, 'lowpass', 900, 300, .4); tone(930, 910, .3, 'sine', .06); }, boot(){ noise(.18, 'lowpass', 900, 240, .4); tone(320, 90, .2, 'sine', .2); },
+    dance(){ G.snd.play(() => { const b = .19; [[392, 0], [392, 1], [523, 2], [494, 3], [440, 4], [392, 5], [659, 7], [392, 8], [392, 9], [587, 10], [523, 11], [494, 12], [523, 13], [784, 15]].forEach(([f, t]) => { tone(f, f, .15, 'triangle', .13, t*b); tone(f/2, f/2, .13, 'square', .025, t*b); }); for (let i = 0; i < 16; i++) noise(.03, 'highpass', 5200, 4200, i % 8 === 7 ? .2 : .07, i*b); [0, 2, 4, 6, 8, 10, 12, 14].forEach(i => tone(130, 62, .11, 'sine', .22, i*b)); }); }
+  };
+
+  /* ----- laying a level out ----- */
+  function build(keep){
+    const {w, h} = G.F; K = LOOK[L.look]; G.root.style.setProperty('--sea-bar', K.bar); mid = Math.round(w/2); floor = h - 9; surf = beam() ? 0 : 30; top = beam() ? 9 : 38; const room = floor - 24 - top; len = clamp(room*.62, 30, 84);
+    if (!keep){ side = Math.random() < .5 ? -1 : 1; babes = L.of.map((c, i) => ({c, i, ph:i*1.7, st:'todo', miss:0})); home = misses = pops = 0; hint = false; shells = []; lob.x = lob.bx = -20; lob.y = floor*.6; lob.by = lob.y + 24; }
+    ropes = []; tails = []; jobs = []; sel = null; acc = 0; stroke.clear(); lastP = null;
+    const n = L.shells ? L.shells.length : L.job === 'drop' ? L.of.length : 1, dx = Math.min(w*.265, 50, len*.72), sp = n === 3 ? Math.min(w*.32, L.job === 'tri' ? len*.72 : 62) : dx;
+    posts = L.job === 'pair' || n === 2 && beam() ? [mid - dx, mid + dx] : n === 3 && beam() ? [mid - sp, mid, mid + sp] : [];
+    boat = beam() ? null : {x:mid, y:surf + 8, r:sails() ? Math.min(w/2 - 32, 84) : 0};
+    const W = n === 3 ? Math.min(38, sp - 3) : n === 2 ? Math.min(48, dx*2 - 6) : 48, at = L.job === 'pair' ? [posts[side > 0 ? 1 : 0]] : L.job === 'sail' ? [mid - boat.r*.8, mid + boat.r*.8] : L.job === 'ship' ? [mid + side*boat.r*.55] : posts;
+    if (L.job !== 'up'){ const old = shells; shells = Array.from({length:n}, (_, i) => ({i, c:L.shells ? L.shells[i] : n > 1 ? L.of[i] : 'pink', x:at[i], tx:at[i], y:floor - 9, W, sq:0, inn:old[i] ? old[i].inn : []})); }
+    junk = L.junk && !(keep && junk && junk.st === 'lie') ? {junk:true, k:L.junk, st:'todo'} : junk && L.junk ? {...junk, y:floor - 5, x:jx()} : null;
+    scenery(); renderHud(); if (junk && junk.st === 'todo') tie(junk, [{x:jx(), y:top}], 15);
+    if (G.phase === 'party'){ partyT = G.T - 2; babes.forEach(b => { b.st = 'line'; b.t = 9; b.x0 = b.x || mid; b.y0 = floor; }); streamers(); return; }
+    babes.forEach(b => { if (!['in', 'up'].includes(b.st)) b.st = 'todo'; }); todo = babes.filter(b => b.st === 'todo');
+    if (L.job === 'drop' || L.job === 'up'){ todo.forEach(spawn); todo = []; } else if (todo.length) next(true);
+  }
+  const jx = () => Math.max(10, mid - Math.max(...posts.map(x => mid - x), 0) - 34), inn = b => shells.find(s => s.inn.includes(b)), goal = b => !b || !shells.length ? null : L.shells || L.job === 'drop' ? shells.find(s => s.c === b.c) : shells[0];
+  const color = x => { const s = L.shells && beam() && shells.find(s => Math.abs(s.tx - x) < 4); return s ? [lit(LB_TONE[s.c].r, .25), LB_TONE[s.c].R] : K.rope; };
+  function tie(b, anchors, ...ls){   // hang something from these points: it is let down on ropes that grow
+    const up = !!b.up, cx = anchors.reduce((s, a) => s + a.x, 0)/anchors.length, y = anchors[0].y + (up ? -8 : -4); Object.assign(b, {st:'hang', t:0, x:cx, y, px:cx, py:y, rot:0, vx:0, vy:0});
+    anchors.forEach((a, i) => { const l = ls[i], n = Math.max(3, Math.round(l/6)), R = {a, b, l, k:.06, seg:l/n, n:[], c:color(a.x), t:0, live:true}; for (let j = 0; j < n; j++){ const q = j/n, x = a.x + (cx - a.x)*q, z = a.y + (y - a.y)*q; R.n.push({x, y:z, px:x, py:z}); } R.n.push(b); ropes.push(R); });
+  }
+  function spawn(b){
+    b.miss = b.miss || 0; ropes = ropes.filter(r => r.b); b.look = 'open';
+    if (L.job === 'drop') tie(b, [{x:posts[b.i], y:top}], len*[.72, .98, .6][b.i % 3]);
+    else if (L.job === 'up'){ b.up = true; const n = babes.length, x = mid + (b.i - (n - 1)/2)*Math.min(G.F.w/(n + .3), 46); tie(b, [{x, y:floor - 2}], Math.min(12 + Math.min(84, floor - surf - 44)*[.62, 1, .78, .96, .7][b.i % 5], floor - surf - 20)); }
+    else if (sails()) tie(b, [boat], Math.max(26, len*.8));
+    else { const dy = Math.sqrt(len*len - (posts[1] - mid || posts[2] - mid)**2); tie(b, posts.map(x => ({x, y:top})), ...posts.map(x => Math.hypot(x - mid, dy))); }
+  }
+  function next(quiet){
+    const b = todo.shift(); if (!b) return; if (L.job === 'pair'){ const s = shells[0]; s.side = s.side ? -s.side : side; s.tx = posts[s.side > 0 ? 1 : 0]; }
+    spawn(b); if (!quiet && L.shells) G.say(WANT(b.c));
+  }
+  const active = () => babes.find(b => b.st === 'hang'), tied = b => ropes.filter(r => r.b === b);
+  function renderHud(){ G.slots(babes.map(b => [btArt('lb-hud-' + b.c, () => lbBaby(b.c, 'happy'), 4), ['in', 'up', 'line'].includes(b.st)]), `${home} of ${babes.length} babies home`); }
+  function scenery(){
+    const {w, h} = G.F, p = new Paper(w, h).ramp(K.water, surf, h); if (surf) p.ramp(K.sky, 0, surf); p.dots((x, y) => { if (y < surf){ return L.look === 'night' && sr(x*3.3 + y*7.7) < .012 ? '#FFFFFF' : null; } const q = (x*.8 + y*.55 + level*13) % 46; return y < h*.75 && q < 7 && bay(x, y) < .26*(1 - y/(h*.75)) ? '#FFFFFF' : null; });
+    if (surf && L.look !== 'night'){ const s = sunArt(6); p.put(s, w - 26, 4); }
+    const P = new Pix(w, h); for (let x = 0; x < w; x++){ const y0 = Math.round(floor - 3 + Math.sin(x*.07 + level*2)*1.6); P.rect(x, y0, 1, h - y0, 's').set(x, y0, 'S'); if (sr(x*3.7 + level) < .22) P.set(x, y0 + 3 + sr(x)*7, 'S'); }
+    const weed = (x, H, c, s) => { for (let i = 0; i < 3; i++){ const o = (i - 1)*4, H1 = H*(1 - Math.abs(i - 1)*.28); let px = x + o; for (let y = 0; y < H1; y++){ px = x + o + Math.sin(y*.16 + s + i)*3; P.rect(px - 1, floor - 1 - y, y > H1 - 5 ? 2 : 3, 1, c); if (y % 9 === 4) P.ell(px + (y % 18 === 4 ? 3 : -3), floor - 1 - y, 2.6, 1.5, c); } } };
+    weed(4, Math.min(52, h*.3), '1', 1); weed(w - 5, Math.min(66, h*.36), '1', 3); if (w > 200){ weed(w*.13, 36, '2', 2); weed(w*.88, 44, '3', 5); weed(w*.22, 24, '3', 4); }
+    [[.1, 5], [.86, 6], [.5, 4]].forEach(([q, r], i) => P.ell(w*q, floor - 1, r, r*.62, 'k').ell(w*q - 1, floor - 2.4, r*.5, r*.24, 'K')); P.shade('1', '4', null, 1).shade('2', '5', null, 1).shade('3', '6', null, 1);
+    if (beam()){ P.rect(0, 0, w, 7, 'n').shade('n', 'N', 'm', 2); for (let x = 7; x < w; x += 23){ P.rect(x, 2, 7 + sr(x)*7, 1, 'N'); } for (let i = 0; i < w/30; i++) P.ell(sr(i*4.1 + level)*w, 6.5, 2.2, 1.6, 'z'); P.rect(0, 7, w, 1, 'o'); }
+    const [a, b, c] = K.weed; p.put(P.canvas({s:K.sand[0], S:K.sand[1], 1:a, 2:b, 3:c, 4:dim(a, .25), 5:dim(b, .25), 6:dim(c, .25), k:'#9FA8C4', K:'#C9D0E4', n:'#A8703E', N:'#7C4C28', m:'#D09A62', z:'#F4EAD8', o:'#4A2A16'}), 0, 0); back = p.c;
+  }
+
+  /* ----- ropes ----- */
+  const grown = r => r.k >= .85;
+  function push(o, g, q, ax = 0){ const vx = (o.x - o.px)*q, vy = (o.y - o.py)*q; o.px = o.x; o.py = o.y; o.x += vx + ax*STEP*STEP; o.y += vy + g*STEP*STEP; }
+  function pull(a, b, ia, ib, l){ const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .001; if (d <= l || !(ia + ib)) return; const k = (d - l)/d/(ia + ib); a.x += dx*k*ia; a.y += dy*k*ia; b.x -= dx*k*ib; b.y -= dy*k*ib; }
+  function swing(){   // one small step for every rope and whoever hangs on it
+    const seen = junk ? [...babes, junk] : babes;
+    for (const b of seen) if (b.st === 'hang') push(b, b.up ? -240 : 320, .9935, b.up ? Math.sin(G.T*1.2 + b.ph)*34 : 0), b.x = clamp(b.x, 10, G.F.w - 10);
+    for (const r of ropes){ const e = r.b ? r.n.length - 1 : r.n.length; for (let i = 1; i < e; i++) push(r.n[i], r.b && r.b.up ? -40 : 150, .984, r.live && r.b ? 0 : Math.sin(G.T*2 + i*.4 + r.a.x)*16); }
+    for (const t of tails) for (const o of t.n) if (o !== t.b) push(o, 60, .97);
+    for (let k = 0; k < 7; k++) for (const r of ropes){ const n = r.n, e = n.length - 1; n[0].x = r.a.x; n[0].y = r.a.y; for (let i = 0; i < e; i++) pull(n[i], n[i + 1], i ? 1 : 0, r.b && i + 1 === e ? .05 : 1, r.seg*r.k); }
+    for (let k = 0; k < 3; k++) for (const r of ropes) if (r.b) pull(r.a, r.b, 0, 1, r.l*r.k);   // (nobody hangs lower than his rope is long)
+    for (let k = 0; k < 3; k++) for (const t of tails) for (let i = t.n.length - 1; i > 0; i--) pull(t.n[i - 1], t.n[i], 1, t.n[i] === t.b ? 0 : 1, t.seg);
+  }
+  function cut(r, i){
+    const b = r.b, n = r.n, j = clamp(i, 1, n.length - 2); if (n.length < 3) return; const p = n[j]; G.burst(p.x, p.y, 8, 46, [r.c[0], '#FFFFFF']); snips++; hint = false;
+    const low = n.slice(j + 1); r.n = n.slice(0, j + 1); r.b = null; r.t = 0; r.live = false; r.asked = r.party; if (low.length > 1 || !b) tails.push({n:low, b, seg:r.seg, c:r.c, party:r.party, t:0});
+    if (r.party){ sfx.pop(pops++); if (!ropes.some(q => q.party && q.live)) G.later(streamers, 900); }
+    if (b && !tied(b).length) release(b); else if (b) b.look = 'oh';
+  }
+  function release(b){
+    const v = (b.x - b.px)*120; b.t = 0; b.x0 = b.x;
+    if (b.up){ b.st = 'rise'; b.vy = -30; b.look = 'happy'; sfx.rise(); return; }
+    b.st = 'fall'; b.vx = clamp(v*.4, -34, 34); b.vy = 20; b.look = 'oh'; sfx.fall();
+  }
+  function fallen(b, dt){
+    b.t += dt; b.vy = Math.min(b.vy + 210*dt, 128); b.x += b.vx*dt; b.y += b.vy*dt; b.rot = Math.sin(b.t*9)*.25; const w = G.F.w;
+    if (b.junk){ b.x += (jx() - b.x)*Math.min(1, 6*dt); if (b.y > floor - 6){ b.y = floor - 6; b.st = 'lie'; b.rot = 0; b.hop = G.T; sfx[b.k](); G.burst(b.x, floor - 4, 8, 44, [K.sand[0], '#FFFFFF'], 90); G.later(() => { if (!speaking()) G.say(FOUND[b.k]); }, 350); } return; }
+    const s = shells.filter(s => Math.abs(s.x - b.x) < s.W/2 + (misses > 1 ? 12 : 7)).sort((p, q) => Math.abs(p.x - b.x) - Math.abs(q.x - b.x))[0]; if (s && b.y > s.y - 46) b.x += (s.x - b.x)*Math.min(1, 5*dt); b.x = clamp(b.x, 9, w - 9);
+    if (s && b.y > s.y - 9){ const g = goal(b); s.sq = 1; if (s === g) land(b, s); else { sfx.boing(); bounce(b, WRONG(s.c), mid - s.x || 1); } }
+    else if (b.y > floor - 8){ sfx.boing(); G.burst(b.x, floor - 3, 9, 46, [K.sand[0], '#FFFFFF'], 90); bounce(b, MISS, mid - b.x); }
+  }
+  function bounce(b, line, dir){ b.st = 'boing'; b.t = 0; b.vy = -84; b.vx = clamp(dir, -20, 20); b.miss++; misses++; G.say(b.miss % 2 && b.miss > 0 ? line : sails() ? LATER : OTHER); }
+  function land(b, s){
+    tails = tails.filter(t => t.b !== b); b.st = 'in'; b.look = 'happy'; b.rot = 0; s.inn.push(b); home++; misses = 0; sfx.land(home - 1); G.burst(s.x, s.y - 12, 14, 66, ['#FFFFFF', LB_TONE[b.c].l, '#FFF08A']); renderHud(); arrived(b);
+  }
+  function arrived(b){
+    if (home === babes.length){ G.phase = 'soon'; hint = false; G.say(L.shells ? RIGHT(b.c) : COUNT[home]); G.later(() => { G.party(ALL, 5200); partyT = G.T; G.later(() => { babes.forEach(b => { const p = where(b); Object.assign(b, {st:'line', t:-.12*b.i, x0:p[0], y0:p[1]}); }); boogie(); streamers(); G.say(LINE); }, 2300); G.later(() => { if (!G.finger()) G.say(PARTY); }, 4600); }, 1500); return; }
+    G.say(L.shells ? RIGHT(b.c) : COUNT[home]); if (todo.length) G.later(() => next(), L.shells ? 1900 : 1300);
+  }
+  function boogie(){ if (G.phase !== 'party') return; sfx.dance(); if (bossed++ < 5) G.later(boogie, 3040); }
+  function streamers(){
+    if (G.phase !== 'party') return; const {w} = G.F, n = clamp(Math.round(w/22), 5, 10), cols = ['#FF6B7E', '#FFC93A', '#5FD69A', '#5AB4FF', '#C08CFF']; ropes = ropes.filter(r => r.party && r.live);
+    for (let i = 0; i < n; i++){ const a = {x:w*(i + .5)/n, y:beam() ? 8 : 0}, l = floor*(.34 + .24*sr(i*2.3 + pops)), m = Math.max(5, Math.round(l/6)), c = cols[i % 5]; ropes.push({a, b:null, l, k:.06, seg:l/m, n:Array.from({length:m + 1}, (_, j) => ({x:a.x, y:a.y + j*.4, px:a.x, py:a.y + j*.4})), c:[c, lit(c, .5)], t:0, live:true, party:true}); }
+  }
+
+  /* ----- the finger, and the lobster that goes where it goes ----- */
+  const can = r => !r.asked && r.live && grown(r) && r.n.length > 2;
+  const stuck = r => r.b && r.b.miss > 1 && tied(r.b).length > 1 && best() !== r;   // (after two misses only the right rope gives; the others twang)
+  function twang(r, i){ if (G.T - (r.tw || -1) < .4) return; r.tw = G.T; const o = r.n[clamp(i, 1, r.n.length - 2)]; o.px = o.x + (r.a.x < mid ? 2.4 : -2.4); sfx.boing(); }
+  function ask(r, i){ if (!can(r) || (r.b && stroke.has(r.b))) return; if (stuck(r)){ twang(r, i); return; } if (r.b) stroke.add(r.b); r.asked = true; jobs.push({r, i}); touched = G.T; }   // (one swipe snips one rope of each baby)
+  function down(p){
+    stroke.clear(); lastP = {...p}; touched = G.T; hint = false; let r = null, i = 0, d = 11;
+    for (const q of ropes) if (can(q)) q.n.forEach((o, j) => { if (!j || (q.b && (j === q.n.length - 1 || Math.hypot(o.x - q.b.x, o.y - q.b.y) < 10))) return; const e = Math.hypot(o.x - p.x, o.y - p.y); if (e < d){ d = e; r = q; i = j; } });
+    const all = junk ? [...babes, junk] : babes, b = all.find(b => { if (b.st === 'todo' || b.st === 'carry') return false; const [x, y] = where(b); return Math.hypot(x - p.x, y - p.y) < 11; });
+    if (b && !(r && d < 6)){ tickle(b, p); return; } if (r){ ask(r, i); return; }
+    const s = shells.find(s => Math.abs(s.x - p.x) < s.W/2 && Math.abs(s.y - 6 - p.y) < 15); if (s){ s.sq = 1; sfx.boing(); return; }
+    if (!jobs.length) jobs.push({x:p.x, y:p.y});
+  }
+  function tickle(b, p){
+    if (b.junk && b.st === 'lie'){ b.hop = G.T; sfx[b.k](); return; } sfx.giggle(); b.giggle = G.T; if (b.st === 'hang'){ b.px -= (b.x >= p.x ? 1 : -1)*.62; } else G.burst(...where(b), 6, 40);
+  }
+  function move(p){
+    touched = G.T; if (!lastP){ lastP = {...p}; return; } const a = lastP; if (Math.hypot(p.x - a.x, p.y - a.y) < 1) return;
+    for (const r of ropes) if (can(r)) for (let i = 0; i < r.n.length - 1; i++) if (cross(a, p, r.n[i], r.n[i + 1])){ ask(r, i); break; } lastP = {...p};
+  }
+  const turn = (a, b, c) => (b.x - a.x)*(c.y - a.y) - (b.y - a.y)*(c.x - a.x), cross = (a, b, c, d) => turn(a, b, c)*turn(a, b, d) <= 0 && turn(c, d, a)*turn(c, d, b) <= 0;
+  function best(){   // the rope to snip now
+    const b = active(); if (!b || G.phase !== 'play') return null; const rs = tied(b).filter(can); if (!rs.length) return null; const s = goal(b); if (!s) return rs[0];
+    if (rs.length > 1) return rs.sort((p, q) => Math.abs(q.a.x - s.tx) - Math.abs(p.a.x - s.tx))[0]; if (beam() && Math.abs(rs[0].a.x - s.tx) > 6) return rs[0];   // (it hangs from the wrong one: down it goes, and a bubble brings it back)
+    return Math.abs(b.x - s.x) < (L.job === 'drop' ? 30 : 9) ? rs[0] : null;
+  }
+  const line = i => { const w = G.F.w, n = babes.length, all = Math.max(w + 56, n*19 + 100), u = ((mid + (G.T - partyT - 2.3)*26 - i) % all + all) % all - 28, q = G.T*2.63, k = Math.floor(q) % 4 === 3; return [u, floor - 9 - Math.abs(Math.sin(q*Math.PI))*(k ? 9 : 4), k ? .4 : Math.sin(q*Math.PI)*.14]; };
+  function where(b){
+    if (b.st === 'in'){ const s = inn(b), n = L.job === 'drop' ? 1 : L.shells ? Math.max(1, L.of.filter(c => c === s.c).length) : babes.length, i = s.inn.indexOf(b); return [s.x + (i - (n - 1)/2)*Math.min(13, (s.W - 18)/Math.max(1, n - 1)), s.y - 9 + Math.sin(s.sq*8)*3*s.sq - Math.abs(Math.sin(G.T*3 + b.ph))*1.2]; }
+    if (b.st === 'up') return [boat.x + (b.seat - (babes.length - 1)/2)*Math.min(14, 44/babes.length), surf - 11 + Math.sin(G.T*2)*1.2 - Math.abs(Math.sin(G.T*3.4 + b.ph))*2];
+    if (b.st === 'line'){ const [x, y] = line(46 + b.i*19), k = clamp(b.t/.8, 0, 1); return k >= 1 ? [x, y] : [b.x0 + (clamp(x, -12, G.F.w + 12) - b.x0)*k, b.y0 + (y - b.y0)*k - Math.sin(k*Math.PI)*22]; } return [b.x, b.y];
+  }
+  function claws(dt){
+    const f = G.finger(), j = jobs[0]; lob.snip = Math.max(0, lob.snip - dt); lob.rest = Math.max(0, lob.rest - dt); let x = lob.x, y = lob.y, v = 0, face = 0;
+    if (j){ const p = j.r ? j.r.n[Math.min(j.i, j.r.n.length - 1)] : j; x = p.x; y = p.y; v = 620; } else if (f){ x = f.x; y = f.y; v = 430; }
+    else if (G.phase === 'party' && G.T - partyT > 2.3 && G.T - touched > 1){ [x, y] = line(0); y -= 6; v = Math.abs(x - lob.x) > G.F.w*.6 ? 9e4 : 150; if (v > 1e3){ lob.bx = x - 24; lob.by = y; } face = 1; } else if (G.T - touched > 1.1){ x = G.F.w > 200 ? 22 : 16; y = floor - 46 + Math.sin(G.T*1.6)*2; v = 74; lob.away = Math.hypot(x - lob.x, y - lob.y) > 6; }
+    if (j || f || G.T - touched < 1.1) lob.away = true; if (lob.rest) v = 0; const d = Math.hypot(x - lob.x, y - lob.y), m = Math.min(d, v*dt); if (d > .01){ lob.x += (x - lob.x)*m/d; lob.y += (y - lob.y)*m/d; }
+    if (j && !lob.rest && d - m < 2.5){ jobs.shift(); lob.snip = .24; lob.rest = .09; if (j.r){ sfx.snip(); cut(j.r, j.i); } else { sfx.clack(); G.burst(j.x, j.y, 5, 30, ['#FFFFFF', '#D8F6FF'], -40); } }
+    const low = lob.y > floor - 26, wx = face ? lob.x - 24 : low ? lob.x + (lob.x > mid ? -24 : 24) : lob.x, wy = face || low ? Math.min(lob.y, floor - 10) : lob.y + 24, q = Math.min(1, dt*(face ? 8 : 2.6)); lob.bx += (wx - lob.bx)*q; lob.by += (wy - lob.by)*q;
+    let ax = lob.bx - lob.x, ay = lob.by - lob.y, a = Math.hypot(ax, ay) || 1; lob.bx = lob.x + ax/a*24; lob.by = lob.y + ay/a*24;
+  }
+
+  /* ----- every frame ----- */
+  function tick(dt){
+    if (boat){ boat.x = mid + Math.sin(G.T*.72*(misses > 2 ? .7 : 1))*boat.r; boat.y = surf + 8; }
+    ropes.forEach(r => { if (r.live) r.k = Math.min(1, r.k + dt*1.25); else { r.t += dt; if (r.t > 1.3) r.k = Math.max(.04, r.k - dt*1.6); } }); ropes = ropes.filter(r => r.live || r.k > .05);
+    tails.forEach(t => { t.t += dt; if (t.t > .9 && t.n.length > 1 && t.t - (t.u || 0) > .07){ t.u = t.t; t.n.shift(); } }); tails = tails.filter(t => t.n.length > 1 && t.t < 3);
+    acc = Math.min(acc + dt, .05); while (acc >= STEP){ acc -= STEP; swing(); }
+    claws(dt); shells.forEach(s => { s.sq = Math.max(0, s.sq - dt*1.8); if (s.x !== s.tx){ const d = s.tx - s.x; s.x += Math.sign(d)*Math.min(Math.abs(d), 46*dt); } });
+    (junk ? [...babes, junk] : babes).forEach(b => {
+      if (b.st === 'hang'){ b.rot = clamp((b.x - b.px)*.3, -.5, .5); b.t += dt; if (b.t > .6 && b.look === 'oh' && Math.abs(b.x - b.px) < .12) b.look = 'open'; }
+      else if (b.st === 'fall') fallen(b, dt);
+      else if (b.st === 'boing'){ b.t += dt; b.vy += 190*dt; b.x = clamp(b.x + b.vx*dt, 12, G.F.w - 12); b.y += b.vy*dt; b.rot += 5*dt; if (b.vy > 6){ b.st = 'carry'; b.t = 0; b.rot = 0; b.look = 'open'; sfx.pop(0); } }
+      else if (b.st === 'carry'){ b.t += dt; const x = sails() ? boat.x : L.job === 'drop' ? posts[b.i] : mid; b.x += (x - b.x)*Math.min(1, 3*dt); b.y -= 62*dt; if (b.y < top + 10){ G.burst(b.x, b.y, 9, 52, ['#FFFFFF', '#C8F4FF']); sfx.pop(2); spawn(b); if (b.miss > 1) hint = true; } }
+      else if (b.st === 'rise'){ b.t += dt; b.vy = Math.max(b.vy - 90*dt, -74); b.y += b.vy*dt; b.x += (boat.x + (b.x0 - boat.x)*.35 - b.x)*Math.min(1, dt*1.3) + Math.sin(b.t*7)*.25; if (b.y < surf + 7){ b.st = 'hop'; b.t = 0; b.x0 = b.x; b.y0 = b.y; b.seat = babes.filter(q => q.seat !== undefined && q.st !== 'todo' && q !== b && ['hop', 'up'].includes(q.st)).length; sfx.pop(b.seat); G.burst(b.x, b.y, 12, 60, ['#FFFFFF', '#C8F4FF']); } }
+      else if (b.st === 'hop'){ b.t += dt; const k = Math.min(1, b.t/.55), tx = boat.x + (b.seat - (babes.length - 1)/2)*Math.min(14, 44/babes.length); b.x = b.x0 + (tx - b.x0)*k; b.y = b.y0 + (surf - 11 - b.y0)*k - Math.sin(k*Math.PI)*13; b.rot = k*6.28; if (k >= 1){ b.st = 'up'; b.rot = 0; home++; sfx.land(home - 1); renderHud(); arrived(b); } }
+      else if (b.st === 'line') b.t += dt;
+    });
+    if (G.phase === 'play' && !hint && !jobs.length && G.idle > (level === 0 && !home ? 2.6 : active()?.miss > 1 ? 2 : 10) && best()) hint = true;
+  }
+
+  /* ----- drawing ----- */
+  function cord(n, [a, b], wide){
+    const g = G.F.g; for (let k = 0; k < 2; k++){ let u = 0; for (let i = 0; i < n.length - 1; i++){ const p = n[i], q = n[i + 1], d = Math.max(1, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y))); for (let j = 0; j < d; j++, u++){ const x = Math.round(p.x + (q.x - p.x)*j/d), y = Math.round(p.y + (q.y - p.y)*j/d); if (!k){ g.fillStyle = INK; g.fillRect(x - 2, y - 1, wide ? 5 : 4, wide ? 4 : 3); } else { g.fillStyle = u % 6 < 3 ? a : b; g.fillRect(x - 1, y, wide ? 3 : 2, 2); } } } }
+  }
+  function baby(b, x, y, rot){ const look = G.T - (b.giggle || -9) < .7 || ['in', 'up', 'line'].includes(b.st) ? 'happy' : b.look; G.F.pic(lbBaby(b.c, look), x, y, rot || 0); if (b.up && b.st !== 'hop' && b.st !== 'up' && b.st !== 'line' || b.st === 'carry'){ const c = ppBubble(13); G.F.g.drawImage(c, Math.round(x - c.width/2), Math.round(y - c.height/2)); } }
+  function lobster(){
+    const g = G.F.g, dx = lob.x - lob.bx, dy = lob.y - lob.by, a = Math.atan2(dx, -dy), c = Math.cos(a), s = Math.sin(a), at = (u, v) => [lob.bx + u*c - v*s, lob.by + u*s + v*c], party = G.phase === 'party', shut = lob.snip > .05 ? 1 : G.phase === 'party' && Math.floor(G.T*2.63) % 4 === 3 ? 1 : 0;
+    [-1, 1].forEach(q => { for (let i = 0; i <= 18; i++){ const k = i/18, [x, y] = at(q*(3 + k*15), -9 + k*k*25 + Math.sin(G.T*5 + k*4)*k*2.4); g.fillStyle = i % 4 < 2 ? '#C9352F' : '#7A1C22'; g.fillRect(Math.round(x), Math.round(y), 2, 1); } });
+    G.F.pic(lbBody(party || home === babes.length ? 'happy' : (G.T % 3.7) < .12 ? 'shut' : 'open'), lob.bx, lob.by, a); [-1, 1].forEach(q => { const [x, y] = at(q*(shut ? 5.2 : 9.4), -21.5); G.F.pic(lbClaw(!shut, q > 0), x, y, a + q*(shut ? -.38 : .06 + Math.sin(G.T*3 + q)*.05)); });
+  }
+  function paint(){
+    const g = G.F.g, {w} = G.F; g.drawImage(back, 0, 0); const party = G.phase === 'party';
+    if (boat){ G.F.pic(lbBoat(), boat.x, surf + 1 + Math.sin(G.T*2)*1.2, Math.sin(G.T*1.4)*.03); babes.forEach(b => { if (b.st === 'up') baby(b, ...where(b)); }); g.fillStyle = K.water[1]; for (let x = 0; x < w; x += 2){ const y = Math.round(surf + 3 + Math.sin(x*.12 + G.T*2.4)*1.6); g.globalAlpha = .55; g.fillRect(x, y, 2, 10); g.globalAlpha = 1; g.fillStyle = '#FFFFFF'; g.fillRect(x, y, 2, 1); g.fillStyle = K.water[1]; } }
+    const busy = lob.snip || jobs.length || G.finger() || party || lob.away; if (!busy) lobster(); shells.forEach(s => shell(s, false)); babes.forEach(b => { if (b.st === 'in') baby(b, ...where(b)); }); shells.forEach(s => shell(s, true));
+    if (L.job === 'up' && !party) babes.forEach(b => { if (b.st === 'hang') G.F.pic(once('lb-stone', () => new Pix(16, 9).ell(8, 6, 6.6, 4, 'k').shade('k', 'K', 'l', 1).outline('o').canvas({k:'#9FA8C4', K:'#737C9C', l:'#D2D8EA', o:'#343A56'})), tied(b)[0]?.a.x ?? b.x, floor - 1); });
+    ropes.forEach(r => cord(r.n, r.c, r.party)); tails.forEach(t => cord(t.n, t.c, t.party));
+    if (beam() && !party) posts.forEach((x, i) => { const [a, b] = color(x); g.fillStyle = INK; g.fillRect(Math.round(x) - 5, 1, 10, 9); g.fillStyle = a; g.fillRect(Math.round(x) - 4, 2, 8, 7); g.fillStyle = b; g.fillRect(Math.round(x) - 4, 4, 8, 1); g.fillRect(Math.round(x) - 4, 7, 8, 1); });
+    if (junk && junk.st !== 'todo') G.F.pic(lbJunk(junk.k), junk.x, junk.y + (junk.st === 'lie' ? -Math.abs(Math.sin(clamp((G.T - junk.hop)*7, 0, 6.28)))*5 : junk.st === 'hang' ? 5 : 0), junk.st === 'lie' ? Math.sin(clamp((G.T - junk.hop)*14, 0, 12.56))*.2 : junk.rot);
+    babes.forEach(b => { if (!['todo', 'in', 'up'].includes(b.st)){ const [x, y] = where(b); baby(b, x, y, b.st === 'line' ? line(0)[2] : b.rot); } });
+    if (busy) lobster(); G.paintBits();
+    const q = hint && best(); if (q){ const o = q.n[Math.max(1, Math.round((q.n.length - 1)*(tied(q.b).length > 1 ? .3 : .5)))], t = (G.T % 1.7)/1.2, k = clamp(t, 0, 1), sx = q.a.x < (q.b?.x ?? 0) - 6 ? -1 : 1; G.ring(o.x, o.y, 9, '#FFF08A', 12); G.hand(o.x + sx*(18 - 36*k), o.y - 2, t < 1.1 ? 1 : 0); }
+    if (sel && ropes.includes(sel) && can(sel) && document.activeElement === G.stage){ const o = sel.n[Math.round(sel.n.length/2)]; G.ring(o.x, o.y, 10, '#FFFFFF', 14); }
+  }
+  function shell(s, front){ const z = s.sq ? Math.sin(s.sq*10)*.16*s.sq : 0, hop = s.x !== s.tx ? Math.abs(Math.sin(G.T*9))*4 : 0; G.F.pic(lbShell(s.c, Math.round(s.W/2)*2, front), s.x, s.y - 4 - hop + z*8, 0, 1 + z, 1 - z); }
+
+  const asking = () => { const b = active(); return L.shells ? WANT((b || babes[0]).c) : ASK[L.job]; };
+  const G = seaGame('lobstersnip', 'lb', {
+    build, tick, paint, down, move, up(){ lastP = null; stroke.clear(); },
+    key(k, on, again){
+      if (k === 'blur'){ sel = null; return false; } if (!/^Arrow(Up|Down|Left|Right)$/.test(k) && k !== ' ' && k !== 'Enter') return false; if (!on || again) return true; const rs = ropes.filter(can).sort((p, q) => p.a.x - q.a.x); if (!rs.length) return true;
+      if (k === ' ' || k === 'Enter'){ stroke.clear(); const r = rs.includes(sel) ? sel : best() || rs[0]; ask(r, Math.round(r.n.length/2)); sel = null; } else { const i = rs.indexOf(sel), d = k === 'ArrowLeft' || k === 'ArrowUp' ? -1 : 1; sel = rs[i < 0 ? d > 0 ? 0 : rs.length - 1 : (i + d + rs.length) % rs.length]; sfx.clack(); } return true; },
+    first(){ level = 0; L = LEVELS[0]; deck = []; },
+    next(){
+      level++; bossed = 0; if (level < LEVELS.length){ L = LEVELS[level]; return; } if (!deck.length) deck = shuffle(['sort', 'sail', 'tri', 'up', 'pair', 'sail', 'tri']); const job = deck.pop(), two = shuffle(COLORS), n = {sort:4, sail:4, tri:5, up:5, pair:3}[job], sh = {sort:two.slice(0, 2), sail:two.slice(0, 2), tri:two}[job];
+      L = {job, look:rnd(Object.keys(LOOK)), of:Array.from({length:n}, (_, i) => sh && i < sh.length ? sh[i] : rnd(sh || COLORS)), shells:sh && shuffle(sh), junk:job === 'pair' || job === 'sort' ? rnd(Object.keys(FOUND)) : undefined}; if (sh) L.of = shuffle(L.of); },
+    greet(){ bossed = 0; if (level === 0) G.say(HELLO, () => { if (!snips) G.say(HOW); }); else G.say(asking()); },
+    again(){ hint = G.phase === 'play'; G.say(G.phase === 'party' ? LINE : level === 0 && !home ? HOW : asking()); }, idle: () => G.phase === 'play' && !!active() && !jobs.length
+  });
+  return {
+    enter:G.enter, leave:G.leave, jump(i){ level = clamp(Number(i) || 0, 0, LEVELS.length - 1); L = LEVELS[level]; bossed = 0; G.jump(); },
+    /* for the tests: places are fractions of the stage */
+    state(){ const {w, h} = G.F, q = best(), at = r => { const o = r.n[Math.max(1, Math.round((r.n.length - 1)*(r.b && tied(r.b).length > 1 ? .3 : .45)))]; return {x:o.x/w, y:o.y/h, ax:r.a.x/w, live:can(r), b:r.b ? r.b.junk ? 'junk' : r.b.i : null, party:!!r.party}; }; return {active:G.active, level, job:L.job, phase:G.phase, w, h, home, all:babes.length, misses, snips, hint, best:q ? at(q) : null, ropes:ropes.filter(r => r.live).map(at), babes:babes.map(b => { const p = b.st === 'todo' ? [0, 0] : where(b); return {c:b.c, st:b.st, x:p[0]/w, y:p[1]/h, miss:b.miss}; }), shells:shells.map(s => ({c:s.c, x:s.x/w, y:s.y/h, still:s.x === s.tx, n:s.inn.length})), junk:junk && {k:junk.k, st:junk.st, x:junk.x/w, y:junk.y/h}, lob:{x:lob.x/w, y:lob.y/h, bx:lob.bx/w, by:lob.by/h}, next:!G.nextBtn.hidden, levels:LEVELS.length}; },
+    lines: () => [HELLO, HOW, MISS, OTHER, LATER, ALL, LINE, PARTY, ...Object.values(ASK), ...COUNT.slice(1), ...COLORS.flatMap(c => [WANT(c), WRONG(c), RIGHT(c)]), ...Object.values(FOUND)]
   };
 })();
 
@@ -19916,7 +20203,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PufferPuff.lines(), ...WhaleSpout.lines(), ...CrabCastle.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PufferPuff.lines(), ...WhaleSpout.lines(), ...CrabCastle.lines(), ...LobsterSnip.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     shelved:FireflyFestival.lines(),   // (recorded, so it still talks if it comes back; not saved for offline)
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()],
     words:FirstWords.lines()   // (in the slow voice, speaker "t")
@@ -19967,7 +20254,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { shelved: SHELVED, tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), puffer: () => PufferPuff.state(), pufferJump: i => PufferPuff.jump(i), whale: () => WhaleSpout.state(), whaleJump: i => WhaleSpout.jump(i), crab: () => CrabCastle.state(), crabJump: i => CrabCastle.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { shelved: SHELVED, tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), puffer: () => PufferPuff.state(), pufferJump: i => PufferPuff.jump(i), whale: () => WhaleSpout.state(), whaleJump: i => WhaleSpout.jump(i), crab: () => CrabCastle.state(), crabJump: i => CrabCastle.jump(i), lobster: () => LobsterSnip.state(), lobsterJump: i => LobsterSnip.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

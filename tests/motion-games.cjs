@@ -72,7 +72,7 @@ const check = (condition, message) => { assert.ok(condition, message); console.l
       check(asked >= 1, `${tag}: when the toy opens it checks for Safari's earlier yes to motion (no question without a tap)`);
       await go('games');
       const cards = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(JSON.stringify(cards) === JSON.stringify(['Shark Reef', 'Turtle Tide', 'Octo Climb', 'Puffer Puff', 'Whale Spout', 'Crab Castle', 'Animal Doctor', 'Weather Wardrobe', 'My Pet', 'Bath Time', 'Splish Splash', 'Goodnight Barn', 'Snack Time', 'Cookie Shop', 'Animal Kitchen', 'Ta-Da Safari', 'Hide and Seek', 'Match Up', 'Train Tracks', 'Wild Tap', 'Dino Buddies', 'Paint Pals', 'Ball Trail', 'Star Flight']), `${tag}: the Games menu has its 24 games, group by group ${JSON.stringify(cards)}`);
+      check(JSON.stringify(cards) === JSON.stringify(['Shark Reef', 'Turtle Tide', 'Octo Climb', 'Puffer Puff', 'Whale Spout', 'Crab Castle', 'Lobster Snip', 'Animal Doctor', 'Weather Wardrobe', 'My Pet', 'Bath Time', 'Splish Splash', 'Goodnight Barn', 'Snack Time', 'Cookie Shop', 'Animal Kitchen', 'Ta-Da Safari', 'Hide and Seek', 'Match Up', 'Train Tracks', 'Wild Tap', 'Dino Buddies', 'Paint Pals', 'Ball Trail', 'Star Flight']), `${tag}: the Games menu has its 24 games, group by group ${JSON.stringify(cards)}`);
 
       // Shark Reef uses the same grown-up permission as Ball Trail and Star Flight.
       const reef = () => page.evaluate(() => window.__toyPhone.sharkReef());

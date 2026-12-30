@@ -26,7 +26,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
   The pads are leveled for a phone's own speaker, through the toy's compressor: the six drums within about 2 dB of each
   other (the drum and the conga ring in the mids, since a phone can't play their old deep booms), and the animal piano
   near the xylophone (the smoke test keeps them there).
-- **Games**: a controller icon that opens a game picker: 24 games in five groups, each a colored panel with a picture on
+- **Games**: a controller icon that opens a game picker: 25 games in five groups, each a colored panel with a picture on
   top (*Sea*, *Taking care*, *Food*, *Find and solve*, *Tap and move*), two cards across, or four with the phone on its
   side. A grown-up can take any game off the menu (Settings, Games, *Choose the games*). Coming back to a game goes on where
   the child was, until the toy is closed. A game for 1 or 2 players asks first, with two big buttons: one kid, or two
@@ -221,6 +221,13 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     After the flag the tide comes: a crooked piece is washed off, with what's on it, to be stacked again (the second tide takes
     nothing). A castle that stood is splashed down with taps, and everybody hops out. Six castles, taller and quicker, then more.
     After two misses the crab slows down. No timer, nothing to lose, nothing saved.
+  - *Lobster Snip* (1 player): baby lobsters dangle on real, swinging ropes. Swipe across a rope (or tap it) and the big lobster
+    darts there: snip! The baby drops into the shell below. Eight levels: ropes to snip; bubbles tied to the sea floor, which go
+    up to a boat; two ropes ("Which one first?": the one that is left swings the baby over its shell); a boat that sails to and
+    fro, so it's best to wait; then the same with blue, purple and yellow shells, and three ropes at once. One swipe snips one
+    rope of a baby. Beside the shell it only bounces, and a bubble brings it back up on new ropes. A bell or a trumpet can be
+    snipped down as well. At the end everybody dances in a line, and there are streamers to snip. No timer, nothing to lose,
+    nothing saved.
   - *Dino Buddies* (1 or 2 players): the split-screen game for both boys. Every tap on either half flies a treat into one
     shared egg until it's warm; then the egg is rocked ("Rock the egg! Side to side!": swing a finger, or tap), then cracked open
     with taps, a crack at a time. With 1 player, one big dino fills the screen and every step is shorter.
@@ -766,7 +773,7 @@ npm test           # iPhone portrait 390×844, landscape 844×390, and 390×664 
 node tests/shark-reef.cjs # four phone layouts, Reef Log, rescue, chest and celebration
 node tests/turtle-tide.cjs # Turtle Tide: every beach dug to the sea both ways round, gaps, rocks, finds, two nests, turning the phone, three layouts
 node tests/octo-climb.cjs # Octo Climb: 240 climbs in reach all the way, taps and pulls, too far, slippery, hats, every climb to the bell, three layouts
-node tests/sea-games.cjs # Puffer Puff, Whale Spout and Crab Castle (or name one: puffer, whale, crab): every level played to its end, wrong sizes, falls, splats and tides, turning the phone, keys, three layouts side by side
+node tests/sea-games.cjs # Puffer Puff, Whale Spout, Crab Castle and Lobster Snip (or name one: puffer, whale, crab, lobster): every level played to its end, wrong sizes, falls, splats, tides and ropes, turning the phone, keys, three layouts side by side
 npm run test:motion # Shark Reef, Ball Trail and Star Flight: finger and tilt steering, hedges, star slots, rounds, motion permission, Touch only, three layouts
 npm run test:motion:webkit # the same motion checks in WebKit
 npm run test:parents # parent PIN, restrictions, camera/call shutdown, and offline persistence
