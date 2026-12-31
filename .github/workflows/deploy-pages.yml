@@ -228,6 +228,10 @@ jobs:
         if: matrix.part == 6
         run: node tests/retry-crash.cjs tests/sea-games.cjs lobster ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Lantern Fish
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/sea-games.cjs lantern ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Cooperative play and interruption recovery
         if: matrix.part == 2
         run: |

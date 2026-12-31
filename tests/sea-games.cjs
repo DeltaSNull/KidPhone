@@ -1,11 +1,12 @@
-/* Puffer Puff, Whale Spout, Crab Castle and Lobster Snip, played with a real finger (the mouse stands in where it has to stay down).
-   node tests/sea-games.cjs [puffer|whale|crab|lobster] [--webkit]    (no name: all four)
+/* Puffer Puff, Whale Spout, Crab Castle, Lobster Snip and Lantern Fish, played with a real finger (the mouse stands in where it has to stay down).
+   node tests/sea-games.cjs [puffer|whale|crab|lobster|lantern] [--webkit]    (no name: all five)
    Every game: its card's place and "1 player", buttons on the screen, a hand that shows how, every level played to its end,
    the green arrow, turning the phone halfway, keys, every line recorded, nothing stored, and no drawing once it's left.
    - Puffer Puff: the three sizes are said as it grows; the wrong size does nothing but say so; letting go early keeps the treasure.
    - Whale Spout: nobody falls on the first sea; shaking tips a rider off later, and it climbs back on; clouds from above only.
    - Crab Castle: off the edge goes splat; a crooked castle loses its top to the first tide, never the second; taps splash it down.
    - Lobster Snip: a swipe or a tap snips one rope; the wrong one first, the wrong shell or too soon only means another try.
+   - Lantern Fish: a light through a dark sea wakes friends and flowers; too fast, the wrong friend or a flower that went out only mean another try.
    Set SHOTS=<dir> to save screenshots, VIEW=390 to run one layout. */
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
@@ -143,6 +144,36 @@ const GAMES = {
       await jump(4); await snip(s => s.best); await until(() => { const s = window.__toyPhone.lobster(); return s.home === 1 || (s.best && s.best.live); }); if (!(await st()).home) await snip(s => s.best || s.ropes.find(r => r.b === 0)); await until(() => window.__toyPhone.lobster().home === 1); await t.turn(); await ready(); s = await st(); check(s.home === 1 && s.level === 4 && s.shells.some(h => h.n === 1), `${tag}: turned, who was home is still home`); await shot('8-turned'); await t.turnBack();
       await jump(0); await ready(); await page.locator('#lbStage').focus(); await page.keyboard.press('ArrowRight'); await page.keyboard.press(' '); await until(() => window.__toyPhone.lobster().home === 1); check(true, `${tag}: the arrow keys and the space bar work too`);
     }
+  } },
+
+  lantern:{ id:'lanternfish', k:'lf', card:'g-lantern', name:'Lantern Fish', after:'Lobster Snip', async play(t){
+    const { page, st, jump, until, shot, said, tag, tapAt, down, move, up, vp } = t;
+    let at = null;   // where the finger is, while it is down
+    const go = async (x, y, slow) => { const s = await st(); if (!at){ at = [s.lamp.x, s.lamp.y]; await down(...at); } const [x0, y0] = at, d = Math.hypot((x - x0)*s.w, (y - y0)*s.h), n = Math.max(1, Math.ceil(d/(slow ? 1.4 : 9))); for (let i = 1; i <= n; i++){ await move(x0 + (x - x0)*i/n, y0 + (y - y0)*i/n); if (slow) await page.waitForTimeout(24); } at = [x, y]; };
+    const off = async () => { if (at) await up(); at = null; }, dark = () => until(() => !window.__toyPhone.lantern().bright), thing = async i => (await st()).things.find(b => b.i === i), awake = i => until(i => window.__toyPhone.lantern().things.find(b => b.i === i).st === 'up', i);
+    const solve = async () => { await dark(); for (let i = 0; i < 160; i++){ const s = await st(); if (s.phase !== 'play') break; if (s.big){ if (s.big.left.length) await go(...s.big.left[s.big.left.length >> 1]); await page.waitForTimeout(40); continue; } const b = s.things.find(b => b.i === s.want); await go(b.x, b.y, s.job === 'shy'); await until(w => { const s = window.__toyPhone.lantern(); return s.phase !== 'play' || s.want !== w; }, s.want, 6000).catch(() => {}); } await off(); const s = await st(); check(s.got === s.all && s.phase !== 'play', `${tag}: level ${s.level + 1} (${s.job}): all ${s.all} done`); };
+    let s = await st(); check(s.level === 0 && s.phase === 'play' && s.all === 3 && s.got === 0 && s.dark > .9 && !s.touched, `${tag}: opens on a dark sea with three friends asleep`);
+    await until(() => window.__toyPhone.lantern().hint); check(true, `${tag}: a hand shows where to slide`); await shot('1-dark'); check((await st()).got === 0, `${tag}: nobody wakes before a touch`);
+    { const b = s.things.find(b => b.i === s.want); await go(b.x, b.y); await until(() => window.__toyPhone.lantern().fish.x > 0); const l = (await st()).lamp; await page.waitForTimeout(250); await shot('2-light'); await awake(b.i); const m = (await st()).lamp; check(Math.hypot(m.x - b.x, m.y - b.y) < .06 && !!l, `${tag}: the light goes where the finger goes`); check(await said(`You found a ${b.k === 'fish' ? 'clownfish' : b.k}!`), `${tag}: a friend in the light wakes up`); }
+    { const b = await thing((await st()).want); await off(); for (let i = 0; i < 3 && (await thing(b.i)).st !== 'up'; i++){ await tapAt(b.x, b.y); await page.waitForTimeout(150); } await page.waitForTimeout(200); const l = (await st()).lamp; check(l.y !== 0 && (await st()).phase === 'play', `${tag}: taps move the light as well`); }
+    await solve(); await until(() => window.__toyPhone.lantern().next); check(await said('Everybody is awake!') && await said('Disco time! Tap tap tap!') && (await st()).dark < .05, `${tag}: the lights come on, and it's a disco`); { const n = (await st()).taps; await tapAt(.5, .4); await until(n => window.__toyPhone.lantern().taps > n, n); check(true, `${tag}: a tap makes colored sparks`); } await shot('3-disco'); await t.next(1);
+    await solve(); check(await said('All the flowers are glowing!'), `${tag}: every flower glows`); await shot('4-flowers');
+    // something big: one stroke shows a part of it only
+    await jump(2); s = await st(); await go(s.big.x, s.big.y); await page.waitForTimeout(300); s = await st(); check(s.big.st === 'dark' && s.big.seen > .02 && s.big.seen < .7, `${tag}: the light shows a piece of something big, and it stays to be seen (${s.big.seen.toFixed(2)})`); await shot('5-big'); await solve(); check(await said('Wow! A giant manta ray!'), `${tag}: it is a manta ray`);
+    // shy eels: a quick light sends them down, a slow one doesn't
+    await jump(3); s = await st(); { const b = s.things.find(b => b.i === s.want); await go(b.x, b.y, true); await until(i => { const b = window.__toyPhone.lantern().things.find(b => b.i === i); return b.st === 'up'; }, b.i); check((await st()).away === 0, `${tag}: a slow light, and the eel comes out`); await shot('6-eel');
+      const e = await thing((await st()).want); for (let i = 0; i < 8 && !(await st()).away; i++){ await go(e.x + (i % 2 ? .16 : -.16), e.y); await page.waitForTimeout(90); } check((await st()).away > 0 && (await thing(e.i)).st !== 'up' && await said('Too fast! Slow down!'), `${tag}: a quick light, and it hides`); await go(e.x, e.y, true); await awake(e.i); check(true, `${tag}: a light that rests brings it out again`); } await solve();
+    // by heart: a good look first
+    await jump(4); s = await st(); check(s.bright && s.dark < .1, `${tag}: first there is light, to see who is where`); await shot('7-look'); await dark(); await until(() => window.__toyPhone.lantern().dark > .9); s = await st(); check(await said('Good night, lights!') && await said(`Find the ${s.name === 'fish' ? 'clownfish' : s.name}!`), `${tag}: then the dark, and somebody to find`);
+    { const o = s.things.find(b => b.i !== s.want), n = o.k === 'fish' ? 'clownfish' : o.k; await go(o.x, o.y); check(await said(`That's a ${n}!`), `${tag}: somebody else says who it is`); s = await st(); check(s.got === 0 && s.away === 1, `${tag}: and the search goes on`); } await solve();
+    // flowers that go to sleep again
+    await jump(5); { s = await st(); const b = s.things.find(b => b.i === s.want), far = s.things.reduce((a, c) => Math.hypot(c.x - b.x, c.y - b.y) > Math.hypot(a.x - b.x, a.y - b.y) ? c : a); await go(b.x, b.y); await awake(b.i); await go(far.x, far.y); await until(i => window.__toyPhone.lantern().things.find(b => b.i === i).st === 'dark', b.i, 15000); check((await st()).away === 1, `${tag}: a flower left alone goes to sleep again`); } await solve();
+    for (let lv = 6; lv < s.levels; lv++){ await jump(lv); await solve(); if (lv === 6) check(await said('Wow! A yellow submarine!'), `${tag}: the second big thing is a submarine`); }
+    await until(() => window.__toyPhone.lantern().next); await t.next(s.levels);
+    if (vp.width === 390){
+      await jump(1); s = await st(); { const b = s.things.find(b => b.i === s.want); await go(b.x, b.y); await awake(b.i); await off(); await t.turn(); s = await st(); check(s.got === 1 && s.all === 5 && s.things.every(b => b.x > 0 && b.x < 1 && b.y > 0 && b.y < 1), `${tag}: turned, what glows still glows`); await shot('8-turned'); await t.turnBack(); }
+      await jump(0); await page.locator('#lfStage').focus(); const y = (await st()).lamp.y; await page.keyboard.down('ArrowUp'); await until(y => window.__toyPhone.lantern().lamp.y < y - .15, y); await page.keyboard.up('ArrowUp'); check(true, `${tag}: the arrow keys move the light too`);
+    }
   } }
 };
 
@@ -184,7 +215,7 @@ async function run(browser, base, hook, vp){
   await touch(`#${game.id} .game-back`); await page.waitForTimeout(500);
   const r0 = await page.evaluate(() => window.__rafCount); await page.waitForTimeout(350); const r1 = await page.evaluate(() => window.__rafCount);
   check(!(await st()).active && r1 === r0, `${tag}: leaving stops the drawing`);
-  check(!(await page.evaluate(() => Object.keys(localStorage).filter(k => /puff|whale|crab|castle|lobster/i.test(k)))).length, `${tag}: nothing is stored`);
+  check(!(await page.evaluate(() => Object.keys(localStorage).filter(k => /puff|whale|crab|castle|lobster|lantern/i.test(k)))).length, `${tag}: nothing is stored`);
   assert.deepEqual(errors, [], `${tag}: no page errors`); await context.close();
 }
 

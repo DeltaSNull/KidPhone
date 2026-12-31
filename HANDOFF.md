@@ -211,6 +211,14 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   Nothing stored. Hooks `lobster()`, `lobsterJump(i)`. 41 new narrator clips. Family check pending (is "which one first?" found by
   trying; is waiting for the boat fun or fiddly; the sounds by ear).
 
+- **R-75 Lantern Fish** (Claude, 2026-12-31, `claude/admiring-mendel-ffweeh`). Owner: another sea game, "beginning to end": built, tested
+  and published without stopping for approval. Card after Lobster Snip, on `seaGame`. **`LanternFish`** (`#lanternfish`, `lf`): the scene is
+  painted in full light, then `dark()` lays a sheet over it with holes (`lfHole(r)`) where something shines. The light (`lamp`) follows the
+  finger, the fish trails it on a spring. `LEVELS[].job`: find, glow, fade (`left` seconds, more after each lapse), big (`rub()` collects
+  points of the sprite in `seen`), shy (`pace` is the light's speed; the limit rises with every fright, `away`), ask (`bright` first,
+  then `order[turn]`). Light on somebody fills `k0`, which hardly drains, so passing over often enough works too. Nothing stored.
+  Hooks `lantern()`, `lanternJump(i)`. Family check pending (is the dark cozy or scary; does "slowly" land; the sounds by ear).
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -241,7 +249,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `LobsterSnip`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `LobsterSnip`, `LanternFish`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
