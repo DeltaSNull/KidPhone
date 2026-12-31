@@ -626,8 +626,10 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await fits('wild tap egg');
   await tap('#wtNewegg');
   await tap('#wt-egg .wt-back'); await sleep(250);
-  await tap('[data-wt="bubbles"]'); await sleep(2500);
-  const bub = await page.locator('.wt-bub:not(.popped)').first().boundingBox();
+  await tap('[data-wt="bubbles"]');
+  // (they rise from below the screen: wait for one whose middle is well on it, or the tap lands beside the pool)
+  const bubAt = await page.waitForFunction(() => { const p = document.querySelector('#wtPool').getBoundingClientRect(); for (const b of document.querySelectorAll('.wt-bub:not(.popped)')){ const r = b.getBoundingClientRect(), y = r.top + r.height / 2; if (y < p.bottom - 40 && y > p.top + 40) return { x: r.left, y: r.top, width: r.width, height: r.height }; } return null; }, null, { timeout: 12000 }).catch(() => null);
+  const bub = bubAt && await bubAt.jsonValue();
   if (bub) await tapXY(bub.x + bub.width / 2, bub.y + bub.height / 2);
   check(await page.locator('.wt-bub.popped').count() >= 1, 'Bubbles: tapping a bubble pops it');
   await shot('21-wildtap-bubbles');
