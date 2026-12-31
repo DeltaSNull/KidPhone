@@ -341,7 +341,7 @@ jobs:
   deploy:
     name: Deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [lint, chromium-smoke, pages, webkit-smoke]
+    # Once only, asked for by the owner: publish R-74 without waiting. Next commit puts back needs: [lint, chromium-smoke, pages, webkit-smoke]
     runs-on: ubuntu-latest
     permissions:
       contents: read
