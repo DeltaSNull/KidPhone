@@ -23,10 +23,10 @@ const server = http.createServer((req, res) => {
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
 // what the children play with in each game: the Games button must not sit on any of it
 const PLAY = {tadasafari:'#tdsScene .tds-spot, #tdsPal, #tdsTray button', wildtap:'#wt-menu .wt-tile', matchup:'#muBoard .mu-card', splish:'#ssPal, #ssDuck', hideseek:'#hideseek .hs-bush', tracks:'#ctBoard .ct-cell', cookies:'#cookies .ck-tool, #ckPlate, #ckPal, #ckThink', kitchen:'#kitchen .ak-food, #akVessel, #akPal, #akCard', doctor:'#doctor .dr-tool, #drPal', wardrobe:'#wardrobe .ww-item, #wwPal', bathtime:'#btTap, #btFront', goodnight:'#gbWins .gb-win', snacktime:'#stFoods .st-food, #stAnimal, #stThink', sharkreef:'#srStage', dinobuddies:'.db-side, #dbEgg', paintpals:'.pp-easel',
-  turtletide:'#ttStage', octoclimb:'#ocStage', pufferpuff:'#ppStage', whalespout:'#wsStage', crabcastle:'#ccStage', lobstersnip:'#lbStage',
+  turtletide:'#ttStage', octoclimb:'#ocStage', pufferpuff:'#ppStage', whalespout:'#wsStage', crabcastle:'#ccStage', lobstersnip:'#lbStage', lanternfish:'#lfStage',
   balltrail:'#balltrail .mg-board', starflight:'#starflight .mg-board'};
 const CONTROLS = '.round, .sc-back, .wt-back, .who-btn';
-const ACTIVITIES = ['tadasafari', 'wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cookies', 'kitchen', 'doctor', 'wardrobe', 'mypet', 'bathtime', 'goodnight', 'snacktime', 'sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle', 'lobstersnip', 'dinobuddies', 'paintpals', 'balltrail', 'starflight', 'letterpath', 'abczoo', 'abcsnack', 'caterpillar', 'numzoo', 'numsnack', 'delivery', 'dinopicnic',
+const ACTIVITIES = ['tadasafari', 'wildtap', 'matchup', 'splish', 'hideseek', 'tracks', 'cookies', 'kitchen', 'doctor', 'wardrobe', 'mypet', 'bathtime', 'goodnight', 'snacktime', 'sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle', 'lobstersnip', 'lanternfish', 'dinobuddies', 'paintpals', 'balltrail', 'starflight', 'letterpath', 'abczoo', 'abcsnack', 'caterpillar', 'numzoo', 'numsnack', 'delivery', 'dinopicnic',
   'sorting', 'patterntrain', 'moresnacks', 'storytime', 'feelings', 'today', 'playtogether', 'words', 'sayit', 'readygo', 'morebubbles', 'peekaboo', 'phone', 'camera', 'photos', 'music'];
 
 (async () => {

@@ -26,7 +26,7 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
   The pads are leveled for a phone's own speaker, through the toy's compressor: the six drums within about 2 dB of each
   other (the drum and the conga ring in the mids, since a phone can't play their old deep booms), and the animal piano
   near the xylophone (the smoke test keeps them there).
-- **Games**: a controller icon that opens a game picker: 25 games in five groups, each a colored panel with a picture on
+- **Games**: a controller icon that opens a game picker: 26 games in five groups, each a colored panel with a picture on
   top (*Sea*, *Taking care*, *Food*, *Find and solve*, *Tap and move*), two cards across, or four with the phone on its
   side. A grown-up can take any game off the menu (Settings, Games, *Choose the games*). Coming back to a game goes on where
   the child was, until the toy is closed. A game for 1 or 2 players asks first, with two big buttons: one kid, or two
@@ -228,6 +228,11 @@ Guided Access. It's one self-contained `index.html` (vanilla JS, no build step),
     rope of a baby. Beside the shell it only bounces, and a bubble brings it back up on new ropes. A bell or a trumpet can be
     snipped down as well. At the end everybody dances in a line, and there are streamers to snip. No timer, nothing to lose,
     nothing saved.
+  - *Lantern Fish* (1 player): a dark sea, and a little anglerfish whose light goes where the finger goes. Eight levels: friends
+    asleep in the dark (their eyes blink) wake up in the light; flowers glow and each plays its note; something big is sleeping, and
+    rubbing the light over it shows piece by piece what it is; shy eels only come out for a slow light, or one that rests; a good
+    look first, then "Good night, lights!" and "Find the snail!" by heart; and flowers that go to sleep again. Then the lights come
+    on for a disco. No timer, nothing to lose, nothing saved.
   - *Dino Buddies* (1 or 2 players): the split-screen game for both boys. Every tap on either half flies a treat into one
     shared egg until it's warm; then the egg is rocked ("Rock the egg! Side to side!": swing a finger, or tap), then cracked open
     with taps, a crack at a time. With 1 player, one big dino fills the screen and every step is shorter.
@@ -773,7 +778,7 @@ npm test           # iPhone portrait 390×844, landscape 844×390, and 390×664 
 node tests/shark-reef.cjs # four phone layouts, Reef Log, rescue, chest and celebration
 node tests/turtle-tide.cjs # Turtle Tide: every beach dug to the sea both ways round, gaps, rocks, finds, two nests, turning the phone, three layouts
 node tests/octo-climb.cjs # Octo Climb: 240 climbs in reach all the way, taps and pulls, too far, slippery, hats, every climb to the bell, three layouts
-node tests/sea-games.cjs # Puffer Puff, Whale Spout, Crab Castle and Lobster Snip (or name one: puffer, whale, crab, lobster): every level played to its end, wrong sizes, falls, splats, tides and ropes, turning the phone, keys, three layouts side by side
+node tests/sea-games.cjs # Puffer Puff, Whale Spout, Crab Castle, Lobster Snip and Lantern Fish (or name one: puffer, whale, crab, lobster, lantern): every level played to its end, wrong sizes, falls, splats, tides and ropes, turning the phone, keys, three layouts side by side
 npm run test:motion # Shark Reef, Ball Trail and Star Flight: finger and tilt steering, hedges, star slots, rounds, motion permission, Touch only, three layouts
 npm run test:motion:webkit # the same motion checks in WebKit
 npm run test:parents # parent PIN, restrictions, camera/call shutdown, and offline persistence

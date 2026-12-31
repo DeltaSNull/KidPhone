@@ -585,9 +585,9 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   // --- GAMES: the picker, then every game
   await tap('[data-app="games"]'); await sleep(600);
   check((await said()).some(s => /Pick a game/.test(s)), 'games speaks its prompt');
-  check(await page.locator('#gameList .gamecard').count() === 25, 'games list shows all twenty-five games');
+  check(await page.locator('#gameList .gamecard').count() === 26, 'games list shows all twenty-six games');
   const sets = await page.$$eval('#gameList .gset', gs => gs.map(g => g.querySelector('.ghead').textContent.trim() + ': ' + [...g.querySelectorAll('.gamecard')].map(c => c.getAttribute('aria-label')).join(', ')));
-  check(JSON.stringify(sets) === JSON.stringify(['Sea: Shark Reef, Turtle Tide, Octo Climb, Puffer Puff, Whale Spout, Crab Castle, Lobster Snip', 'Taking care: Animal Doctor, Weather Wardrobe, My Pet, Bath Time, Splish Splash, Goodnight Barn', 'Food: Snack Time, Cookie Shop, Animal Kitchen', 'Find and solve: Ta-Da Safari, Hide and Seek, Match Up, Train Tracks', 'Tap and move: Wild Tap, Dino Buddies, Paint Pals, Ball Trail, Star Flight']), `Games menu: five groups, each with its games ${JSON.stringify(sets)}`);
+  check(JSON.stringify(sets) === JSON.stringify(['Sea: Shark Reef, Turtle Tide, Octo Climb, Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish', 'Taking care: Animal Doctor, Weather Wardrobe, My Pet, Bath Time, Splish Splash, Goodnight Barn', 'Food: Snack Time, Cookie Shop, Animal Kitchen', 'Find and solve: Ta-Da Safari, Hide and Seek, Match Up, Train Tracks', 'Tap and move: Wild Tap, Dino Buddies, Paint Pals, Ball Trail, Star Flight']), `Games menu: five groups, each with its games ${JSON.stringify(sets)}`);
   check(await page.$$eval('#gameList .ghead .gpic', ps => ps.every(p => p.querySelector('.px') && p.getBoundingClientRect().width > 20)), 'each group has a picture, for a child who does not read yet');
   check(await page.evaluate(() => { window.__toyPhone.go('fireflies'); return document.querySelector('#fireflies').hidden; }), 'a game put away for now (Firefly Festival) cannot be opened'); await page.evaluate(() => window.__toyPhone.go('games')); await sleep(400);
   for (const card of await page.locator('#gameList .gamecard').all()) {
@@ -626,8 +626,10 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   await fits('wild tap egg');
   await tap('#wtNewegg');
   await tap('#wt-egg .wt-back'); await sleep(250);
-  await tap('[data-wt="bubbles"]'); await sleep(2500);
-  const bub = await page.locator('.wt-bub:not(.popped)').first().boundingBox();
+  await tap('[data-wt="bubbles"]');
+  // (they rise from below the screen: wait for one whose middle is well on it, or the tap lands beside the pool)
+  const bubAt = await page.waitForFunction(() => { const p = document.querySelector('#wtPool').getBoundingClientRect(); for (const b of document.querySelectorAll('.wt-bub:not(.popped)')){ const r = b.getBoundingClientRect(), y = r.top + r.height / 2; if (y < p.bottom - 40 && y > p.top + 40) return { x: r.left, y: r.top, width: r.width, height: r.height }; } return null; }, null, { timeout: 12000 }).catch(() => null);
+  const bub = bubAt && await bubAt.jsonValue();
   if (bub) await tapXY(bub.x + bub.width / 2, bub.y + bub.height / 2);
   check(await page.locator('.wt-bub.popped').count() >= 1, 'Bubbles: tapping a bubble pops it');
   await shot('21-wildtap-bubbles');
