@@ -74,9 +74,8 @@ const check = (ok, msg) => { assert.ok(ok, msg); console.log('ok  ' + msg); };
       await page.locator('[data-app="games"]').waitFor({ state:'visible' });
       await touch('[data-app="games"]'); await page.waitForTimeout(500);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names.indexOf('Shark Reef') === names.indexOf('Snack Time') + 1 && names.indexOf('Turtle Tide') === names.indexOf('Shark Reef') + 1, `${tag}: Shark Reef sits between Snack Time and Turtle Tide`);
+      check(names[0] === 'Shark Reef' && names[1] === 'Turtle Tide', `${tag}: Shark Reef leads the sea games, before Turtle Tide`);
       await page.locator('#gameList .gamecard.g-shark').scrollIntoViewIfNeeded();
-      check(/1\s*player/.test(await page.locator('#gameList .gamecard.g-shark .gplay').innerText()), `${tag}: card says 1 player`);
       await touch('#gameList .gamecard.g-shark'); await page.locator('#srStage').waitFor({ state:'visible' });
       await settled();
 

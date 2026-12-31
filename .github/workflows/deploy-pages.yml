@@ -224,6 +224,10 @@ jobs:
         if: matrix.part == 6
         run: node tests/retry-crash.cjs tests/sea-games.cjs crab ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Lobster Snip
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/sea-games.cjs lobster ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Cooperative play and interruption recovery
         if: matrix.part == 2
         run: |
@@ -294,6 +298,10 @@ jobs:
       - name: Play Together
         if: matrix.part == 5
         run: node tests/retry-crash.cjs tests/play-together.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
+      - name: Games and School menus, a switch for each game
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/menus.cjs ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
       - name: Game stages and Settings tabs
         if: matrix.part == 5

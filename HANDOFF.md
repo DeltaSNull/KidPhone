@@ -180,6 +180,37 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   below); `knock()` splashes it down. Nothing stored. Hooks `puffer() whale() crab()` and `...Jump(i)`. CI has a **part 6** for the sea games.
   Family check pending (holding and letting go at the right size; is the wobble fun or fiddly; the crab's speed; the sounds by ear).
 
+- **R-73 A tidier menu, Firefly Festival put away, and games made better** (Claude, 2026-12-29, `claude/admiring-mendel-ffweeh`).
+  From a cold-eyes review the owner asked for. The owner: put Firefly Festival away for now (too complicated for this age), then go
+  ahead with the rest.
+  **Menus:** `cardMenu(list, games, sets, face)` builds `GAME_SETS` and `SCHOOL_SETS` as `.gset` panels with a picture heading; a new game
+  needs its card in `GAMES` and its id in one set. `fitMenu()` hides empty groups and widens a last card on its own. No player note on the
+  cards. **Put away:** `SHELVED` (ids): no card, `appAllowed` says no, its lines are recorded but not saved for offline; its code, art
+  and test stay. To bring one back: take it out of `SHELVED`, add its card and its id. **Switches:** Settings, Games, *Choose the
+  games*: `access.off` (ids, in `toyphone.access`), at least one game stays on.
+  **Keeps its place** while the toy is open, stores nothing: the five sea games, Match Up, Ball Trail, Star Flight (`kept`).
+  **Match Up:** `BOARDS` 3, 4, 6, 8 pairs. **Cookie Shop:** bigger tools upright, two rows. **Goodnight Barn:** window, blanket (drag or
+  tap), light, with no wait for the voice; other friends answer taps meanwhile. **Bath Time:** hold the faucet, rub with a sponge (or
+  about five taps), a different friend each visit. **Dino Buddies:** `STEPS` warm, rock, crack for one or two players.
+  **Ball Trail:** `GARDENS` and `dig()` carve a new maze each time; mushrooms push, `field.holes` is a tunnel the maze can't be solved
+  without (`field.hop` is where the path jumps). After it the ball ignores a finger still resting on the first hole (`rest`).
+  **Star Flight:** the same six animals and 8/10/12 foods, but each moves its own way (`PETS[].mv`, `drive()`) and its food comes its own
+  way (`way`, `drift()`). Fixed on the way: cards must be in their list before `tapInScroll` is called, or scrolling opens them.
+  **Puffer Puff** (the owner couldn't pop the top bubble): a "Big!" puff ran out of air before it, and a finger resting low sent the fish
+  the wrong way. `target()` gives every puff a bubble (the one pointed at, else the nearest) and air enough to reach it.
+  Test tests/menus.cjs (CI part 6); most game tests updated. 11 new narrator clips. Family check pending: are the
+  tunnel and the monkey's vine easy to get; do rubbing and rocking read without words; is the menu easier to find things in?
+
+- **R-74 Lobster Snip** (Claude, 2026-12-30, `claude/admiring-mendel-ffweeh`). Owner: a lobster game for the sea set, with new things
+  to do like the latest ones. Card after Crab Castle, on `seaGame` like R-72's. **`LobsterSnip`** (`#lobstersnip`, `lb`): ropes are chains of
+  points (`swing()`, fixed `STEP`; `pull` keeps their length), a baby is the last point. A swipe that crosses a rope, or a tap on it, asks the
+  lobster to go there and `cut()`; one swipe takes one rope of a baby (`stroke`), and the bit inside a baby is the baby (a tap makes it swing).
+  `LEVELS[].job`: drop, up (bubbles to the boat), pair and sort (two ropes; the one left swings it over a shell), ship and sail (the boat's rope,
+  so timing), tri. `goal(b)` is its shell, `best()` the rope to snip now (hint, keys, test). A miss: a bubble takes it back up to new
+  ropes. After two, a wrong rope only twangs (`stuck`), and the hand comes sooner. Party: a dancing line (`line`) and streamers.
+  Nothing stored. Hooks `lobster()`, `lobsterJump(i)`. 41 new narrator clips. Family check pending (is "which one first?" found by
+  trying; is waiting for the boat fun or fiddly; the sounds by ear).
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -200,6 +231,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   the face only after the answer (R-21).
 - **Star Flight's long animal-food journey came from the owner's feedback** (PR #4: 8/10/12 foods per animal, six
   animals). Don't shorten it without asking; family testing (G-04) decides.
+- **Firefly Festival is put away** (2026-12-29: too complicated for this age). Don't bring it back without asking (R-73).
 - **Standing approval:** the owner allows publishing, merging and deploying changes that pass CI ("Always allow",
   "Proceed with what's necessary to make the changes live"). Ask before anything that would lose data or history.
 - **Never:** a real call (`tel:` links), `alert()`/`confirm()`, the family's clips or photos in the repo, copies of
@@ -209,7 +241,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `LobsterSnip`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,

@@ -91,9 +91,8 @@ const PLAY = {sunny:'Splash! A swim in the sea!', rainy:'Splash! Puddle jumping!
       // 1. the card and the first friend
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[9] === 'Weather Wardrobe', `${tag}: Weather Wardrobe is tenth in the Games menu ${JSON.stringify(names)}`);
+      check(names.includes('Weather Wardrobe'), `${tag}: Weather Wardrobe is on the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Weather Wardrobe"]');
-      check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();
       await page.touchscreen.tap(cb.x + cb.width/2, cb.y + cb.height/2);
       await page.waitForFunction(() => !document.querySelector('#wardrobe').hidden);

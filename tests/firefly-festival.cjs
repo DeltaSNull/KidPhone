@@ -1,4 +1,5 @@
-/* Play Firefly Festival with real touches in four phone layouts. */
+/* Play Firefly Festival with real touches in four phone layouts. The game is put away for now (SHELVED in index.html): no
+   card and no way in. The test opens it from behind, so it still works the day it comes back. */
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const path = require('node:path');
@@ -43,9 +44,8 @@ const layouts = [
       await page.goto(`http://127.0.0.1:${server.address().port}/`);
       await page.waitForFunction(() => window.__toyPhone?.voice().loaded);
       await page.locator('.appicon[data-app="games"]').tap();
-      const card = page.getByRole('button', {name:'Firefly Festival'});
-      assert.equal(await card.count(), 1, 'Firefly Festival appears in the Games menu');
-      await card.tap();
+      assert.equal(await page.getByRole('button', {name:'Firefly Festival'}).count(), 0, 'Firefly Festival is not on the Games menu');
+      await page.evaluate(() => { window.__toyPhone.shelved.delete('fireflies'); window.__toyPhone.go('fireflies'); });
       const game = page.locator('#fireflies');
       const lamps = game.locator('.ff-lantern');
       const switches = game.locator('.ff-switch');
@@ -166,7 +166,7 @@ const layouts = [
       const after = await states();
       assert.deepEqual(after.map((lit,i) => lit !== before[i]), [false,true,true,true,false], 'keyboard activation flips three marked lanterns');
       await game.getByRole('button', {name:'Games', exact:true}).tap();
-      await card.tap();
+      await page.evaluate(() => window.__toyPhone.go('fireflies'));
       assert.deepEqual(await states(), after, 'coming back from Games preserves the unsolved lantern pattern');
       assert.equal(await challenge.getAttribute('aria-pressed'), 'true', 'returning keeps the selected mode');
       await solve();

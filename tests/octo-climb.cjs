@@ -51,7 +51,6 @@ const check = (ok, msg) => { assert.ok(ok, msg); console.log('ok  ' + msg); };
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
       check(names.indexOf('Octo Climb') === names.indexOf('Turtle Tide') + 1, `${tag}: the card comes right after Turtle Tide`);
       await page.locator('.gamecard.g-octo').scrollIntoViewIfNeeded(); await page.waitForTimeout(200);
-      check(/1\s*player/.test(await page.locator('.gamecard.g-octo .gplay').innerText()), `${tag}: the card says 1 player`);
       await touch('.gamecard.g-octo'); await page.locator('#ocStage').waitFor({ state:'visible' }); await settled();
       let s = await st(); check(s.active && s.climb === 0 && s.phase === 'climb' && !s.stuck.length, `${tag}: opens at the foot of the first ship`);
       const boxes = await page.evaluate(() => { const app = document.getElementById('octoclimb').getBoundingClientRect(); return [...document.querySelectorAll('#octoclimb .game-back, #ocReplay, #ocHud, #ocStage')].map(e => { const r = e.getBoundingClientRect(); return [r.left >= app.left - 1 && r.right <= app.right + 1 && r.top >= app.top - 1 && r.bottom <= app.bottom + 1, r.width]; }); });

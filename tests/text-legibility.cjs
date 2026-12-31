@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{const p=path.join(ROOT,new URL(req.ur
     const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
     const nativeScroll=async(selector,app)=>{
     if(!useWebkit&&await page.locator(selector).evaluate(el=>el.scrollHeight>el.clientHeight)){
-      await page.locator(selector).evaluate(el=>el.scrollTop=0);const b=await page.locator(selector+' > button').first().boundingBox();const cdp=await context.newCDPSession(page);
+      await page.locator(selector).evaluate(el=>el.scrollTop=0);const b=await page.locator(selector+' .gamecard, '+selector+' .contact').first().boundingBox();const cdp=await context.newCDPSession(page);
       await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2}]});
       for(let i=1;i<=10;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2-i*8}]});await page.waitForTimeout(20);}
       await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(200);
@@ -68,7 +68,7 @@ const server=http.createServer((req,res)=>{const p=path.join(ROOT,new URL(req.ur
     await page.evaluate(()=>window.__toyPhone.go('games'));await page.waitForTimeout(350);
     for(const card of await page.locator('#gameList .gamecard').all()){
       await card.scrollIntoViewIfNeeded();
-      assert.ok(await card.evaluate(el=>{const b=el.getBoundingClientRect();return [...el.querySelectorAll('.gname,.gplay')].every(label=>{const range=document.createRange();range.selectNodeContents(label);return [...range.getClientRects()].every(r=>r.top>=b.top&&r.bottom<=b.bottom&&r.left>=b.left&&r.right<=b.right);});}), 'game title and player note are fully visible within their card');
+      assert.ok(await card.evaluate(el=>{const b=el.getBoundingClientRect();return [...el.querySelectorAll('.gname')].every(label=>{const range=document.createRange();range.selectNodeContents(label);return [...range.getClientRects()].every(r=>r.top>=b.top&&r.bottom<=b.bottom&&r.left>=b.left&&r.right<=b.right);});}), 'game title and player note are fully visible within their card');
     }
     await nativeScroll('#gameList','games');
     await page.locator('#gameList .gamecard').first().scrollIntoViewIfNeeded();
@@ -78,7 +78,7 @@ const server=http.createServer((req,res)=>{const p=path.join(ROOT,new URL(req.ur
     await first.dispatchEvent('pointerup',{pointerId:77,clientX:100,clientY:200});
     assert.ok(await page.locator('#games').isVisible(),'scrolling game cards never opens a game');
     await first.scrollIntoViewIfNeeded();await page.screenshot({path:shot+'-games.png'});
-    await first.tap();assert.ok(await page.locator('#tadasafari').isVisible(),'stationary card tap still opens its game');
+    await first.tap();assert.ok(await page.locator('#sharkreef').isVisible(),'stationary card tap still opens its game');
     // A long optional family contact must not crowd portraits or make a card unreachable.
     await page.route('**/assets/family/family.json',r=>r.fulfill({json:{contacts:[{name:'Alexandropoulos',color:'#BFE3F7'}]}}));
     await page.reload();await page.waitForFunction(()=>window.__toyPhone);await page.evaluate(()=>document.fonts.ready);

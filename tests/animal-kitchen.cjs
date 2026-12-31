@@ -132,9 +132,8 @@ const ORDER = ['fruitsalad', 'smoothie', 'grapeshake', 'salad', 'slaw', 'juice',
       // 1. the card and the first order
       await page.evaluate(() => window.__toyPhone.go('games')); await page.waitForTimeout(400);
       const names = await page.$$eval('#gameList .gamecard', cs => cs.map(c => c.getAttribute('aria-label')));
-      check(names[7] === 'Animal Kitchen', `${tag}: Animal Kitchen is eighth in the Games menu ${JSON.stringify(names)}`);
+      check(names.includes('Animal Kitchen'), `${tag}: Animal Kitchen is on the Games menu ${JSON.stringify(names)}`);
       const card = page.locator('.gamecard[aria-label="Animal Kitchen"]');
-      check((await card.locator('.gplay').textContent()).trim() === '1 player', `${tag}: its card says 1 player`);
       await card.scrollIntoViewIfNeeded(); const cb = await card.boundingBox(); const n0 = await log();
       await page.touchscreen.tap(cb.x + cb.width/2, cb.y + cb.height/2);
       await page.waitForFunction(() => !document.querySelector('#kitchen').hidden);
