@@ -1,5 +1,5 @@
-/* Puffer Puff, Whale Spout, Crab Castle, Lobster Snip and Lantern Fish, played with a real finger (the mouse stands in where it has to stay down).
-   node tests/sea-games.cjs [puffer|whale|crab|lobster|lantern] [--webkit]    (no name: all five)
+/* Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish and Old MacDonald (on the same stage), played with a real finger (the mouse stands in where it has to stay down).
+   node tests/sea-games.cjs [puffer|whale|crab|lobster|lantern|farm] [--webkit]    (no name: all six)
    Every game: its card's place and "1 player", buttons on the screen, a hand that shows how, every level played to its end,
    the green arrow, turning the phone halfway, keys, every line recorded, nothing stored, and no drawing once it's left.
    - Puffer Puff: the three sizes are said as it grows; the wrong size does nothing but say so; letting go early keeps the treasure.
@@ -7,6 +7,7 @@
    - Crab Castle: off the edge goes splat; a crooked castle loses its top to the first tide, never the second; taps splash it down.
    - Lobster Snip: a swipe or a tap snips one rope; the wrong one first, the wrong shell or too soon only means another try.
    - Lantern Fish: a light through a dark sea wakes friends and flowers; too fast, the wrong friend or a flower that went out only mean another try.
+   - Old MacDonald: animals run from the dog and into the truck; the wrong one is sent back; coins are counted; then they all come back to dance.
    Set SHOTS=<dir> to save screenshots, VIEW=390 to run one layout. */
 const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
@@ -176,6 +177,42 @@ const GAMES = {
       await jump(1); s = await st(); { const b = s.things.find(b => b.i === s.want); await go(b.x, b.y); await awake(b.i); await off(); await t.turn(); s = await st(); check(s.got === 1 && s.all === 5 && s.things.every(b => b.x > 0 && b.x < 1 && b.y > 0 && b.y < 1), `${tag}: turned, what glows still glows`); await shot('8-turned'); await t.turnBack(); }
       await jump(0); await page.locator('#lfStage').focus(); const y = (await st()).lamp.y; await page.keyboard.down('ArrowUp'); await until(y => window.__toyPhone.lantern().lamp.y < y - .15, y); await page.keyboard.up('ArrowUp'); check(true, `${tag}: the arrow keys move the light too`);
     }
+  } },
+  farm:{ id:'oldmacdonald', k:'om', card:'g-farm', name:'Old MacDonald', after:'Train Tracks', async play(t){
+    const { page, st, jump, until, shot, said, tag, down, move, up, tapAt, vp } = t;
+    let held = false; const to = async (x, y) => { if (held) await move(x, y); else { await down(x, y); held = true; } }, off = async () => { if (held) await up(); held = false; };
+    /* walk the dog round behind an animal, then push it to (X, Y) until done(state) */
+    const herd = async (pick, goal, done, ms = 45000) => {
+      const end = Date.now() + ms; for (;;){
+        const s = await st(); if (done(s)) break; if (Date.now() > end) throw new Error(`${tag}: nobody got there: ${JSON.stringify(s)}`); const a = pick(s); if (!a){ await off(); await page.waitForTimeout(60); continue; }
+        const g = goal(s), X = (g.x - a.x)*s.w, Y = (g.y - a.y)*s.h, n = Math.hypot(X, Y) || 1, D = s.reach*s.w*.6, dx = (s.dog.x - a.x)*s.w, dy = (s.dog.y - a.y)*s.h, d = Math.hypot(dx, dy) || 1;
+        if ((dx*X + dy*Y)/n/d > -.2 && d < D*2){ const side = dx*Y - dy*X > 0 ? 1 : -1; await to(a.x + (Y/n*side*1.5*D - X/n*D*.3)/s.w, a.y + (-X/n*side*1.5*D - Y/n*D*.3)/s.h); } else await to(a.x - X/n*D/s.w, a.y - Y/n*D/s.h);
+        await page.waitForTimeout(45);
+      } await off();
+    };
+    const gate = s => s.gate, sell = async () => { const { turn } = await st(); await herd(s => s.herd.find(a => a.want), gate, s => s.turn > turn || s.truck === 'pay' || s.phase !== 'play'); };
+    const pay = async () => { const { turn } = await st(); await until(() => window.__toyPhone.farm().truck === 'pay'); for (let i = 0; i < 60; i++){ const s = await st(); if (s.turn > turn || s.phase !== 'play' || s.truck === 'bye') break; const c = s.coins.find(c => !c.got && c.ready); if (c) await tapAt(c.x, c.y); await page.waitForTimeout(180); } const s = await st(); check(s.paid === s.count && s.count >= 2, `${tag}: ${s.count} coins, each counted`); await until(n => { const s = window.__toyPhone.farm(); return s.turn > n || s.phase !== 'play'; }, turn); };
+    const day = async () => { for (let i = 0; i < 4 && (await st()).phase === 'play'; i++){ await sell(); await pay(); } };
+    let s = await st(); check(s.level === 0 && s.herd.length === 1 && s.trucks === 1 && s.sold === 0, `${tag}: opens with one cow and one truck`); check(await said('Old MacDonald had a market!'), `${tag}: it says hello`);
+    await until(() => window.__toyPhone.farm().truck === 'here'); await until(() => window.__toyPhone.farm().hint); check((await st()).sold === 0, `${tag}: a hand shows how, and nobody is sold by itself`); await shot('1-hint');
+    check(await said('I want the one that says moo!'), `${tag}: the customer asks by sound`);
+    { const a = (await st()).herd[0]; await to(a.x, Math.min(.95, a.y + .1)); await until(y => window.__toyPhone.farm().herd[0].y < y - .04, a.y); check(true, `${tag}: the cow runs from the dog`); await shot('2-run'); await off(); }
+    await sell(); check(await said('In goes the cow!') && await said('Time to pay! Touch the coins!'), `${tag}: the cow is in the truck; time to pay`); await until(() => window.__toyPhone.farm().coins.every(c => c.ready)); await shot('3-pay'); await pay(); check(await said('Two!'), `${tag}: "Two!"`);
+    await until(() => window.__toyPhone.farm().phase === 'soon'); check(await said('No more customers! Oh, it is so quiet now.'), `${tag}: the farm is quiet`); await until(() => window.__toyPhone.farm().singing); check(await said('Surprise! Everybody came back for the barn dance!'), `${tag}: and everybody comes back to dance`); await shot('4-dance');
+    { const d = (await st()).dancers.find(d => d.k === 'cow'); await page.waitForTimeout(600); await tapAt(d.x, d.y); await until(() => window.__toyPhone.farm().dancers.find(d => d.k === 'cow').hop); check(true, `${tag}: a tap makes the cow jump`); }
+    await until(() => window.__toyPhone.farm().next); await t.next(1);
+    s = await st(); check(s.choir.join() === 'cow' && s.trucks === 2, `${tag}: the song has its first verse; two trucks today`); await until(() => window.__toyPhone.farm().truck === 'here');
+    await herd(s => s.herd.find(a => a.k === 'sheep'), gate, s => s.misses > 0); check(await said("Oops, that's the sheep!") && (await st()).herd.find(a => a.k === 'sheep').st === 'field', `${tag}: the wrong one is sent back, and nothing is lost`);
+    await jump(1); await until(() => window.__toyPhone.farm().truck === 'here'); await herd(s => s.herd.find(a => a.k === 'pig'), s => s.props[0], s => s.herd.some(a => a.dirty) || s.truck === 'pay'); { const s = await st(); if (s.truck !== 'pay'){ check(s.herd.find(a => a.k === 'pig').dirty === 1 && await said('The pig loves mud!'), `${tag}: the pig rolls in the mud`); await shot('5-mud'); } }
+    for (const lv of vp.width === 390 ? [2, 3, 4] : vp.width === 844 ? [3, 5, 7] : [1, 6, 7]){
+      await jump(lv); s = await st(); await until(() => window.__toyPhone.farm().truck === 'here'); if (lv > 3) check(s.ear && !s.hint, `${tag}: level ${lv + 1}: only a note in the bubble, so it has to be heard`); if (lv === 5) await shot('6-hay'); await day(); s = await st();
+      check(s.phase !== 'play' && s.turn === s.trucks && s.sold >= s.trucks, `${tag}: level ${lv + 1}: ${s.sold} sold to ${s.trucks} customers`);
+    }
+    await jump(7); await until(() => window.__toyPhone.farm().truck === 'here'); check((await st()).choir.length === 7, `${tag}: by the last level the song has seven verses`);
+    if (vp.width === 390){
+      await sell(); await pay(); const n = (await st()).sold; await t.turn(); s = await st(); check(s.sold === n && s.turn === 1 && s.w > s.h && s.herd.every(a => a.st !== 'field' || (a.x > 0 && a.x < s.gate.x + .05 && a.y > 0 && a.y < 1)), `${tag}: turned, who was sold is still sold, and the rest are in the field`); await shot('7-turned'); await sell(); await pay(); await t.turnBack();
+      await jump(0); await page.locator('#omStage').focus(); const y = (await st()).dog.y; await page.keyboard.down('ArrowUp'); await until(y => window.__toyPhone.farm().dog.y < y - .1, y); await page.keyboard.up('ArrowUp'); check(true, `${tag}: the arrow keys lead the dog too`);
+    }
   } }
 };
 
@@ -217,7 +254,7 @@ async function run(browser, base, hook, vp){
   await touch(`#${game.id} .game-back`); await page.waitForTimeout(500);
   const r0 = await page.evaluate(() => window.__rafCount); await page.waitForTimeout(350); const r1 = await page.evaluate(() => window.__rafCount);
   check(!(await st()).active && r1 === r0, `${tag}: leaving stops the drawing`);
-  check(!(await page.evaluate(() => Object.keys(localStorage).filter(k => /puff|whale|crab|castle|lobster|lantern/i.test(k)))).length, `${tag}: nothing is stored`);
+  check(!(await page.evaluate(() => Object.keys(localStorage).filter(k => /puff|whale|crab|castle|lobster|lantern|farm|macdonald/i.test(k)))).length, `${tag}: nothing is stored`);
   assert.deepEqual(errors, [], `${tag}: no page errors`); await context.close();
 }
 

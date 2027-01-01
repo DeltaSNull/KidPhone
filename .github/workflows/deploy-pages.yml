@@ -232,6 +232,10 @@ jobs:
         if: matrix.part == 6
         run: node tests/retry-crash.cjs tests/sea-games.cjs lantern ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Old MacDonald
+        if: matrix.part == 6
+        run: node tests/retry-crash.cjs tests/sea-games.cjs farm ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Cooperative play and interruption recovery
         if: matrix.part == 2
         run: |
