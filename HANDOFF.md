@@ -253,6 +253,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 - **Firefly Festival is put away** (2026-12-29: too complicated for this age). Don't bring it back without asking (R-73).
 - **Standing approval:** the owner allows publishing, merging and deploying changes that pass CI ("Always allow",
   "Proceed with what's necessary to make the changes live"). Ask before anything that would lose data or history.
+- **Publish first, check after** (owner, 2027-01-01: yes, "as long as we don't end up with a backlog"). Play-test the change
+  and run its own tests locally, merge, and it goes live after Lint (about a minute). The full run on main then tests what is
+  live. **No backlog:** watch that run to its end and fix what it finds before the next release. A new push to main cancels
+  the run before it, so wait for it unless the fix is urgent; cancel a merged PR's leftover run (it tests the same code).
 - **Never:** a real call (`tel:` links), `alert()`/`confirm()`, the family's clips or photos in the repo, copies of
   Apple's iOS screens, icons or branding. Leave the old DeltaSNull/Claude repo alone.
 
