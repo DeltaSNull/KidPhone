@@ -219,6 +219,17 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   then `order[turn]`). Light on somebody fills `k0`, which hardly drains, so passing over often enough works too. Nothing stored.
   Hooks `lantern()`, `lanternJump(i)`. Family check pending (is the dark cozy or scary; does "slowly" land; the sounds by ear).
 
+- **R-76 Old MacDonald** (Claude, 2027-01-01, `claude/admiring-mendel-ffweeh`). Owner: an Old MacDonald game where he sells farm animals, "add your
+  own twist to make it work"; then, unhappy to have been asked for a go-ahead first: **when the owner asks for a game, build, test and publish it
+  without stopping for approval.** First card of "Tap and move", on `seaGame`. **`OldMacDonald`** (`#oldmacdonald`, `om`): the finger leads `dog`, `run(a)`
+  moves each animal away from it. For a wanted animal the way bends toward `front()` (the gate) and it slides along fences toward it; `since` (seconds
+  since the order) bends it more, so chasing with a finger on the animal gets there as well. `LEVELS[]`: `pen`, `orders` (one truck each, one or two
+  animals), `mud`, `pond`, `hay`, `ear` (a note instead of the picture until a miss, a hint or 14 s). `cust.st`: come, here, pay, bye. After the last truck
+  `phase` 'soon' is the quiet farm, then `dance()`: `phrase()` plays the traditional tune, eight beats at a time, with a verse for each kind in `choir`
+  (kept from level to level while the app is open). `seaGame` takes two new options: `sweep(t)` (the barn doors instead of the wave) and `fit(w, h)`
+  (how many screen pixels a game pixel may cover, so short phones see enough field). Nothing stored. Hooks `farm()`, `farmJump(i)`. 52 new narrator
+  clips. Family check pending (does "it runs from the dog" land; is the quiet farm funny or sad; the song and the animal sounds by ear).
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -249,7 +260,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `LobsterSnip`, `LanternFish`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `LobsterSnip`, `LanternFish`, `OldMacDonald`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,

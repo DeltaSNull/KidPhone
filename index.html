@@ -1291,7 +1291,8 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .g-castle{background:#FBE2A6}
 .g-lobster{background:#8FE0E4}
 .g-lantern{background:#3A3C9C}
-.g-turtle .gart,.g-octo .gart,.g-puffer .gart,.g-whale .gart,.g-castle .gart,.g-lobster .gart,.g-lantern .gart{align-items:center; gap:2px}
+.g-farm{background:#BDE8A0}
+.g-turtle .gart,.g-octo .gart,.g-puffer .gart,.g-whale .gart,.g-castle .gart,.g-lobster .gart,.g-lantern .gart,.g-farm .gart{align-items:center; gap:2px}
 .app.sea{display:grid; grid-template-rows:74px minmax(0,1fr); grid-template-columns:minmax(0,1fr); padding:0; gap:0; overflow:hidden; background:var(--sea-bar, #F2CF86)}
 #octoclimb{--sea-bar:#3F8FC4}
 .sea-bar{position:relative; z-index:5; display:flex; align-items:center; gap:8px; padding:6px 8px}
@@ -2262,7 +2263,7 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .vhint{flex-basis:100%; font-weight:500; font-size:14px; color:#6A5848; line-height:1.3}
 .vlist{display:grid; gap:4px; padding:0 0 8px}
 #gamesFold{grid-template-columns:repeat(auto-fill, minmax(min(100%, 142px), 1fr)); gap:8px} #gamesFold:not([hidden]){display:grid}
-.gm-set{grid-column:1 / -1; margin-top:8px; font:700 15px/1.2 var(--display)} .gm-opt{min-width:0; width:100%; gap:7px; min-height:54px; font-size:14px}
+.gm-set{grid-column:1 / -1; margin-top:8px; font:700 15px/1.2 var(--display)} .vopt.gm-opt{min-width:0; width:100%; gap:4px; padding:0; min-height:54px; font-size:13px; letter-spacing:-.2px}
 .vopt{display:flex; align-items:center; gap:10px; min-height:58px; padding:0 4px; text-align:left; --fr:var(--f-cream)}
 .vopt.on{--fr:var(--f-lit)} .vopt:disabled{cursor:default; opacity:.8}
 .vbox{flex:none; width:30px; height:30px; display:grid; place-items:center; background:#FFFDF6; box-shadow:inset 0 0 0 3px var(--ink)}
@@ -3059,6 +3060,18 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         </div>
         <div class="sea-stage" id="lfStage" tabindex="0" aria-label="A dark sea and a little fish with a lantern. Slide a finger to move the light, or use the arrow keys.">
           <button class="round sea-next" id="lfNext" aria-label="Next friends" hidden></button>
+        </div>
+      </section>
+
+      <!-- GAME: Old MacDonald (one player: lead the sheepdog and chase the animals to the customers' trucks) -->
+      <section class="app sea" id="oldmacdonald" hidden aria-label="Old MacDonald">
+        <div class="sea-bar">
+          <button class="sc-back game-back" aria-label="Games"></button>
+          <div class="sea-hud" id="omHud" role="img" aria-label="Animals sold"></div>
+          <button class="round lesson-replay" id="omReplay" aria-label="Say it again"></button>
+        </div>
+        <div class="sea-stage" id="omStage" tabindex="0" aria-label="A farm, a sheepdog and a truck at the gate. Slide a finger to lead the dog, or use the arrow keys: the animals run away from it.">
+          <button class="round sea-next" id="omNext" aria-label="Next market day" hidden></button>
         </div>
       </section>
 
@@ -6793,7 +6806,7 @@ const BGS = [
   ['.viewer', BG.grad(['#FFF6D2', '#FFEDAE', '#FFE59A', '#FFDF8A'])], ['#music', BG.grad(['#F0E8FF', '#DCCEFA', '#CAB8F6', '#BBA6F2'])], ['.stage', BG.stage],
   ['#games', BG.stripey(['#B0EBAA', '#8FDB8E', '#6CCB78', '#4FB86A'], '#C2F2BC')], ['.g-wild', BG.wild], ['.g-feed', BG.feed], ['.g-dino', BG.split], ['.g-paint', BG.paint],
   ['#wt-menu', BG.wtMenu], ['#wt-world', BG.wtWorld], ['#wt-find', BG.grad(['#FFDCE3', '#FFC7D2', '#FFB3C2'])], ['#matchup', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['.g-match', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['#splish', BG.splish], ['#hideseek', BG.hide], ['.g-hide', BG.grad(['#DDF5CF', '#C8EDB4', '#B3E39C'])], ['.g-tracks', BG.grad(['#FCEBC8', '#F6DDB0', '#EFCD94'])], ['#cookies', BG.grad(['#FFF1F5', '#FFE3EC', '#FFD3E0'])], ['.g-cookie', BG.grad(['#FFE8EF', '#FFD8E4', '#FFC8D8'])], ['.g-splash', BG.grad(['#D6F2FF', '#BDE8FA', '#A9DDF5'])], ['#wt-egg', BG.wtEgg], ['#wt-bubbles', BG.bubbles],
-  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-puffer', BG.grad(['#C9FBF0', '#86E8DE', '#4CCBD4'])], ['.g-whale', BG.grad(['#D8F4FF', '#A6DEFA', '#6CB8F0'])], ['.g-castle', BG.grad(['#BFEBFC', '#E4F6F4', '#FBE2A6'])], ['.g-lobster', BG.grad(['#C4F6EE', '#8FE0E4', '#4FB6D4'])], ['.g-lantern', BG.grad(['#5C6AD8', '#3F3FA8', '#262468'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
+  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-puffer', BG.grad(['#C9FBF0', '#86E8DE', '#4CCBD4'])], ['.g-whale', BG.grad(['#D8F4FF', '#A6DEFA', '#6CB8F0'])], ['.g-castle', BG.grad(['#BFEBFC', '#E4F6F4', '#FBE2A6'])], ['.g-lobster', BG.grad(['#C4F6EE', '#8FE0E4', '#4FB6D4'])], ['.g-lantern', BG.grad(['#5C6AD8', '#3F3FA8', '#262468'])], ['.g-farm', BG.grad(['#BFE9FF', '#D2F0C0', '#8FD068'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
   ['.db-a', BG.dbSide('#A6E39A', '#6CC46A', '#3E9447')], ['.db-b', BG.dbSide('#A9DDF7', '#5BB8E8', '#2F86C4')], ['.db-mid', BG.sand],
   ['#stScene', BG.snack], ['#asScene', BG.snack], ['.st-foods', BG.picnic],
   ['#words', BG.stripey(['#D8FBF4', '#B4F2E6', '#8FE6D6', '#6FD8C6'], '#E8FFFA')], ['#sayit', BG.grad(['#FFFBEF', '#FFF4D8', '#FFECC0'])], ['#readygo', BG.sky], ['#morebubbles', BG.grad(['#EAF9FF', '#D2F0FD', '#BAE6FA'])], ['#peekaboo', BG.grad(['#FFF0F4', '#FFE0E8', '#FFD0DC'])],
@@ -6960,7 +6973,7 @@ renderStages();
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','words','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', pufferpuff:'games', whalespout:'games', crabcastle:'games', lobstersnip:'games', lanternfish:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', pufferpuff:'games', whalespout:'games', crabcastle:'games', lobstersnip:'games', lanternfish:'games', oldmacdonald:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
   today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school',
   sayit:'words', readygo:'words', morebubbles:'words', peekaboo:'words'};
 const savedAccess = store.obj('access');
@@ -8001,7 +8014,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','pufferpuff','whalespout','crabcastle','lobstersnip','lanternfish','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','pufferpuff','whalespout','crabcastle','lobstersnip','lanternfish','oldmacdonald','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -8072,6 +8085,7 @@ function enterApp(name){
   if (name === 'crabcastle') CrabCastle.enter();
   if (name === 'lobstersnip') LobsterSnip.enter();
   if (name === 'lanternfish') LanternFish.enter();
+  if (name === 'oldmacdonald') OldMacDonald.enter();
   if (name === 'paintpals') PaintPals.enter();
   if (['sorting','patterntrain','moresnacks','storytime','feelings'].includes(name)) SchoolAdventures.enter(name);
   if (name === 'school') say(SCHOOL_SAY.school, 0, 'menus');
@@ -8119,6 +8133,7 @@ function leaveApp(name){
   if (name === 'crabcastle') CrabCastle.leave();
   if (name === 'lobstersnip') LobsterSnip.leave();
   if (name === 'lanternfish') LanternFish.leave();
+  if (name === 'oldmacdonald') OldMacDonald.leave();
   if (name === 'paintpals') PaintPals.leave();
   if (name === 'abczoo') AbcZoo.leave();
   if (name === 'abcsnack') AbcSnack.leave();
@@ -13258,6 +13273,48 @@ const lfHole = r => once('lf-hole' + r, () => { const c = document.createElement
 const lfTint = (r, col) => once(`lf-tint${r}${col}`, () => { const c = document.createElement('canvas'), n = c.width = c.height = 2*r + 2, g = c.getContext('2d'); g.drawImage(lfHole(r), 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, n, n); return c; });
 const lfWhole = () => once('lf-whole', () => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 50; c.height = 40; g.drawImage(lfTint(11, '#FFF3A8'), 27, 0); g.drawImage(lfFish('open'), 1, 10); g.fillStyle = '#123A54'; [[24, 9], [25, 7], [27, 5], [29, 4], [31, 4], [33, 5], [35, 7]].forEach(([x, y]) => g.fillRect(x, y, 2, 2)); g.fillStyle = '#FFFFFF'; g.fillRect(36, 9, 5, 5); g.fillStyle = '#FFD84A'; g.fillRect(35, 10, 7, 3); g.fillRect(37, 8, 3, 7); g.fillStyle = '#FFFFFF'; g.fillRect(37, 10, 3, 3); return c; });
 
+/* ---------- Old MacDonald pixel art: seven farm animals (two steps and a happy face), the sheepdog, the farmer, five customers and their trucks ---------- */
+const omEye = (P, x, y, look) => { if (look === 'happy') P.line(x - 2, y + 1, x, y - 1, 'k').line(x, y - 1, x + 2, y + 1, 'k'); else P.ell(x + .5, y + .5, 2.2, 2.5, 'h').rect(x, y - 1, 2, 3, 'k').set(x, y - 1, 'h'); };
+const omLegs = (P, xs, y, h, look, c = 'b', foot = 'n') => xs.forEach((x, i) => { const up = look === 1 ? (i % 2 ? 2 : 0) : look === 0 ? (i % 2 ? 0 : 2) : 0, dx = look === 1 ? (i % 2 ? 1 : -1) : look === 0 ? (i % 2 ? -1 : 1) : 0; P.rect(x + dx, y, 4, h - up, c).rect(x + dx, y + h - up - 2, 4, 2, foot); });
+const OM_ART = {
+  cow:l => { const P = new Pix(42, 33); P.tube(5, 11, 1, 14, 2, 20, 1, .8, 'b').ell(2.4, 21, 1.9, 2.4, 'n'); omLegs(P, [7, 12, 20, 25], 19, 12, l); P.ell(16.5, 15, 13, 9, 'b').ell(21, 23.4, 3.4, 2.4, 'p'); P.shade('b', 'B', null, 2); P.each(0, 4, 30, 25, (x, y) => { if (P.get(x, y) === code('b') && (Math.hypot((x - 10)/5.4, (y - 11)/4.6) < 1 || Math.hypot((x - 22)/4.4, (y - 17)/4) < 1)) P.set(x, y, 'n'); });
+    P.tube(27, 5, 26, 2, 28, 0, 1.4, .8, 'w').tube(37, 5, 39, 2, 37, 0, 1.4, .8, 'w').ell(24.6, 8.6, 3.4, 2.2, 'n').ell(39, 8.6, 2.6, 2, 'n').ell(32, 11, 7.6, 7.6, 'b').ell(27.6, 8.4, 3.4, 4, 'n').ell(33.4, 16.4, 7, 4.6, 'p').rect(31, 15, 2, 2, 'q').rect(36, 15, 2, 2, 'q'); omEye(P, 29, 9, l); omEye(P, 35, 9, l); return P.outline('o').canvas({b:'#FFFDF6', B:'#DCD8CC', n:'#3E3A46', p:'#FFB3C2', q:'#C86A84', w:'#F0DFB8', h:'#FFFFFF', k:'#16121C', o:'#26202E'}); },
+  pig:l => { const P = new Pix(36, 29); P.tube(4, 13, 0, 10, 3, 8, 1, .8, 'q'); omLegs(P, [6, 11, 18, 23], 18, 9, l, 'b', 'q'); P.ell(15, 14, 12, 8.6, 'b').shade('b', 'B', 'l', 2).ell(26, 12.4, 8, 7.8, 'b').poly([[19, 7], [20, 0], [25, 5]], 'q').poly([[28, 5], [33, 1], [33, 8]], 'q').ell(29, 15.4, 4.6, 3.6, 'q').rect(27, 14, 2, 3, 'r').rect(31, 14, 2, 3, 'r'); omEye(P, 23, 10, l); omEye(P, 30, 10, l); return P.outline('o').canvas({b:'#FFB6C8', B:'#EE8FA8', l:'#FFDCE4', q:'#FF90AC', r:'#B8486A', h:'#FFFFFF', k:'#2A1018', o:'#7A2C48'}); },
+  sheep:l => { const P = new Pix(36, 31); omLegs(P, [8, 13, 19, 24], 20, 9, l, 'n', 'n'); [[9, 11], [15, 8], [21, 9], [25, 14], [22, 19], [15, 21], [8, 18], [15, 14]].forEach(([x, y]) => P.ell(x, y, 6.4, 5.8, 'b')); P.shade('b', 'B', null, 2); [[10, 10], [16, 13], [10, 17], [20, 18]].forEach(([x, y]) => P.tube(x - 2, y, x, y + 2, x + 2, y, .6, .6, 'B')); P.ell(21, 11.6, 3, 1.8, 'n').ell(34, 11.6, 2, 1.7, 'n').ell(28, 13.4, 6.4, 7, 'n').ell(27.4, 6.6, 5.2, 3.4, 'b').ell(23.6, 7.6, 2.6, 2.4, 'b').ell(31.4, 7.6, 2.4, 2.2, 'b'); omEye(P, 25, 12, l); omEye(P, 31, 12, l); P.rect(28, 17, 2, 1, 'p'); return P.outline('o').canvas({b:'#FFFBF0', B:'#DCD3C8', n:'#6A5A66', p:'#FFB3C2', h:'#FFFFFF', k:'#16121C', o:'#3E3040'}); },
+  goat:l => { const P = new Pix(36, 34); P.poly([[3, 13], [0, 7], [6, 11]], 'b'); omLegs(P, [6, 11, 18, 23], 21, 11, l); P.ell(14.5, 17, 11.4, 7.4, 'b').tube(21, 17, 25, 14, 26, 10, 4.4, 4, 'b').shade('b', 'B', 'l', 1).tube(25, 5, 21, 1, 18, 3, 1.7, 1, 'w').tube(29, 5, 27, 0, 23, 0, 1.7, 1, 'w').ell(20.6, 9.6, 3.4, 1.9, 'B').ell(28, 10.6, 6, 6.2, 'b').ell(31, 14, 3.8, 2.8, 'l').poly([[28, 16], [33, 16], [30, 22]], 'l').rect(32, 12, 2, 1, 'k'); omEye(P, 26, 8, l); omEye(P, 31, 8, l); return P.outline('o').canvas({b:'#C99A6A', B:'#9E7044', l:'#F4E2C4', w:'#E8DCC8', n:'#4A3424', h:'#FFFFFF', k:'#1E1410', o:'#4A2E1A'}); },
+  horse:l => { const P = new Pix(44, 38); P.tube(6, 15, 0, 17, 2, 27, 2.4, 1.6, 'm'); omLegs(P, [8, 13, 22, 27], 23, 13, l); P.ell(18, 18.4, 12.6, 7.8, 'b').tube(26, 17, 29, 12, 31, 9, 5.4, 4.6, 'b').shade('b', 'B', 'l', 2).tube(31, 8, 37, 11, 39, 14, 5.4, 3.6, 'b').ell(40, 14.6, 3.4, 3.2, 'l').set(41, 13, 'k').poly([[27, 4], [29, 0], [32, 4]], 'b').tube(29, 3, 23, 7, 22, 16, 2.2, 1.7, 'm').ell(32, 3.6, 2.6, 1.8, 'm'); omEye(P, 33, 8, l); P.line(38, 17, 41, 17, 'k'); return P.outline('o').canvas({b:'#B8703E', B:'#8E4E28', l:'#F0C89A', m:'#5A3020', n:'#3A2418', h:'#FFFFFF', k:'#1E100A', o:'#3E1E10'}); },
+  hen:l => { const P = new Pix(30, 29), up = l === 0 ? [0, 1] : l === 1 ? [1, 0] : [0, 0]; [11, 16].forEach((x, i) => P.rect(x, 21, 2, 6 - up[i], 'y').rect(x, 26 - up[i], 4, 1, 'y')); P.poly([[5, 16], [0, 6], [5, 8], [7, 4], [12, 12]], 'r').ell(13, 16, 9.6, 7.6, 'b').tube(18, 14, 21, 11, 20, 8, 4.6, 4.4, 'b').shade('b', 'B', 'l', 1).ell(11.4, 16.4, 5.4, 3.8, 'r').shade('r', 'R', null, 1).ell(18.4, 2.8, 1.8, 2, 'c').ell(21.6, 2.4, 1.9, 2.2, 'c').poly([[24, 8], [29, 10], [24, 12]], 'y').ell(24, 14, 1.5, 2.2, 'c'); omEye(P, 21, 8, l); return P.outline('o').canvas({b:'#FFF3DC', B:'#E4CBA4', l:'#FFFFFF', r:'#D98A4A', R:'#B0662E', c:'#EC4438', y:'#FFB52E', h:'#FFFFFF', k:'#1E1410', o:'#5A3016'}); },
+  duck:l => { const P = new Pix(30, 27), up = l === 0 ? [0, 1] : l === 1 ? [1, 0] : [0, 0]; [10, 16].forEach((x, i) => P.rect(x, 20, 2, 5 - up[i], 'y').rect(x, 24 - up[i], 5, 1, 'y')); P.poly([[4, 15], [0, 8], [8, 11]], 'b').ell(13, 16, 10.4, 6.8, 'b').tube(19, 14, 20, 10, 19, 7, 4, 4.8, 'b').shade('b', 'B', null, 2).tube(7, 15, 11, 20, 17, 16, 1, 1, 'B').ell(26, 8.6, 4, 1.9, 'y').rect(23, 9, 6, 1, 'Y'); omEye(P, 20, 6, l); return P.outline('o').canvas({b:'#FFFFFF', B:'#CFE0EC', y:'#FFA72E', Y:'#DE7E1A', h:'#FFFFFF', k:'#14202A', o:'#34566E'}); },
+  chick:l => { const P = new Pix(14, 14), up = l === 0 ? [0, 1] : l === 1 ? [1, 0] : [0, 0]; [5, 8].forEach((x, i) => P.rect(x, 10, 1, 3 - up[i], 'y')); P.ell(6.6, 6.6, 5, 4.8, 'b').shade('b', 'B', null, 1).rect(11, 6, 2, 2, 'y').rect(8, 5, 2, 2, 'k'); return P.outline('o').canvas({b:'#FFE04A', B:'#E8B42A', y:'#FF8A2E', k:'#1E1410', o:'#7A4E0E'}); },
+  dog:l => { const P = new Pix(36, 28); P.tube(6, 14, 1, 11, 1, 5, 2.4, 1.6, 'n').ell(1.8, 4.4, 1.8, 1.8, 'w'); omLegs(P, [7, 11, 18, 22], 17, 9, l, 'n', 'w'); P.ell(15, 14.4, 11, 6.4, 'n').shade('n', 'N', 'g', 1).ell(21, 16.6, 4.6, 5, 'w').ell(26, 10.4, 6.8, 6.6, 'n').poly([[19, 6], [20, 0], [25, 4]], 'N').poly([[28, 4], [32, 0], [33, 7]], 'N').rect(26, 4, 3, 8, 'w').ell(29, 13.6, 4.8, 3.2, 'w').rect(31, 11, 3, 2, 'k'); omEye(P, 23, 9, l); omEye(P, 30, 9, l); if (l === 'happy') P.rect(28, 15, 3, 3, 'r'); P.rect(18, 15, 6, 2, 'r').set(21, 17, 'y').set(22, 17, 'y'); return P.outline('o').canvas({n:'#3E3C52', N:'#2A283C', g:'#6A688A', w:'#FFFFFF', r:'#F0505A', y:'#FFD84A', h:'#FFFFFF', k:'#0E0C18', o:'#16142A'}); }
+};
+const omPic = (k, look = 0) => once(`om-${k}-${look}`, () => OM_ART[k](look));
+const omFarmer = look => once('om-farmer-' + look, () => { const P = new Pix(30, 42), sad = look === 'sad', up = look === 'wave';   // look: open, wave, sad
+  P.rect(9, 36, 5, 5, 'k').rect(16, 36, 5, 5, 'k'); if (up) P.tube(21, 24, 27, 22, 27, 15, 2.6, 2.2, 'r').ell(27, 13, 2.4, 2.4, 's'); else P.tube(21, 24, 26, 27, 24, 32, 2.6, 2.2, 'r').ell(24, 33, 2.2, 2.2, 's'); P.tube(9, 24, 4, 27, 5, 32, 2.6, 2.2, 'r').ell(5, 33, 2.2, 2.2, 's');
+  P.ell(15, 29, 8, 8.6, 'r').rect(8, 28, 14, 9, 'j').rect(10, 23, 2, 6, 'j').rect(18, 23, 2, 6, 'j').rect(12, 29, 6, 4, 'J').shade('j', 'J', null, 1).ell(15, 14, 7.6, 7.4, 's').ell(15, 19, 7.4, 6, 'w').ell(15, 17.4, 4.6, 2, 's').rect(14, 13, 3, 3, 'n'); if (sad) P.line(13, 20, 15, 19, 'k').line(15, 19, 18, 20, 'k'); else P.line(12, 18, 14, 20, 'k').line(14, 20, 16, 20, 'k').line(16, 20, 18, 18, 'k');
+  [10, 18].forEach(x => { if (up) P.line(x, 13, x + 1, 11, 'k').line(x + 1, 11, x + 2, 13, 'k'); else P.rect(x + 1, 11, 2, 3, 'k').set(x + 1, 11, 'h'); }); if (sad) P.line(9, 9, 12, 8, 'w').line(18, 8, 21, 9, 'w'); P.rect(1, 7, 28, 2, 'y').ell(15, 5, 7.4, 5, 'y').rect(8, 6, 14, 2, 'c').shade('y', 'Y', null, 1);
+  return P.outline('o').canvas({r:'#E8524A', j:'#4A7FD8', J:'#3560AE', s:'#FFCFA0', n:'#F2A878', w:'#FFFFFF', y:'#F6CE5E', Y:'#D29E34', c:'#C0483E', k:'#33241C', h:'#FFFFFF', o:'#3E2418'}); });
+const OM_WHO = {   // the customers: a face in the window, and the color of the truck
+  grandma:{c:['#B98CF0', '#8C5CCB', '#DCC4FF'], draw:P => P.ell(11, 4, 4, 3.4, 'x').ell(11, 11, 8.6, 8, 'x').ell(11, 13, 6.6, 6.4, 's').ell(7.6, 12.4, 2.8, 2.8, 'y').ell(14.4, 12.4, 2.8, 2.8, 'y').ell(7.6, 12.4, 1.8, 1.8, 'h').ell(14.4, 12.4, 1.8, 1.8, 'h'), pal:{x:'#E4E0EC', y:'#F06A9C'}},
+  pirate:{c:['#4C4A6A', '#33314C', '#7E7CA4'], draw:P => P.ell(11, 13, 7, 6.8, 's').rect(3, 8, 16, 3, 'x').ell(11, 7.4, 9.6, 4.4, 'x').ell(11, 5, 6, 4, 'x').rect(10, 4, 3, 3, 'h').rect(13, 11, 4, 4, 'y').line(5, 10, 16, 12, 'y').ell(11, 19, 4.6, 2, 'n'), pal:{x:'#2A2638', y:'#1E1A28'}},
+  king:{c:['#F0B429', '#C4861A', '#FFE08A'], draw:P => P.poly([[3, 9], [2, 1], [7, 5], [11, 0], [15, 5], [20, 1], [19, 9]], 'x').set(11, 6, 'y').set(6, 7, 'y').set(16, 7, 'y').ell(11, 13.4, 7, 6.6, 's').ell(11, 18, 7, 3.4, 'n'), pal:{x:'#FFD84A', y:'#F0505A'}},
+  astronaut:{c:['#5AB4E8', '#3486BC', '#AEE2FF'], draw:P => P.ell(11, 11.4, 10, 10, 'x').shade('x', 'X', null, 2).ell(11, 12, 7.4, 7, 'y').ell(11, 12.6, 6.4, 6, 's').rect(0, 10, 2, 5, 'y'), pal:{x:'#FFFFFF', X:'#CCD6E4', y:'#4A5C8C'}},
+  firefighter:{c:['#F0504A', '#B8302E', '#FF9A8C'], draw:P => P.ell(11, 13, 7, 6.8, 's').ell(11, 6.4, 7.6, 5.6, 'x').rect(0, 8, 22, 3, 'x').shade('x', 'X', null, 1).poly([[8, 2], [14, 2], [14, 7], [11, 9], [8, 7]], 'y'), pal:{x:'#E03A34', X:'#A82420', y:'#FFD84A'}}
+};
+const omWho = (k, happy) => once(`om-who-${k}-${happy}`, () => { const P = new Pix(22, 22), w = OM_WHO[k]; w.draw(P); if (happy) P.line(6, 13, 7, 12, 'k').line(7, 12, 8, 13, 'k'); else P.rect(7, 12, 2, 2, 'k'); if (k !== 'pirate'){ if (happy) P.line(13, 13, 14, 12, 'k').line(14, 12, 15, 13, 'k'); else P.rect(13, 12, 2, 2, 'k'); } P.line(9, 16, 10, 17, 'k').line(10, 17, 12, 17, 'k').line(12, 17, 13, 16, 'k'); if (happy) P.rect(10, 16, 3, 1, 'k'); return P.outline('o').canvas({s:'#FFCFA0', n:'#8A5632', h:'#FFFFFF', k:'#2A1C18', o:'#3A2420', ...w.pal}); });
+/* the truck looks right, its open end at the left: a back half, then whoever rides in it, then a front half */
+const omTruck = (k, front) => once(`om-truck-${k}-${front}`, () => { const P = new Pix(80, 46), [b, B, l] = OM_WHO[k].c;
+  if (!front){ P.rect(3, 11, 46, 3, 'w').rect(3, 11, 3, 22, 'w').rect(18, 11, 3, 22, 'w').rect(33, 11, 3, 22, 'w').rect(47, 9, 3, 24, 'w').rect(3, 20, 46, 3, 'w'); P.shade('w', 'W', null, 1); return P.outline('o').canvas({w:'#D9A566', W:'#AE7A40', o:'#5A3818'}); }
+  P.rect(1, 32, 77, 6, 'b').rect(50, 22, 28, 15, 'b').poly([[51, 23], [51, 4], [67, 4], [73, 23]], 'b').ell(75, 27, 4, 6, 'b').shade('b', 'B', 'l', 2).poly([[54, 21], [54, 7], [65, 7], [69, 21]], 'g').rect(76, 25, 3, 4, 'y').rect(56, 26, 5, 2, 'B'); P.rect(3, 25, 46, 3, 'w').rect(3, 29, 46, 3, 'w').rect(10, 24, 3, 9, 'W').rect(25, 24, 3, 9, 'W').rect(40, 24, 3, 9, 'W');
+  [14, 64].forEach(x => P.ell(x, 38, 7.4, 7.4, 'k').ell(x, 38, 3.4, 3.4, 'm')); return P.outline('o').canvas({b, B, l, g:'#BDEBFF', y:'#FFF08A', w:'#D9A566', W:'#AE7A40', k:'#3A3644', m:'#D0D4E0', o:dim(B, .5)}); });
+const omCoin = () => once('om-coin', () => new Pix(15, 15).ell(7.5, 7.5, 6.5, 6.5, 'y').shade('y', 'Y', 'l', 1).ell(7.5, 7.5, 3.6, 3.6, 'Y').ell(7.2, 7.2, 2.8, 2.8, 'l').outline('o').canvas({y:'#FFD23D', Y:'#DE9E1E', l:'#FFF0A0', o:'#7A4E0E'}));
+const omBank = () => once('om-bank', () => { const P = new Pix(30, 25); P.rect(7, 18, 4, 5, 'b').rect(18, 18, 4, 5, 'b').ell(14, 12.4, 11.4, 8.6, 'b').poly([[18, 6], [20, 0], [24, 6]], 'b').ell(25.4, 13, 3, 3.4, 'q').shade('b', 'B', 'l', 2).rect(9, 5, 8, 2, 'k').rect(20, 9, 2, 3, 'k').set(25, 12, 'k').set(25, 14, 'k').ell(8, 13, 2, 2, 'q').ell(12, 16, 1.6, 1.6, 'q'); return P.outline('o').canvas({b:'#7FDCC8', B:'#4CB0A0', l:'#C4F6EA', q:'#FF9AB4', k:'#1E4A46', o:'#1E5A54'}); });
+const omHay = () => once('om-hay', () => { const P = new Pix(34, 23); P.rect(1, 5, 31, 16, 'y').rect(3, 2, 28, 5, 'l').shade('y', 'Y', null, 2).speck('y', 'Y', 70, 3).speck('l', 'y', 40, 8).rect(9, 2, 2, 19, 'r').rect(23, 2, 2, 19, 'r'); return P.outline('o').canvas({y:'#F2C648', Y:'#D09A2A', l:'#FFE690', r:'#C8604A', o:'#7A5212'}); });
+const omBarn = (w, h) => once(`om-barn-${w}x${h}`, () => { const P = new Pix(w, h), c = w/2, e = h*.42; P.rect(5, e, w - 10, h - e, 'r').poly([[5, e + 1], [w*.2, h*.16], [c, 3], [w*.8, h*.16], [w - 5, e + 1]], 'r'); for (let x = 9; x < w - 6; x += 6) for (let y = 3; y < h; y++) if (P.get(x, y) === code('r')) P.set(x, y, 'R');
+  P.tube(3, e + 2, w*.1, h*.28, w*.2, h*.16, 2, 2, 'w').tube(w*.2, h*.16, w*.35, h*.08, c, 3, 2, 2, 'w').tube(c, 3, w*.65, h*.08, w*.8, h*.16, 2, 2, 'w').tube(w*.8, h*.16, w*.9, h*.28, w - 3, e + 2, 2, 2, 'w').rect(c - 8, h*.19, 16, 13, 'w').rect(c - 6, h*.19 + 2, 12, 9, 'g'); P.rect(c - w*.26, h*.47, w*.52, h*.53, 'w').rect(c - w*.26 + 3, h*.47 + 3, w*.52 - 6, h*.53, 'g'); P.shade('g', 'G', null, 2); return P.outline('o').canvas({r:'#D8473C', R:'#B8352E', w:'#FFFDF6', g:'#FFD868', G:'#F2B03E', o:'#4A1612'}); });
+const omNote = () => once('om-note', () => { const P = new Pix(20, 20); P.ell(5, 15, 3.6, 2.8, 'k').ell(14, 13, 3.6, 2.8, 'k').rect(7, 3, 2, 12, 'k').rect(16, 1, 2, 12, 'k').poly([[7, 3], [18, 0], [18, 4], [7, 7]], 'k'); return P.canvas({k:'#7A4AC8'}); });
+const omCard = () => once('om-card', () => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 82; c.height = 48; g.drawImage(omTruck('firefighter', false), 1, 2); g.drawImage(omPic('cow', 'happy'), 8, 1); g.drawImage(omTruck('firefighter', true), 1, 2); g.drawImage(omFarmer('wave'), 0, 0, 30, 24, 51, 3, 23, 18); return c; });
+
 /* ---------- Shark Reef pixel art: four friendly sharks (two tail-wag frames + chomp), fish, clam, kelp, chest, sonar ---------- */
 const srSharkArt = (kind, alt = false, chomp = false) => btArt(`sr-shark-${kind}-${alt ? 1 : 0}-${chomp ? 'c' : 'n'}`, () => {
   const P = new Pix(48, 48), ty = alt ? 4 : -4;
@@ -13375,6 +13432,7 @@ const GAMES = [
   {id:'crabcastle', n:'Crab Castle', cls:'g-castle', art:`<span class="art">${btArt('cc-card-c', () => ccCrab(0, 'happy'), 4)}</span><span class="art big">${btArt('cc-card', ccWholeCard, 4)}</span>`},
   {id:'lobstersnip', n:'Lobster Snip', cls:'g-lobster', art:`<span class="art big">${btArt('lb-card', lbWhole, 4)}</span><span class="art">${btArt('lb-card-b', () => lbBaby('blue', 'happy'), 4)}</span>`},
   {id:'lanternfish', n:'Lantern Fish', cls:'g-lantern', art:`<span class="art big">${btArt('lf-card', lfWhole, 4)}</span><span class="art">${btArt('lf-card-b', () => lfFriend('jellyfish', 'happy'), 4)}</span>`},
+  {id:'oldmacdonald', n:'Old MacDonald', cls:'g-farm', art:`<span class="art big">${btArt('om-card', omCard, 4)}</span><span class="art">${btArt('om-card-b', () => omPic('pig', 'happy'), 4)}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
   {id:'paintpals', n:'Paint Pals', cls:'g-paint', art:`<span class="art mid flip">${ppHalf('giraffe')}</span><span class="art sm">${ART.brush}</span><span class="art mid">${ppHalf('lion')}</span>`},
   {id:'balltrail', n:'Ball Trail', cls:'g-roll', art:`<span class="art big">${schoolPic('ball')}</span><span class="art">${ART.star}</span>`},
@@ -13387,7 +13445,7 @@ const GAME_SETS = [
   ['care', 'Taking care', () => ART.heart, ['doctor', 'wardrobe', 'mypet', 'bathtime', 'splish', 'goodnight']],
   ['food', 'Food', () => ART.strawberry, ['snacktime', 'cookies', 'kitchen']],
   ['find', 'Find and solve', gLens, ['tadasafari', 'hideseek', 'matchup', 'tracks']],
-  ['move', 'Tap and move', () => schoolPic('rocket'), ['wildtap', 'dinobuddies', 'paintpals', 'balltrail', 'starflight']]
+  ['move', 'Tap and move', () => schoolPic('rocket'), ['oldmacdonald', 'wildtap', 'dinobuddies', 'paintpals', 'balltrail', 'starflight']]
 ];
 cardMenu($('#gameList'), GAMES, GAME_SETS, g => `<span class="gtext"><span class="gname">${g.n}</span></span><span class="gart">${g.art}</span>`);
 function showGames(){ GAMES.forEach(g => { activityCards.get(g.id).hidden = access.off.includes(g.id); }); fitMenu($('#gameList')); }
@@ -16337,12 +16395,12 @@ const SharkReef = (() => {
 /* ---------- Turtle Tide and Octo Climb: what both use ----------
    seaField: a canvas that fills a stage, with px screen pixels to each of its own, so all that is drawn on it is pixel art.
    Positions in both games are in those art pixels ("cells"); the short side is always about 125 of them. */
-const seaField = stage => {
+const seaField = (stage, big) => {
   const cv = document.createElement('canvas'); cv.className = 'sea-cv'; cv.setAttribute('aria-hidden', 'true'); stage.prepend(cv);
   const f = {cv, g:cv.getContext('2d'), w:0, h:0, px:3,
     fit(){   // true when the size changed
       const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return false;
-      const px = Math.max(2, Math.round(Math.min(w, h)/125)), W = Math.ceil(w/px), H = Math.ceil(h/px);
+      const px = Math.max(2, big ? Math.floor(big(w, h)) : Math.round(Math.min(w, h)/125)), W = Math.ceil(w/px), H = Math.ceil(h/px);
       if (W === f.w && H === f.h && px === f.px) return false;
       Object.assign(f, {w:W, h:H, px}); cv.width = W; cv.height = H; cv.style.width = W*px + 'px'; cv.style.height = H*px + 'px'; f.g.imageSmoothingEnabled = false;
       return true;
@@ -16930,13 +16988,14 @@ const OctoClimb = (() => {
   };
 })();
 
-/* ---------- What Puffer Puff, Whale Spout, Crab Castle, Lobster Snip and Lantern Fish share ----------
+/* ---------- What Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish and Old MacDonald share ----------
    seaGame: the stage and its buttons, the frames, fingers, little bits that fly, and the wave that brings the next level.
    o: build(keep) lays a level out for the size of the screen (keep: the phone was turned, what's done stays done);
    tick(dt), paint(); down(p), move(p), up() for the newest finger; key(name, down); again() for the speaker; next() makes
-   the next level; greet() says what it is; idle() says whether a nudge would fit now. */
+   the next level; greet() says what it is; idle() says whether a nudge would fit now. sweep(t) draws something else than the wave,
+   and fit(w, h) says how many screen pixels one of the game's may cover. */
 const seaGame = (id, k, o) => {
-  const root = $('#' + id), stage = $(`#${k}Stage`), hud = $(`#${k}Hud`), nextBtn = $(`#${k}Next`), replay = $(`#${k}Replay`), F = seaField(stage), snd = seaSounds(), hands = new Map();
+  const root = $('#' + id), stage = $(`#${k}Stage`), hud = $(`#${k}Hud`), nextBtn = $(`#${k}Next`), replay = $(`#${k}Replay`), F = seaField(stage, o.fit), snd = seaSounds(), hands = new Map();
   let raf = 0, last = 0, wave = null;
   const G = {root, stage, hud, nextBtn, F, snd, active:false, epoch:0, T:0, phase:'play', bits:[], idle:0,
     playing: () => G.active && seaFront(),
@@ -16963,7 +17022,7 @@ const seaGame = (id, k, o) => {
     if (wave){ wave.t += dt; if (wave.t > .75) flip(); if (wave.t > 1.6) wave = null; }
     if (!wave || wave.done) o.tick(dt);
     for (const p of G.bits){ p.t += dt; p.vy += p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt; } G.bits = G.bits.filter(p => p.t < p.life);
-    o.paint(); if (wave) sweep(wave.t);
+    o.paint(); if (wave) (o.sweep || sweep)(wave.t);
   }
   function sweep(t){   // the sea comes up over everything, and goes down on the next level
     const g = F.g, k = t < .75 ? t/.75 : t < .85 ? 1 : 1 - (t - .85)/.75, y0 = F.h - (F.h + 16)*(k*k*(3 - 2*k)) + 4;
@@ -17883,6 +17942,236 @@ const LanternFish = (() => {
     /* for the tests: places are fractions of the stage */
     state(){ const {w, h} = G.F, t = G.phase === 'play' ? target() : null; return {active:G.active, level, job:L.job, phase:G.phase, w, h, R:R/w, got, all:big ? 1 : things.length, bright:!!bright, lamp:{x:lamp.x/w, y:lamp.y/h}, fish:{x:fish.x/w, y:fish.y/h}, pace:Math.round(pace), away, hint, touched, dark:dimly, want:t ? t.i : null, name:t ? t.k : null, things:things.map(b => ({k:b.k, i:b.i, x:b.x/w, y:mid(b)/h, st:b.st, out:b.out, c:b.k0})), big:big && {k:big.k, st:big.st, x:big.x/w, y:big.y/h, seen:big.seen.size/big.pts.length, left:big.pts.filter((_, i) => !big.seen.has(i)).map(([x, y]) => [(big.x + x)/w, (big.y + y)/h])}, taps, next:!G.nextBtn.hidden, levels:LEVELS.length}; },
     lines: () => [HELLO, HOW, FAST, OUT, ALL, BLOOM, DISCO, EEL, ...Object.values(ASK), ...Object.values(TADA), ...KINDS.flatMap(k => [FOUND(k), FIND(k), THATS(k)])]
+  };
+})();
+
+/* ---------- Old MacDonald: market day on the farm ----------
+   A truck backs up to the gate and asks for an animal by its sound. The finger leads a sheepdog, and the animals trot away from
+   it: get behind the cow and it goes to the gate. A wanted animal's way bends toward the gate (more so the longer it takes) and it
+   slides along a fence, so chasing it about works too. Then the coins, one by one. When everyone is sold the farm is quiet, and
+   then they all come back for a barn dance: a song with a verse for each kind sold so far. Nothing can be lost. */
+const OldMacDonald = (() => {
+  const LEVELS = [   // pen: who is there; orders: one truck each; ear: the bubble shows only a note, so it has to be heard
+    {pen:['cow'], orders:[['cow']]}, {pen:['pig', 'sheep'], orders:[['pig'], ['sheep']], mud:1}, {pen:['hen', 'cow', 'duck'], orders:[['hen'], ['duck']], pond:1}, {pen:['sheep', 'sheep', 'pig'], orders:[['sheep', 'sheep'], ['pig']], mud:1},
+    {pen:['goat', 'cow', 'duck'], orders:[['goat'], ['cow']], hay:1, ear:1}, {pen:['horse', 'pig', 'hen'], orders:[['horse'], ['hen', 'pig']], mud:1, hay:1, ear:1}, {pen:['duck', 'duck', 'goat', 'sheep'], orders:[['duck', 'duck'], ['goat']], pond:1, ear:1}, {pen:['cow', 'horse', 'goat', 'pig'], orders:[['goat', 'cow'], ['horse'], ['pig']], mud:1, hay:1, ear:1}
+  ];
+  const KINDS = {   // v: how fast it runs; drag: how soon it stops again; snd: what it says
+    cow:{n:'the cow', v:42, drag:3, x:'moo', says:'moo'}, pig:{n:'the pig', v:52, drag:2.6, x:'oink', says:'oink'}, sheep:{n:'the sheep', v:52, drag:2.6, x:'baa', says:'baa'},
+    goat:{n:'the goat', v:58, drag:2.4, x:'maa', says:'maa'}, horse:{n:'the horse', v:78, drag:1.1, x:'neigh', says:'neigh'}, hen:{n:'the hen', v:50, drag:3, x:'cluck', says:'cluck cluck'}, duck:{n:'the duck', v:46, drag:3, x:'quack', says:'quack quack'}
+  };
+  const ASK = k => `I want the one that says ${KINDS[k].says}!`, AND = k => `And the one that says ${KINDS[k].says}!`, TWO = {sheep:'Two sheep, please!', duck:'Two ducks, please!'}, WHO = {grandma:'Here comes Grandma!', pirate:'Here comes a pirate!', king:'Here comes a king!', astronaut:'Here comes an astronaut!', firefighter:'Here comes a firefighter!'}, CAST = Object.keys(OM_WHO);
+  const HELLO = 'Old MacDonald had a market!', HOW = 'You are the sheepdog! Chase the cow to the truck!', CHASE = 'Chase it to the truck!', PAY = 'Time to pay! Touch the coins!', COUNT = ['One!', 'Two!', 'Three!', 'Four!', 'Five!'], EIO = 'E I E I O!', MUD = 'The pig loves mud!', CHICKS = 'Here come the chicks too!',
+    QUIET_ = 'No more customers! Oh, it is so quiet now.', BACK = 'Surprise! Everybody came back for the barn dance!', DANCE = 'Tap the animals!', IN = k => `In goes ${KINDS[k].n}!`, OOPS = k => `Oops, that's ${KINDS[k].n}!`;
+  const BEAT = .46, SPOTS = [[.56, .55], [.2, .78], [.82, .8], [.3, .4]];
+  let level = 0, L = LEVELS[0], back = null, hall = null, yard = {x:0, y:0, w:1, h:1}, tall = true, gate = {x:0, y:0}, park = {x:0, y:0}, bank = {x:0, y:0}, man = {x:0, y:0}, herd = [], props = [], turn = 0, cust = null, coins = [], paid = 0, count = 0, hint = false, misses = 0, since = 0, seq = 0, served = [], choir = [], deck = [], keys = {}, touched = false, mudTold = 0, oopsT = -9, song = null, mood = 'open', moodT = 0, clink = 0, drop = 0;
+  const dog = {x:60, y:90, dir:1, run:0, step:0};
+  const order = () => L.orders[turn] || [], left = () => { const q = [...order()]; herd.forEach(a => { if (a.st === 'in' || a.st === 'aboard'){ const i = q.indexOf(a.k); if (i >= 0) q.splice(i, 1); } }); return q; }, wanted = a => a.st === 'field' && cust && cust.st === 'here' && left().includes(a.k), sold = () => herd.filter(a => a.st === 'gone').length;
+  const size = a => omPic(a.k, 0), feet = a => a.y + size(a).height/2;
+
+  /* ----- sounds ----- */
+  const cluck = at => { [0, .15, .3].forEach((d, i) => vox({at:at + d, vol:.3, f0:[[0, 420], [.04, 620 + i*40], [.09, 380]], amp:[[0, 0], [.012, 1], [.1, 0]], form:[{f:900, q:4}, {f:2200, q:5, g:.6}], rough:.4, roughHz:50, noise:.2})); vox({at:at + .48, vol:.34, f0:[[0, 480], [.1, 820], [.3, 560]], amp:[[0, 0], [.03, 1], [.32, 0]], form:[{f:1100, q:4}, {f:2500, q:5, g:.6}], rough:.4, roughHz:55, noise:.15}); return at + .8; };
+  const voice = k => G.snd.play(() => k === 'hen' ? cluck(0) : FX[KINDS[k].x]());
+  const TWO_NOTE = {   // each animal's two short notes in the song
+    cow:f => synth({f:f*.75, f1:f*.66, dur:.3, type:'sawtooth', vol:.3, lp:1500, vib:5, atk:.04}), pig:f => vox({vol:.5, f0:[[0, 230], [.16, 170]], amp:[[0, 0], [.02, 1], [.18, 0]], form:[{f:900, q:5}, {f:2100, q:6, g:.6}], rough:.5, roughHz:45, noise:.25}),
+    sheep:f => vox({vol:.32, f0:[[0, f*1.3], [.28, f*1.2]], amp:[[0, 0], [.03, 1], [.3, 0]], form:[{f:800, q:4}, {f:1800, q:5, g:.6}], vib:60, vibHz:11, rough:.3, roughHz:40}), goat:f => vox({vol:.28, f0:[[0, f*1.8], [.26, f*1.6]], amp:[[0, 0], [.03, 1], [.28, 0]], form:[{f:1000, q:4}, {f:2300, q:5, g:.6}], vib:90, vibHz:14, rough:.4, roughHz:60}),
+    horse:f => vox({vol:.3, f0:[[0, f*3.4], [.1, f*3.9], [.34, f*2.2]], amp:[[0, 0], [.03, 1], [.36, 0]], form:[{f:800, q:4}, {f:2100, q:5, g:.6}], rough:.7, roughHz:12, vib:70, vibHz:12, noise:.15}), hen:f => vox({vol:.34, f0:[[0, f*1.8], [.05, f*2.6], [.16, f*1.6]], amp:[[0, 0], [.015, 1], [.17, 0]], form:[{f:1000, q:4}, {f:2300, q:5, g:.6}], rough:.4, roughHz:50, noise:.15}), duck:f => vox({vol:.3, f0:[[0, 300], [.05, 370], [.18, 280]], amp:[[0, 0], [.02, 1], [.19, 0]], form:[{f:1000, q:6}, {f:1700, q:7, g:.9}, {f:2700, q:7, g:.45}], rough:.4, roughHz:70, drive:4})
+  };
+  const sfx = {
+    beep(){ G.snd.play(() => [0, .42, .84].forEach(d => tone(880, 880, .2, 'square', .05, d))); }, horn(){ G.snd.play(() => [[330, 0], [330, .18], [294, .36], [294, .54], [262, .72]].forEach(([f, d]) => { tone(f*1.5, f*1.5, d > .7 ? .4 : .14, 'sawtooth', .07, d, 0, 2200); tone(f*2, f*2, d > .7 ? .4 : .14, 'square', .05, d, 0, 2600); })); },
+    hop(){ tone(300, 620, .14, 'triangle', .22); }, land(){ tone(200, 90, .12, 'triangle', .28); noise(.06, 'lowpass', 900, 400, .25); }, no(){ tone(392, 370, .13, 'triangle', .14); tone(330, 300, .2, 'triangle', .14, .17); }, splat(){ G.snd.play(() => { noise(.18, 'lowpass', 900, 260, .5); tone(260, 110, .16, 'sine', .2); }); },
+    coin(i){ const f = 988*Math.pow(2, [0, 2, 4, 5, 7][i % 5]/12); tone(f, f, .08, 'square', .06); tone(f*1.5, f*1.5, .3, 'square', .05, .08); tone(f*3, f*3, .16, 'sine', .07, .08); }, patter(){ G.snd.play(() => noise(.035, 'lowpass', 700, 420, .16)); }, cricket(){ G.snd.play(() => [0, .07, .14, .8, .87, .94].forEach(d => tone(4200, 4300, .04, 'sine', .05, d))); },
+    woof(){ G.snd.play(() => vox({vol:.3, f0:[[0, 380], [.04, 520], [.16, 330]], amp:[[0, 0], [.015, 1], [.17, 0]], form:[{f:1000, q:3}, {f:1800, q:4, g:.6}], rough:.5, roughHz:55, noise:.45, drive:3})); }
+  };
+
+  /* ----- the song: one verse for each kind of animal sold so far ----- */
+  const NOTE = {C:262, G:196, A:220, E:330, D:294}, LINE = [['C', 1], ['C', 1], ['C', 1], ['G', 1], ['A', 1], ['A', 1], ['G', 2]], VOW = [['E', 1], ['E', 1], ['D', 1], ['D', 1], ['C', 4]];
+  function phrase(){
+    if (G.phase !== 'party' || !song) return; const n = choir.length, i = song.i++, k = i >= 4 && i < 4 + n ? choir[i - 4] : null, notes = k ? null : i % 2 === 0 || (i >= 4 + n && i === 4 + n) ? LINE : VOW, last = i >= 4 + n + 1, B = BEAT; song.k = k;
+    G.snd.play(() => {
+      const play = (f, at, d) => { tone(f*2, f*2, d, 'triangle', .17, at); tone(f*4, f*4, Math.min(d, .12), 'square', .025, at); }; for (let b = 0; b < 8; b += 2){ tone(131, 120, .16, 'triangle', .2, b*B); noise(.05, 'bandpass', 1900, 1500, .2, (b + 1)*B); }
+      if (k) for (let h = 0; h < 2; h++){ const t = h*4*B; play(NOTE.G, t, .16); play(NOTE.G, t + B*.5, .16); play(NOTE.C, t + B*3, .3); } else { let t = 0; (i === 4 + n ? LINE : notes).forEach(([m, d]) => { play(NOTE[m], t*B, d*B*.8); t += d; }); }
+    });
+    if (k) [1, 2, 5, 6].forEach(b => G.later(() => { G.snd.play(() => TWO_NOTE[k](262)); dancers().forEach(d => { if (d.k === k) d.hop = G.T; }); }, b*B*1000)); else if (notes === VOW && !G.finger()) G.say(EIO);
+    if (!last) G.later(phrase, 8*B*1000); else G.later(() => { if (song && song.round++ < 1){ song.i = 0; phrase(); } }, 10*B*1000);
+  }
+
+  /* ----- laying the farm out ----- */
+  function places(){
+    const {w, h} = G.F; tall = h > w*.8;
+    if (tall){ park = {x:Math.round(Math.min(w - 82, w*.34)), y:27}; gate = {x:park.x + 25, y:77}; yard = {x:4, y:82, w:w - 8, h:h - 88}; man = {x:Math.min(16, park.x/2 + 2), y:54}; bank = {x:man.x + 2, y:66}; }
+    else { park = {x:w - 86, y:30}; gate = {x:w - 93, y:58}; yard = {x:4, y:8, w:w - 104, h:h - 13}; man = {x:w - 72, y:h - 23}; bank = {x:w - 42, y:h - 15}; }
+  }
+  const spot = ([u, v]) => ({x:yard.x + yard.w*u, y:yard.y + yard.h*v});
+  function build(keep){
+    const old = yard, was = tall; places(); G.root.style.setProperty('--sea-bar', '#5DAE4E'); keys = {};
+    if (!keep){
+      turn = paid = count = misses = 0; coins = []; hint = touched = false; served = []; song = null; mood = 'open'; mudTold = 0; cust = null; since = 0;
+      herd = L.pen.map((k, i) => ({k, i, ...spot(SPOTS[i]), vx:0, vy:0, dir:i % 2 ? -1 : 1, st:'field', t:0, z:0, step:i, nap:0, mudT:-9, dirty:0, hop:-9, go:null, goT:1 + i, scared:0, tail:[]}));
+      Object.assign(dog, {...spot([.5, .94]), dir:1, run:0}); [dog.x, dog.y] = [dog.x, Math.min(dog.y, yard.y + yard.h - 10)];
+    } else { const to = p => { const u = (p.x - old.x)/old.w, v = (p.y - old.y)/old.h, [a, b] = was === tall ? [u, v] : tall ? [1 - v, 1 - u] : [1 - v, 1 - u]; Object.assign(p, spot([clamp(a, .06, .94), clamp(b, .06, .94)])); }; herd.forEach(a => { if (a.st === 'field'){ to(a); a.tail = []; } else if (a.st === 'in') a.st = 'aboard'; }); to(dog); coins.forEach((c, i) => { if (!c.got) Object.assign(c, coinAt(i), {t:1}); }); if (cust && cust.st === 'come'){ cust.st = 'here'; cust.t = 9; } }
+    props = []; if (L.mud) props.push({k:'mud', ...spot(tall ? [.72, .36] : [.66, .2]), r:13}); if (L.pond) props.push({k:'pond', ...spot(tall ? [.77, .46] : [.45, .5]), r:17}); if (L.hay) props.push({k:'hay', ...spot(tall ? [.5, .62] : [.34, .5]), r:15});
+    if (G.phase === 'party') dancers().forEach(d => d.at = 0);
+    scenery(); hallway(); renderHud();
+    if (!keep) drive(true);
+  }
+  const headOf = k => btArt('om-head-' + k, () => omHead(k), 4);
+  function renderHud(){ const all = L.orders.flatMap((o, t) => { const aboard = t === turn ? order().length - left().length : 0, kinds = [...o]; return kinds.map((k, i) => { const gone = t < turn || (t === turn && o.slice(0, i + 1).filter(q => q === k).length <= herd.filter(a => a.k === k && (a.st === 'aboard' || a.st === 'in')).length); return [headOf(k), gone && (t < turn || aboard > 0)]; }); }); G.slots(all, `${all.filter(q => q[1]).length} of ${all.length} animals sold`); }
+  const omHead = k => once('om-head-' + k, () => { const s = omPic(k, 0), c = document.createElement('canvas'), n = k === 'hen' || k === 'duck' ? 19 : k === 'horse' ? 24 : 22; c.width = c.height = n; c.getContext('2d').drawImage(s, n - s.width + (k === 'horse' ? 1 : 0), k === 'duck' ? 1 : 0); return c; });
+  function scenery(){
+    const {w, h} = G.F, p = new Paper(w, h), B = tall ? 80 : 0; if (tall) p.ramp(['#7FCDF0', '#B4E4F8', '#DDF4FF'], 0, 34).ramp(['#E9C88E', '#DDB777', '#CDA362'], 30, B); p.ramp(['#A6DE78', '#8FD068', '#7CC25A'], B, h);
+    if (tall) p.dots((x, y) => { const q = 27 + Math.sin(x*.05 + level)*4 + Math.sin(x*.13)*2; return y > q && y < 36 + Math.sin(x*.09)*1.4 ? (y < q + 2 ? '#B4E08A' : bay(x, y) < .4 ? '#74BC5E' : '#82C868') : y >= 40 && y < B && sr(x*3.1 + y*7.7) < .03 ? '#B98E50' : null; });
+    else { const x0 = w - 94; p.dots((x, y) => x > x0 ? (sr(x*3.1 + y*7.7) < .03 ? '#B98E50' : bay(x, y) < (x - x0)/190 ? '#D0A868' : '#DDB777') : null); }
+    p.dots((x, y) => { if (tall ? y < B + 4 : x > w - 98) return null; const q = sr(Math.floor(x/3)*5.3 + Math.floor(y/3)*11.9 + level); return q < .035 && (x % 3 !== 1 || y % 3) ? '#6AB04C' : q > .994 && x % 3 === 1 ? '#FFF6B0' : null; });
+    const P = new Pix(w, h), post = (x, y, H) => P.rect(x, y - H, 4, H, 'w'), rail = (x0, x1, y) => P.rect(x0, y - 11, x1 - x0, 3, 'w').rect(x0, y - 5, x1 - x0, 3, 'w'), G0 = 17;
+    if (tall){ rail(0, gate.x - G0, B); rail(gate.x + G0, w, B); for (let x = 1; x < w; x += 15) if (Math.abs(x + 2 - gate.x) > G0) post(x, B + 1, 15); post(gate.x - G0 - 2, B + 2, 20); post(gate.x + G0 - 2, B + 2, 20); }
+    else { const x = gate.x; [[0, gate.y - G0 - 3], [gate.y + G0 + 10, h]].forEach(([a, b]) => { P.rect(x - 1, a, 3, b - a, 'w'); for (let y = a; y < b; y += 14) post(x - 2, y + 12, 13); }); post(x - 3, gate.y - G0 + 3, 20); post(x - 3, gate.y + G0 + 12, 20); }
+    P.shade('w', 'W', null, 1).outline('o'); p.put(P.canvas({w:'#FFFDF6', W:'#D8CDB4', o:'#7A6444'}), 0, 0);
+    for (const q of props){ if (q.k === 'hay') continue; const c = new Pix(50, 34); if (q.k === 'mud') c.ell(25, 17, 19, 11, 'm').ell(12, 20, 8, 6, 'm').ell(38, 15, 9, 7, 'm').shade('m', 'M', 'l', 1).ell(20, 14, 5, 2, 'l'); else c.ell(25, 17, 24, 15.6, 's').ell(25, 17, 21, 13, 'm').shade('m', 'M', 'l', 2).rect(14, 12, 7, 1, 'l').rect(30, 20, 8, 1, 'l').rect(24, 9, 5, 1, 'l'); p.put(c.canvas(q.k === 'mud' ? {m:'#9A6A42', M:'#7C5030', l:'#B98A5E'} : {s:'#D8C890', m:'#5CC0F0', M:'#3E9CD4', l:'#B8ECFF'}), q.x - 25, q.y - 17); }
+    back = p.c;
+  }
+  const spread = () => { const {w, h} = G.F; return h > w*.8; };
+  function hallway(){   // the barn at night, for the dance
+    const {w, h} = G.F, hz = Math.round(h*(spread() ? .5 : .62)), p = new Paper(w, h).ramp(['#2A2A6A', '#45408E', '#7A5AAE', '#C27AA8'], 0, hz).ramp(['#5E9A58', '#4A8450', '#3A6E4A'], hz, h); p.dots((x, y) => y < hz*.7 && sr(x*12.7 + y*3.9) < .006 ? '#FFFFFF' : null);
+    const bw = Math.min(w - 8, spread() ? 132 : 120), bh = Math.round(Math.min(hz - 10, bw*.8)); p.put(omBarn(bw, bh), w/2 - bw/2, hz - bh + 3); p.put(omHay(), spread() ? 1 : w*.12, hz - 12).put(omHay(), spread() ? w - 36 : w*.78, hz - 12); hall = {c:p.c, hz, bw, bh};
+  }
+  function dancers(){
+    if (!song) return []; if (!song.cast){ const ks = [...choir]; L.pen.forEach(k => { if (!ks.includes(k)) ks.push(k); }); song.cast = ks.map((k, i) => ({k, i, hop:-9})); song.cast.push({k:'dog', i:ks.length, hop:-9}); }
+    const {w, h} = G.F, n = song.cast.length, hz = hall.hz, rows = spread() ? Math.ceil(n/3) : Math.ceil(n/5), per = Math.ceil(n/rows), y0 = hz + 19, y1 = h - (spread() ? 34 : 20);
+    song.cast.forEach((d, i) => { const r = Math.floor(i/per), m = Math.min(per, n - r*per), c = i - r*per, room = !spread() ? w - 70 : w; d.x = room*(c + .5)/m + (r % 2 && m === per ? 5 : 0); d.y = rows === 1 ? (y0 + y1)/2 : y0 + (y1 - y0)*r/(rows - 1); d.dir = d.x < w/2 ? 1 : -1; }); return song.cast;
+  }
+
+  /* ----- customers ----- */
+  function drive(first){ const who = CAST[seq++ % CAST.length]; cust = {who, st:'come', t:0, x:G.F.w + 10}; since = 0; misses = 0; hint = false; sfx.beep(); if (!first) talk(); }
+  const hear = () => { const k = left()[0]; if (k && G.phase === 'play' && cust && cust.st === 'here' && !G.finger()) voice(k); };
+  function ask(then){ const q = left(); if (!q.length) return; const two = q.length === 2 && q[0] === q[1]; G.say(two ? TWO[q[0]] : ASK(q[0]), () => { if (G.phase !== 'play') return; if (q.length === 2 && !two) G.say(AND(q[1]), () => { hear(); if (then) then(); }); else { if (then) then(); else hear(); } }); }
+  function talk(){ const t = turn; G.say(WHO[cust.who], () => { if (t === turn && G.phase === 'play' && left().length) ask(level === 0 && !touched ? () => G.say(HOW) : null); }); }
+  function load(a){
+    a.st = 'in'; a.t = 0; a.from = {x:a.x, y:a.y}; a.slot = order().length - left().length - 1; a.scared = 0; hint = false; misses = 0; since = 0; sfx.hop(); renderHud(); const k = a.k, more = left().length;
+    G.say(IN(k), () => { if (G.phase === 'play' && left().length && cust && cust.st === 'here') ask(); }); if (!more) G.later(pay, 1500);
+  }
+  const coinAt = i => { const n = count, s = (i - (n - 1)/2); return tall ? {x:clamp(G.F.w/2 + s*Math.min(24, (G.F.w - 24)/n), 12, G.F.w - 12), y:yard.y + 24 + (i % 2)*16} : {x:gate.x - 22 - (i % 2)*18, y:clamp(yard.y + yard.h/2 + s*Math.min(22, (yard.h - 10)/n), 12, G.F.h - 12)}; };
+  function pay(){ if (G.phase !== 'play') return; cust.st = 'pay'; count = level < 2 ? 2 + turn : 3 + (seq + level) % 3; count = Math.min(5, count); paid = 0; drop = 0; coins = Array.from({length:count}, (_, i) => ({i, ...coinAt(i), t:-i*.14, got:false, q:false, fly:0})); since = 0; hint = false; G.say(PAY); }
+  function take(c){
+    c.got = true; c.fly = .001; paid++; since = 0; hint = false; sfx.coin(paid - 1); G.burst(c.x, c.y, 8, 46, ['#FFF0A0', '#FFFFFF', '#FFD23D']); const all = paid === count; G.say(COUNT[paid - 1], all ? () => { if (G.phase === 'play' && cust && cust.st === 'bye') G.say(EIO); } : undefined);
+    if (all){ cust.st = 'bye'; cust.t = -1.3; mood = 'wave'; moodT = 3; G.later(sfx.horn, 1300); }
+  }
+  function gone(){
+    herd.forEach(a => { if (a.st === 'aboard'){ a.st = 'gone'; if (!choir.includes(a.k)) choir.push(a.k); } }); served.push(cust.who); cust = null; coins = []; turn++; renderHud();
+    if (turn < L.orders.length){ drive(false); return; }
+    G.phase = 'soon'; mood = 'sad'; moodT = 99; sfx.cricket(); G.later(() => { if (G.phase === 'soon') G.say(QUIET_); }, 500); G.later(() => { if (G.phase === 'soon') sfx.cricket(); }, 2400); G.later(dance, 4300);
+  }
+  function dance(){ song = {i:0, round:0, k:null, cast:null, t:0}; mood = 'wave'; G.party(BACK, 5200); dancers(); G.later(() => { song.t = G.T; phrase(); }, 3600); G.burst(G.F.w/2, G.F.h*.4, 26, 90, ['#FFF08A', '#FF9AB4', '#8FE8FF', '#FFFFFF'], 60, .9); }
+
+  /* ----- the herd ----- */
+  const R = () => clamp(Math.min(yard.w, yard.h)*.34, 30, 42);
+  const front = () => tall ? {x:gate.x, y:yard.y + 6} : {x:yard.x + yard.w - 6, y:gate.y + 4};
+  function run(a, dt, led){
+    const K = KINDS[a.k], s = size(a), hx = Math.min(s.width/2 - 3, 17), top = tall ? yard.y - 2 : yard.y + 12, lo = {x:yard.x + hx, y:top + 2}, hi = {x:yard.x + yard.w - hx, y:yard.y + yard.h - s.height/2 + 2}, f = front(), want = wanted(a), pull = clamp(since/22, 0, 1);
+    a.nap = Math.max(0, a.nap - dt); a.scared = Math.max(0, a.scared - dt); let tx = 0, ty = 0;
+    const dx = a.x - dog.x, dy = a.y - dog.y, d = Math.hypot(dx, dy), r = R(), gx = f.x - a.x, gy = f.y - a.y, gd = Math.hypot(gx, gy) || 1;
+    if (led && d < r && !a.nap){
+      if (!a.scared && a.k !== 'horse' && Math.random() < .25) voice(a.k); a.scared = .5; a.go = null; a.goT = 1.5; let ux = d > 3 ? dx/d : gx/gd, uy = d > 3 ? dy/d : gy/gd; const dot = (ux*gx + uy*gy)/gd;
+      if (want && dot > .3 - pull){ const k = .55 + pull*.3; ux = ux*(1 - k) + gx/gd*k; uy = uy*(1 - k) + gy/gd*k; const n = Math.hypot(ux, uy) || 1; ux /= n; uy /= n; }
+      /* against a fence it runs along it: toward the gate if it's wanted, else away from the nearer corner */
+      if ((a.x <= lo.x + 1 && ux < -.2) || (a.x >= hi.x - 1 && ux > .2)){ const t = want ? Math.sign(gy) || 1 : Math.abs(uy) > .35 ? Math.sign(uy) : a.y > (lo.y + hi.y)/2 ? -1 : 1; ux *= .1; uy = t*.95; } else if ((a.y <= lo.y + 1 && uy < -.2) || (a.y >= hi.y - 1 && uy > .2)){ const t = want ? Math.sign(gx) || 1 : Math.abs(ux) > .35 ? Math.sign(ux) : a.x > (lo.x + hi.x)/2 ? -1 : 1; uy *= .1; ux = t*.95; }
+      const q = K.v*(.62 + .6*(1 - d/r)); tx = ux*q; ty = uy*q;
+    } else if (!a.nap){
+      if (want && gd < 24 && a.scared > 0){ tx = gx/gd*K.v*.8; ty = gy/gd*K.v*.8; }
+      else if (!a.scared){ a.goT -= dt; if (a.goT <= 0){ if (a.go){ a.go = null; a.goT = 1.4 + Math.random()*2.6; } else { a.go = spot([.16 + Math.random()*.68, .3 + Math.random()*.6]); a.goT = 1.6 + Math.random()*1.6; } } if (a.go){ const x = a.go.x - a.x, y = a.go.y - a.y, n = Math.hypot(x, y); if (n < 4) a.go = null; else { tx = x/n*9; ty = y/n*9; } } }
+      else { tx = a.vx*(1 - K.drag*dt*1.4); ty = a.vy*(1 - K.drag*dt*1.4); }
+    }
+    const ease = Math.min(1, dt*(a.scared ? 9 : 4)); a.vx += (tx - a.vx)*ease; a.vy += (ty - a.vy)*ease;
+    for (const b of herd) if (b !== a && b.st === 'field'){ const x = a.x - b.x, y = a.y - b.y, n = Math.hypot(x, y*1.3); if (n < 24){ const p = (24 - n)*dt*3; a.x += (n ? x/n : 1)*p; a.y += (n ? y/n : 0)*p; } }
+    if (a.k === 'sheep' && !a.scared && led){ const m = herd.find(b => b !== a && b.k === 'sheep' && b.st === 'field' && b.scared); if (m){ const x = m.x - a.x, y = m.y - a.y, n = Math.hypot(x, y); if (n > 28){ a.vx = x/n*K.v*.7; a.vy = y/n*K.v*.7; } } }   // (sheep go after each other)
+    for (const q of props){
+      const x = a.x - q.x, y = feet(a) - 4 - q.y, n = Math.hypot(x, y) || 1;
+      if (q.k === 'mud'){ if (a.k === 'pig' && n < 15 && G.T - a.mudT > 9 && !a.nap){ a.mudT = G.T; a.nap = 1.9; a.vx = a.vy = 0; a.dirty = 1; sfx.splat(); voice('pig'); for (let i = 0; i < 16; i++) G.bit({x:a.x, y:a.y + 6, vx:(Math.random() - .5)*90, vy:-30 - Math.random()*50, g:190, life:.7, c:i % 2 ? '#8A5A38' : '#B08058', s:2}); if (!mudTold){ mudTold = 1; G.later(() => { if (G.phase === 'play') G.say(MUD); }, 400); } } continue; }
+      if (q.k === 'pond' && a.k === 'duck'){ a.swim = n < 15; continue; } if (q.k === 'hay' && a.k === 'goat'){ if (n < q.r + 4 && a.scared && G.T - a.hop > .8){ a.hop = G.T; sfx.hop(); } continue; }
+      if (n < q.r + 7){ const p = q.r + 7 - n, side = (x*a.vy - y*a.vx) > 0 ? 1 : -1; a.x += x/n*p; a.y += y/n*p; if (a.scared){ a.x += -y/n*side*K.v*dt*.7; a.y += x/n*side*K.v*dt*.7; } }
+    }
+    a.x += a.vx*dt; a.y += a.vy*dt; if (want && gd < 20){ if (gd < 9 || (a.scared && gd < 13)){ load(a); return; } } else { a.x = clamp(a.x, lo.x, hi.x); a.y = clamp(a.y, lo.y, hi.y); }
+    if (!want && a.scared && gd < 15 && cust && cust.st === 'here' && left().length){ a.scared = 0; a.nap = .55; a.hop = G.T; a.vx = a.vy = 0; a.go = spot([.5, .7]); a.goT = 3; a.back = .5; sfx.no(); misses++; if (G.T - oopsT > 2.4){ oopsT = G.T; mood = 'open'; G.say(OOPS(a.k), () => { if (G.phase === 'play' && cust && cust.st === 'here') ask(); }); } }
+    if (a.back > 0){ a.back -= dt; const c = spot([.5, .6]), x = c.x - a.x, y = c.y - a.y, n = Math.hypot(x, y) || 1; a.x += x/n*60*dt; a.y += y/n*60*dt; }
+    const v = Math.hypot(a.vx, a.vy); if (Math.abs(a.vx) > 3) a.dir = a.vx > 0 ? 1 : -1; a.step += v*dt*.16 + (v > 4 ? dt*1.5 : 0); if (a.k === 'hen') trail(a);
+  }
+  function trail(a){ const l = a.tail[0]; if (!l || Math.hypot(l.x - a.x, l.y - a.y) > 2) a.tail.unshift({x:a.x, y:a.y, d:a.dir}); if (a.tail.length > 30) a.tail.length = 30; }
+  const chickAt = (a, i) => { const q = a.tail[Math.min(a.tail.length - 1, 8 + i*6)]; const wait = {x:a.x - a.dir*(15 + i*9), y:a.y + 6 + (i % 2)*3}; if (!q || a.tail.length < 9 + i*6) return wait; return {x:q.x - (q.d || 1)*3, y:q.y + 7}; };
+  const bed = a => ({x:park.x + (order().length > 1 ? 18 + a.slot*19 : 27), y:park.y + 34 - size(a).height/2});
+
+  /* ----- every frame ----- */
+  function tick(dt){
+    const f = G.finger(), kx = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), ky = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0), play = G.phase === 'play', ox = dog.x, oy = dog.y; if (kx || ky){ G.idle = 0; touched = true; hint = false; }
+    if (moodT > 0 && (moodT -= dt) <= 0) mood = 'open';
+    if (G.phase === 'party'){ if (Math.random() < dt*1.4) G.bit({x:Math.random()*G.F.w, y:hall.hz - 6, vy:-9, vx:(Math.random() - .5)*8, life:2.4, s:1, c:'#FFF6A0'}); return; }
+    if (cust){ cust.t += dt; if (cust.st === 'come'){ const k = clamp(cust.t/1.35, 0, 1); cust.x = G.F.w + 10 + (park.x - G.F.w - 10)*(1 - (1 - k)*(1 - k)); if (k === 1){ cust.st = 'here'; cust.x = park.x; sfx.land(); } } else if (cust.st === 'bye' && cust.t > 0){ cust.x = park.x + cust.t*cust.t*90; if (cust.x > G.F.w + 20){ gone(); return; } } else cust.x = park.x; }
+    if (f){ const x = clamp(f.x, yard.x + 6, yard.x + yard.w - 6), y = clamp(f.y, yard.y, yard.y + yard.h - 6), d = Math.hypot(x - dog.x, y - dog.y), m = Math.min(d, Math.max(d*11, 70)*dt); if (d > .3){ dog.x += (x - dog.x)*m/d; dog.y += (y - dog.y)*m/d; } } else if (kx || ky){ dog.x = clamp(dog.x + kx*74*dt, yard.x + 6, yard.x + yard.w - 6); dog.y = clamp(dog.y + ky*74*dt, yard.y, yard.y + yard.h - 6); }
+    const mv = Math.hypot(dog.x - ox, dog.y - oy); if (Math.abs(dog.x - ox) > .25) dog.dir = dog.x > ox ? 1 : -1; dog.run = mv/Math.max(dt, .004); dog.step += mv*.17; const led = !!(f || kx || ky);
+    herd.forEach(a => {
+      if (a.st === 'field') run(a, dt, led && play);
+      else if (a.st === 'in'){ a.t += dt*1.7; const q = bed(a), k = Math.min(1, a.t); a.x = a.from.x + (q.x - a.from.x)*k; a.y = a.from.y + (q.y - a.from.y)*k; a.z = Math.sin(k*Math.PI)*20; a.dir = 1; if (a.k === 'hen') trail(a); if (k === 1){ a.st = 'aboard'; a.z = 0; a.t = 0; sfx.land(); voice(a.k); cust.bump = G.T; G.burst(q.x, q.y, 10, 50); if (a.k === 'hen') G.later(() => { if (G.phase === 'play' && cust && cust.st === 'here') G.say(CHICKS); }, 900); } }
+      else if (a.st === 'aboard') a.t += dt;
+    });
+    if (play && cust && cust.st === 'here' && left().length){ since += dt; if (!hint && since > (level === 0 ? 4 : 11) && (!led || since > 16)) hint = true; }
+    if (cust && cust.st === 'pay'){ since += dt; if (since > 4.5) hint = true; clink = Math.max(0, clink - dt); coins.forEach(c => { c.t += dt*1.8; if (c.t > .8 && !c.got && !c.q && ((f && Math.hypot(c.x - f.x, c.y - f.y) < 13) || (led && Math.hypot(c.x - dog.x, c.y - dog.y) < 11))) c.q = true; }); if (!clink){ const c = coins.find(c => c.q && !c.got); if (c){ clink = .55; take(c); } } }
+    coins.forEach(c => { if (c.fly && c.fly < 1){ c.fly = Math.min(1, c.fly + dt*2.4); if (c.fly === 1) drop = G.T; } });
+  }
+  function down(p){
+    touched = true; if (G.phase === 'party'){ const d = dancers().filter(d => Math.hypot(d.x - p.x, d.y - p.y) < 24).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0]; if (d){ d.hop = G.T; if (d.k === 'dog') sfx.woof(); else voice(d.k); G.burst(d.x, d.y, 10, 60, ['#FFF08A', '#FFFFFF', '#FF9AB4']); } else G.burst(p.x, p.y, 8, 50); return; }
+    const c = coins.find(c => c.t > .5 && !c.got && !c.q && Math.hypot(c.x - p.x, c.y - p.y) < 16); if (c) c.q = true; else if (Math.random() < .35) sfx.woof();
+  }
+
+  /* ----- drawing ----- */
+  const hopZ = t => { const k = (G.T - t)/.45; return k > 0 && k < 1 ? Math.sin(k*Math.PI)*11 : 0; };
+  function beast(a){
+    const {g, pic} = G.F, moving = Math.hypot(a.vx, a.vy) > 4 || a.st === 'in' || a.back > 0, look = a.nap && a.mudT > G.T - 2 ? 'happy' : a.st === 'aboard' ? 'happy' : moving ? Math.floor(a.step) & 1 : 'stand', s = omPic(a.k, look), z = a.z + hopZ(a.hop) + (moving && a.scared ? Math.abs(Math.sin(a.step*Math.PI))*2 : 0), roll = a.nap && a.mudT > G.T - 2 ? Math.sin((G.T - a.mudT)*9)*.45 : 0;
+    if (a.k === 'hen') for (let i = 2; i >= 0; i--){ const q = a.st === 'aboard' ? {x:a.x - 15 + i*15, y:a.y + 5} : chickAt(a, i); pic(omPic('chick', moving ? (Math.floor(a.step*1.6) + i) & 1 : 'stand'), q.x, q.y - z*.7 - (moving ? 0 : Math.max(0, Math.sin(G.T*5 + i*2))*1.5), 0, a.dir, 1); }
+    if (a.swim && a.k === 'duck' && a.st === 'field'){ g.save(); g.beginPath(); g.rect(a.x - 20, a.y - 20, 40, 27); g.clip(); pic(s, a.x, a.y + 1 + Math.sin(G.T*4), 0, a.dir, 1); g.restore(); g.fillStyle = '#FFFFFF'; g.fillRect(Math.round(a.x - 11), Math.round(a.y + 7), 22, 1); return; }
+    pic(s, a.x, a.y - z, roll, a.dir, 1); if (a.dirty){ g.fillStyle = '#8A5A38'; [[-8, 2], [-3, 5], [-11, -1], [2, 1], [-6, -4]].forEach(([x, y]) => g.fillRect(Math.round(a.x + x*a.dir), Math.round(a.y + y - z), 3, 2)); }
+  }
+  const shadow = (x, y, r) => { const g = G.F.g; g.fillStyle = '#2B4A1E38'; g.fillRect(Math.round(x - r), Math.round(y - 1), r*2, 3); g.fillRect(Math.round(x - r + 2), Math.round(y - 2), r*2 - 4, 5); };
+  function bubble(){   // what the customer wants: a picture, or a note when it has to be heard
+    const q = left(); if (!q.length || cust.st !== 'here') return; const {g, w} = G.F, show = !L.ear || hint || misses > 0 || since > 14, n = q.length, W = show ? 7 + n*24 : 30, H = 27, x = Math.round(Math.min(w - W - 1, park.x + 68 - (n > 1 ? 14 : 0))), y = tall ? 0 : Math.max(0, park.y - 30), b = (X, Y, A, B2, c) => { g.fillStyle = c; g.fillRect(x + X, y + Y, A, B2); };
+    b(2, 0, W - 4, H, '#5A4A3E'); b(0, 2, W, H - 4, '#5A4A3E'); b(2, 1, W - 4, H - 2, '#FFFFFF'); b(1, 3, W - 2, H - 6, '#FFFFFF'); b(8, H - 1, 6, 3, '#5A4A3E'); b(9, H - 2, 4, 3, '#FFFFFF'); const bob = Math.sin(G.T*3) > .3 ? 1 : 0;
+    if (show) q.forEach((k, i) => { const s = omHead(k); g.drawImage(s, Math.round(x + 4 + i*24 + (22 - s.width)/2), Math.round(y + 2 + (22 - s.height)/2) + bob); }); else { g.drawImage(omNote(), x + 5, y + 3 + bob); }
+  }
+  function truck(){
+    if (!cust) return; const {g} = G.F, j = cust.st === 'come' || (cust.st === 'bye' && cust.t > 0) ? Math.sin(G.T*40)*.7 : 0, x = Math.round(cust.x), y = Math.round(park.y + j + hopZ((cust.bump || -9) - .1)*-.25), happy = cust.st === 'pay' || cust.st === 'bye'; g.drawImage(omTruck(cust.who, false), x, y);
+    herd.forEach(a => { if (a.st === 'aboard'){ const q = bed(a), o = {...a, x:q.x + x - park.x, y:q.y + y - park.y - Math.abs(Math.sin(a.t*5))*1.5, z:0, vx:0, vy:0, scared:0, tail:[], dir:1}; beast(o); } });
+    g.drawImage(omTruck(cust.who, true), x, y); g.drawImage(omWho(cust.who, happy), x + 49, y + 1 - (happy && Math.sin(G.T*9) > 0 ? 1 : 0));
+  }
+  function bulbs(y0, n, sag){ const {g, w} = G.F, on = Math.floor((G.T - (song ? song.t : 0))/BEAT); for (let x = 0; x < w; x += 2){ const k = (x % (w/n))/(w/n); g.fillStyle = '#2A2040'; g.fillRect(x, Math.round(y0 + Math.sin(k*Math.PI)*sag), 2, 1); } for (let i = 0; i < n*4; i++){ const x = (i + .5)*w/(n*4), k = (x % (w/n))/(w/n), y = Math.round(y0 + Math.sin(k*Math.PI)*sag + 1); g.fillStyle = ['#FF7A8A', '#FFE066', '#7FE0FF', '#9CF09A'][(i + on) % 4]; g.fillRect(Math.round(x) - 1, y, 4, 4); g.fillStyle = '#FFFFFF'; g.fillRect(Math.round(x), y + 1, 1, 1); } }
+  function paintDance(){
+    const {g, w, pic} = G.F, {hz, bw} = hall, beat = (G.T - song.t)/BEAT, up = i => Math.abs(Math.sin((beat + (i % 2)*.5)*Math.PI))*4; g.drawImage(hall.c, 0, 0); bulbs(7, 2, 9);
+    served.slice(-3).forEach((k, i, l) => pic(omWho(k, true), w/2 + (i - (l.length - 1)/2)*20, hz - 9 - up(i)*.6)); const fx = spread() ? 17 : w*.5 + bw*.5 - 4; shadow(fx, hz + 11, 9); pic(omFarmer('wave'), fx, hz - 9 - up(1)*.6, Math.sin(beat*Math.PI)*.05);
+    [...dancers()].sort((a, b) => a.y - b.y).forEach(d => { const z = up(d.i) + hopZ(d.hop)*1.3, solo = song.k === d.k, s = omPic(d.k, 'happy'); shadow(d.x, d.y + s.height/2, 10); pic(s, d.x, d.y - z, Math.sin(beat*Math.PI + d.i)*.09, d.dir, 1); if (d.k === 'hen') [0, 1, 2].forEach(i => pic(omPic('chick', 'happy'), d.x - 14 + i*13, d.y + 13 - up(i))); if (solo) g.drawImage(omNote(), Math.round(d.x + 8), Math.round(d.y - s.height/2 - 20 - z*.5)); });
+  }
+  function paint(){
+    const {g, w, h, pic} = G.F; if (G.phase === 'party' || (G.phase === 'away' && song)){ paintDance(); G.paintBits(); return; } g.drawImage(back, 0, 0);
+    const late = G.phase === 'soon', happy = cust && (cust.st === 'pay' || cust.st === 'bye'); if (!tall) truck(); pic(omFarmer(late ? 'sad' : happy ? 'wave' : mood === 'sad' ? 'open' : mood), man.x, man.y - (happy ? Math.abs(Math.sin(G.T*6))*2 : 0)); if (tall) truck();
+    if (coins.length || (cust && cust.st === 'bye')) pic(omBank(), bank.x, bank.y - hopZ(drop)*.35);
+    const rows = [...herd.filter(a => a.st === 'field').map(a => ({y:feet(a), d(){ if (!a.swim) shadow(a.x, feet(a), Math.min(12, size(a).width*.32)); beast(a); }})), ...props.filter(q => q.k === 'hay').map(q => ({y:q.y + 9, d(){ shadow(q.x, q.y + 10, 16); pic(omHay(), q.x, q.y); }})), {y:dog.y + 12, d(){ shadow(dog.x, dog.y + 13, 11); pic(omPic('dog', dog.run > 8 ? Math.floor(dog.step) & 1 : 'happy'), dog.x, dog.y - (dog.run > 8 ? Math.abs(Math.sin(dog.step*Math.PI))*2 : 0), 0, dog.dir, 1); }}].sort((a, b) => a.y - b.y); rows.forEach(r => r.d());
+    herd.forEach(a => { if (a.st === 'in') beast(a); });
+    coins.forEach(c => { if (c.t < 0 || c.fly >= 1) return; const k = Math.min(1, c.t), sx = Math.abs(Math.cos(G.T*3 + c.i)); let x, y; if (c.fly){ const e = c.fly; x = c.x + (bank.x - c.x)*e; y = c.y + (bank.y - 8 - c.y)*e - Math.sin(e*Math.PI)*22; } else { x = park.x + 60 + (c.x - park.x - 60)*k; y = park.y + 16 + (c.y - park.y - 16)*k - Math.sin(k*Math.PI)*16; if (k === 1) shadow(c.x, c.y + 9, 5); } pic(omCoin(), x, y, 0, c.fly || k < 1 ? Math.max(.25, sx) : 1, 1); if (k === 1 && !c.got && Math.floor(G.T*2 + c.i*.7) % 3 === 0){ g.fillStyle = '#FFFFFF'; g.fillRect(Math.round(x + 3), Math.round(y - 6), 1, 3); g.fillRect(Math.round(x + 2), Math.round(y - 5), 3, 1); } });
+    if (cust) bubble(); if (late){ g.globalAlpha = .28; g.fillStyle = '#3A3A7A'; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }
+    if (hint && G.phase === 'play' && cust){ const c = coins.find(c => !c.got && !c.q), a = herd.find(wanted); if (cust.st === 'pay' && c){ G.ring(c.x, c.y, 11, '#FFFFFF', 12); G.hand(c.x, c.y); } else if (a && cust.st === 'here'){ const f2 = front(), x = f2.x - a.x, y = f2.y - a.y, n = Math.hypot(x, y) || 1, k = clamp((G.T % 2.2)/1.5, 0, 1); G.ring(a.x, a.y, 21, '#FFF08A', 16); G.hand(clamp(a.x - x/n*(34 - k*22), 8, w - 12), clamp(a.y - y/n*(34 - k*22), 8, h - 14), 1); for (let i = 1; i < 5; i++){ const q = ((G.T*.6 + i/4) % 1), X = a.x + x*q, Y = a.y + y*q; if (n*q > 20){ g.fillStyle = '#FFF08A'; g.fillRect(Math.round(X) - 1, Math.round(Y) - 1, 3, 3); } } } } G.paintBits();
+  }
+  function doors(t){   // the barn's doors shut, and open on the next market day
+    const {g, w, h} = G.F, k = t < .75 ? t/.75 : t < .85 ? 1 : 1 - (t - .85)/.75, e = k*k*(3 - 2*k), W = Math.ceil(w/2*e); for (const s of [0, 1]){ const x = s ? w - W : 0; g.fillStyle = '#D8473C'; g.fillRect(x, 0, W, h); g.fillStyle = '#B8352E'; for (let i = 0; i < w/2; i += 9){ const X = s ? w - W + i : W - i - 2; if (X >= x && X < x + W) g.fillRect(X, 0, 2, h); } g.fillStyle = '#FFFDF6'; const in_ = s ? w - W : W - 4; if (W > 4){ g.fillRect(in_, 0, 4, h); g.fillRect(x, Math.round(h*.24), W, 5); g.fillRect(x, Math.round(h*.74), W, 5); g.fillStyle = '#4A1612'; g.fillRect(s ? w - W : W - 1, 0, 1, h); } }
+  }
+
+  const G = seaGame('oldmacdonald', 'om', {
+    build, tick, paint, down, move(){}, up(){}, sweep:doors, fit:(w, h) => w > h*1.25 ? Math.min(w/214, h/118) : Math.min(w/119, h/166),
+    key(k, dn){ if (k === 'blur'){ keys = {}; return true; } if (/^Arrow/.test(k)){ if (dn) keys[k] = 1; else delete keys[k]; return true; } if ((k === ' ' || k === 'Enter') && dn){ if (G.phase === 'party'){ const l = dancers(), d = l[Math.floor(Math.random()*l.length)]; down({x:d.x, y:d.y}); } else down({x:dog.x, y:dog.y}); return true; } return false; },
+    first(){ level = 0; L = LEVELS[0]; seq = 0; choir = []; },
+    next(){ level++; if (level < LEVELS.length) L = LEVELS[level]; else { if (!deck.length) deck = LEVELS.slice(3).sort(() => Math.random() - .5); const q = deck.pop(); L = {...q, orders:[...q.orders].sort(() => Math.random() - .5)}; } },
+    greet(){ if (level === 0 && !touched) G.say(HELLO, () => { if (G.phase === 'play' && cust) talk(); }); else talk(); },
+    again(){ if (G.phase === 'party'){ G.say(DANCE); return; } if (G.phase !== 'play' || !cust) return; hint = true; if (cust.st === 'pay'){ G.say(PAY); return; } if (left().length) ask(() => G.say(level === 0 ? HOW : CHASE, hear)); }, idle:() => G.phase === 'play' && !!cust && (cust.st === 'here' || cust.st === 'pay')
+  });
+  return {
+    enter:G.enter, leave:G.leave, jump(i){ level = clamp(Number(i) || 0, 0, 40); L = LEVELS[Math.min(level, LEVELS.length - 1)]; choir = level ? [...new Set(LEVELS.slice(0, Math.min(level, LEVELS.length)).flatMap(l => l.orders.flat()))] : []; G.jump(); if (G.active) talk(); },
+    /* for the tests: places are fractions of the stage */
+    state(){ const {w, h} = G.F, f = front(); return {active:G.active, level, phase:G.phase, w, h, turn, trucks:L.orders.length, sold:sold(), who:cust && cust.who, truck:cust ? cust.st : null, order:[...order()], left:cust ? left() : [], ear:!!L.ear, hint, misses, dog:{x:dog.x/w, y:dog.y/h}, gate:{x:f.x/w, y:f.y/h}, reach:R()/w, herd:herd.map(a => ({k:a.k, i:a.i, x:a.x/w, y:a.y/h, st:a.st, want:wanted(a), nap:a.nap > 0, dirty:a.dirty})), props:props.map(q => ({k:q.k, x:q.x/w, y:q.y/h})), coins:coins.map(c => ({x:c.x/w, y:c.y/h, got:c.got, ready:c.t > .8})), paid, count, choir:[...choir], dancers:G.phase === 'party' ? dancers().map(d => ({k:d.k, x:d.x/w, y:d.y/h, hop:G.T - d.hop < .5})) : [], singing:!!(song && song.t), next:!G.nextBtn.hidden, levels:LEVELS.length}; },
+    lines:() => [HELLO, HOW, CHASE, PAY, EIO, MUD, CHICKS, QUIET_, BACK, DANCE, ...COUNT, ...Object.values(WHO), ...Object.values(TWO), ...Object.keys(KINDS).flatMap(k => [ASK(k), AND(k), IN(k), OOPS(k)])]
   };
 })();
 
@@ -20419,7 +20708,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PufferPuff.lines(), ...WhaleSpout.lines(), ...CrabCastle.lines(), ...LobsterSnip.lines(), ...LanternFish.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PufferPuff.lines(), ...WhaleSpout.lines(), ...CrabCastle.lines(), ...LobsterSnip.lines(), ...LanternFish.lines(), ...OldMacDonald.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     shelved:FireflyFestival.lines(),   // (recorded, so it still talks if it comes back; not saved for offline)
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()],
     words:FirstWords.lines()   // (in the slow voice, speaker "t")
@@ -20470,7 +20759,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { shelved: SHELVED, tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), puffer: () => PufferPuff.state(), pufferJump: i => PufferPuff.jump(i), whale: () => WhaleSpout.state(), whaleJump: i => WhaleSpout.jump(i), crab: () => CrabCastle.state(), crabJump: i => CrabCastle.jump(i), lobster: () => LobsterSnip.state(), lobsterJump: i => LobsterSnip.jump(i), lantern: () => LanternFish.state(), lanternJump: i => LanternFish.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { shelved: SHELVED, tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), puffer: () => PufferPuff.state(), pufferJump: i => PufferPuff.jump(i), whale: () => WhaleSpout.state(), whaleJump: i => WhaleSpout.jump(i), crab: () => CrabCastle.state(), crabJump: i => CrabCastle.jump(i), lobster: () => LobsterSnip.state(), lobsterJump: i => LobsterSnip.jump(i), lantern: () => LanternFish.state(), lanternJump: i => LanternFish.jump(i), farm: () => OldMacDonald.state(), farmJump: i => OldMacDonald.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,
