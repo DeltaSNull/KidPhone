@@ -1,5 +1,5 @@
-/* Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish and Old MacDonald (on the same stage), played with a real finger (the mouse stands in where it has to stay down).
-   node tests/sea-games.cjs [puffer|whale|crab|lobster|lantern|farm] [--webkit]    (no name: all six)
+/* Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish, Megalodon and Old MacDonald (on the same stage), played with a real finger (the mouse stands in where it has to stay down).
+   node tests/sea-games.cjs [puffer|whale|crab|lobster|lantern|meg|farm] [--webkit]    (no name: all seven)
    Every game: its card's place and "1 player", buttons on the screen, a hand that shows how, every level played to its end,
    the green arrow, turning the phone halfway, keys, every line recorded, nothing stored, and no drawing once it's left.
    - Puffer Puff: the three sizes are said as it grows; the wrong size does nothing but say so; letting go early keeps the treasure.
@@ -7,6 +7,7 @@
    - Crab Castle: off the edge goes splat; a crooked castle loses its top to the first tide, never the second; taps splash it down.
    - Lobster Snip: a swipe or a tap snips one rope; the wrong one first, the wrong shell or too soon only means another try.
    - Lantern Fish: a light through a dark sea wakes friends and flowers; too fast, the wrong friend or a flower that went out only mean another try.
+   - Megalodon: wobbly teeth are wiggled and pulled out, time flies, the sand is brushed away, the fossils go into the jaw; a sneeze slimes only a finger that stays.
    - Old MacDonald: animals run from the dog and into the truck; the wrong one is sent back; coins are counted; then they all come back to dance.
    Set SHOTS=<dir> to save screenshots, VIEW=390 to run one layout. */
 const assert = require('node:assert/strict');
@@ -178,6 +179,39 @@ const GAMES = {
       await jump(0); await page.locator('#lfStage').focus(); const y = (await st()).lamp.y; await page.keyboard.down('ArrowUp'); await until(y => window.__toyPhone.lantern().lamp.y < y - .15, y); await page.keyboard.up('ArrowUp'); check(true, `${tag}: the arrow keys move the light too`);
     }
   } },
+  meg:{ id:'megalodon', k:'md', card:'g-meg', name:'Megalodon', after:'Lantern Fish', async play(t){
+    const { page, st, jump, until, shot, said, tag, down, move, up, tapAt, vp } = t, awake = () => until(() => { const s = window.__toyPhone.meg(); return s.up && s.gape > .95; });
+    /* hold a tooth and go from side to side until stop(state), or it is loose */
+    const wiggle = async (i, stop = () => false) => { let s = await st(); const a = s.teeth[i]; await down(a.x, a.y); for (let n = 0; n < 40; n++){ await move(a.x + (n % 2 ? -1 : 1)*11/s.w, a.y); await page.waitForTimeout(50); const q = await st(); if (q.teeth[i].loose || q.sneeze || stop(q)) break; } s = await st(); return s; };
+    const pull = async i => { for (let n = 0; n < 6; n++){ const s = await st(), a = s.teeth[i]; if (!a.loose) break; await down(a.x, a.y); for (let k = 1; k <= 7; k++) await move(a.x, a.y + (a.up ? 1 : -1)*k*3/s.h); await up(); await page.waitForTimeout(60); } };
+    const wiped = async () => { for (let n = 0; n < 30; n++){ const s = await st(); if (!s.slime.length) break; await tapAt(s.slime[0].x, s.slime[0].y); await page.waitForTimeout(40); } };
+    const dentist = async () => { await awake(); for (let n = 0; n < 30; n++){ const s = await st(); if (s.part !== 'mouth') break; if (s.sneeze){ await up(); await until(() => !window.__toyPhone.meg().sneeze); continue; } const a = s.teeth.find(a => a.wob && !a.out); if (!a){ await page.waitForTimeout(150); continue; } if (!a.loose){ await wiggle(a.i); await up(); } else await pull(a.i); } await until(() => window.__toyPhone.meg().part === 'time'); };
+    const time = async () => { await until(() => window.__toyPhone.meg().part === 'time'); await page.waitForTimeout(700); await down(.75, .5); for (let n = 0; n < 900 && (await st()).age < 1; n++) await move(.5 + Math.cos(n*.5)*.25, .5 + Math.sin(n*.5)*.2); await up(); await until(() => window.__toyPhone.meg().part === 'dig'); };
+    const dig = async () => { for (const f of (await st()).finds){ await down(f.x - f.r, f.y); for (let n = 0; n < 60 && !(await st()).finds.find(q => q.x === f.x && q.y === f.y).got; n++) await move(f.x + (n % 2 ? -1 : 1)*f.r, f.y + ((n % 12)/5.5 - 1)*f.r*(await st()).w/(await st()).h); await up(); } };
+    let s = await st(); check(s.level === 0 && s.teeth.length === 9 && s.all === 1 && s.drops.length === 0 && !s.jaw.length, `${tag}: opens with nine teeth, one of them wobbly`); check(await said('This is Meg, the megalodon! Meg is so, so big!'), `${tag}: it says hello`);
+    await awake(); await until(() => window.__toyPhone.meg().hint); check((await st()).drops.length === 0, `${tag}: a hand shows how, and nothing comes out by itself`); await shot('1-hint'); check(await said('Wiggle the wobbly tooth! Side to side!'), `${tag}: it says what to do`);
+    s = await st(); const w = s.teeth.find(a => a.wob), solid = s.teeth[6]; await tapAt(solid.x, solid.y); await page.waitForTimeout(100); s = await st(); check(!s.teeth[6].out && s.teeth[6].wig === 0, `${tag}: a tooth that isn't wobbly stays where it is`);
+    await wiggle(w.i, s => s.teeth[w.i].wig >= 2); await shot('2-wiggle'); await up(); check((await st()).teeth[w.i].wig >= 2, `${tag}: side to side makes it looser`);
+    await wiggle(w.i); await up(); check((await st()).teeth[w.i].loose && await said("It's loose! Pull it out!"), `${tag}: "It's loose! Pull it out!"`);
+    await pull(w.i); check((await st()).drops.length === 1 && await said('Pop! It came out!'), `${tag}: pop, it's out`); await shot('3-pop'); await until(i => { const a = window.__toyPhone.meg().teeth[i]; return !a.out && a.grown; }, w.i); check(await said('Look! A new tooth!'), `${tag}: a new one grows in its place`);
+    await until(() => window.__toyPhone.meg().part === 'time'); await page.waitForTimeout(900); const age = (await st()).age; for (let n = 0; n < 4; n++){ await tapAt(.5, .5); await page.waitForTimeout(350); } check((await st()).age > age + .1, `${tag}: taps make time go by too`); await shot('4-time'); await time();
+    check(await said('A hundred years!') && await said('A thousand years!') && await said('A million years!'), `${tag}: a hundred, a thousand, a million years`); s = await st(); check(s.finds.length === 1 && !s.finds[0].got, `${tag}: and the tooth is under the sand of a beach`);
+    await dig(); check((await st()).finds[0].got && await said("A megalodon tooth! It's bigger than a hand!"), `${tag}: brushed free, it is a fossil`); await shot('5-dig');
+    await until(() => window.__toyPhone.meg().phase === 'party'); check((await st()).jaw.join() === String(w.i), `${tag}: back in its own place in the museum's jaw`); await page.waitForTimeout(300); await shot('6-museum'); await tapAt(.5, .4); check((await st()).chomp, `${tag}: a tap makes the jaw bite`); await until(() => window.__toyPhone.meg().next); await t.next(1);
+    /* pulled too soon, it stays */
+    await awake(); { const s = await st(), a = s.teeth.find(a => a.wob); const heard = () => page.evaluate(() => window.__toyPhone.voice().log.includes('Not yet! Wiggle it first!')); await down(a.x, a.y); for (let n = 0; n < 40 && !(await heard()); n++){ await move(a.x, a.y); await move(a.x, a.y + 24/s.h); await page.waitForTimeout(150); } await up(); check(!(await st()).drops.length && await heard(), `${tag}: pulled too soon, it only stretches`); }
+    /* the sneeze, with and without a finger in the mouth */
+    await jump(2); await awake(); await wiggle(6, s => s.sneeze); await until(() => window.__toyPhone.meg().slime.length > 0); await up(); check(await said('Eww, shark slime! Wipe it off!'), `${tag}: a finger that stays for the sneeze gets slimed`); await shot('7-slime'); await wiped(); check(!(await st()).slime.length, `${tag}: and the slime is wiped off`);
+    await jump(2); await awake(); await wiggle(6, s => s.sneeze); await up(); await until(() => window.__toyPhone.meg().sneeze === 'choo'); check(!(await st()).slime.length && await said('Phew! That was close!'), `${tag}: fingers out in time: "Phew!"`);
+    for (const lv of vp.width === 390 ? [1, 4, 7] : vp.width === 844 ? [3, 5] : [2, 6]){
+      await jump(lv); s = await st(); if (s.hide) check(s.teeth.every(a => !a.wob || !a.found), `${tag}: level ${lv + 1}: nothing shows which tooth is wobbly`); await dentist(); const n = (await st()).drops.length; await time(); await dig(); await until(() => window.__toyPhone.meg().phase === 'party'); s = await st();
+      check(n === s.all && s.finds.every(f => f.got || f.k !== 'tooth') && s.drops.every(d => s.jaw.includes(d.i)), `${tag}: level ${lv + 1}: ${n} out, ${n} found again, ${n} in the jaw`); if (lv === 5) check(s.jaw.length === 9 && await said('The jaw is full! You found every tooth!'), `${tag}: after six the jaw is full`);
+    }
+    if (vp.width === 390){
+      await jump(1); await awake(); await wiggle(1); await up(); await pull(1); await until(() => window.__toyPhone.meg().drops.some(d => d.st === 'lie')); await t.turn(); s = await st(); check(s.drops.length === 1 && s.teeth.every(a => a.x > 0 && a.x < 1 && a.y > 0 && a.y < 1), `${tag}: turned, the tooth that came out stays out`); await shot('8-turned'); await dentist(); await time(); const k = (await st()).finds.findIndex(f => f.k === 'tooth'), f = (await st()).finds[k]; await down(f.x - f.r, f.y); for (let n = 0; n < 60 && !(await st()).finds[k].got; n++) await move(f.x + (n % 2 ? -1 : 1)*f.r, f.y + ((n % 12)/5.5 - 1)*f.r*2); await up(); await t.turnBack(); check((await st()).finds[k].got, `${tag}: and turned back, a tooth that was found stays found`);
+      await jump(0); await awake(); await page.locator('#mdStage').focus(); for (let n = 0; n < 5; n++){ await page.keyboard.press(n % 2 ? 'ArrowLeft' : 'ArrowRight'); await page.waitForTimeout(60); } await page.keyboard.press('ArrowDown'); check((await st()).drops.length === 1, `${tag}: the arrow keys wiggle and pull too`);
+    }
+  } },
   farm:{ id:'oldmacdonald', k:'om', card:'g-farm', name:'Old MacDonald', after:'Train Tracks', async play(t){
     const { page, st, jump, until, shot, said, tag, down, move, up, tapAt, vp } = t;
     let held = false; const to = async (x, y) => { if (held) await move(x, y); else { await down(x, y); held = true; } }, off = async () => { if (held) await up(); held = false; };
@@ -254,7 +288,7 @@ async function run(browser, base, hook, vp){
   await touch(`#${game.id} .game-back`); await page.waitForTimeout(500);
   const r0 = await page.evaluate(() => window.__rafCount); await page.waitForTimeout(350); const r1 = await page.evaluate(() => window.__rafCount);
   check(!(await st()).active && r1 === r0, `${tag}: leaving stops the drawing`);
-  check(!(await page.evaluate(() => Object.keys(localStorage).filter(k => /puff|whale|crab|castle|lobster|lantern|farm|macdonald/i.test(k)))).length, `${tag}: nothing is stored`);
+  check(!(await page.evaluate(() => Object.keys(localStorage).filter(k => /puff|whale|crab|castle|lobster|lantern|mega|farm|macdonald/i.test(k)))).length, `${tag}: nothing is stored`);
   assert.deepEqual(errors, [], `${tag}: no page errors`); await context.close();
 }
 

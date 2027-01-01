@@ -1292,9 +1292,10 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
 .g-lobster{background:#8FE0E4}
 .g-lantern{background:#3A3C9C}
 .g-farm{background:#BDE8A0}
-.g-turtle .gart,.g-octo .gart,.g-puffer .gart,.g-whale .gart,.g-castle .gart,.g-lobster .gart,.g-lantern .gart,.g-farm .gart{align-items:center; gap:2px}
+.g-meg{background:#5FB4D2}
+.g-turtle .gart,.g-octo .gart,.g-puffer .gart,.g-whale .gart,.g-castle .gart,.g-lobster .gart,.g-lantern .gart,.g-farm .gart,.g-meg .gart{align-items:center; gap:2px}
 .app.sea{display:grid; grid-template-rows:74px minmax(0,1fr); grid-template-columns:minmax(0,1fr); padding:0; gap:0; overflow:hidden; background:var(--sea-bar, #F2CF86)}
-#octoclimb{--sea-bar:#3F8FC4}
+#octoclimb{--sea-bar:#3F8FC4} #megalodon{--sea-bar:#3A93BE}
 .sea-bar{position:relative; z-index:5; display:flex; align-items:center; gap:8px; padding:6px 8px}
 .sea-bar .game-back,.sea-bar .lesson-replay{position:static; flex:none; margin:0; width:60px; height:60px}
 .sea-bar .game-back .px,.sea-bar .lesson-replay .px{margin-top:-5%}
@@ -3060,6 +3061,18 @@ img[src^="data:image/jpeg"],img[src^="blob:"],.face img:not(.px){image-rendering
         </div>
         <div class="sea-stage" id="lfStage" tabindex="0" aria-label="A dark sea and a little fish with a lantern. Slide a finger to move the light, or use the arrow keys.">
           <button class="round sea-next" id="lfNext" aria-label="Next friends" hidden></button>
+        </div>
+      </section>
+
+      <!-- GAME: Megalodon (one player: wiggle out a giant shark's loose teeth, then find them as fossils) -->
+      <section class="app sea" id="megalodon" hidden aria-label="Megalodon">
+        <div class="sea-bar">
+          <button class="sc-back game-back" aria-label="Games"></button>
+          <div class="sea-hud" id="mdHud" role="img" aria-label="Teeth"></div>
+          <button class="round lesson-replay" id="mdReplay" aria-label="Say it again"></button>
+        </div>
+        <div class="sea-stage" id="mdStage" tabindex="0" aria-label="A giant shark with its mouth open. Wiggle a wobbly tooth from side to side and pull it out, or use the arrow keys; then make time go by and brush the sand away.">
+          <button class="round sea-next" id="mdNext" aria-label="Next checkup" hidden></button>
         </div>
       </section>
 
@@ -6806,7 +6819,7 @@ const BGS = [
   ['.viewer', BG.grad(['#FFF6D2', '#FFEDAE', '#FFE59A', '#FFDF8A'])], ['#music', BG.grad(['#F0E8FF', '#DCCEFA', '#CAB8F6', '#BBA6F2'])], ['.stage', BG.stage],
   ['#games', BG.stripey(['#B0EBAA', '#8FDB8E', '#6CCB78', '#4FB86A'], '#C2F2BC')], ['.g-wild', BG.wild], ['.g-feed', BG.feed], ['.g-dino', BG.split], ['.g-paint', BG.paint],
   ['#wt-menu', BG.wtMenu], ['#wt-world', BG.wtWorld], ['#wt-find', BG.grad(['#FFDCE3', '#FFC7D2', '#FFB3C2'])], ['#matchup', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['.g-match', BG.grad(['#E2FAF4', '#C9F2E8', '#B0EADB'])], ['#splish', BG.splish], ['#hideseek', BG.hide], ['.g-hide', BG.grad(['#DDF5CF', '#C8EDB4', '#B3E39C'])], ['.g-tracks', BG.grad(['#FCEBC8', '#F6DDB0', '#EFCD94'])], ['#cookies', BG.grad(['#FFF1F5', '#FFE3EC', '#FFD3E0'])], ['.g-cookie', BG.grad(['#FFE8EF', '#FFD8E4', '#FFC8D8'])], ['.g-splash', BG.grad(['#D6F2FF', '#BDE8FA', '#A9DDF5'])], ['#wt-egg', BG.wtEgg], ['#wt-bubbles', BG.bubbles],
-  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-puffer', BG.grad(['#C9FBF0', '#86E8DE', '#4CCBD4'])], ['.g-whale', BG.grad(['#D8F4FF', '#A6DEFA', '#6CB8F0'])], ['.g-castle', BG.grad(['#BFEBFC', '#E4F6F4', '#FBE2A6'])], ['.g-lobster', BG.grad(['#C4F6EE', '#8FE0E4', '#4FB6D4'])], ['.g-lantern', BG.grad(['#5C6AD8', '#3F3FA8', '#262468'])], ['.g-farm', BG.grad(['#BFE9FF', '#D2F0C0', '#8FD068'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
+  ['#fireflies', BG.fireflies], ['#goodnight', BG.goodnight], ['#bathtime', BG.bath], ['#tdsTray', BG.picnic], ['.g-turtle', BG.grad(['#FFEFC0', '#FFDF9E', '#F9CE84'])], ['.g-puffer', BG.grad(['#C9FBF0', '#86E8DE', '#4CCBD4'])], ['.g-whale', BG.grad(['#D8F4FF', '#A6DEFA', '#6CB8F0'])], ['.g-castle', BG.grad(['#BFEBFC', '#E4F6F4', '#FBE2A6'])], ['.g-lobster', BG.grad(['#C4F6EE', '#8FE0E4', '#4FB6D4'])], ['.g-lantern', BG.grad(['#5C6AD8', '#3F3FA8', '#262468'])], ['.g-meg', BG.grad(['#9BE2EA', '#56B2D0', '#2F7FB2'])], ['.g-farm', BG.grad(['#BFE9FF', '#D2F0C0', '#8FD068'])], ['.g-octo', BG.grad(['#C4F0F8', '#8FD8F0', '#5FB8E0'])], ['.g-tada', BG.grad(['#FFF3C4', '#FFE39A', '#FFD070'])], ['.g-bath', BG.grad(['#E3F7FF', '#CDEFFC', '#B8E6FA'])], ['.g-night', BG.grad(['#E6E0FA', '#D4CBF2', '#C2B6EA'])], ['.g-fireflies', BG.grad(['#efe5ff','#decbf3','#cdb5e9'])], ['.g-shark', BG.grad(['#7FDDF8', '#4EC0EC', '#2F95D8'])],
   ['.db-a', BG.dbSide('#A6E39A', '#6CC46A', '#3E9447')], ['.db-b', BG.dbSide('#A9DDF7', '#5BB8E8', '#2F86C4')], ['.db-mid', BG.sand],
   ['#stScene', BG.snack], ['#asScene', BG.snack], ['.st-foods', BG.picnic],
   ['#words', BG.stripey(['#D8FBF4', '#B4F2E6', '#8FE6D6', '#6FD8C6'], '#E8FFFA')], ['#sayit', BG.grad(['#FFFBEF', '#FFF4D8', '#FFECC0'])], ['#readygo', BG.sky], ['#morebubbles', BG.grad(['#EAF9FF', '#D2F0FD', '#BAE6FA'])], ['#peekaboo', BG.grad(['#FFF0F4', '#FFE0E8', '#FFD0DC'])],
@@ -6973,7 +6986,7 @@ renderStages();
 
 /* Access policy is separate from sound/game settings and applies to all navigation and device entry points. */
 const ACCESS_APPS = ['school','words','games','camera','photos','music','phone'];
-const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', pufferpuff:'games', whalespout:'games', crabcastle:'games', lobstersnip:'games', lanternfish:'games', oldmacdonald:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
+const ACCESS_GROUP = {wildtap:'games', matchup:'games', splish:'games', hideseek:'games', tracks:'games', cookies:'games', kitchen:'games', doctor:'games', wardrobe:'games', mypet:'games', fireflies:'games', tadasafari:'games', bathtime:'games', goodnight:'games', snacktime:'games', sharkreef:'games', turtletide:'games', octoclimb:'games', pufferpuff:'games', whalespout:'games', crabcastle:'games', lobstersnip:'games', lanternfish:'games', megalodon:'games', oldmacdonald:'games', dinobuddies:'games', paintpals:'games', balltrail:'games', starflight:'games',
   today:'school', playtogether:'school', letterpath:'school', abczoo:'school', abcsnack:'school', caterpillar:'school', numzoo:'school', numsnack:'school', delivery:'school', dinopicnic:'school', sorting:'school', patterntrain:'school', moresnacks:'school', storytime:'school', feelings:'school',
   sayit:'words', readygo:'words', morebubbles:'words', peekaboo:'words'};
 const savedAccess = store.obj('access');
@@ -8014,7 +8027,7 @@ function updateClock(){ const d = new Date(); $('#clockTxt').textContent = ((d.g
 updateClock(); setInterval(updateClock, 10000);
 
 /* ---------- Navigation ---------- */
-const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','pufferpuff','whalespout','crabcastle','lobstersnip','lanternfish','oldmacdonald','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
+const APPS = ['home','phone','camera','photos','music','games','wildtap','matchup','splish','hideseek','tracks','cookies','kitchen','doctor','wardrobe','mypet','fireflies','tadasafari','bathtime','goodnight','snacktime','sharkreef','turtletide','octoclimb','pufferpuff','whalespout','crabcastle','lobstersnip','lanternfish','megalodon','oldmacdonald','dinobuddies','paintpals','balltrail','starflight','words','sayit','readygo','morebubbles','peekaboo','school','today','playtogether','letterpath','abczoo','abcsnack','caterpillar','numzoo','numsnack','delivery','dinopicnic','sorting','patterntrain','moresnacks','storytime','feelings'];
 let current = 'home';
 const APP_SAY = {phone:'Phone! Who do you want to call?', camera:'Camera! Slide to look around. Then press the big button!', music:'Music! Let\'s play!', games:'Games! Pick a game!'};
 const activityCards = new Map();
@@ -8085,6 +8098,7 @@ function enterApp(name){
   if (name === 'crabcastle') CrabCastle.enter();
   if (name === 'lobstersnip') LobsterSnip.enter();
   if (name === 'lanternfish') LanternFish.enter();
+  if (name === 'megalodon') Megalodon.enter();
   if (name === 'oldmacdonald') OldMacDonald.enter();
   if (name === 'paintpals') PaintPals.enter();
   if (['sorting','patterntrain','moresnacks','storytime','feelings'].includes(name)) SchoolAdventures.enter(name);
@@ -8133,6 +8147,7 @@ function leaveApp(name){
   if (name === 'crabcastle') CrabCastle.leave();
   if (name === 'lobstersnip') LobsterSnip.leave();
   if (name === 'lanternfish') LanternFish.leave();
+  if (name === 'megalodon') Megalodon.leave();
   if (name === 'oldmacdonald') OldMacDonald.leave();
   if (name === 'paintpals') PaintPals.leave();
   if (name === 'abczoo') AbcZoo.leave();
@@ -13273,6 +13288,35 @@ const lfHole = r => once('lf-hole' + r, () => { const c = document.createElement
 const lfTint = (r, col) => once(`lf-tint${r}${col}`, () => { const c = document.createElement('canvas'), n = c.width = c.height = 2*r + 2, g = c.getContext('2d'); g.drawImage(lfHole(r), 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, n, n); return c; });
 const lfWhole = () => once('lf-whole', () => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 50; c.height = 40; g.drawImage(lfTint(11, '#FFF3A8'), 27, 0); g.drawImage(lfFish('open'), 1, 10); g.fillStyle = '#123A54'; [[24, 9], [25, 7], [27, 5], [29, 4], [31, 4], [33, 5], [35, 7]].forEach(([x, y]) => g.fillRect(x, y, 2, 2)); g.fillStyle = '#FFFFFF'; g.fillRect(36, 9, 5, 5); g.fillStyle = '#FFD84A'; g.fillRect(35, 10, 7, 3); g.fillRect(37, 8, 3, 7); g.fillStyle = '#FFFFFF'; g.fillRect(37, 10, 3, 3); return c; });
 
+/* ---------- Megalodon pixel art: teeth (new ones, and fossils), a mammoth, a castle, the boy and girl with a shovel, silly finds ---------- */
+const MD_TOOTH = {white:{b:'#FFFDF2', B:'#D9DEDA', l:'#FFFFFF', r:'#F2D9A8', R:'#D3B27C', o:'#5E3A48'}, fossil:{b:'#77809A', B:'#525A74', l:'#AEB7CC', r:'#B58E62', R:'#8A6642', o:'#2C2838'}, slot:{b:'#00000030', B:'#00000030', l:'#00000030', r:'#00000030', R:'#00000030', o:'#00000048'}};
+/* a tooth hanging from its root, which has two lobes; the sides bend in toward the point, like a real one's */
+const mdTooth = (w, h, look) => once(`md-tooth${w}x${h}${look}`, () => { const P = new Pix(w + 2, h + 2), c = w/2 + 1, top = Math.round(h*.3);
+  P.ell(c - w*.24, top*.62 + 1, w*.27, top*.62, 'r').ell(c + w*.24, top*.62 + 1, w*.27, top*.62, 'r').rect(c - w*.42, top*.5, w*.84, top*.55, 'r').shade('r', 'R', null, 1);
+  P.each(0, top, w + 2, h + 1, (x, y) => { const v = (y + .5 - top)/(h + .5 - top); if (v >= 0 && v <= 1 && Math.abs(x + .5 - c) <= (w/2 - .2)*Math.pow(1 - v, .82) + .3) P.set(x, y, 'b'); });
+  if (look === 'seated') P.rect(0, 0, w + 2, top, '.'); P.shade('b', 'B', null, 2); P.line(c - w*.2, top + 3, c - w*.1, top + h*.34, 'l'); if (look === 'fossil') P.line(c + w*.1, top + 2, c + w*.05, top + h*.3, 'B'); return P.outline('o').canvas(MD_TOOTH[look] || MD_TOOTH.white); });   // (seated: in the gum, which hides its root)
+const mdFlip = c => { const o = document.createElement('canvas'), g = o.getContext('2d'); o.width = c.width; o.height = c.height; g.translate(0, c.height); g.scale(1, -1); g.drawImage(c, 0, 0); return o; };
+const mdLower = (w, h, look) => once(`md-low${w}x${h}${look}`, () => mdFlip(mdTooth(w, h, look)));
+const mdMammoth = step => once('md-mam' + step, () => { const P = new Pix(58, 44), up = step ? [0, 2, 0, 2] : [2, 0, 2, 0]; [10, 17, 29, 36].forEach((x, i) => P.rect(x, 27, 6, 14 - up[i], i % 2 ? 'B' : 'b').rect(x, 39 - up[i], 6, 2, 'n'));
+  P.ell(23, 21, 18, 12, 'b').ell(20, 12, 10, 7, 'b').ell(40, 14, 10, 10, 'b').ell(40, 5, 6, 4, 'b').tube(46, 16, 52, 24, 49, 34, 3.6, 2, 'b').shade('b', 'B', 'l', 2); for (let x = 6; x < 40; x += 3) P.rect(x, 29 + (x % 2)*2, 2, 4, 'b'); P.ell(34, 15, 4.4, 6, 'B'); P.tube(44, 21, 52, 31, 56, 22, 1.7, 1, 'w'); P.rect(43, 11, 2, 3, 'k').set(43, 11, 'w'); P.tube(6, 18, 2, 22, 3, 28, 1.4, 1, 'B'); return P.outline('o').canvas({b:'#A0643C', B:'#764628', l:'#C88E5E', n:'#F0D8B0', w:'#FFF8E4', k:'#22140E', o:'#3E2416'}); });
+const mdCastle = () => once('md-castle', () => { const P = new Pix(48, 46); P.rect(4, 16, 10, 28, 's').rect(34, 16, 10, 28, 's').rect(12, 24, 24, 20, 's'); [3, 8, 13, 33, 38, 43].forEach(x => P.rect(x, 12, 3, 5, 's')); [14, 20, 26, 32].forEach(x => P.rect(x, 20, 3, 5, 's')); P.shade('s', 'S', 'l', 2).rect(20, 31, 9, 13, 'd').ell(24.5, 31, 4.5, 4.5, 'd').rect(8, 22, 3, 5, 'd').rect(38, 22, 3, 5, 'd').rect(8, 2, 1, 11, 'd').poly([[9, 2], [17, 5], [9, 8]], 'f').rect(39, 2, 1, 11, 'd').poly([[40, 2], [47, 5], [40, 8]], 'f'); return P.outline('o').canvas({s:'#B9B4C8', S:'#8E88A4', l:'#DCD8E8', d:'#4A4460', f:'#F0524F', o:'#3A344C'}); });
+const MD_KIDS = [{s:'#FFCFA0', h:'#7A4A22', t:'#3D8FE0', c:'#FFC83D'}, {s:'#9C6238', h:'#2A1A14', t:'#FF7FA6', c:'#FFFDF6'}, {s:'#E8AE7C', h:'#E0762E', t:'#4CB86A', c:'#F0524F'}];
+const mdKid = (i, look) => once(`md-kid${i}${look}`, () => { const P = new Pix(30, 40), up = look === 'up', k = MD_KIDS[i % 3];   // look: up (arms in the air), dig (a shovel)
+  P.rect(10, 31, 4, 6, 's').rect(16, 31, 4, 6, 's').rect(9, 36, 5, 2, 'n').rect(16, 36, 5, 2, 'n').rect(9, 27, 12, 6, 'p').ell(15, 23, 6.6, 6.6, 't'); if (up) P.tube(9, 22, 5, 18, 4, 13, 1.9, 1.6, 's').tube(21, 22, 25, 18, 26, 13, 1.9, 1.6, 's'); else { P.tube(9, 22, 6, 26, 7, 29, 1.9, 1.6, 's').tube(21, 22, 25, 25, 25, 21, 1.9, 1.6, 's'); P.rect(25, 9, 2, 19, 'w').poly([[22, 28], [30, 28], [28, 36], [24, 36]], 'r'); }
+  P.ell(15, 11, 8.6, 8.2, 's').shade('s', 'S', null, 1).shade('t', 'T', null, 2); P.each(5, 1, 25, 9, (x, y) => { if (P.get(x, y) === code('s') && y < 8 - Math.abs(x - 15)*.05) P.set(x, y, 'h'); }); P.ell(15, 4.6, 8, 3.8, 'c').rect(5, 7, 20, 2, 'c');
+  if (up) P.line(10, 13, 11, 12, 'k').line(11, 12, 12, 13, 'k').line(18, 13, 19, 12, 'k').line(19, 12, 20, 13, 'k'); else P.rect(11, 11, 2, 3, 'k').rect(18, 11, 2, 3, 'k'); P.rect(13, 16, 5, 1, 'k').rect(14, 17, 3, 1, 'm'); return P.outline('o').canvas({...k, S:dim(k.s, .14), T:dim(k.t, .18), p:'#F2C648', n:'#8A5632', k:'#2A1C18', m:'#E0465E', w:'#C98A4B', r:'#F0524F', o:'#3A2420'}); });
+const MD_FINDS = {
+  sock:() => new Pix(28, 28).rect(10, 2, 10, 15, 'b').ell(12, 19, 9, 6.4, 'b').ell(6, 20, 5, 4.6, 'r').rect(10, 2, 10, 3, 'r').rect(10, 8, 10, 3, 'r').rect(10, 13, 10, 2, 'r').shade('b', 'B', null, 1).outline('o').canvas({b:'#BFE48A', B:'#8FBC5C', r:'#F0667E', o:'#3A4A1E'}),
+  bone:() => new Pix(32, 20).ell(6, 6, 4.6, 4.6, 'b').ell(6, 13, 4.6, 4.6, 'b').ell(25, 6, 4.6, 4.6, 'b').ell(25, 13, 4.6, 4.6, 'b').rect(6, 6, 20, 7, 'b').shade('b', 'B', 'l', 2).outline('o').canvas({b:'#F4E8CC', B:'#CDB88E', l:'#FFFFFF', o:'#5A4630'}),
+  spoon:() => { const P = new Pix(34, 16); P.ell(8, 8, 7, 5.6, 'b').rect(13, 7, 19, 3, 'b').ell(31, 8.4, 2, 2.4, 'b').shade('b', 'B', null, 1).ell(7.6, 7.6, 4, 2.8, 'B').ell(6, 6.6, 1.6, 1, 'l'); return P.outline('o').canvas({b:'#DCE4F0', B:'#9AA8C0', l:'#FFFFFF', o:'#3A4460'}); }
+};
+const mdFind = k => once('md-find-' + k, MD_FINDS[k]);
+const mdEye = (r, look) => once(`md-eye${r}${look}`, () => { const P = new Pix(r*2 + 2, r*2 + 2), c = r + 1; P.ell(c, c, r, r, 'o').ell(c, c, r - 1, r - 1, 'h'); return P.canvas({o:'#22384A', h:'#FFFFFF'}); });
+/* Meg's whole head, for the card */
+const mdCard = () => once('md-card', () => { const P = new Pix(62, 50); P.poly([[24, 9], [31, 0], [38, 9]], 'B').ell(31, 29, 29, 22, 'b').shade('b', 'B', 'l', 3); P.each(0, 27, 62, 50, (x, y) => { if (P.get(x, y) && y > 29 + Math.abs(x - 31)*.06) P.set(x, y, 'w'); });
+  P.ell(31, 33, 21, 13, 'k').ell(31, 33, 19.4, 11.6, 'r').ell(31, 41, 11, 5, 't').rect(25, 14, 2, 2, 'k').rect(35, 14, 2, 2, 'k'); P.ell(15, 15, 4.6, 4.8, 'k').ell(15, 15, 3.8, 4, 'h').ell(47, 15, 4.6, 4.8, 'k').ell(47, 15, 3.8, 4, 'h').ell(16, 16, 2, 2.4, 'k').ell(46, 16, 2, 2.4, 'k').set(15, 15, 'h').set(45, 15, 'h');
+  [[17, 26.5], [24, 23], [31, 22], [38, 23], [45, 26.5]].forEach(([x, y]) => P.poly([[x - 4, y], [x + 4, y], [x, y + 10]], 'h')); [[22, 43], [31, 45], [40, 43]].forEach(([x, y]) => P.poly([[x - 4, y], [x + 4, y], [x, y - 8]], 'h')); return P.outline('o').canvas({b:'#6E94B4', B:'#4E7294', l:'#9CC0DA', w:'#EDF4F6', r:'#A82E48', t:'#FF8096', h:'#FFFFFF', k:'#2C2438', o:'#22384A'}); });
+
 /* ---------- Old MacDonald pixel art: seven farm animals (two steps and a happy face), the sheepdog, the farmer, five customers and their trucks ---------- */
 const omEye = (P, x, y, look) => { if (look === 'happy') P.line(x - 2, y + 1, x, y - 1, 'k').line(x, y - 1, x + 2, y + 1, 'k'); else P.ell(x + .5, y + .5, 2.2, 2.5, 'h').rect(x, y - 1, 2, 3, 'k').set(x, y - 1, 'h'); };
 const omLegs = (P, xs, y, h, look, c = 'b', foot = 'n') => xs.forEach((x, i) => { const up = look === 1 ? (i % 2 ? 2 : 0) : look === 0 ? (i % 2 ? 0 : 2) : 0, dx = look === 1 ? (i % 2 ? 1 : -1) : look === 0 ? (i % 2 ? -1 : 1) : 0; P.rect(x + dx, y, 4, h - up, c).rect(x + dx, y + h - up - 2, 4, 2, foot); });
@@ -13432,6 +13476,7 @@ const GAMES = [
   {id:'crabcastle', n:'Crab Castle', cls:'g-castle', art:`<span class="art">${btArt('cc-card-c', () => ccCrab(0, 'happy'), 4)}</span><span class="art big">${btArt('cc-card', ccWholeCard, 4)}</span>`},
   {id:'lobstersnip', n:'Lobster Snip', cls:'g-lobster', art:`<span class="art big">${btArt('lb-card', lbWhole, 4)}</span><span class="art">${btArt('lb-card-b', () => lbBaby('blue', 'happy'), 4)}</span>`},
   {id:'lanternfish', n:'Lantern Fish', cls:'g-lantern', art:`<span class="art big">${btArt('lf-card', lfWhole, 4)}</span><span class="art">${btArt('lf-card-b', () => lfFriend('jellyfish', 'happy'), 4)}</span>`},
+  {id:'megalodon', n:'Megalodon', cls:'g-meg', art:`<span class="art big">${btArt('md-card', mdCard, 4)}</span><span class="art">${btArt('md-card-b', () => mdTooth(25, 32, 'fossil'), 4)}</span>`},
   {id:'oldmacdonald', n:'Old MacDonald', cls:'g-farm', art:`<span class="art big">${btArt('om-card', omCard, 4)}</span><span class="art">${btArt('om-card-b', () => omPic('pig', 'happy'), 4)}</span>`},
   {id:'dinobuddies', n:'Dino Buddies', cls:'g-dino', art:`<span class="art mid">${ART.trex}</span><span class="art sm">${ART.egg}</span><span class="art mid flip">${ART.trex}</span>`},
   {id:'paintpals', n:'Paint Pals', cls:'g-paint', art:`<span class="art mid flip">${ppHalf('giraffe')}</span><span class="art sm">${ART.brush}</span><span class="art mid">${ppHalf('lion')}</span>`},
@@ -13441,7 +13486,7 @@ const GAMES = [
 const gLens = () => btArt('g-lens', () => { const P = new Pix(24, 24); P.tube(15, 15, 18, 18, 21.5, 21.5, 2, 2.2, 'h').ell(9.5, 9.5, 8.5, 8.5, 'r').ell(9.5, 9.5, 6, 6, 'w').ell(7.5, 7.5, 2, 2, 'l');
   return P.outline('o').canvas({h:'#C98A4E', r:'#FFC83D', w:'#BFE9FF', l:'#FFFFFF', o:'#5A3A1E'}); });
 const GAME_SETS = [
-  ['sea', 'Sea', () => ART.whale, ['sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle', 'lobstersnip', 'lanternfish']],
+  ['sea', 'Sea', () => ART.whale, ['sharkreef', 'turtletide', 'octoclimb', 'pufferpuff', 'whalespout', 'crabcastle', 'lobstersnip', 'lanternfish', 'megalodon']],
   ['care', 'Taking care', () => ART.heart, ['doctor', 'wardrobe', 'mypet', 'bathtime', 'splish', 'goodnight']],
   ['food', 'Food', () => ART.strawberry, ['snacktime', 'cookies', 'kitchen']],
   ['find', 'Find and solve', gLens, ['tadasafari', 'hideseek', 'matchup', 'tracks']],
@@ -16988,7 +17033,7 @@ const OctoClimb = (() => {
   };
 })();
 
-/* ---------- What Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish and Old MacDonald share ----------
+/* ---------- What Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish, Megalodon and Old MacDonald share ----------
    seaGame: the stage and its buttons, the frames, fingers, little bits that fly, and the wave that brings the next level.
    o: build(keep) lays a level out for the size of the screen (keep: the phone was turned, what's done stays done);
    tick(dt), paint(); down(p), move(p), up() for the newest finger; key(name, down); again() for the speaker; next() makes
@@ -17942,6 +17987,228 @@ const LanternFish = (() => {
     /* for the tests: places are fractions of the stage */
     state(){ const {w, h} = G.F, t = G.phase === 'play' ? target() : null; return {active:G.active, level, job:L.job, phase:G.phase, w, h, R:R/w, got, all:big ? 1 : things.length, bright:!!bright, lamp:{x:lamp.x/w, y:lamp.y/h}, fish:{x:fish.x/w, y:fish.y/h}, pace:Math.round(pace), away, hint, touched, dark:dimly, want:t ? t.i : null, name:t ? t.k : null, things:things.map(b => ({k:b.k, i:b.i, x:b.x/w, y:mid(b)/h, st:b.st, out:b.out, c:b.k0})), big:big && {k:big.k, st:big.st, x:big.x/w, y:big.y/h, seen:big.seen.size/big.pts.length, left:big.pts.filter((_, i) => !big.seen.has(i)).map(([x, y]) => [(big.x + x)/w, (big.y + y)/h])}, taps, next:!G.nextBtn.hidden, levels:LEVELS.length}; },
     lines: () => [HELLO, HOW, FAST, OUT, ALL, BLOOM, DISCO, EEL, ...Object.values(ASK), ...Object.values(TADA), ...KINDS.flatMap(k => [FOUND(k), FIND(k), THATS(k)])]
+  };
+})();
+
+/* ---------- Megalodon: a dentist for a giant shark, and then a million years ----------
+   Meg's mouth fills the screen and some of the teeth wobble. Each wiggle from side to side (or tap) makes one looser; loose, it is
+   pulled out, a new one grows in its place (a real shark's do), and the old one sinks to the sea floor. part says where we are:
+   'mouth'; 'time' (a finger drawn round and round makes the sun fly, the sea go down and the sand pile up); 'dig' (a beach: rub the
+   sand off the same teeth, now fossils); then the party is a museum, whose jaw gets the teeth back, each in its own place, and
+   keeps them while the app is open. A sneeze says "Fingers out!"; a finger that stays gets slimed, and wipes it off. */
+const Megalodon = (() => {
+  const LEVELS = [   // wob: the teeth that wobble (0 to 4 above, 5 to 8 below); hide: nothing shows which, so they have to be touched; tug: pulls to get one out
+    {wob:[2], need:4}, {wob:[1, 3], need:4, find:'sock'}, {wob:[6, 4], need:5, sneeze:1}, {wob:[0, 7], need:5, tug:2, find:'bone'}, {wob:[5, 2], need:5, hide:1, sneeze:1}, {wob:[8, 1], need:6, tug:3, hide:1, find:'spoon'},
+    {wob:[3, 6, 0], need:5, hide:1, sneeze:1, find:'sock'}, {wob:[7, 2, 4], need:6, hide:1, tug:3, sneeze:1, find:'bone'}
+  ];
+  const UP = [-.74, -.38, 0, .38, .74], LOW = [-.57, -.2, .2, .57], ALL = 9, YEARS = [[.3, 'A hundred years!'], [.62, 'A thousand years!'], [.97, 'A million years!']];
+  const HELLO = 'This is Meg, the megalodon! Meg is so, so big!', HOW = 'Wiggle the wobbly tooth! Side to side!', MANY = ['', '', 'Two wobbly teeth today!', 'Three wobbly teeth today!'], WHICH = 'Touch the teeth! Which one is wobbly?', FOUND = 'You found a wobbly one! Wiggle it!', FIRST = 'Not yet! Wiggle it first!', LOOSE = "It's loose! Pull it out!", HARD = 'Pull harder!',
+    OUT = 'Pop! It came out!', GROW = 'Look! A new tooth!', MORE = 'One more wobbly tooth!', SNEEZE = 'Uh oh, a sneeze! Fingers out!', PHEW = 'Phew! That was close!', SLIME = 'Eww, shark slime! Wipe it off!', TICKLE = 'Hee hee! That tickles!',
+    TIME = 'Bye bye, Meg! Now make the sun go round and round!', DIG = 'Somebody is at the beach! Brush the sand away!', FOSSIL = "A megalodon tooth! It's bigger than a hand!", COUNT = ['One!', 'Two!', 'Three!'], ODD = {sock:'A stinky sock!', bone:'A big old bone!', spoon:'A silver spoon!'},
+    MUSEUM = 'Back into the jaw! Tap it! Chomp!', FULL = 'The jaw is full! You found every tooth!', CHOMP = 'Chomp!';
+  let level = 0, L = LEVELS[0], part = 'mouth', back = null, ground = null, face = null, m = {cx:0, my:0, rx:1, ry:1, tw:19, th:24, floor:0, eye:0}, teeth = [], drops = [], grab = null, slime = [], snz = null, sneezed = false, wigs = 0, gape = 1, want = 1, rise = 0, hint = false, since = 0, told = {}, lick = 0, blink = 2, nose = 0, age = 0, spin = 0, lastP = null, finds = [], cover = null, brush = null, kid = 0, jaw = new Set(), flying = [], chomp = 9, hops = 0, deck = [], keyDir = 0, looked = {x:0, y:0}, touched = false, yearN = 0, scrape = 0, wasFull = false;
+  const mouth = () => G.phase === 'play' && part === 'mouth', left = () => teeth.filter(t => t.wob && !t.out), once_ = (k, line, then) => { if (told[k]) return false; told[k] = 1; G.say(line, then); return true; };
+
+  /* ----- sounds ----- */
+  const sfx = {
+    squeak(k){ G.snd.play(() => { const f = 420 + k*380; tone(f, f*1.5, .07, 'triangle', .2); tone(f*1.5, f*1.15, .07, 'triangle', .13, .07); noise(.05, 'bandpass', 1500 + k*900, 2200, .12); }); }, tink(i){ const f = 523*Math.pow(2, [0, 2, 4, 5, 7, 9, 11, 12, 14][i]/12); G.snd.play(() => { tone(f*2, f*2, .28, 'sine', .22); tone(f*5.4, f*5.4, .07, 'sine', .07); noise(.02, 'bandpass', 4200, 3600, .16); }); },
+    stretch(k){ G.snd.play(() => tone(150 + k*120, 190 + k*190, .12, 'sawtooth', .06, 0, 9, 900)); }, twang(){ G.snd.play(() => [0, .08, .15].forEach((d, i) => tone(330 - i*50, 190 - i*20, .12, 'triangle', .22 - i*.05, d))); },
+    pop(){ tone(220, 980, .08, 'sine', .4); noise(.05, 'bandpass', 1500, 2600, .4); tone(90, 60, .2, 'sine', .25, .03); [784, 1047, 1319].forEach((f, i) => tone(f, f, .16, 'triangle', .13, .14 + i*.08)); }, grow(){ G.snd.play(() => tone(420, 1180, .32, 'sine', .16)); G.later(() => G.snd.play(() => { tone(1568, 1568, .3, 'sine', .14); tone(2349, 2349, .3, 'sine', .08, .07); }), 330); },
+    thud(){ G.snd.play(() => { tone(110, 42, .3, 'sine', .4); noise(.2, 'lowpass', 420, 120, .4); }); }, giggle(){ G.snd.play(() => [0, .13, .26, .39].forEach((d, i) => vox({at:d, vol:.34, f0:[[0, 190 - i*8], [.05, 250 - i*10], [.1, 170]], amp:[[0, 0], [.02, 1], [.11, 0]], form:[{f:560, q:3}, {f:1100, q:4, g:.6}], rough:.3, roughHz:40, noise:.15}))); },
+    ah(k){ G.snd.play(() => vox({vol:.3 + k*.1, f0:[[0, 130 + k*40], [.42, 190 + k*70]], amp:[[0, 0], [.1, 1], [.45, 0]], form:[{f:720, q:3}, {f:1180, q:4, g:.6}], noise:.35, rough:.25, roughHz:30})); }, choo(){ noise(.5, 'lowpass', 2600, 240, .75); noise(.18, 'bandpass', 2200, 900, .5); tone(260, 70, .32, 'sawtooth', .16, 0, 0, 1300); tone(70, 40, .45, 'sine', .35); },
+    rumble(){ G.snd.play(() => { tone(46, 62, 1.5, 'sine', .4); noise(1.5, 'lowpass', 130, 260, .5); }); }, chomp(){ tone(150, 60, .12, 'triangle', .4); noise(.06, 'bandpass', 2000, 900, .5); tone(1250, 900, .04, 'square', .07); }, wipe(){ G.snd.play(() => { noise(.14, 'bandpass', 700, 1700, .3); tone(240, 420, .12, 'sine', .12); }); },
+    year(a){ const f = 262*Math.pow(2, Math.floor(a*19)/12); G.snd.play(() => { tone(f*2, f*2, .1, 'triangle', .11); noise(.09, 'bandpass', 900 + a*1500, 1500 + a*1500, .07); }); }, brush(){ G.snd.play(() => noise(.08, 'bandpass', 2600, 3400, .2)); }, find(i){ [523, 659, 784, 1047].forEach((f, n) => tone(f*(1 + i*.12), f*(1 + i*.12), .16, 'triangle', .16, n*.07)); }, clack(i){ tone(700 + i*120, 420, .06, 'square', .08); tone(190, 110, .1, 'triangle', .3); }, slop(){ G.snd.play(() => { noise(.3, 'lowpass', 900, 200, .5); tone(300, 90, .25, 'sine', .2); }); }
+  };
+
+  /* ----- laying it out ----- */
+  const arc = u => Math.pow(1 - Math.min(1, Math.pow(Math.abs(u), 2.4)), 1/2.4);   // how far the gums are from the middle of the mouth, u from side to side
+  const seat = t => ({x:m.cx + t.u*m.rx, y:m.my + (t.up ? -1 : 1)*m.ry*gape*arc(t.u) + (t.up ? 1 : -1)*2 + rise}), dirOf = t => t.up ? 1 : -1, mid = t => { const s = seat(t); return {x:s.x, y:s.y + dirOf(t)*m.th*.42}; };
+  const sprite = (t, look) => (t.up ? mdTooth : mdLower)(m.tw, m.th, look), digTop = () => Math.round(G.F.h*(G.F.w > G.F.h*1.25 ? .36 : .33));
+  function build(keep){
+    const {w, h} = G.F, wide = w > h*1.25, fl = Math.round(clamp(h*.13, 15, 30)), E = wide ? 25 : clamp(h*.27, 33, 64), ry = Math.min((h - fl - 8 - E)/2, 52), rx = Math.min(w*.445, ry*2.7, 92);
+    m = {cx:Math.round(w/2), my:Math.round(E + ry + (h - fl - 8 - E - 2*ry)*.4), rx, ry, tw:Math.round(clamp(rx*.37, 19, 27)), th:Math.round(clamp(ry*(wide ? .78 : .66), 22, 34)), floor:h - fl, eye:Math.round(wide ? 7 : clamp(ry*.2, 7, 10)), wide, top:wide ? 3 : Math.max(3, Math.round(E + (h - fl - 8 - E - 2*ry)*.4) - 54)}; m.ey = wide ? 15 : Math.max(m.my - ry - 27, m.top + m.eye + 7);
+    ground = digTop(); paintBack(); paintFace();
+    if (!keep){
+      part = 'mouth'; teeth = [...UP.map((u, i) => ({i, u, up:true})), ...LOW.map((u, i) => ({i:i + 5, u, up:false}))].map(t => ({...t, wob:L.wob.includes(t.i), need:L.need, wig:0, tugs:0, loose:false, out:false, ang:0, kick:0, off:0, found:!L.hide, grow:1, glint:0}));
+      drops = []; slime = []; snz = null; sneezed = false; wigs = 0; gape = .45; want = 1; rise = h; hint = false; since = 0; told = {}; age = 0; spin = 0; yearN = 0; finds = []; cover = null; flying = []; chomp = 9; kid = level % 3; sfx.rumble(); wasFull = false;
+    } else if (part === 'dig') lay();
+    grab = null; lastP = null; brush = {x:w/2, y:h*.7}; slots();
+  }
+  const slots = () => G.slots(L.wob.map(i => { const f = finds.find(q => q.i === i), d = drops.some(q => q.i === i), fossil = (f && f.got) || (d && G.phase !== 'play'); return [btArt(fossil ? 'md-slot-f' : 'md-slot', () => mdTooth(15, 19, fossil ? 'fossil' : 'white'), 4), !!d]; }), `${drops.length} of ${L.wob.length} teeth out`);
+  function paintBack(){   // the sea behind Meg
+    const {w, h} = G.F, fy = m.floor, p = new Paper(w, h).ramp(['#7FD8E4', '#46AACB', '#2C7FB0', '#22608F'], 0, fy).ramp(['#F2D59A', '#D9B172'], fy, h);
+    p.dots((x, y) => { const q = fy + Math.sin(x*.11)*1.6; if (y < fy + 4 && y >= q - 1 && y < q + 1) return '#FFEBC0'; if (y > fy + 3 && sr(x*3.3 + y*9.1) < .04) return '#BE9458'; if (y < fy*.6){ const s = (x + y*.55) % 46; if (s < 7 - y*.03 && bay(x, y) < .3) return '#A9EAF0'; } return null; }); p.flat(); back = p.c;
+  }
+  function paintFace(){   // the head without its mouth: a dark back, a pale chin, nostrils, freckles and gills
+    const {w} = G.F, H = Math.round(m.my + m.ry + 12), top = m.top, pw = m.top < 6 ? 3 : 2.3, R = m.rx*1.2 + 9, cy = (top + H)/2, P = new Pix(w, H + 2), s = m.cx;
+    P.poly([[s - 15, top + 7], [s - 3, top - 13], [s + 4, top - 14], [s + 17, top + 7]], 'B'); for (const q of [-1, 1]) P.poly([[s + q*(R - 14), cy + 6], [s + q*(R + 26), cy + 30], [s + q*(R - 16), cy + 30]], 'B');
+    P.each(0, top, w, H, (x, y) => { const u = (x + .5 - s)/R, v = (y + .5 - cy)/((H - top)/2); if (Math.pow(Math.abs(u), pw) + Math.pow(Math.abs(v), pw) <= 1) P.set(x, y, y > m.my + 3 + Math.abs(u)*-5 + Math.sin(x*.5)*1.2 ? 'w' : 'b'); });
+    P.shade('b', 'B', 'l', 3).shade('w', 'W', null, 3).speck('b', 'B', 26, 4); const n = m.my - m.ry - 9; P.ell(s, n - 1, m.rx*.3, 5, 'l').ell(s - 7, n, 2.4, 1.7, 'k').ell(s + 7, n, 2.4, 1.7, 'k');
+    for (const q of [-1, 1]) for (let i = 0; i < 3; i++){ const x = s + q*(R - 5 - i*4); P.line(x, m.my - 9 + i, x - q*2, m.my + 1 + i, 'B'); } face = P.outline('o').canvas({b:'#6E94B4', B:'#527799', l:'#93B8D2', w:'#EEF4F6', W:'#C9D8E0', k:'#2C4358', o:'#22384A'});
+  }
+
+  /* ----- in the mouth ----- */
+  const near = p => teeth.filter(t => !t.out).map(t => { const q = mid(t); return {t, d:Math.hypot(q.x - p.x, (q.y - p.y)*.8)}; }).filter(q => q.d < m.tw*.5 + 7).sort((a, b) => a.d - (a.t.wob ? 3 : 0) - b.d + (b.t.wob ? 3 : 0))[0]?.t;
+  function wiggle(t, dir){   // one more to the side: looser
+    if (t.out || !t.wob || snz) return; t.kick = .34*dir*(.5 + t.wig/t.need); wigs++; touched = true; since = 0; hint = false;
+    if (t.loose){ t.extra = (t.extra || 0) + 1; sfx.squeak(1.1); if (t.extra >= 7) pull(t); return; }
+    t.wig++; sfx.squeak(t.wig/t.need); const s = seat(t); G.burst(s.x, s.y, 4, 16, ['#FFFFFF', '#FFD0DA'], 20, .35);
+    if (L.sneeze && !sneezed && wigs >= 3 && t.wig < t.need){ sneezeNow(); return; }
+    if (t.wig >= t.need){ t.loose = true; sfx.twang(); once_('loose' + t.i, LOOSE); } else if (!t.found){ t.found = true; once_('found' + t.i, FOUND); } else if (t.wig === 2 && Math.random() < .5) sfx.giggle();
+  }
+  function pull(t){
+    t.tugs++; since = 0; if (L.tug && t.tugs < L.tug && !(t.extra >= 7)){ sfx.twang(); nose = .5; t.snap = .2; if (grab) grab.spent = true; once_('hard' + t.i, HARD); return; }
+    const s = mid(t), held = grab && grab.t === t; t.out = true; sfx.pop(); G.burst(s.x, s.y, 16, 62, ['#FFFFFF', '#FFF08A', '#FF9AB0'], 60, .6); lick = 0; drops.push({i:t.i, fx:s.x/G.F.w, x:s.x, y:s.y, vx:(Math.random() - .5)*24, vy:-20, rot:0, vr:(Math.random() - .5)*5, st:held ? 'held' : 'fall', t:0}); if (held) grab.t = null;
+    G.say(OUT); slots(); G.later(() => { t.out = false; t.wob = false; t.loose = false; t.wig = 0; t.off = 0; t.ang = 0; t.grow = 0; t.glint = 1.6; sfx.grow(); if (!once_('grow', GROW, () => { if (left().length === 1) once_('more', MORE); }) && left().length === 1) once_('more', MORE); }, 1100);
+  }
+  function sneezeNow(){ sneezed = true; snz = {t:0, n:0, choo:false}; hush(); G.say(SNEEZE); }
+  function choo(){
+    snz.choo = true; sfx.choo(); nose = 1; chomp = 0; const hit = !!G.finger(); for (let i = 0; i < 34; i++){ const a = Math.random()*Math.PI*2, v = 40 + Math.random()*110; G.bit({x:m.cx + Math.cos(a)*10, y:m.my + Math.sin(a)*8, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:.9, r:i % 3 ? 0 : 2 + i % 4, s:2, c:['#FFFFFF', '#C6F4FF', '#B8F07A'][i % 3]}); }
+    if (hit){ slime = Array.from({length:7}, (_, i) => ({fx:[.2, .78, .5, .14, .86, .36, .68][i], fy:[.2, .16, .42, .62, .56, .84, .82][i], r:12 + i % 3*3, t:0})); sfx.slop(); grab = null; } G.later(() => G.say(hit ? SLIME : PHEW), 700);
+  }
+  const wipe = p => { const {w, h} = G.F, n = slime.length; slime = slime.filter(s => Math.hypot(s.fx*w - p.x, s.fy*h - p.y) > s.r + 5); if (slime.length < n){ sfx.wipe(); G.burst(p.x, p.y, 7, 40, ['#B8F07A', '#E4FFC0'], 60, .4); since = 0; } return slime.length < n; };
+  function toTime(){ if (part !== 'mouth') return; part = 'time'; want = .45; since = 0; hint = false; grab = null; lastP = null; drops.forEach((d, i) => { d.st = 'lie'; d.fx = (i + 1)/(drops.length + 1); }); sfx.giggle(); G.say(TIME); }
+
+  /* ----- a million years ----- */
+  function turnTime(dist){ spin = Math.min(1.5, spin + dist/(G.F.w*.9)); since = 0; }
+  function toDig(){ part = 'dig'; since = 0; hint = false; lastP = null; finds = [...drops.map(d => ({i:d.i, k:'tooth'})), ...(L.find ? [{i:-1, k:L.find}] : [])].map(f => ({...f, got:false, t:0})); const n = finds.length, at = {1:[[.52, .5]], 2:[[.28, .36], [.7, .66]], 3:[[.24, .68], [.55, .3], [.8, .7]], 4:[[.2, .32], [.43, .72], [.64, .28], [.84, .7]]}[n].slice(), odd = Math.floor(Math.random()*n); if (L.find) finds.splice(odd, 0, finds.pop()); finds.forEach((f, i) => { f.fx = at[i][0]; f.fy = at[i][1]; f.rot = (sr(level*3 + i) - .5)*1.5; }); lay(); G.say(DIG); }
+  const spot = f => ({x:f.fx*G.F.w, y:ground + 6 + f.fy*(G.F.h - ground - 10)}), size = () => Math.round(clamp((G.F.h - ground)*.34, 24, 38)), FR = () => size()*.52;
+  const disc = r => once('md-disc' + r, () => new Pix(r*2 + 1, r*2 + 1).ell(r + .5, r + .5, r, r, 'k').canvas({k:'#000000'}));
+  function lay(){   // the sand that is to be brushed away: a picture, and squares of 4 that say what is open
+    const {w, h} = G.F, H = h - ground, p = new Paper(w, H).ramp(['#FBE3AE', '#F4D294', '#EBC07C'], 0, H); p.dots((x, y) => sr(x*2.1 + y*7.3) < .05 ? '#D8A864' : sr(x*5.1 + y*3.7) < .02 ? '#FFF6D8' : y > 5 && Math.abs(Math.sin(x*.05 + y*.16 + Math.sin(x*.09)*1.5)) < .035 ? '#E2B572' : null); p.flat(); cover = {c:p.c, g:p.c.getContext('2d'), cw:Math.ceil(w/4), open:new Set()};
+    finds.forEach(f => { if (f.got){ const s = spot(f); rub(s.x, s.y, Math.ceil(FR()) + 2); } });
+  }
+  function rub(x, y, r){ const g = cover.g, Y = y - ground; g.globalCompositeOperation = 'destination-out'; g.drawImage(disc(r), Math.round(x - r), Math.round(Y - r)); g.globalCompositeOperation = 'source-over'; for (let j = Math.floor((Y - r)/4); j <= (Y + r)/4; j++) for (let i = Math.floor((x - r)/4); i <= (x + r)/4; i++) if (i >= 0 && j >= 0 && i < cover.cw && Math.hypot(i*4 + 2 - x, j*4 + 2 - Y) <= r) cover.open.add(j*cover.cw + i); }
+  const bare = f => { const s = spot(f), r = FR()*.85, Y = s.y - ground; let n = 0, k = 0; for (let j = Math.floor((Y - r)/4); j <= (Y + r)/4; j++) for (let i = Math.floor((s.x - r)/4); i <= (s.x + r)/4; i++) if (Math.hypot(i*4 + 2 - s.x, j*4 + 2 - Y) <= r){ n++; if (cover.open.has(j*cover.cw + i)) k++; } return n ? k/n : 1; };
+  function brushTo(p){
+    if (!cover) return; const a = lastP || p, n = Math.max(1, Math.ceil(Math.hypot(p.x - a.x, p.y - a.y)/4)), before = cover.open.size; for (let i = 1; i <= n; i++) rub(a.x + (p.x - a.x)*i/n, a.y + (p.y - a.y)*i/n, 9); lastP = {x:p.x, y:p.y}; brush = {x:p.x, y:p.y}; if (cover.open.size === before) return;
+    since = 0; if (G.T - scrape > .11){ scrape = G.T; sfx.brush(); } for (let i = 0; i < 2; i++) G.bit({x:p.x + (Math.random() - .5)*12, y:p.y, vx:(Math.random() - .5)*50, vy:-20 - Math.random()*30, g:130, life:.45, s:2, c:i ? '#FFF0C4' : '#E2B572'});
+    finds.forEach(f => { if (f.got || bare(f) < .68) return; f.got = true; f.t = 0; hint = false; const s = spot(f); rub(s.x, s.y, Math.ceil(FR()) + 2); G.burst(s.x, s.y, 14, 60, ['#FFFFFF', '#FFF08A', '#FFC8E0'], 20, .7); if (f.k !== 'tooth'){ sfx.slop(); G.say(ODD[f.k]); return; }
+      const k = finds.filter(q => q.got && q.k === 'tooth').length, all = k === drops.length; sfx.find(k); slots(); if (all) G.epoch++; const more = () => { if (all) G.later(toMuseum, 900); }; if (!once_('fossil', FOSSIL)) G.say(COUNT[k - 1]); G.later(more, k === 1 ? 3000 : 1300); });
+  }
+
+  /* ----- the museum ----- */
+  function toMuseum(){ if (G.phase !== 'play') return; G.phase = 'soon'; part = 'museum'; slots(); flying = drops.map((d, i) => ({i:d.i, t:-.5 - i*.55})); G.later(() => { flying.forEach(f => jaw.add(f.i)); const full = jaw.size >= ALL && !wasFull; wasFull = full; G.party(full ? FULL : MUSEUM, 2400); hops = G.T; if (full) for (let i = 0; i < 6; i++) G.later(() => { if (G.phase === 'party') bite(); }, 2600 + i*240); }, 1500 + drops.length*550); }
+  const bite = () => { chomp = 0; hops = G.T; sfx.chomp(); }, MJ = () => { const {w, h} = G.F, wide = w > h*1.25; const low = h < 150; return {x:w/2, y:Math.round(h*(low ? .35 : .4)), rx:Math.min(w*(wide ? .36 : .4), 84), ry:Math.min(h*(low ? .25 : .29), w*.36, 54)}; };
+  const jawOpen = () => chomp < .5 ? (chomp < .12 ? 1 - chomp/.12*.62 : .38 + clamp((chomp - .2)/.3, 0, 1)*.62) : 1;
+
+  /* ----- every frame ----- */
+  function tick(dt){
+    const {w, h} = G.F, f = G.finger(); since += dt; chomp += dt; lick = Math.max(0, lick - dt); nose = Math.max(0, nose - dt*2); blink -= dt; if (blink < -.14) blink = 1.6 + Math.random()*3; const g0 = f || {x:m.cx + Math.sin(G.T*.7)*20, y:m.my}; looked.x += (g0.x - looked.x)*Math.min(1, dt*7); looked.y += (g0.y - looked.y)*Math.min(1, dt*7);
+    if (part === 'mouth' || part === 'time'){
+      if (part === 'mouth') rise = rise > .5 ? rise*Math.pow(.035, dt) : 0; else rise = Math.min(h + 30, rise + dt*(30 + rise*1.7));
+      let goal = rise > 30 && part === 'mouth' ? .45 : want; if (snz && !snz.choo) goal = 1.04 + Math.sin(G.T*16)*.02; if (chomp < .3) goal = .42; gape += (goal - gape)*Math.min(1, dt*(chomp < .3 ? 26 : 7));
+    }
+    if (snz){ snz.t += dt; if (!snz.choo && snz.t > .45 + snz.n*.75 && snz.n < 3){ sfx.ah(snz.n/2); snz.n++; nose = .5; } if (!snz.choo && snz.t > 2.9) choo(); if (snz.t > 3.7) snz = null; }
+    slime.forEach(s => { s.t += dt; if (s.t > 7) s.fy += dt*.16; }); slime = slime.filter(s => s.fy < 1.15);
+    teeth.forEach(t => {
+      t.grow = Math.min(1, t.grow + dt*1.5); t.glint = Math.max(0, t.glint - dt); t.kick *= Math.pow(.02, dt); if (t.snap) t.snap = Math.max(0, t.snap - dt); const mine = grab && grab.t === t; let a = t.kick, o = t.loose ? 2.5 : 0;
+      if (mine){ const k = clamp((grab.x - grab.x0)/16, -1, 1); a = t.wob ? k*(.13 + .5*t.wig/t.need) : k*.02; if (t.wob){ const d = Math.max(0, dirOf(t)*(grab.y - grab.y0)); o = t.loose ? 2.5 + Math.min(grab.spent ? 3 : 16, d*.75) : Math.min(3, d*.25); } } else if (t.wob && !t.out && (t.found || since > 13)) a += Math.sin(G.T*(5 + t.i))*(.05 + .11*t.wig/t.need)*(Math.sin(G.T*1.3 + t.i) > -.2 ? 1 : .2);
+      t.ang += (a - t.ang)*Math.min(1, dt*22); t.off += (o - t.off)*Math.min(1, dt*20);
+    });
+    drops.forEach(d => { d.t += dt; if (d.st === 'held'){ if (!f || part !== 'mouth'){ d.st = 'fall'; d.vx = clamp((d.x - (d.px ?? d.x))/Math.max(dt, .01)*.3, -60, 60); return; } d.px = d.x; d.x += (f.x - d.x)*Math.min(1, dt*18); d.y += (f.y - d.y)*Math.min(1, dt*18); d.rot = Math.sin(G.T*4)*.12; if (d.t > 3.5) d.st = 'fall'; } else if (d.st === 'fall'){ d.vy += 130*dt; d.vy = Math.min(d.vy, 105); d.x = clamp(d.x + d.vx*dt, 10, w - 10); d.y += d.vy*dt; d.rot += d.vr*dt; if (d.y >= m.floor + 1){ d.y = m.floor + 1; d.st = 'lie'; d.fx = d.x/w; sfx.thud(); nose = .3; for (let i = 0; i < 12; i++) G.bit({x:d.x + (Math.random() - .5)*20, y:m.floor, vx:(Math.random() - .5)*70, vy:-20 - Math.random()*45, g:140, life:.6, s:2, c:i % 2 ? '#FFEBC0' : '#D9B172'}); } } });
+    if (part === 'mouth' && G.phase === 'play' && !left().length && teeth.every(t => !t.out && t.grow >= 1) && drops.every(d => d.st === 'lie') && !slime.length && !snz && !told.go){ told.go = 1; G.later(toTime, 1500); }
+    if (part === 'mouth' && G.phase === 'play' && since > 6.5 && !snz && !G.finger() && rise < 1 && left().length) hint = true;
+    if (part === 'time' && rise > h*.5 && G.phase === 'play'){
+      const v = Math.min(spin, 1); spin = Math.max(0, spin - dt*1.15); const was = age; age = Math.min(1, age + dt*(Math.min(.15, v*.42) + (since > 5 ? .035 : .012))); if (since > 4) hint = true; else if (age > .05) hint = false; if (Math.floor(age*19) > Math.floor(was*19)) sfx.year(age); while (yearN < 3 && age >= YEARS[yearN][0]) G.say(YEARS[yearN++][1]);
+      if (age >= 1 && !told.dig){ told.dig = 1; G.later(toDig, 1900); }
+    }
+    if (part === 'dig'){ finds.forEach(q => { if (q.got) q.t += dt; }); if (since > 6) hint = true; }
+    flying.forEach(q => { const was = q.t; q.t += dt*(q.t < 0 ? 1 : 1.9); if (was < 1 && q.t >= 1){ sfx.clack(q.i); hops = G.T; } });
+  }
+
+  /* ----- drawing ----- */
+  function paintMeg(){
+    const {g, w, pic} = G.F, R = Math.round(rise), sh = Math.round(Math.sin(G.T*38)*nose*2); if (R > G.F.h) return; g.drawImage(face, sh, R);
+    const top = [], bot = []; for (let x = Math.ceil(m.cx - m.rx); x < m.cx + m.rx; x++){ if (x < 0 || x >= w) continue; const a = m.ry*gape*arc((x + .5 - m.cx)/m.rx), yU = Math.round(m.my - a) + R, yL = Math.round(m.my + a) + R; top.push([x, yU]); bot.push([x, yL]); g.fillStyle = '#7C1E38'; g.fillRect(x + sh, yU, 1, yL - yU); const in_ = Math.round(a*.34); if (a > 12){ g.fillStyle = '#4E1028'; g.fillRect(x + sh, yU + Math.round(a*.55), 1, Math.max(0, yL - yU - Math.round(a*.55) - in_)); } const t = Math.sqrt(Math.max(0, 1 - Math.pow((x - m.cx)/(m.rx*.56), 2)))*m.ry*.4*gape, lk = lick > 0 ? Math.sin(G.T*13 + x*.15)*2.4 : Math.sin(G.T*1.7 + x*.05); if (t > 1){ const y = Math.round(yL - 5 - t + lk); g.fillStyle = '#F26A86'; g.fillRect(x + sh, y, 1, yL - y); g.fillStyle = '#FF97AA'; g.fillRect(x + sh, y, 1, 2); if (Math.abs(x - m.cx) < 1){ g.fillStyle = '#D24E6C'; g.fillRect(x + sh, y + 4, 1, Math.max(0, yL - y - 6)); } } }
+    g.save(); g.beginPath(); top.forEach(([x, y], i) => { if (i) g.lineTo(x + sh, y); else g.moveTo(x + sh, y); g.lineTo(x + sh + 1, y); }); bot.slice().reverse().forEach(([x, y]) => { g.lineTo(x + sh + 1, y); g.lineTo(x + sh, y); }); g.clip();   // nothing sticks out of the mouth
+    teeth.forEach(t => { if (t.out) return; const s = seat(t), d = dirOf(t), c = sprite(t, t.loose ? 'white' : 'seated'), gr = t.grow < 1 ? t.grow*(2 - t.grow) : 1; g.save(); g.translate(Math.round(s.x) + sh, Math.round(s.y)); g.rotate(-d*t.ang); g.drawImage(c, -Math.round(c.width/2), t.up ? Math.round(-m.th*.3 + t.off - (1 - gr)*m.th*.8) : Math.round(-c.height + m.th*.3 - t.off + (1 - gr)*m.th*.8)); g.restore(); if (t.glint && Math.floor(G.T*6) % 2){ g.fillStyle = '#FFFFFF'; const q = mid(t); g.fillRect(Math.round(q.x) - 4, Math.round(q.y), 9, 1); g.fillRect(Math.round(q.x), Math.round(q.y) - 4, 1, 9); } }); g.restore();
+    const gum = (pts, s) => pts.forEach(([x, y]) => { const b = Math.round(Math.abs(Math.sin((x - m.cx)*Math.PI/(m.rx*.37) + (s > 0 ? Math.PI/2 : 0)))*2), H = 5 + b; g.fillStyle = '#E8718C'; g.fillRect(x + sh, s > 0 ? y : y - H, 1, H); g.fillStyle = '#FFA3B4'; g.fillRect(x + sh, s > 0 ? y + 1 : y - 3, 1, 2); g.fillStyle = '#22384A'; g.fillRect(x + sh, s > 0 ? y - 1 : y, 1, 2); }); gum(top, 1); gum(bot, -1);
+    const ey = m.ey + R, dx = m.rx*(m.wide ? .62 : .6), happy = (lick > 0 || (snz && snz.choo) || part === 'time'), squint = snz && !snz.choo; for (const q of [-1, 1]){ const x = Math.round(m.cx + q*dx) + sh; if (happy || squint || blink < 0){ g.fillStyle = '#22384A'; for (let i = -m.eye; i <= m.eye; i++) g.fillRect(x + i, Math.round(ey + (squint ? q*i*.35 : blink < 0 ? 0 : Math.abs(i)*.6 - 3)), 1, 2); continue; }
+      pic(mdEye(m.eye, 0), x, ey); const a = Math.atan2(looked.y - ey, looked.x - x), r = m.eye*.36; g.fillStyle = '#1E2C3A'; const px = Math.round(x + Math.cos(a)*r), py = Math.round(ey + Math.sin(a)*r), n = Math.round(m.eye*.46); g.fillRect(px - n, py - n + 1, n*2, n*2 - 2); g.fillRect(px - n + 1, py - n, n*2 - 2, n*2); g.fillStyle = '#FFFFFF'; g.fillRect(px - n + 1, py - n + 1, 2, 2); }
+  }
+  function paintSlime(){ const {g, w, h} = G.F; slime.forEach((s, i) => { const x = s.fx*w, y = s.fy*h, k = clamp(s.t*6, 0, 1); g.fillStyle = '#5E9A2C'; const b = (r, dx, dy) => g.drawImage(mdBlob(Math.max(2, Math.round(r*k))), Math.round(x + dx - r*k - 1), Math.round(y + dy - r*k - 1)); b(s.r, 0, 0); b(s.r*.6, -s.r*.8, 4); b(s.r*.55, s.r*.8, -3); b(s.r*.4, 2, s.r + Math.sin(G.T*2 + i)*2 + 2); }); }
+  const mdBlob = r => once('md-blob' + r, () => new Pix(r*2 + 2, r*2 + 2).ell(r + 1, r + 1, r, r, 'b').shade('b', 'B', null, 2).ell(r*.7 + 1, r*.6 + 1, Math.max(1, r*.24), Math.max(1, r*.18), 'w').canvas({b:'#A8E45ED8', B:'#7CBB3CD8', w:'#F4FFE0'}));
+  const LAYER = ['#E8C488', '#D3A468', '#C08A56', '#DDB27A', '#B57C50', '#CC9A62'];
+  function paintTime(){   // day and night fly by, the sea goes down, the sand piles up over the teeth
+    const {g, w, h, pic} = G.F, e = age*age*(3 - 2*age), turn = age*4, n = calm() ? .2 : .5 - .5*Math.cos(turn*Math.PI*2), sky = ['#8FD8F4', '#B4E8F6', '#DDF4EE'], night = ['#2E3A7C', '#4A569C', '#7A78B4'], gy = Math.round(m.floor - (m.floor - ground)*e), sea = Math.round(-14 + (h*.99)*clamp((age - .06)/.62, 0, 1));
+    for (let i = 0; i < 3; i++){ g.fillStyle = mix(sky[i], night[i], n*.82); g.fillRect(0, Math.round(h*i*.17), w, h); }
+    const R = Math.min(w*.4, 74), cy = Math.max(R*.62, ground*1.02), a = turn*Math.PI*2 - Math.PI/2; pic(sunArt(9), w/2 + Math.cos(a)*R, cy + Math.sin(a)*Math.min(R, cy - 12)); { const x = Math.round(w/2 - Math.cos(a)*R), y = Math.round(cy - Math.sin(a)*Math.min(R, cy - 12)); g.drawImage(mdMoon(), x - 9, y - 9); }
+    const walk = (c0, c1, draw) => { const k = (age - c0)/(c1 - c0); if (k > 0 && k < 1) draw(k); }; walk(.8, .97, k => pic(mdCastle(), w*.72, gy - 21 + (k < .2 ? (1 - k*5)*46 : k > .75 ? (k - .75)*4*48 : 0))); walk(.56, .8, k => pic(mdMammoth(Math.floor(G.T*5) & 1), -32 + (w + 64)*k, gy - 20 - Math.abs(Math.sin(G.T*8))*1.5));
+    if (sea < gy){ g.globalAlpha = .72; g.fillStyle = mix('#3FA6D0', '#2A4A90', n*.7); g.fillRect(0, Math.max(0, sea), w, gy - sea); g.globalAlpha = 1; g.fillStyle = '#E8FBFF'; if (sea > 0) for (let x = 0; x < w; x += 2) g.fillRect(x, sea + Math.round(Math.sin(x*.12 + G.T*4)*1.5), 2, 2); }
+    for (let y = gy; y < h; y++){ const d = h - y, i = Math.floor((d + Math.sin(d*.2)*2)/9); g.fillStyle = y < gy + 3 ? '#FBE3AE' : LAYER[((i % 6) + 6) % 6]; g.fillRect(0, y, w, 1); } drops.forEach(d => { const x = d.fx*w; pic(mdTooth(m.tw, m.th, age > .5 ? 'fossil' : 'white'), x, m.floor + 1, d.rot % 6.28); }); if (e < .3){ g.globalAlpha = 1 - e/.3; g.drawImage(back, 0, m.floor - 2, w, h - m.floor + 2, 0, m.floor - 2, w, h - m.floor + 2); g.globalAlpha = 1; drops.forEach(d => pic(mdTooth(m.tw, m.th, 'white'), d.fx*w, m.floor + 1, d.rot % 6.28)); }
+  }
+  const mdMoon = () => once('md-moon', () => new Pix(20, 20).ell(10, 10, 8, 8, 'm').shade('m', 'M', null, 2).ell(7, 8, 2, 2, 'M').ell(12, 12, 1.6, 1.6, 'M').outline('o').canvas({m:'#F4F2FF', M:'#C4C0E4', o:'#6E6AA4'}));
+  function paintDig(){
+    const {g, w, h, pic} = G.F; g.fillStyle = '#8FD8F4'; g.fillRect(0, 0, w, ground); g.fillStyle = '#B4E8F6'; g.fillRect(0, Math.round(ground*.4), w, ground); pic(sunArt(9), w - 22, 15); g.drawImage(cloudArt(.55), Math.round(w*.16 + Math.sin(G.T*.2)*4), 4); g.fillStyle = '#3FA6D0'; g.fillRect(0, ground - 15, w, 15); g.fillStyle = '#E8FBFF'; for (let x = 0; x < w; x += 2) g.fillRect(x, ground - 3 + Math.round(Math.sin(x*.1 + G.T*2)), 2, 2);
+    g.fillStyle = '#B98450'; g.fillRect(0, ground, w, h - ground); g.fillStyle = '#A8743F'; for (let i = 0; i < 90; i++) g.fillRect(Math.floor(sr(i*3.1)*w), ground + Math.floor(sr(i*7.7)*(h - ground)), 2, 1);
+    const S = size(), any = finds.some(f => f.got && f.t < 1.4); finds.forEach(f => { const s = spot(f), k = f.got ? Math.min(1, f.t*3) : 0, z = f.got ? 1 + Math.sin(Math.min(1, f.t*1.6)*Math.PI)*.22 : 1, c = f.k === 'tooth' ? mdTooth(Math.round(S*.8), S, 'fossil') : mdFind(f.k); if (!f.got) pic(c, s.x, s.y, f.rot); f.k_ = [c, s, z, k]; }); g.drawImage(cover.c, 0, ground);
+    finds.forEach(f => { if (!f.got) return; const [c, s, z, k] = f.k_; if (f.k === 'tooth' && f.t < 3) G.ring(s.x, s.y, S*.72, '#FFF08A', 12); pic(c, s.x, s.y - Math.sin(Math.min(1, f.t*1.6)*Math.PI)*8, f.rot*(1 - k), z); });
+    const kx = w*(w > h*1.25 ? .5 : .44); pic(mdKid(kid, any ? 'up' : 'dig'), Math.round(kx), Math.max(24, ground - 17) - (any ? Math.abs(Math.sin(G.T*9))*4 : 0)); finds.forEach((f, i) => { if (!f.got && Math.floor(G.T*1.6 + i) % 4 === 0){ const s = spot(f); g.fillStyle = '#FFFFFF'; g.fillRect(Math.round(s.x) - 3, Math.round(s.y), 7, 1); g.fillRect(Math.round(s.x), Math.round(s.y) - 3, 1, 7); } });
+  }
+  const jawSeat = (i, J, o) => { const up = i < 5, u = (up ? UP[i] : LOW[i - 5]); return {x:J.x + u*J.rx, y:J.y + (up ? -1 : 1)*J.ry*o*arc(u), up}; };
+  function paintMuseum(){
+    const {g, w, h, pic} = G.F, J = MJ(), o = jawOpen(), fy = Math.round(h*.82), tw = Math.round(clamp(J.rx*.34, 14, 24)), th = Math.round(clamp(J.ry*.6, 16, 28)); g.fillStyle = '#F3DDB8'; g.fillRect(0, 0, w, fy); g.fillStyle = '#EACFA2'; for (let x = 0; x < w; x += 12) g.fillRect(x, 0, 5, fy); g.fillStyle = '#B4683C'; g.fillRect(0, fy, w, h - fy); g.fillStyle = '#C97E4E'; g.fillRect(0, fy, w, 3); g.fillStyle = '#9C5630'; for (let x = 0; x < w; x += 20) g.fillRect(x, fy + 3, 1, h); g.fillStyle = '#8A4A2A'; g.fillRect(0, fy - 4, w, 4);
+    g.fillStyle = '#6A7A9C'; g.fillRect(Math.round(J.x) - 2, Math.round(J.y + J.ry*o + 6), 4, Math.max(0, fy - Math.round(J.y + J.ry*o + 6))); g.fillRect(Math.round(J.x) - 20, fy - 5, 40, 5);
+    for (const [c, d] of [['#6E5638', 6], ['#F0DDB0', 4], ['#FFF4D6', 1]]){ g.fillStyle = c; for (let i = 0; i < 130; i++){ const a = i/130*Math.PI*2, x = J.x + Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)), .83)*(J.rx + 5), y = J.y + Math.sign(Math.sin(a))*Math.pow(Math.abs(Math.sin(a)), .83)*(J.ry*o + 5); g.fillRect(Math.round(x) - d, Math.round(y) - d, d*2 + 1 - (d === 1), d*2 + 1 - (d === 1)); } }
+    for (let i = 0; i < ALL; i++){ const s = jawSeat(i, J, o), have = jaw.has(i) && !flying.some(f => f.i === i && f.t < 1) || flying.some(f => f.i === i && f.t >= 1), c = (s.up ? mdTooth : mdLower)(tw, th, have ? 'fossil' : 'slot'); g.drawImage(c, Math.round(s.x - c.width/2), Math.round(s.up ? s.y - 3 : s.y + 3 - c.height)); }
+    [0, 1, 2].forEach((k, i) => { const x = Math.max(17, w*.5 - 62) + i*Math.min(34, w*.25), t = G.T - hops - i*.05, z = t > 0 && t < .45 ? Math.sin(t/.45*Math.PI)*9 : 0; pic(mdKid((kid + k) % 3, z > 0 || flying.some(f => f.t < 1) ? 'up' : k ? 'up' : 'dig'), x, Math.min(h - 18, fy + 6) - z); });
+    flying.forEach(f => { if (f.t >= 1) return; const k = clamp(f.t, 0, 1), e = k*k*(3 - 2*k), s = jawSeat(f.i, J, o), sx = w/2, sy = h*.72, z = 1.5 - e*.5; if (f.t > -.45) pic((s.up ? mdTooth : mdLower)(tw, th, 'fossil'), sx + (s.x - sx)*e, sy + (s.y + (s.up ? th*.4 : -th*.4) - sy)*e - Math.sin(e*Math.PI)*18, Math.sin(k*Math.PI)*.8, z); });
+  }
+  function paint(){
+    const {g, h} = G.F; if (part === 'museum'){ paintMuseum(); G.paintBits(); return; } if (part === 'dig'){ paintDig(); handFor(); G.paintBits(); return; }
+    if (part === 'time' && rise > h*.5){ paintTime(); paintMegAway(); } else { g.drawImage(back, 0, 0); paintMeg(); drops.forEach(d => { if (d.st === 'lie') G.F.pic(mdTooth(m.tw, m.th, 'white'), d.x, d.y, d.rot); }); g.fillStyle = '#D9B172'; drops.forEach(d => { if (d.st === 'lie') g.fillRect(Math.round(d.x - m.tw*.6), m.floor + Math.round(m.th*.34), Math.round(m.tw*1.2), 3); else G.F.pic(mdTooth(m.tw, m.th, 'white'), d.x, d.y, d.rot); }); }
+    handFor(); G.paintBits(); paintSlime();
+    if (snz && !snz.choo){ const k = Math.abs(Math.sin(G.T*6)); G.ring(m.cx, m.my, 14 + k*4, '#FFFFFF', 12); }
+  }
+  const paintMegAway = () => { if (rise < G.F.h) paintMeg(); };
+  function handFor(){
+    if (!hint || G.phase !== 'play' || G.finger()) return; const {w, h} = G.F;
+    if (part === 'mouth' && !snz && !slime.length){ const q = left(), t = q.find(t => t.found) || (since > 13 ? q[0] : null); if (!t){ const a = teeth[Math.floor(G.T*.9) % teeth.length], s = mid(a); G.hand(s.x, s.y); return; } const s = mid(t); G.ring(s.x, s.y, m.tw*.8, '#FFF08A', 14); if (t.loose) G.hand(s.x, s.y + dirOf(t)*((G.T*.9 % 1)*24), 1); else G.hand(s.x + Math.sin(G.T*6)*10, s.y, 1); }
+    if (slime.length) G.hand(slime[0].fx*w + Math.sin(G.T*6)*8, slime[0].fy*h, 1);
+    if (part === 'time' && rise > h*.5){ const a = G.T*4, r = Math.min(w, h)*.2; G.ring(w/2, h*.5, r, '#FFFFFF', 14); G.hand(w/2 + Math.cos(a)*r, h*.5 + Math.sin(a)*r, 1); }
+    if (part === 'dig'){ const f = finds.find(f => !f.got && f.k === 'tooth'); if (f){ const s = spot(f); G.ring(s.x, s.y, FR() + 4, '#FFFFFF', 14); G.hand(s.x + Math.sin(G.T*6)*12, s.y + Math.sin(G.T*2.1)*7, 1); } }
+  }
+  function jaws(t){   // a bite that shuts over everything, and opens on the next patient
+    const {g, w, h} = G.F, k = t < .75 ? t/.75 : t < .85 ? 1 : 1 - (t - .85)/.75, e = k*k*(3 - 2*k), gap = Math.round((1 - e)*(h/2 + 16)); for (let x = 0; x < w; x++){ const tri = Math.abs((x % 26) - 13) - 6.5, edge = Math.round(h/2 + tri*1.5), a = edge - gap, b = edge + gap, c = h/2; g.fillStyle = '#C8445F'; g.fillRect(x, 0, 1, Math.max(0, Math.min(a, c - 15 - gap))); g.fillRect(x, c + 15 + gap, 1, h); g.fillStyle = '#FFFDF2'; if (a > c - 15 - gap) g.fillRect(x, c - 15 - gap, 1, a - (c - 15 - gap)); if (b < c + 15 + gap) g.fillRect(x, b, 1, c + 15 + gap - b); g.fillStyle = '#5E3A48'; g.fillRect(x, a - 1, 1, 1); g.fillRect(x, b, 1, 1); g.fillStyle = '#FFA3B4'; g.fillRect(x, c - 17 - gap, 1, 2); g.fillRect(x, c + 15 + gap, 1, 2); }
+    if (t < .75) bitten = false; else if (!bitten){ bitten = true; sfx.chomp(); }
+  }
+  let bitten = false;
+
+  /* ----- fingers and keys ----- */
+  function down(p){
+    if (G.phase === 'party' || G.phase === 'soon'){ if (part === 'museum' && G.phase === 'party'){ bite(); G.burst(p.x, p.y, 8, 50); if (!speaking() && !told.chomp){ told.chomp = 1; G.say(CHOMP); } } return; }
+    if (G.phase !== 'play') return; lastP = {...p};
+    if (slime.length && wipe(p)) return; if (part === 'time'){ turnTime(G.F.w*.5); return; }   // (a tap is a good push too)
+    if (part === 'dig'){ brushTo(p); return; } if (rise > 20) return;
+    const t = near(p); if (!t){ const dx = Math.abs(p.x - m.cx); if (dx < m.rx*.9 && p.y > m.my - m.ry*.55 && p.y < m.my + m.ry){ lick = 1.1; sfx.giggle(); if (!speaking()) once_('tickle', TICKLE); } else if (p.y < m.my - m.ry - 2 && dx < 24){ nose = .8; sfx.twang(); } else if (p.y < m.my - m.ry) blink = 0; return; }
+    grab = {t, x0:p.x, y0:p.y, x:p.x, y:p.y, ex:p.x, dir:0, spent:false}; if (snz) return; if (!t.wob){ sfx.tink(t.i); t.glint = .4; G.burst(mid(t).x, mid(t).y, 5, 26, ['#FFFFFF', '#CFF4FF'], 0, .3); return; } wiggle(t, t.wig % 2 ? 1 : -1);
+  }
+  function move(p){
+    if (G.phase !== 'play') return; if (slime.length){ wipe(p); return; } if (part === 'time'){ if (lastP) turnTime(Math.hypot(p.x - lastP.x, p.y - lastP.y)); lastP = {...p}; return; } if (part === 'dig'){ brushTo(p); return; }
+    if (!grab || !grab.t) return; const t = grab.t; grab.x = p.x; grab.y = p.y; if (!t.wob || snz) return; const d = dirOf(t)*(p.y - grab.y0);
+    if (!grab.dir){ if (Math.abs(p.x - grab.ex) > 4){ grab.dir = Math.sign(p.x - grab.ex); grab.ex = p.x; } } else if ((p.x - grab.ex)*grab.dir > 0) grab.ex = p.x; else if (Math.abs(p.x - grab.ex) > 5){ grab.dir = -grab.dir; grab.ex = p.x; wiggle(t, grab.dir); }
+    if (t.loose && !t.out){ if (grab.spent){ if (d < 7) grab.spent = false; } else if (d > 13) pull(t); else if (d > 5 && G.T - scrape > .13){ scrape = G.T; sfx.stretch(d/13); } } else if (!t.loose && d > 11 && !speaking() && !told['first' + t.i]){ told['first' + t.i] = 1; sfx.twang(); G.say(FIRST); }
+  }
+  function key(k, dn){
+    if (k === 'blur' || !dn) return true; const tap_ = k === ' ' || k === 'Enter'; if (!tap_ && !/^Arrow/.test(k)) return false; if (G.phase === 'party'){ if (part === 'museum') bite(); return true; } if (G.phase !== 'play') return true; if (slime.length){ slime.pop(); sfx.wipe(); return true; }
+    if (part === 'time'){ turnTime(24); return true; } if (part === 'dig'){ const d = {ArrowLeft:[-7, 0], ArrowRight:[7, 0], ArrowUp:[0, -7], ArrowDown:[0, 7]}[k] || [0, 0]; lastP = {...brush}; brushTo({x:clamp(brush.x + d[0], 4, G.F.w - 4), y:clamp(brush.y + d[1], ground + 4, G.F.h - 4)}); return true; }
+    const t = left()[0]; if (!t || rise > 20 || snz) return true; if (k === 'ArrowUp' || k === 'ArrowDown'){ if (t.loose) pull(t); else if (!speaking()) G.say(FIRST); return true; } const dir = k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : -keyDir || 1; if (dir !== keyDir){ keyDir = dir; wiggle(t, dir); } return true;
+  }
+  const ask = () => G.say(L.hide && !left().some(t => t.found) ? WHICH : left().some(t => t.loose) ? LOOSE : HOW);
+
+  const G = seaGame('megalodon', 'md', {
+    build, tick, paint, down, move, up(){ grab = null; lastP = null; }, key, sweep:jaws,
+    first(){ level = 0; L = LEVELS[0]; jaw = new Set(); },
+    next(){ level++; if (jaw.size >= ALL) jaw = new Set(); if (level < LEVELS.length) L = LEVELS[level]; else { if (!deck.length) deck = LEVELS.slice(2).sort(() => Math.random() - .5); const q = deck.pop(), ups = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort(() => (Math.random() - .5)).sort((a, b) => jaw.has(a) - jaw.has(b)); L = {...q, wob:ups.slice(0, q.wob.length)}; } },
+    greet(){ const go = () => { if (mouth()) ask(); }; if (level === 0 && !touched) G.say(HELLO, go); else if (L.hide || L.wob.length < 2) go(); else G.say(MANY[L.wob.length], go); },
+    again(){ hint = true; if (G.phase === 'party'){ G.say(MUSEUM); return; } if (G.phase !== 'play') return; if (slime.length) G.say(SLIME); else if (part === 'time') G.say(TIME); else if (part === 'dig') G.say(DIG); else if (left().length) ask(); }, idle:() => G.phase === 'play' && (part !== 'mouth' || (left().length > 0 && !snz && rise < 20))
+  });
+  return {
+    enter:G.enter, leave:G.leave, jump(i){ level = clamp(Number(i) || 0, 0, 40); L = LEVELS[Math.min(level, LEVELS.length - 1)]; jaw = new Set(level ? LEVELS.slice(0, Math.min(level, LEVELS.length)).flatMap(l => l.wob) : []); if (jaw.size >= ALL) jaw = new Set(); G.jump(); if (G.active) ask(); },
+    /* for the tests: places are fractions of the stage */
+    state(){ const {w, h} = G.F; return {active:G.active, level, phase:G.phase, part, w, h, up:rise < 20, hint, hide:!!L.hide, tug:L.tug || 1, teeth:teeth.map(t => { const q = mid(t); return {i:t.i, x:q.x/w, y:q.y/h, up:t.up, wob:t.wob, found:t.found, wig:t.wig, need:t.need, loose:t.loose, out:t.out, grown:t.grow >= 1}; }), all:L.wob.length, drops:drops.map(d => ({i:d.i, st:d.st, x:d.x/w, y:d.y/h})), sneeze:snz ? (snz.choo ? 'choo' : 'ah') : null, sneezed, slime:slime.map(s => ({x:s.fx, y:s.fy})), gape, age, finds:finds.map(f => { const s = spot(f); return {k:f.k, x:s.x/w, y:s.y/h, r:FR()/w, got:f.got}; }), ground:ground/h, jaw:[...jaw], full:wasFull, chomp:chomp < .5, next:!G.nextBtn.hidden, levels:LEVELS.length}; },
+    lines:() => [HELLO, HOW, ...MANY.slice(2), WHICH, FOUND, FIRST, LOOSE, HARD, OUT, GROW, MORE, SNEEZE, PHEW, SLIME, TICKLE, TIME, ...YEARS.map(y => y[1]), DIG, FOSSIL, ...COUNT, ...Object.values(ODD), MUSEUM, FULL, CHOMP]
   };
 })();
 
@@ -20708,7 +20975,7 @@ function areaLines(){
       ...Object.values(CAM_SAY), ...Object.values(MODE_SAY), 'Move the phone to look all around!', ...COSTUMES.map(c => `You're ${article(COSTUME_NAME[c])}!`), ...LOOK_ORDER.slice(1).map(k => LOOKS[k].say)],
     photos:['Your pictures!', 'Look at all your pictures!', 'No pictures yet! Tap the camera to take some!', 'All your pictures!'],
     music:[...Object.values(MUSIC_SAY), ...SONGS.map(x => x.n + '!'), 'Yay! Great dancing!', 'Stop!'],
-    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PufferPuff.lines(), ...WhaleSpout.lines(), ...CrabCastle.lines(), ...LobsterSnip.lines(), ...LanternFish.lines(), ...OldMacDonald.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
+    games:[...WildTap.lines(), ...MatchUp.lines(), ...SplishSplash.lines(), ...HideSeek.lines(), ...Tracks.lines(), ...CookieShop.lines(), ...Kitchen.lines(), ...Doctor.lines(), ...Wardrobe.lines(), ...MyPet.lines(), ...TaDa.lines(), ...BathTime.lines(), ...GoodnightBarn.lines(), ...DinoBuddies.lines(), ...SnackTime.lines(), ...SharkReef.lines(), ...TurtleTide.lines(), ...OctoClimb.lines(), ...PufferPuff.lines(), ...WhaleSpout.lines(), ...CrabCastle.lines(), ...LobsterSnip.lines(), ...LanternFish.lines(), ...Megalodon.lines(), ...OldMacDonald.lines(), ...PaintPals.lines(), ...MotionGames.lines()],
     shelved:FireflyFestival.lines(),   // (recorded, so it still talks if it comes back; not saved for offline)
     school:[SCHOOL_SAY.school, ...LetterPath.lines(), ...AbcZoo.lines(), ...AbcSnack.lines(), ...Caterpillar.lines(), ...NumZoo.lines(), ...NumSnack.lines(), ...Delivery.lines(), ...DinoPicnic.lines(), ...SchoolAdventures.lines(), ...Today.lines(), ...PlayTogether.lines()],
     words:FirstWords.lines()   // (in the slow voice, speaker "t")
@@ -20759,7 +21026,7 @@ async function renderMix(events, secs = 2, vol = TOY_VOL){
     if (!t) now.forEach(play); else off.suspend(Math.round(t*44100/128)*128/44100).then(() => { now.forEach(play); off.resume(); }); });
   return Array.from((await off.startRendering()).getChannelData(0));
 }
-window.__toyPhone = { shelved: SHELVED, tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), puffer: () => PufferPuff.state(), pufferJump: i => PufferPuff.jump(i), whale: () => WhaleSpout.state(), whaleJump: i => WhaleSpout.jump(i), crab: () => CrabCastle.state(), crabJump: i => CrabCastle.jump(i), lobster: () => LobsterSnip.state(), lobsterJump: i => LobsterSnip.jump(i), lantern: () => LanternFish.state(), lanternJump: i => LanternFish.jump(i), farm: () => OldMacDonald.state(), farmJump: i => OldMacDonald.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
+window.__toyPhone = { shelved: SHELVED, tada: () => TaDa.state(), tadaFed: n => TaDa.skip(n), tadaMeet: ks => TaDa.meet(ks), words:() => FirstWords.state(), bath: () => BathTime.state(), goodnight: () => GoodnightBarn.state(), sharkReef: () => SharkReef.state(), sharkReefJump: z => SharkReef.jump(z), turtle: () => TurtleTide.state(), turtleJump: (i, mirror) => TurtleTide.jump(i, mirror), turtleWay: k => TurtleTide.way(k), octo: () => OctoClimb.state(), octoJump: i => OctoClimb.jump(i), puffer: () => PufferPuff.state(), pufferJump: i => PufferPuff.jump(i), whale: () => WhaleSpout.state(), whaleJump: i => WhaleSpout.jump(i), crab: () => CrabCastle.state(), crabJump: i => CrabCastle.jump(i), lobster: () => LobsterSnip.state(), lobsterJump: i => LobsterSnip.jump(i), lantern: () => LanternFish.state(), lanternJump: i => LanternFish.jump(i), meg: () => Megalodon.state(), megJump: i => Megalodon.jump(i), farm: () => OldMacDonald.state(), farmJump: i => OldMacDonald.jump(i), caterpillar: () => Caterpillar.state(), caterpillarJump: i => Caterpillar.jump(i), motionGames: () => MotionGames.state(), quiet: () => QUIET.state(), quietAfter: ms => QUIET.after(ms), pic: n => ART[n] || schoolPic(n), snackPals: () => SnackTime.pals(), renderPad, renderMix, voiceFile: line => (VB.map && VB.map['n|' + line] || [])[0] || null, pads: () => ({drum:DRUMS.length, xylo:XYLO.length, piano:PIANO.length}), adventure: () => SchoolAdventures.state(), today: () => Today.state(), together: () => PlayTogether.state(), todayPlan: (p, doFor) => Today.force(p, doFor), todayDone: app => Today.done(app), timers: () => screenTimers.size, fxNode: () => fx, offline: () => OFFLINE.state(), offlineSave: all => OFFLINE.save(all), offlineCheck: all => OFFLINE.check(all), adventurePlan: k => SchoolAdventures.plan(k), adventureJump: k => SchoolAdventures.jump(k), go, renderFx, speakable, voiceLines, lineMs,
   voice: () => ({loaded: !!VB.map, clips: VB.map ? Object.keys(VB.map).length : 0, played: VB.played, fallbacks: VB.fallbacks.slice(), log: VB.log.slice(), last: VB.last,
     speaking: speaking(), sources: VB.srcs.length, waiting: !!lineWait}),
   recorded: () => Object.keys(REC), trims: FX_TRIM,

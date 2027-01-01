@@ -233,6 +233,10 @@ jobs:
         if: matrix.part == 6
         run: node tests/retry-crash.cjs tests/sea-games.cjs lantern ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
 
+      - name: Megalodon
+        if: matrix.part == 4
+        run: node tests/retry-crash.cjs tests/sea-games.cjs meg ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
+
       - name: Old MacDonald
         if: matrix.part == 6
         run: node tests/retry-crash.cjs tests/sea-games.cjs farm ${{ matrix.engine == 'webkit' && '--webkit' || '' }}
