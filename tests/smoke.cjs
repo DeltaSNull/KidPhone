@@ -585,9 +585,9 @@ async function run(browser, base, name, viewport, { family = true } = {}) {
   // --- GAMES: the picker, then every game
   await tap('[data-app="games"]'); await sleep(600);
   check((await said()).some(s => /Pick a game/.test(s)), 'games speaks its prompt');
-  check(await page.locator('#gameList .gamecard').count() === 27, 'games list shows all twenty-seven games');
+  check(await page.locator('#gameList .gamecard').count() === 28, 'games list shows all twenty-eight games');
   const sets = await page.$$eval('#gameList .gset', gs => gs.map(g => g.querySelector('.ghead').textContent.trim() + ': ' + [...g.querySelectorAll('.gamecard')].map(c => c.getAttribute('aria-label')).join(', ')));
-  check(JSON.stringify(sets) === JSON.stringify(['Sea: Shark Reef, Turtle Tide, Octo Climb, Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish', 'Taking care: Animal Doctor, Weather Wardrobe, My Pet, Bath Time, Splish Splash, Goodnight Barn', 'Food: Snack Time, Cookie Shop, Animal Kitchen', 'Find and solve: Ta-Da Safari, Hide and Seek, Match Up, Train Tracks', 'Tap and move: Old MacDonald, Wild Tap, Dino Buddies, Paint Pals, Ball Trail, Star Flight']), `Games menu: five groups, each with its games ${JSON.stringify(sets)}`);
+  check(JSON.stringify(sets) === JSON.stringify(['Sea: Shark Reef, Turtle Tide, Octo Climb, Puffer Puff, Whale Spout, Crab Castle, Lobster Snip, Lantern Fish, Megalodon', 'Taking care: Animal Doctor, Weather Wardrobe, My Pet, Bath Time, Splish Splash, Goodnight Barn', 'Food: Snack Time, Cookie Shop, Animal Kitchen', 'Find and solve: Ta-Da Safari, Hide and Seek, Match Up, Train Tracks', 'Tap and move: Old MacDonald, Wild Tap, Dino Buddies, Paint Pals, Ball Trail, Star Flight']), `Games menu: five groups, each with its games ${JSON.stringify(sets)}`);
   check(await page.$$eval('#gameList .ghead .gpic', ps => ps.every(p => p.querySelector('.px') && p.getBoundingClientRect().width > 20)), 'each group has a picture, for a child who does not read yet');
   check(await page.evaluate(() => { window.__toyPhone.go('fireflies'); return document.querySelector('#fireflies').hidden; }), 'a game put away for now (Firefly Festival) cannot be opened'); await page.evaluate(() => window.__toyPhone.go('games')); await sleep(400);
   for (const card of await page.locator('#gameList .gamecard').all()) {

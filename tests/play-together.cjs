@@ -72,7 +72,8 @@ const PAGES = 16, KINDS = 7;
       const NAMED = ['duck', 'cow', 'dog', 'cat', 'frog', 'ball', 'apple', 'bus'];
       check(kinds.every((k, i) => NAMED.includes(k) === (i % 2 === 0)), `${tag}: a picture to name, then something else, in turn`);
 
-      // on screen, apart, big enough
+      // on screen, apart, big enough (measured once the screen has finished zooming in)
+      await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.animationName === 'appIn').map(a => a.finished.catch(() => {}))));
       const boxes = await page.locator('#ptPic, #ptPrev, #ptNext, #ptIdea, #playtogether .sc-back, #ptReplay').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return {id:e.id || e.className, l:r.left, t:r.top, r:r.right, b:r.bottom, w:r.width, h:r.height}; }));
       const hit = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
       check(boxes.every(b => b.l >= 0 && b.t >= 0 && b.r <= viewport.width && b.b <= viewport.height), `${tag}: the picture, the arrows, the idea and the top buttons are on screen`);

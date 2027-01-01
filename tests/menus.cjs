@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, {'content-type':types[path.extname(file)] || 'application/octet-stream'}); fs.createReadStream(file).pipe(res);
 });
 const check = (condition, message) => { assert.ok(condition, message); console.log('ok  ' + message); };
-const GAMES = [['Sea', 8], ['Taking care', 6], ['Food', 3], ['Find and solve', 4], ['Tap and move', 6]], SCHOOL = [['', 1], ['Letters', 4], ['Numbers', 4], ['Thinking', 3], ['Stories and feelings', 3]];
+const GAMES = [['Sea', 9], ['Taking care', 6], ['Food', 3], ['Find and solve', 4], ['Tap and move', 6]], SCHOOL = [['', 1], ['Letters', 4], ['Numbers', 4], ['Thinking', 3], ['Stories and feelings', 3]];
 
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -47,20 +47,23 @@ const GAMES = [['Sea', 8], ['Taking care', 6], ['Food', 3], ['Find and solve', 4
         await page.locator('#clock').focus(); await page.keyboard.down('Enter'); await page.locator('#settings').waitFor({state:'visible'}); await page.keyboard.up('Enter'); await page.waitForTimeout(200); };
       const flip = async id => { const b = page.locator(`[data-game="${id}"]`); await b.scrollIntoViewIfNeeded(); await b.tap(); await page.waitForTimeout(120); };
       const shown = () => page.$$eval('#gameList .gamecard', cs => cs.filter(c => !c.hidden).map(c => c.getAttribute('aria-label')));
+      /* upright, the last card of an odd group takes the whole row, and only that one (odd: at least so many groups are) */
+      const alone = odd => viewport.width > viewport.height || page.$$eval('#gameList .gset', (gs, n) => { const last = gs.map(g => [...g.querySelectorAll('.gamecard')].filter(c => c.offsetWidth)).filter(cs => cs.length).map(cs => [cs.length % 2, cs.at(-1)]), wide = c => c.getBoundingClientRect().width > c.parentElement.clientWidth*.9; return last.filter(([odd]) => odd).length >= n && last.every(([odd, c]) => wide(c) === !!odd); }, odd);
+      await go('games'); await page.waitForTimeout(400); check(await alone(2), `${tag}: the last card of Sea and of Food takes the whole row`);
       await go('crabcastle'); await hold(); await page.locator('#tabSchool').tap();
       check(await page.locator('#gamesFold').isHidden(), `${tag}: the list of games is folded away at first`);
       await page.locator('#gamesFoldBtn').scrollIntoViewIfNeeded(); await page.locator('#gamesFoldBtn').tap();
-      check(await page.locator('[data-game]').count() === 27 && await page.locator('[data-game][aria-checked="true"]').count() === 27 && await page.locator('[data-game="fireflies"]').count() === 0, `${tag}: a switch for each of the 27 games, all on, none for the one put away`);
+      check(await page.locator('[data-game]').count() === 28 && await page.locator('[data-game][aria-checked="true"]').count() === 28 && await page.locator('[data-game="fireflies"]').count() === 0, `${tag}: a switch for each of the 28 games, all on, none for the one put away`);
       check(await page.$$eval('[data-game]', bs => bs.every(b => b.getBoundingClientRect().height >= 44 && b.scrollWidth <= b.clientWidth + 1)), `${tag}: big enough, names not cut off`);
       if (process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS, `menus-settings-${tag}.png`)});
       await flip('crabcastle'); await flip('snacktime'); await flip('cookies'); await flip('kitchen');
-      check(/23 of 27/.test(await page.locator('#gamesNote').textContent()), `${tag}: it says how many are left`);
+      check(/24 of 28/.test(await page.locator('#gamesNote').textContent()), `${tag}: it says how many are left`);
       await page.locator('#doneBtn').tap(); await page.waitForTimeout(300);
       check(await page.locator('#crabcastle').isHidden() && await page.locator('#home').isVisible(), `${tag}: the open game was switched off: Home`);
       await open(); await go('games');
-      let names = await shown(); check(names.length === 23 && !names.includes('Crab Castle') && !names.includes('Cookie Shop'), `${tag}: after a reload their cards are still gone (${names.length})`);
+      let names = await shown(); check(names.length === 24 && !names.includes('Crab Castle') && !names.includes('Cookie Shop'), `${tag}: after a reload their cards are still gone (${names.length})`);
       check(await page.locator('#gameList .gset[aria-label="Food"]').isHidden(), `${tag}: a group with no games left is gone`);
-      check(viewport.width > viewport.height || await page.$$eval('#gameList .gset', gs => { const last = gs.map(g => [...g.querySelectorAll('.gamecard')].filter(c => c.offsetWidth)).filter(cs => cs.length).map(cs => [cs.length % 2, cs.at(-1)]), wide = c => c.getBoundingClientRect().width > c.parentElement.clientWidth*.9; return last.some(([odd]) => odd) && last.every(([odd, c]) => wide(c) === !!odd); }), `${tag}: a card left on its own takes the whole row`);
+      check(await alone(0), `${tag}: a card left on its own takes the whole row`);
       await go('crabcastle'); check(await page.locator('#crabcastle').isHidden(), `${tag}: and it can't be opened another way`);
       // never none at all
       await page.evaluate(() => { const ids = [...document.querySelectorAll('[data-game]')].map(b => b.dataset.game), a = JSON.parse(localStorage.getItem('toyphone.access')); a.off = ids.slice(1).concat('today', 7); localStorage.setItem('toyphone.access', JSON.stringify(a)); });
@@ -73,7 +76,7 @@ const GAMES = [['Sea', 8], ['Taking care', 6], ['Food', 3], ['Find and solve', 4
       await page.evaluate(() => localStorage.removeItem('toyphone.access')); await open();
 
       // 3. coming back goes on where he was
-      for (const [id, hook, jump, key] of [['turtletide', 'turtle', 'turtleJump', 'beach'], ['octoclimb', 'octo', 'octoJump', 'climb'], ['pufferpuff', 'puffer', 'pufferJump', 'level'], ['whalespout', 'whale', 'whaleJump', 'level'], ['crabcastle', 'crab', 'crabJump', 'level'], ['lobstersnip', 'lobster', 'lobsterJump', 'level'], ['lanternfish', 'lantern', 'lanternJump', 'level'], ['oldmacdonald', 'farm', 'farmJump', 'level']]){
+      for (const [id, hook, jump, key] of [['turtletide', 'turtle', 'turtleJump', 'beach'], ['octoclimb', 'octo', 'octoJump', 'climb'], ['pufferpuff', 'puffer', 'pufferJump', 'level'], ['whalespout', 'whale', 'whaleJump', 'level'], ['crabcastle', 'crab', 'crabJump', 'level'], ['lobstersnip', 'lobster', 'lobsterJump', 'level'], ['lanternfish', 'lantern', 'lanternJump', 'level'], ['megalodon', 'meg', 'megJump', 'level'], ['oldmacdonald', 'farm', 'farmJump', 'level']]){
         await go(id); const first = await page.evaluate(([h, k]) => window.__toyPhone[h]()[k], [hook, key]);
         await page.evaluate(j => window.__toyPhone[j](3), jump); await go('home'); await go(id);
         const s = await page.evaluate(h => window.__toyPhone[h](), hook); check(first === 0 && s[key] === 3 && !s.next, `${tag} ${id}: starts at the first level, and coming back goes on with the fourth (${first}, ${s[key]})`);

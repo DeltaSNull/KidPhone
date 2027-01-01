@@ -230,6 +230,16 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
   (how many screen pixels a game pixel may cover, so short phones see enough field). Nothing stored. Hooks `farm()`, `farmJump(i)`. 52 new narrator
   clips. Family check pending (does "it runs from the dog" land; is the quiet farm funny or sad; the song and the animal sounds by ear).
 
+- **R-77 Megalodon** (Claude, 2027-01-01, `claude/admiring-mendel-ffweeh`). Owner: "a megalodon themed app ... proceed with your best judgement". Last card of
+  Sea, on `seaGame`. **`Megalodon`** (`#megalodon`, `md`; the prefix `mg` is Ball Trail's and Star Flight's): `part` goes mouth, time, dig, museum (the
+  museum is the `party`). `teeth[]` sit along `arc(u)`, 0 to 4 above and 5 to 8 below; `wiggle(t, dir)` counts a change of direction or a tap, `pull(t)`
+  takes it out into `drops[]`; `LEVELS[]`: `wob`, `need` (wiggles), `tug` (pulls), `hide` (nothing wobbles until it's touched), `sneeze`, `find` (a silly
+  thing in the sand). `turnTime(dist)` winds `age` from 0 to 1, day and night never faster than about one turn in two seconds. `cover` is the sand:
+  a picture that is rubbed out and squares of 4 that say what is open. `jaw` (a Set of tooth numbers) is kept while the app is open. `jaws(t)` is the
+  bite between levels. Nothing stored. Hooks `meg()`, `megJump(i)`. 57 new narrator clips. Family check pending (does "wiggle" land; does he see
+  that the fossil is the same tooth; is the sneeze funny or scary; the sounds by ear). Also: the first full run after publishing (R-76's) had one red
+  check, Play Together's picture "94x94": the test measured while the screen was still zooming in; it waits for that now.
+
 - Next candidates, in order: real recordings for the marmot, swan and grasshopper (R-67) when Commons lets us; physical checks with the family (R-04, G-04, T-09: VoiceOver, flight mode, listening,
   the corner Games button with a toddler), with Today's Adventure (R-52) and Play Together (R-53, R-54) in the trial.
   Sound Safari (P3-05) waits on T-04. Without the family, from the curriculum map's gaps (R-55): numerals as a game
@@ -253,6 +263,10 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 - **Firefly Festival is put away** (2026-12-29: too complicated for this age). Don't bring it back without asking (R-73).
 - **Standing approval:** the owner allows publishing, merging and deploying changes that pass CI ("Always allow",
   "Proceed with what's necessary to make the changes live"). Ask before anything that would lose data or history.
+- **Publish first, check after** (owner, 2027-01-01: yes, "as long as we don't end up with a backlog"). Play-test the change
+  and run its own tests locally, merge, and it goes live after Lint (about a minute). The full run on main then tests what is
+  live. **No backlog:** watch that run to its end and fix what it finds before the next release. A new push to main cancels
+  the run before it, so wait for it unless the fix is urgent; cancel a merged PR's leftover run (it tests the same code).
 - **Never:** a real call (`tel:` links), `alert()`/`confirm()`, the family's clips or photos in the repo, copies of
   Apple's iOS screens, icons or branding. Leave the old DeltaSNull/Claude repo alone.
 
@@ -260,7 +274,7 @@ on 2026-10-09 from a 6,400-word log; the old text is in git history.) Older batc
 
 - One `index.html` (no build step) plus `assets/`, `sw.js` (offline) and `tests/`. Each app is a module with
   `enter`/`leave` called from `enterApp`/`leaveApp`, and `go()` navigates (it clears `later()` timers and the voice).
-  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `LobsterSnip`, `LanternFish`, `OldMacDonald`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
+  Games: `WildTap`, `MatchUp`, `SplishSplash`, `HideSeek`, `Tracks` (Train Tracks), `CookieShop`, `Kitchen` (Animal Kitchen), `Doctor` (Animal Doctor), `Wardrobe` (Weather Wardrobe), `MyPet`, `SnackTime`, `SharkReef`, `TurtleTide`, `OctoClimb`, `PufferPuff`, `WhaleSpout`, `CrabCastle`, `LobsterSnip`, `LanternFish`, `Megalodon`, `OldMacDonald`, `DinoBuddies`, `PaintPals`, `MotionGames` (Ball Trail, Star Flight). School: `AbcZoo`,
   `NumZoo`, `LetterPath`, `AbcSnack`, `Caterpillar` (ABC Caterpillar), `NumSnack`, `DinoPicnic`, `Delivery`, `SchoolAdventures` (Sorting Station,
   Pattern Train, Story Time, Feelings Friends). Parent side: `ACCESS_GROUP`/`appAllowed` (a new app must be listed or it
   is blocked), settings, `PLAY` (play time). Test hooks are on `window.__toyPhone` (e.g. `adventure()`,
